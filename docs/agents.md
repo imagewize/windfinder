@@ -30,4 +30,8 @@ vibe --agent seo-publish-reviewer -p "audit drafts/my-post.md before publishing"
 - **Starting a session and writing the first prompt:** `vibe --agent wp-frontend-builder` (with the path grants from [Fewer approval prompts](install.md)), with prompt templates for prototype, block-theme conversion and change requests, in [Running the agents](../agents/README.md#running-the-agents).
 - See [`agents/README.md`](../agents/README.md) for wiring details and the [Vibe agents docs](https://docs.mistral.ai/vibe/code/cli/agents).
 
+## Claude Code
+
+The same nine agents ship as Claude Code subagents in the Windfinder plugin (`/plugin install windfinder --marketplace imagewize/windfinder`). They are generated from the TOML profiles by `scripts/build-claude-agents.py`: Vibe-only wording is swapped for the Claude Code equivalent and a short preamble maps the rest (`read_file` → Read, path grants → `.claude/settings.json` permissions). Ask for one by name (*"use the windfinder:wp-reviewer agent on this branch"*) or let Claude Code pick it from its description. Skills load through the Skill tool as `windfinder:<name>`.
+
 ---

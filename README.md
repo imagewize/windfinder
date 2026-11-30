@@ -7,12 +7,13 @@
 
 # Windfinder
 
-**Build, review and maintain WordPress block themes with Mistral Vibe.**<br>
+**Build, review and maintain WordPress block themes with Mistral Vibe or Claude Code.**<br>
 From an HTML design to a reviewed FSE block theme, a safe update round and SEO content that ships after a second opinion.
 
 [![Latest release](https://img.shields.io/github/v/release/imagewize/windfinder?label=release&color=orange)](https://github.com/imagewize/windfinder/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/imagewize/windfinder?color=blue)](LICENSE.md)
 [![Mistral Vibe](https://img.shields.io/badge/Mistral-Vibe-FA520F)](https://docs.mistral.ai/vibe/)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
 [![Skills](https://img.shields.io/badge/skills-67-brightgreen)](docs/skills.md)
 [![Agents](https://img.shields.io/badge/agents-9-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/Le%20Chat%20prompts-2-brightgreen)](docs/le-chat-prompts.md)
@@ -23,7 +24,7 @@ From an HTML design to a reviewed FSE block theme, a safe update round and SEO c
 
 ---
 
-Out of the box, Mistral Vibe doesn't know what a block theme is. It writes classic PHP templates, hardcodes colours instead of `theme.json` presets, invents blocks and calls it done when the page looks nothing like the design. This toolbox fixes that:
+Out of the box, a coding agent doesn't know what a block theme is. It writes classic PHP templates, hardcodes colours instead of `theme.json` presets, invents blocks and calls it done when the page looks nothing like the design. This toolbox fixes that:
 
 - **It knows the WordPress way.** `theme.json` v3 first, patterns and parts second, CSS last.
 - **It checks its own work.** Pattern validation in a real browser, PHPCS with the WordPress standard, and source-vs-site screenshots at desktop and mobile width.
@@ -47,6 +48,10 @@ Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter th
 
 ## Quick start
 
+Windfinder runs in Mistral Vibe and in Claude Code from the same skills; the Claude Code agents are generated from the Vibe profiles, so both follow the same instructions.
+
+### Mistral Vibe
+
 Point Vibe at the skills in `~/.vibe/config.toml`:
 
 ```toml
@@ -68,14 +73,36 @@ vibe --agent wp-frontend-builder             # design to block theme
 vibe --agent wp-reviewer -p "review the diff against main"
 ```
 
-Using Le Chat instead? Paste [`FRONTEND-DEV.md`](prompts/frontend-dev/FRONTEND-DEV.md) into **Agents → New Agent → System Prompt**. Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
+### Claude Code
+
+Install the plugin (skills and agents in one step):
+
+```
+/plugin install windfinder --marketplace imagewize/windfinder
+```
+
+Then, in any WordPress project:
+
+```bash
+claude                                       # /windfinder:html-to-block-theme, /windfinder:wp-update-round, /windfinder:code-review, …
+claude "use the windfinder:wp-frontend-builder agent to turn design/index.html into a block theme"
+claude -p "use the windfinder:wp-reviewer agent to review the diff against main"
+```
+
+Skills are namespaced as `windfinder:<name>`; the nine agents appear as `windfinder:wp-reviewer`, `windfinder:wp-frontend-builder` and so on. Working from a clone instead? `claude --plugin-dir ~/code/windfinder/claude-code`. More in [docs/agents.md](docs/agents.md#claude-code).
+
+### Le Chat
+
+No shell access? Paste [`FRONTEND-DEV.md`](prompts/frontend-dev/FRONTEND-DEV.md) into **Agents → New Agent → System Prompt**.
+
+Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
 
 ## What's inside
 
 | Kind | Count | |
 |------|:-----:|---|
-| [Vibe skills](docs/skills.md) | 67 | Slash commands that read your files, run git and linters, and report |
-| [Vibe agents](docs/agents.md) | 9 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy |
+| [Skills](docs/skills.md) | 67 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
+| [Agents](docs/agents.md) | 9 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy, plus generated Claude Code subagents |
 | [Le Chat prompts](docs/le-chat-prompts.md) | 2 | System prompts for agents without shell access, with recorded runs |
 
 Skills by area: WordPress development (12) · Design & frontend (17) · Development workflow & quality (11) · DevOps & release (11) · SEO & content marketing (15).
@@ -85,6 +112,8 @@ Why they behave the way they do: [design principles](docs/principles.md).
 ## Documentation
 
 [Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Le Chat prompts](docs/le-chat-prompts.md) · [Install](docs/install.md) · [Principles](docs/principles.md) · [Contributing](docs/contributing.md) · [Sources](docs/sources.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
+
+Want this set up for your agency, tuned to your stack and repo? [Imagewize does it at a fixed price](https://imagewize.com/contact/).
 
 ## License
 

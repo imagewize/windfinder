@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -32,8 +32,9 @@ You review. You do not fix. Never edit the page under review.
 
 ## Step 1: Measure with the probe
 
-`/ABS/SKILL/DIR` below is this skill's folder, written as an absolute path: the `skill_paths` entry
-in `~/.vibe/config.toml` plus `/html-page-review` (for example
+`/ABS/SKILL/DIR` below is this skill's folder, written as an absolute path. In Claude Code it is
+the base directory shown when the skill loads; in Vibe it is the `skill_paths` entry in
+`~/.vibe/config.toml` plus `/html-page-review` (for example
 `/Users/you/code/windfinder/skills/html-page-review`). Read it there; never search the home
 folder for `probe.html` or `measure.mjs`.
 
