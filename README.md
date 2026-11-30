@@ -48,6 +48,10 @@ Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter th
 
 ## Quick start
 
+Windfinder runs in Mistral Vibe and in Claude Code from the same skills; the Claude Code agents are generated from the Vibe profiles, so both follow the same instructions.
+
+### Mistral Vibe
+
 Point Vibe at the skills in `~/.vibe/config.toml`:
 
 ```toml
@@ -71,15 +75,27 @@ vibe --agent wp-reviewer -p "review the diff against main"
 
 ### Claude Code
 
-The same skills and agents install as a Claude Code plugin:
+Install the plugin (skills and agents in one step):
 
 ```
 /plugin install windfinder --marketplace imagewize/windfinder
 ```
 
-Skills are namespaced (`/windfinder:html-to-block-theme`, `/windfinder:code-review`) and the agents appear as `windfinder:wp-reviewer`, `windfinder:wp-frontend-builder` and so on. The agents are generated from the Vibe profiles, so both tools follow the same instructions; see [docs/agents.md](docs/agents.md#claude-code).
+Then, in any WordPress project:
 
-Using Le Chat instead? Paste [`FRONTEND-DEV.md`](prompts/frontend-dev/FRONTEND-DEV.md) into **Agents → New Agent → System Prompt**. Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
+```bash
+claude                                       # /windfinder:html-to-block-theme, /windfinder:wp-update-round, /windfinder:code-review, …
+claude "use the windfinder:wp-frontend-builder agent to turn design/index.html into a block theme"
+claude -p "use the windfinder:wp-reviewer agent to review the diff against main"
+```
+
+Skills are namespaced as `windfinder:<name>`; the nine agents appear as `windfinder:wp-reviewer`, `windfinder:wp-frontend-builder` and so on. Working from a clone instead? `claude --plugin-dir ~/code/windfinder/claude-code`. More in [docs/agents.md](docs/agents.md#claude-code).
+
+### Le Chat
+
+No shell access? Paste [`FRONTEND-DEV.md`](prompts/frontend-dev/FRONTEND-DEV.md) into **Agents → New Agent → System Prompt**.
+
+Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
 
 ## What's inside
 
