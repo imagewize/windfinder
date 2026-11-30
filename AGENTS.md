@@ -85,6 +85,9 @@ windfinder/
   by hand: change `agents/<name>.toml`, then run `python3 scripts/build-claude-agents.py`
   and commit both. `--check` exits 1 when a generated file is stale. If a profile's wording
   changes so a swap in the script stops matching, the script warns; update `SWAPS`.
+- Agent-specific Claude Code wording goes in `scripts/claude-overrides/<name>.toml`
+  (`[[paragraph]]` by opening words, `[[swap]]` by exact text). These must match: when you
+  reword a profile and the build fails, update the override in the same commit.
 - Bump `version` in `claude-code/.claude-plugin/plugin.json` with every release (same
   number as the CHANGELOG), or installed plugins will not update.
 - Validate with `claude plugin validate claude-code` and `claude plugin validate .`.
