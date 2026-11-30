@@ -5,12 +5,15 @@
   theme_rules.py THEME_DIR --write FILE    insert/refresh the block in FILE (AGENTS.md)
   theme_rules.py THEME_DIR --check FILE    exit 1 if FILE's block is stale vs theme.json
   theme_rules.py THEME_DIR --lint          report hardcoded values that have a preset
+  theme_rules.py THEME_DIR --lint --changed [BASE]
+                                           only lines added since BASE (default HEAD:
+                                           uncommitted work), plus untracked files
   add --strict to --lint to exit 1 on any finding.
 
 Python 3.8+, standard library only. Only the text between the START/END markers is
 ever rewritten; everything else in FILE (your hand-written overrides) is left alone.
 """
-import argparse, hashlib, json, os, re, sys
+import argparse, hashlib, json, os, re, subprocess, sys
 
 START = "<!-- theme-rules:start"
 END = "<!-- theme-rules:end -->"
@@ -168,7 +171,29 @@ def check(path, digest):
     return 0
 
 
-def lint(theme, data):
+def changed_lines(theme, base):
+    """{relpath: set(line numbers) or None for a whole new file}, paths relative to theme."""
+    def git(*args):
+        r = subprocess.run(["git"] + list(args), cwd=theme, capture_output=True, text=True)
+        if r.returncode:
+            sys.exit("git failed in %s: %s" % (theme, r.stderr.strip()))
+        return r.stdout
+    out, cur = {}, None
+    for line in git("diff", "-U0", "--no-color", "--relative", base, "--", ".").splitlines():
+        if line.startswith("+++ "):
+            cur = None if line.endswith("/dev/null") else line[6:] if line.startswith("+++ b/") else line[4:]
+            if cur is not None:
+                out.setdefault(cur, set())
+        elif line.startswith("@@") and cur is not None:
+            m = re.search(r"\+(\d+)(?:,(\d+))?", line)
+            start, count = int(m.group(1)), int(m.group(2) or 1)
+            out[cur].update(range(start, start + count))
+    for rel in git("ls-files", "--others", "--exclude-standard", "--", ".").splitlines():
+        out[rel] = None
+    return out
+
+
+def lint(theme, data, only=None):
     s, palette = settings(data)
     by_hex = {norm_hex(c["color"]): c["slug"] for c in palette if str(c.get("color", "")).startswith("#")}
     slugs = {c["slug"] for c in palette} | {"current", "transparent"}
@@ -184,9 +209,14 @@ def lint(theme, data):
     findings = []
     for p in walk(theme, MARKUP_EXT):
         rel = os.path.relpath(p, theme)
+        if only is not None and rel not in only:
+            continue
+        keep = only.get(rel) if only is not None else None
         if rel.startswith(("public", "styles")) or rel.endswith(".min.css") or rel == "theme.json":
             continue
         for n, line in enumerate(open(p, encoding="utf-8", errors="ignore"), 1):
+            if keep is not None and n not in keep:
+                continue
             for h in HEX.findall(line):
                 slug = by_hex.get(norm_hex(h))
                 if slug:
@@ -213,6 +243,8 @@ def main():
     ap.add_argument("--write", metavar="FILE")
     ap.add_argument("--check", metavar="FILE")
     ap.add_argument("--lint", action="store_true")
+    ap.add_argument("--changed", nargs="?", const="HEAD", metavar="BASE",
+                    help="with --lint: only lines added since BASE (default HEAD) and untracked files")
     ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
     theme = os.path.expanduser(a.theme)
@@ -221,7 +253,10 @@ def main():
     if a.check:
         sys.exit(check(os.path.expanduser(a.check), digest))
     if a.lint:
-        f = lint(theme, data)
+        only = changed_lines(theme, a.changed) if a.changed else None
+        if only is not None:
+            print("checking %d changed file(s) since %s" % (len(only), a.changed))
+        f = lint(theme, data, only)
         sys.exit(1 if (f and a.strict) else 0)
     if a.write:
         write(os.path.expanduser(a.write), block)

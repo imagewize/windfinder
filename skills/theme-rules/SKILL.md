@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   source: "github.com/imagewize/windfinder skills/theme-rules"
 ---
 
@@ -48,13 +48,20 @@ exit 1, regenerate with `--write`.
 ## 3. Lint the theme
 
 ```bash
-python3 SKILL_DIR/scripts/theme_rules.py <theme-dir> --lint [--strict]
+python3 SKILL_DIR/scripts/theme_rules.py <theme-dir> --lint [--strict]                  # whole theme
+python3 SKILL_DIR/scripts/theme_rules.py <theme-dir> --lint --changed [BASE] --strict    # only your change
 ```
+
+**Use `--changed` as the gate.** On a real theme the full lint is a baseline report (hundreds of `!important` are
+normal); it can never pass `--strict`. `--changed` checks only lines added since `BASE` (default `HEAD`, so
+uncommitted work) plus untracked files, via `git diff`. Before reporting a theme change as done, run it with
+`--strict`; on a feature branch use `--changed main`. Exit 0 means the change added no hardcoded preset colors, no
+`!important` and no unknown slugs.
 
 Reports `file:line` for a hex code that equals a palette color (and names the slug), every `!important`, and any
 `var:preset|color|X` or `--wp--preset--color--X` whose slug is not in the palette or a style variation. `--strict`
-exits 1 on any finding. Run it on the files an agent changed and put the count in the approval summary, for example
-"0 hardcoded colors, 0 new !important". Skips `node_modules`, `vendor`, `public`, `tests`, `styles/*.json` and
+exits 1 on any finding. Put the `--changed` result in the approval summary, for example "0 hardcoded colors,
+0 new !important". Skips `node_modules`, `vendor`, `public`, `tests`, `styles/*.json` and
 minified CSS.
 
 ## What it does not do
@@ -69,3 +76,4 @@ minified CSS.
 
 `~/code/nynaeve` (Sage hybrid theme) and `~/code/elayne` (FSE theme), see `docs/skills.md`. First numbers, Nov 30, 2026:
 Nynaeve 555 findings (96 hex codes that are presets, 459 `!important`), Elayne 347 (1 hex, 346 `!important`).
+With `--changed HEAD~10`: Nynaeve 7 (4 hex, 3 `!important`), Elayne 3 (`!important`).
