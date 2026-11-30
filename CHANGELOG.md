@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- `docs/agents.md`: new "Live-tested in Claude Code" table (seven of nine agents run on a real task, what each found, what is still untested); README links to it.
+
 ## [1.23.0] - 2026-11-30
 
 ### Added
