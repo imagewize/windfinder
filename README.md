@@ -14,7 +14,7 @@ From an HTML design to a reviewed FSE block theme, a safe update round and SEO c
 [![License: MIT](https://img.shields.io/github/license/imagewize/windfinder?color=blue)](LICENSE.md)
 [![Mistral Vibe](https://img.shields.io/badge/Mistral-Vibe-FA520F)](https://docs.mistral.ai/vibe/)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
-[![Skills](https://img.shields.io/badge/skills-67-brightgreen)](docs/skills.md)
+[![Skills](https://img.shields.io/badge/skills-68-brightgreen)](docs/skills.md)
 [![Agents](https://img.shields.io/badge/agents-9-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/Le%20Chat%20prompts-2-brightgreen)](docs/le-chat-prompts.md)
 
@@ -101,7 +101,7 @@ Per-project installs, approval allowlists and model tips: [docs/install.md](docs
 
 | Kind | Count | |
 |------|:-----:|---|
-| [Skills](docs/skills.md) | 67 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
+| [Skills](docs/skills.md) | 68 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
 | [Agents](docs/agents.md) | 9 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy, plus generated Claude Code subagents |
 | [Le Chat prompts](docs/le-chat-prompts.md) | 2 | System prompts for agents without shell access, with recorded runs |
 

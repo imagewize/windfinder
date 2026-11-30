@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `theme-rules` skill (prototype): `scripts/theme_rules.py` generates agent house rules from a block theme's `theme.json` and CSS, writes them into `AGENTS.md` between markers (hand-written overrides untouched), flags a stale block with `--check`, and lints with `--lint` for hex codes that are presets, `!important` and unknown color slugs. Run on Nynaeve and Elayne. `--lint --changed [BASE]` checks only lines added since `BASE` (default `HEAD`) plus untracked files, so `--strict` works as a gate on themes with existing debt.
+
+### Changed
+
+- `wp-frontend-builder` and `wp-maintainer` load `theme-rules`: the builder checks or regenerates the theme's rules block before editing an existing theme and runs `--lint --changed --strict` before reporting done; the maintainer reports a stale block and puts the changed-line lint in the update round's approval summary. Subagent copies and Claude Code agents regenerated.
+- `theme-rules` 0.2.1 after a live `wp-frontend-builder` run on Elayne (loaded the skill unprompted, 0 findings on its change): the skill names both script paths (`skills/` and the plugin's `claude-code/skills/`) for allowlists, since the run's `--check` was denied on the plugin path; the generated rules allow an existing theme custom property that wraps a preset (Elayne's `--elayne-accent`).
+
 ### Fixed
 
 - `wp-maintainer`: the Composer-name wording added in 1.23.0 named only the `wpackagist-plugin/` prefix; it now says the prefix depends on the repository (`wp-plugin/` for wp-packages.org) and to copy names from `composer.json` or `composer outdated`.

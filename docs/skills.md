@@ -40,6 +40,7 @@ Skills run inside your project with Vibe's tools and are invoked as slash comman
 | [`/interface-review`](../skills/interface-review/SKILL.md) | Reviews a branch/PR for the interface problems it introduces, scoped to what changed. | jakubkrehel |
 | [`/html-page-review`](../skills/html-page-review/SKILL.md) | Reviews a rendered HTML/CSS page: headless-Chrome layout probe at three widths, a measured section-rhythm check (adjoining paddings summed against the project's budget), then brief fit, consistency and copy; writes numbered fix notes to `REVIEW.md`. | Imagewize |
 | [`/theme-style-options`](../skills/theme-style-options/SKILL.md) | Option sheets a client can pick from: one mini page per style variation (buttons, tint, dark band, footer, measured contrast) and a heading-font comparison with Fontsource licences, rendered to PNG by a bundled script (`options.mjs`, Node + Chrome headless). Each color option is a real `styles/*.json` variation. | Imagewize |
+| [`/theme-rules`](../skills/theme-rules/SKILL.md) | Turns a block theme's `theme.json` and CSS into agent house rules: color, font, size and spacing presets with their syntax, written into `AGENTS.md` between markers (your overrides stay untouched), a stale check when `theme.json` changes, and a lint for hex codes that are presets, `!important` and unknown slugs. Bundled Python script, no install. | Imagewize |
 
 ## Development workflow & quality
 

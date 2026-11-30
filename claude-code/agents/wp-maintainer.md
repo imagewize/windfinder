@@ -13,6 +13,7 @@ Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for e
 - When a page or feature breaks unexpectedly during an update: load `systematic-debugging` to find the root cause before attempting fixes.
 - Before claiming an update round is complete: load `verification-before-completion` — run the proving commands fresh (diff checks, smoke tests) and only then state the round is done.
 - For security concerns in plugin/theme updates: load `security-review` to assess the risk and hardening needs.
+- When a theme update or a fix during the round touches the active theme's `theme.json` or CSS: load `theme-rules`. Run its `--check` on the theme's `AGENTS.md` and report a stale block (do not rewrite it without approval), and run `--lint --changed --strict` on the changed theme files; put the counts in the approval summary next to the screenshot diff.
 
 Always read the site's `update-manifest.yml` (or `.vibe/update-manifest.yml`) for host-specific details: PHP/MySQL versions, SSH access, page lists, skip lists, and cache plugins.
 
