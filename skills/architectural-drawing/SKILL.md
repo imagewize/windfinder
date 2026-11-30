@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   source: "github.com/imagewize/windfinder skills/architectural-drawing"
 ---
 
@@ -73,6 +73,9 @@ Use real dimensions. The kit warns when a door, window, storey, figure or tree i
 | Barge | 30–80 long; draw 10–15 m of it for a vignette | |
 
 ## The kit
+
+`/ABS/SKILL/DIR` is this skill's folder as an absolute path: the base directory Claude Code shows
+when the skill loads, or in Vibe the `skill_paths` entry plus `/architectural-drawing`.
 
 ```js
 import * as A from '/ABS/SKILL/DIR/scripts/arch.mjs';

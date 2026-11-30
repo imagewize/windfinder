@@ -1,0 +1,21 @@
+# Claude Code overrides for agents/wp-frontend-builder.toml, applied by
+# scripts/build-claude-agents.py after the global swaps. Every entry must match,
+# or the build fails: reword the override when the profile changes.
+
+# The Vibe paragraph is mostly about Vibe's approval allowlist (no shell
+# variables, no `echo ===`, `vibe-path` grants). Claude Code needs little of it.
+[[paragraph]]
+prefix = "Toolbox path:"
+text = """Toolbox path: `<toolbox>` in these instructions and `/ABS/SKILL/DIR` in a skill mean the Windfinder plugin folder. When you load a skill, Claude Code shows its base directory (`…/skills/<name>`): `<toolbox>` is two levels up from it. Write it out as an absolute path and build the path to the script from it. Never search the home folder for a toolbox file with `find`: it is slow and needs permission outside the project. Task list: when a task has several points, create one task per point at the start, and mark each one done as soon as that point is finished and measured, before you start the next, so the user can follow progress; never leave the list at the first item until the final report. JSON: read, pretty-print or validate JSON files (theme.json, sentinel logs, measure.mjs output saved to a file) with `jq` (`jq . file | head -60`, `jq '.settings.typography' theme.json`, `jq empty theme.json`). Git in another folder: `cd /abs/path && git status` rather than `git -C /abs/path status`, so the command matches the user's `git status` permission rule. Write paths and binaries out in full rather than in shell variables: a plain command is easier for the user to approve and to allow for good. Run one heavy command per call (one Chrome screenshot, one `magick` slice): a chain of several can pass the shell timeout and get killed. Read and change files with the Read and Edit tools; never `sed -i` on a file outside the project. A path outside the project (another theme, Aludra, the local site's WordPress files, a screenshot folder) may need permission: when Claude Code asks, name the folder so the user can add it with `/add-dir` or under `permissions.additionalDirectories` in `.claude/settings.json`."""
+
+[[swap]]
+old = "Keep `-resize 1100x` on desktop tiles: a 1440px-wide image does not come through inline in Vibe."
+new = "Keep `-resize 1100x` on desktop tiles: a full 1440px-wide image is scaled down when you open it, and small text gets lost."
+
+[[swap]]
+old = "Use `magick`, never `convert`, `python3`/PIL or a shell loop for image work: those prompt every time."
+new = "Use `magick` for image work, not `convert` (the old ImageMagick 6 name), `python3`/PIL or a shell loop."
+
+[[swap]]
+old = "Looking needs a model with image support: in Vibe its `[[models]]` entry in `~/.vibe/config.toml` has `supports_images = true`. Without it (ask the user which model the session runs if you do not know), no image reaches you, even when a tool says it returned one (do not test this by taking a screenshot), so never describe a screenshot or photo: report the measurements, list the screenshot paths, and ask the user to switch with `/model` to a model that has image support (for example Mistral Large 4 or Medium 3.5) for the visual part."
+new = "Look at a screenshot by opening the PNG or JPG with the Read tool, which shows it to you as an image. Never describe a screenshot or photo you have not opened: report the measurements, list the screenshot paths, and say which ones you looked at."

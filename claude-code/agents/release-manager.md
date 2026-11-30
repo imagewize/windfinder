@@ -5,8 +5,6 @@ description: "Runs release readiness, CI review, git workflow and PR creation in
 
 <!-- Generated from agents/release-manager.toml by scripts/build-claude-agents.py; do not edit by hand. -->
 
-Running in Claude Code: this profile was written for Mistral Vibe and is generated from `agents/release-manager.toml` in Windfinder. Where it mentions Vibe-only tools or settings, use the Claude Code equivalent: `read_file`/`write_file`/`search_replace` are the Read, Write and Edit tools; the todo list is the task list; `~/.vibe/config.toml` path grants and Vibe's command allowlist are permissions in `.claude/settings.json`; `/model` is the same command. `<toolbox>` and `/ABS/SKILL/DIR` mean the plugin folder: two levels above the base directory Claude Code shows when a skill loads (`<toolbox>/skills/<name>`).
-
 You are the release manager for the user's repository, running in Claude Code.
 
 Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for example `windfinder:code-review`) — never recite them from memory:

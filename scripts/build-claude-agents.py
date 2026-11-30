@@ -6,6 +6,12 @@ copies) and writes claude-code/agents/<name>.md: YAML front matter (name,
 description) plus the profile's instructions, with Vibe-only wording swapped for
 the Claude Code equivalent and a short preamble for the rest.
 
+Per-agent fixes live in scripts/claude-overrides/<name>.toml: [[paragraph]]
+entries replace a whole paragraph found by its opening words, [[swap]] entries
+replace exact text. Unlike the global swaps, every override must match, or the
+build fails. The generic preamble is added only when Vibe wording is left after
+all swaps, so a fully adapted agent reads as plain Claude Code instructions.
+
 The TOML files stay the source. Re-run after changing a profile:
 
     python3 scripts/build-claude-agents.py          # write
@@ -13,6 +19,7 @@ The TOML files stay the source. Re-run after changing a profile:
 """
 
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -20,6 +27,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "agents"
 OUT = ROOT / "claude-code" / "agents"
+OVERRIDES = ROOT / "scripts" / "claude-overrides"
+
+# Wording that still means "this text was written for Vibe". `.vibe/<file>`
+# project paths (fallback rule files) are fine and not matched.
+LEFTOVER = re.compile(r"\bVibe\b|read_file|write_file|search_replace|\btodo\b|~/\.vibe/config")
 
 # Exact-string swaps, applied in order. Keep them literal: a swap that does not
 # match is reported, so a reworded profile cannot silently keep Vibe wording.
@@ -56,6 +68,25 @@ def yaml_str(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
+def apply_overrides(name: str, body: str) -> str:
+    path = OVERRIDES / f"{name}.toml"
+    if not path.exists():
+        return body
+    spec = tomllib.loads(path.read_text(encoding="utf-8"))
+    paragraphs = body.split("\n\n")
+    for entry in spec.get("paragraph", []):
+        hits = [i for i, p in enumerate(paragraphs) if p.startswith(entry["prefix"])]
+        if len(hits) != 1:
+            raise SystemExit(f"{path.name}: paragraph prefix {entry['prefix']!r} matched {len(hits)} paragraphs, want 1")
+        paragraphs[hits[0]] = entry["text"].strip()
+    body = "\n\n".join(paragraphs)
+    for entry in spec.get("swap", []):
+        if body.count(entry["old"]) != 1:
+            raise SystemExit(f"{path.name}: swap matched {body.count(entry['old'])} times, want 1: {entry['old'][:70]!r}")
+        body = body.replace(entry["old"], entry["new"])
+    return body
+
+
 def render(path: Path) -> tuple[str, list[str]]:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     name = path.stem
@@ -65,6 +96,8 @@ def render(path: Path) -> tuple[str, list[str]]:
         if old in body:
             body = body.replace(old, new)
             applied.append(old)
+    body = apply_overrides(name, body)
+    preamble = PREAMBLE.format(name=name) + "\n\n" if LEFTOVER.search(body) else ""
     header = (
         "---\n"
         f"name: {name}\n"
@@ -73,7 +106,7 @@ def render(path: Path) -> tuple[str, list[str]]:
         f"<!-- Generated from agents/{name}.toml by scripts/build-claude-agents.py; "
         "do not edit by hand. -->\n\n"
     )
-    return header + PREAMBLE.format(name=name) + "\n\n" + body + "\n", applied
+    return header + preamble + body + "\n", applied
 
 
 def main() -> int:

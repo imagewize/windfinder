@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Claude Code plugin.** `/plugin install windfinder --marketplace imagewize/windfinder` installs all 67 skills (as `windfinder:<name>`) and the nine agents as Claude Code subagents. Plugin root `claude-code/` (manifest, generated `agents/*.md`, `skills` symlink to `../skills`), marketplace manifest in `.claude-plugin/`. Tested by installing from GitHub into a clean config: 67 skills, 9 agents, ~6.1k tokens always-on.
 - `scripts/build-claude-agents.py`: generates `claude-code/agents/*.md` from the base TOML profiles (Vibe-only wording swapped, short preamble for the rest); `--check` fails on stale files.
+- `scripts/claude-overrides/<name>.toml`: per-agent Claude Code fixes (whole-paragraph replacements and exact swaps; any that stop matching fail the build). `wp-frontend-builder` has the first: its Vibe allowlist paragraph is rewritten for Claude Code (toolbox path from the skill's base directory, task list, `/add-dir` permissions) and screenshots are opened with the Read tool instead of the Vibe image-model check. Live-tested headless: the agent resolved `<toolbox>`, took a 390px `measure.mjs` screenshot, opened it and reported the section gap against the 64px budget. The generic Vibe preamble is now added only when Vibe wording is left; no generated agent needs it.
+
+### Changed
+
+- `html-page-review` (1.6.1), `architectural-drawing` (1.4.1): `/ABS/SKILL/DIR` is explained for both tools (Claude Code's skill base directory, Vibe's `skill_paths` entry).
 
 ### Changed
 
