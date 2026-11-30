@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   source: "github.com/imagewize/windfinder skills/theme-rules"
 ---
 
@@ -17,9 +17,18 @@ An agent writes `#0a7cc2 !important` because nobody told it the theme already ha
 in `theme.json`; this skill moves them into the agent's `AGENTS.md`, keeps them in sync, and checks the result.
 
 `SKILL_DIR` below is the absolute path of this skill's folder (for example `~/code/windfinder/skills/theme-rules`).
-The script needs Python 3.8+ and nothing else. In Vibe, add
-`python3 /ABS/PATH/windfinder/skills/theme-rules/scripts/theme_rules.py` to the `[tools.bash] allowlist` (see
-`docs/install.md`) so the agents can run it without a prompt; Claude Code asks once per session.
+The script needs Python 3.8+ and nothing else. It has two paths that point at the same file: `skills/theme-rules/…`
+(Vibe, via `skill_paths`) and `claude-code/skills/theme-rules/…` (Claude Code, through the plugin's `skills`
+symlink, or the plugin cache when installed from the marketplace). Allow the one your agent uses, or both:
+
+- Vibe: add `python3 /ABS/PATH/windfinder/skills/theme-rules/scripts/theme_rules.py` to the `[tools.bash] allowlist`
+  (see `docs/install.md`).
+- Claude Code: allow `Bash(python3 /ABS/PATH/windfinder/claude-code/skills/theme-rules/scripts/theme_rules.py:*)` (and
+  the `skills/` path), or approve it once per session. Run it as one command: a chained `; echo "exit $?"` is a
+  second command and needs its own approval.
+
+In a non-interactive run (`claude -p`, `vibe -p`) an unapproved call is denied, not asked, and the agent can only
+report the check as not run. A live test on Nov 30, 2026 lost the `--check`/`--write` step this way.
 
 Used by the `wp-frontend-builder` agent (check before editing a theme, `--changed --strict` before reporting done) and
 `wp-maintainer` (stale check and changed-line lint in the approval summary of an update round).
@@ -73,6 +82,9 @@ minified CSS.
 
 - It does not rewrite the theme or fix findings; it reports them. Moving CSS into `theme.json` is a separate task.
 - It does not read `settings.color.palette` overrides set at runtime by plugins.
+- A theme's own custom property that wraps a preset (Elayne's `--elayne-accent`, which follows each style variation
+  and falls back to `primary`) is allowed by the rules and not flagged; the block lists those properties under
+  "Existing CSS" so the agent can reuse them instead of a raw value.
 - Slug checks cover colors only. Font-size, spacing and font-family slugs are listed but not linted yet.
 - A hex that happens to equal a preset but is deliberate (a brand color in an SVG or email template) is reported;
   decide by hand.

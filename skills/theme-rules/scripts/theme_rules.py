@@ -83,6 +83,7 @@ def generate(theme, data, raw):
     a("")
     a("- `theme.json` first, CSS last. If a value exists as a preset below, use the preset; never type its hex, px or rem value.")
     a("- Reference a color as `var:preset|color|SLUG` in block attributes and `var(--wp--preset--color--SLUG)` in CSS. Never a hex code that matches a palette color.")
+    a("- A custom property the theme already defines (listed under Existing CSS) may be used instead of the preset when it exists to follow style variations; say so in a comment. Never define a new one for a value that has a preset.")
     a("- Do not add `!important`. If a style does not win, fix specificity or move it into `theme.json`.")
     a("- Do not invent a slug. A slug that is not listed here does not exist.")
     a("")

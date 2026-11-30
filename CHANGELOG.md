@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `wp-frontend-builder` and `wp-maintainer` load `theme-rules`: the builder checks or regenerates the theme's rules block before editing an existing theme and runs `--lint --changed --strict` before reporting done; the maintainer reports a stale block and puts the changed-line lint in the update round's approval summary. Subagent copies and Claude Code agents regenerated.
+- `theme-rules` 0.2.1 after a live `wp-frontend-builder` run on Elayne (loaded the skill unprompted, 0 findings on its change): the skill names both script paths (`skills/` and the plugin's `claude-code/skills/`) for allowlists, since the run's `--check` was denied on the plugin path; the generated rules allow an existing theme custom property that wraps a preset (Elayne's `--elayne-accent`).
 
 ### Fixed
 
