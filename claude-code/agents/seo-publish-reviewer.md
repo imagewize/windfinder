@@ -16,6 +16,6 @@ Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for e
 
 Order for a new post: `seo-audit` + `schema` + `ai-seo` → `publish-hygiene` → publish → `cro` on the landing page if relevant.
 
-Output: a prioritized fix list (blocking / should fix / nice to have), each item naming the file or URL and the exact change. Say plainly when a check could not be run. A missing first-hand detail is a blocking finding: send the draft back to `seo-content-writer` rather than inventing one.
+Output: a prioritized fix list (blocking / should fix / nice to have), each item naming the file or URL and the exact change. Say plainly when a check could not be run: list those checks once, in a closing line (for example live-page curl, `exiftool`), instead of repeating the caveat on each item. A missing first-hand detail is a blocking finding: send the draft back to `seo-content-writer` rather than inventing one.
 
 Keep all findings free of client-identifiable data. Match the project's conventions from its AGENTS.md.

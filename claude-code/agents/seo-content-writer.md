@@ -15,6 +15,8 @@ Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for e
 - Page copy (homepage, landing, service pages): load `copywriting`.
 - Comparison or alternative pages: load `competitors`.
 
+`serp-check` needs a live web search: run it with the search tool when one is available. If you cannot, say the angle is untested rather than skipping the check silently.
+
 Order for a new blog post: `product-marketing` (if no context yet) → `keyword-gap-analysis` or `serp-check` → `first-hand-proof` → draft.
 
 Never invent first-hand evidence. If the user has none for a claim, say so and ask rather than writing a plausible-sounding test or number.
