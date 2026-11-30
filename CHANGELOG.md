@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-11-30
+
 ### Added
 
 - **Claude Code plugin.** `/plugin install windfinder --marketplace imagewize/windfinder` installs all 67 skills (as `windfinder:<name>`) and the nine agents as Claude Code subagents. Plugin root `claude-code/` (manifest, generated `agents/*.md`, `skills` symlink to `../skills`), marketplace manifest in `.claude-plugin/`. Tested by installing from GitHub into a clean config: 67 skills, 9 agents, ~6.1k tokens always-on.
