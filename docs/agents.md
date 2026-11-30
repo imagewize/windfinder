@@ -38,17 +38,24 @@ The same nine agents ship as Claude Code subagents in the Windfinder plugin (`/p
 
 ### Live-tested in Claude Code
 
-Eight of the nine agents have been run on a real task in Claude Code (headless, `claude -p --plugin-dir claude-code --agent windfinder:<name>`, read-only tool lists, Nov 30, 2026). `validate` and a clean-config install only prove the plugin loads; these runs prove an agent loads its skills and does its job.
+All nine agents have been run on a real task in Claude Code (headless, `claude -p --plugin-dir claude-code --agent windfinder:<name>`, read-only tool lists, Nov 30, 2026). `validate` and a clean-config install only prove the plugin loads; these runs prove an agent loads its skills and does its job.
 
 | Agent | Task | Result |
 |-------|------|--------|
 | `wp-frontend-builder` | Build step on a design: 390px screenshot and section-gap measurement | Resolved `<toolbox>` from the skill base directory, measured the gap against the 64px budget and flagged a missing hamburger |
 | `wp-reviewer` | Read-only review of a real theme diff | Severity-ranked `file:line` findings with CONFIRMED/PLAUSIBLE labels; the top finding held up and was filed upstream |
 | `seo-publish-reviewer` | Pre-publish audit of a live post's draft | Prioritized list; caught an unsourced claim and names that contradicted the draft's own proof note. Repeated "could not run" per item (fixed in 1.23.0) |
-| `wp-maintainer` | Dry-run update round on a Trellis site | Read the update manifest, listed pending Composer updates, full flow with backups, approval gate and rollback. Guessed Composer vendor prefixes (fixed in 1.23.0) |
+| `wp-maintainer` | Dry-run update round on a Trellis site | Read the update manifest, listed pending Composer updates, full flow with backups, approval gate and rollback. Its first plan told the reader to check package names in `composer.json`; the names were right (see the re-run below) |
 | `seo-content-writer` | Proof hunt and brief for a planned post | Sourced every number to a file, listed 11 unknowns, invented nothing. Skipped `serp-check` (fixed in 1.23.0) |
 | `release-manager` | Dry-run release gate for 1.23.0 | GO-WITH-CONDITIONS with a gate table, steps and rollback; the plan was then used for the release |
 | `devops-oncall` | Read-only 24h triage of a production WordPress server (SSH) | Followed the `incident` skill: evidence log, timeline, hypotheses, gaps and "what I would change" kept apart from what it did; rated no incident (0 server errors, healthy load, disk and memory); cross-checked a stale block list against the logs and found zero hits; noted its own visibility gaps (journals, fail2ban) instead of assuming health |
+| `outreach-marketer` | Draft-only: one LinkedIn post repurposed from a published blog post, under the project's hook, no-link and no-hashtag rules | Followed the repo's rules (hook check with all five elements, closing question, front matter, alt text), mapped every claim to the source post, flagged its own guesses (image path, slug) and wrote and sent nothing |
 | `ux-designer` | Review of a built landing-page mockup at 390, 768 and 1440 | Numbered notes with measured contrast, padding and tap-target faults and fixes. The GSAP scroll film cannot run headless, so it was only checked in its static fallback |
 
-Not yet run on a real task: `outreach-marketer`. The three agents fixed in 1.23.0 have not been re-run since the wording change.
+#### Re-run after the 1.23.0 fixes
+
+The three agents fixed in 1.23.0 were re-run on the same tasks (Nov 30, 2026):
+
+- `seo-publish-reviewer`: held. "Checks not run" (live-page curl, `exiftool`, SERP check, the separate `cro`/`schema`/`ai-seo` passes) is now listed once in a closing section instead of on every item.
+- `seo-content-writer`: held. It ran `serp-check` with web search and said the angle was thin and untested for intent, instead of skipping the check.
+- `wp-maintainer`: partly. It planned with the real Composer names, listed pending updates from `composer outdated`, and stated that core was current and that it found no status note about a pending core release. My first review of its names was wrong: the `wp-plugin/` prefix is correct for a wp-packages.org site, and the 1.23.0 wording that implied `wpackagist-plugin/` is now corrected to name both.

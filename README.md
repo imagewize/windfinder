@@ -89,7 +89,7 @@ claude "use the windfinder:wp-frontend-builder agent to turn design/index.html i
 claude -p "use the windfinder:wp-reviewer agent to review the diff against main"
 ```
 
-Skills are namespaced as `windfinder:<name>`; the nine agents appear as `windfinder:wp-reviewer`, `windfinder:wp-frontend-builder` and so on. Working from a clone instead? `claude --plugin-dir ~/code/windfinder/claude-code`. More in [docs/agents.md](docs/agents.md#claude-code). Eight of the nine agents have been [live-tested on real tasks](docs/agents.md#live-tested-in-claude-code).
+Skills are namespaced as `windfinder:<name>`; the nine agents appear as `windfinder:wp-reviewer`, `windfinder:wp-frontend-builder` and so on. Working from a clone instead? `claude --plugin-dir ~/code/windfinder/claude-code`. More in [docs/agents.md](docs/agents.md#claude-code). All nine agents have been [live-tested on real tasks](docs/agents.md#live-tested-in-claude-code).
 
 ### Le Chat
 

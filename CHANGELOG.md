@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `wp-maintainer`: the Composer-name wording added in 1.23.0 named only the `wpackagist-plugin/` prefix; it now says the prefix depends on the repository (`wp-plugin/` for wp-packages.org) and to copy names from `composer.json` or `composer outdated`.
+
 ### Documentation
 
-- `docs/agents.md`: new "Live-tested in Claude Code" table (eight of nine agents run on a real task, what each found, what is still untested); README links to it.
+- `docs/agents.md`: new "Live-tested in Claude Code" table (all nine agents run on a real task, what each found); README links to it.
 
 ## [1.23.0] - 2026-11-30
 
