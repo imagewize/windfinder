@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `theme-rules` skill (prototype): `scripts/theme_rules.py` generates agent house rules from a block theme's `theme.json` and CSS, writes them into `AGENTS.md` between markers (hand-written overrides untouched), flags a stale block with `--check`, and lints with `--lint` for hex codes that are presets, `!important` and unknown color slugs. Run on Nynaeve and Elayne. `--lint --changed [BASE]` checks only lines added since `BASE` (default `HEAD`) plus untracked files, so `--strict` works as a gate on themes with existing debt.
 
+### Changed
+
+- `wp-frontend-builder` and `wp-maintainer` load `theme-rules`: the builder checks or regenerates the theme's rules block before editing an existing theme and runs `--lint --changed --strict` before reporting done; the maintainer reports a stale block and puts the changed-line lint in the update round's approval summary. Subagent copies and Claude Code agents regenerated.
+
 ### Fixed
 
 - `wp-maintainer`: the Composer-name wording added in 1.23.0 named only the `wpackagist-plugin/` prefix; it now says the prefix depends on the repository (`wp-plugin/` for wp-packages.org) and to copy names from `composer.json` or `composer outdated`.

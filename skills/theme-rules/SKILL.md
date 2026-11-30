@@ -17,7 +17,12 @@ An agent writes `#0a7cc2 !important` because nobody told it the theme already ha
 in `theme.json`; this skill moves them into the agent's `AGENTS.md`, keeps them in sync, and checks the result.
 
 `SKILL_DIR` below is the absolute path of this skill's folder (for example `~/code/windfinder/skills/theme-rules`).
-The script needs Python 3.8+ and nothing else.
+The script needs Python 3.8+ and nothing else. In Vibe, add
+`python3 /ABS/PATH/windfinder/skills/theme-rules/scripts/theme_rules.py` to the `[tools.bash] allowlist` (see
+`docs/install.md`) so the agents can run it without a prompt; Claude Code asks once per session.
+
+Used by the `wp-frontend-builder` agent (check before editing a theme, `--changed --strict` before reporting done) and
+`wp-maintainer` (stale check and changed-line lint in the approval summary of an update round).
 
 ## 1. Generate the rules
 
