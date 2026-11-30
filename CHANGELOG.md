@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `theme-rules` skill (prototype): `scripts/theme_rules.py` generates agent house rules from a block theme's `theme.json` and CSS, writes them into `AGENTS.md` between markers (hand-written overrides untouched), flags a stale block with `--check`, and lints with `--lint` for hex codes that are presets, `!important` and unknown color slugs. Run on Nynaeve and Elayne.
+
 ### Fixed
 
 - `wp-maintainer`: the Composer-name wording added in 1.23.0 named only the `wpackagist-plugin/` prefix; it now says the prefix depends on the repository (`wp-plugin/` for wp-packages.org) and to copy names from `composer.json` or `composer outdated`.
