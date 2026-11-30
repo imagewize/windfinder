@@ -1,0 +1,14 @@
+{
+  "name": "windfinder",
+  "owner": {
+    "name": "Imagewize",
+    "url": "https://imagewize.com"
+  },
+  "plugins": [
+    {
+      "name": "windfinder",
+      "source": "./claude-code",
+      "description": "WordPress block-theme skills and agents: build an FSE theme from an HTML design, review it, run safe update rounds and ship reviewed SEO content."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "windfinder",
+  "version": "1.23.0",
+  "description": "WordPress block-theme skills and agents: build an FSE theme from an HTML design, review it, run safe update rounds and ship reviewed SEO content.",
+  "author": {
+    "name": "Imagewize",
+    "url": "https://imagewize.com"
+  },
+  "homepage": "https://github.com/imagewize/windfinder",
+  "repository": "https://github.com/imagewize/windfinder",
+  "license": "MIT",
+  "keywords": ["wordpress", "block-theme", "fse", "theme-json", "woocommerce", "seo", "code-review"]
+}
