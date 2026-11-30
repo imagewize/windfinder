@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Claude Code plugin.** `/plugin install windfinder --marketplace imagewize/windfinder` installs all 67 skills (as `windfinder:<name>`) and the nine agents as Claude Code subagents. Plugin root `claude-code/` (manifest, generated `agents/*.md`, `skills` symlink to `../skills`), marketplace manifest in `.claude-plugin/`. Tested by installing from GitHub into a clean config: 67 skills, 9 agents, ~6.1k tokens always-on.
+- `scripts/build-claude-agents.py`: generates `claude-code/agents/*.md` from the base TOML profiles (Vibe-only wording swapped, short preamble for the rest); `--check` fails on stale files.
+
 ### Changed
 
 - `elayne-pattern-generator` (1.2.0): a **section rhythm budget** — sections pad top/bottom with `large` (48px at 1440, 32px at 390), hero and banner bands at most `x-large` (80px at 1440), the two paddings meeting at a boundary stay within 112px at 1440 and 64px at 390, one padding layer per section, verified by measurement — because an Elayne child-theme demo shipped `xxx-large` (144px) section padding everywhere and needed three review rounds to shrink each section one step at a time. Prototyping now expects section paddings to drop one to two steps like font sizes already did, and the report includes the paddings used with boundaries over budget flagged. The "new vertical → child theme" path now also writes the child's `AGENTS.md`, `README.md` and `CHANGELOG.md` before the first pattern (new `references/child-theme-docs.md`) — the same trio applies to a standalone theme such as an Aviendha fork, not only to Elayne children. The theme repo's own `AGENTS.md` contract wins over the skill's numbers.

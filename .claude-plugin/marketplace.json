@@ -4,6 +4,7 @@
     "name": "Imagewize",
     "url": "https://imagewize.com"
   },
+  "description": "Windfinder: WordPress block-theme skills and agents by Imagewize.",
   "plugins": [
     {
       "name": "windfinder",

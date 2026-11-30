@@ -23,6 +23,9 @@ windfinder/
 ├── AGENTS.md          # This file
 ├── .vibe/config.toml  # Vibe project settings for this repo
 ├── agents/            # Vibe agent profiles: agents/<name>.toml (linked to ~/.vibe/agents)
+├── claude-code/       # Claude Code plugin: plugin.json, generated agents/*.md, skills -> ../skills
+├── .claude-plugin/    # Claude Code marketplace manifest (points at claude-code/)
+├── scripts/           # build-claude-agents.py (TOML profiles -> Claude Code subagents)
 ├── prompts/           # Le Chat prompts + runs, one dir per prompt: prompts/<name>/ROLE.md + <run>/
 ├── skills/            # Vibe skills: skills/<name>/SKILL.md
 ├── docs/              # User docs (workflow, skills, agents, prompts, install, principles, credits, contributing), plans and source notes: sourcing plan, source register, curation notes
@@ -70,6 +73,23 @@ windfinder/
   and a `~/…` entry is silently skipped. Either way, if profiles go missing,
   `vibe --agent NAME` fails with `Agent 'NAME' not found`. Validate a new profile by parsing
   it as TOML and checking the keys above.
+
+## Claude Code plugin
+
+- `claude-code/` is the plugin root: `.claude-plugin/plugin.json`, `agents/*.md` and a
+  `skills` symlink to `../skills` (an install from GitHub copies the real folder into the
+  plugin cache). The marketplace manifest at `.claude-plugin/marketplace.json` lists it.
+- The plugin root is a subfolder on purpose: at the repo root Claude Code would load
+  `agents/README.md` as an agent.
+- `claude-code/agents/*.md` are **generated** from the base TOML profiles. Never edit them
+  by hand: change `agents/<name>.toml`, then run `python3 scripts/build-claude-agents.py`
+  and commit both. `--check` exits 1 when a generated file is stale. If a profile's wording
+  changes so a swap in the script stops matching, the script warns; update `SWAPS`.
+- Bump `version` in `claude-code/.claude-plugin/plugin.json` with every release (same
+  number as the CHANGELOG), or installed plugins will not update.
+- Validate with `claude plugin validate claude-code` and `claude plugin validate .`.
+- Write new skill text tool-neutral where you can ("read the file", not `read_file`), so it
+  works in both Vibe and Claude Code.
 
 ## Working on Vibe skills
 
