@@ -38,7 +38,7 @@ The same nine agents ship as Claude Code subagents in the Windfinder plugin (`/p
 
 ### Live-tested in Claude Code
 
-Seven of the nine agents have been run on a real task in Claude Code (headless, `claude -p --plugin-dir claude-code --agent windfinder:<name>`, read-only tool lists, Nov 30, 2026). `validate` and a clean-config install only prove the plugin loads; these runs prove an agent loads its skills and does its job.
+Eight of the nine agents have been run on a real task in Claude Code (headless, `claude -p --plugin-dir claude-code --agent windfinder:<name>`, read-only tool lists, Nov 30, 2026). `validate` and a clean-config install only prove the plugin loads; these runs prove an agent loads its skills and does its job.
 
 | Agent | Task | Result |
 |-------|------|--------|
@@ -48,6 +48,7 @@ Seven of the nine agents have been run on a real task in Claude Code (headless, 
 | `wp-maintainer` | Dry-run update round on a Trellis site | Read the update manifest, listed pending Composer updates, full flow with backups, approval gate and rollback. Guessed Composer vendor prefixes (fixed in 1.23.0) |
 | `seo-content-writer` | Proof hunt and brief for a planned post | Sourced every number to a file, listed 11 unknowns, invented nothing. Skipped `serp-check` (fixed in 1.23.0) |
 | `release-manager` | Dry-run release gate for 1.23.0 | GO-WITH-CONDITIONS with a gate table, steps and rollback; the plan was then used for the release |
+| `devops-oncall` | Read-only 24h triage of a production WordPress server (SSH) | Followed the `incident` skill: evidence log, timeline, hypotheses, gaps and "what I would change" kept apart from what it did; rated no incident (0 server errors, healthy load, disk and memory); cross-checked a stale block list against the logs and found zero hits; noted its own visibility gaps (journals, fail2ban) instead of assuming health |
 | `ux-designer` | Review of a built landing-page mockup at 390, 768 and 1440 | Numbered notes with measured contrast, padding and tap-target faults and fixes. The GSAP scroll film cannot run headless, so it was only checked in its static fallback |
 
-Not yet run on a real task: `devops-oncall`, `outreach-marketer`. The three agents fixed in 1.23.0 have not been re-run since the wording change.
+Not yet run on a real task: `outreach-marketer`. The three agents fixed in 1.23.0 have not been re-run since the wording change.
