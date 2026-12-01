@@ -245,8 +245,8 @@ npx --prefix <project-dir> playwright install chromium
 
 Add `node_modules/` and `snapshots/` to the project `.gitignore`. `wp-ops update-snapshot` looks for
 Playwright next to its own script or in the current directory and fails with "Playwright not found"
-otherwise, so run it from `<project-dir>`. Valet's HTTPS certificate is self-signed; if a capture
-fails on the certificate, use the `--unsecure` site or `http://` URL.
+otherwise, so run it from `<project-dir>`. Valet's self-signed HTTPS certificate is fine for
+`update-snapshot` (tested Dec 1, 2026).
 
 **Preview the prototype over HTTP, not `file://`.** Some tools refuse `file://` (Playwright's
 browser tools block it), and a page opened from disk behaves differently from a served one. Serve
