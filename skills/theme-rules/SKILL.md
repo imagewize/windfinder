@@ -50,13 +50,18 @@ Only the text between `<!-- theme-rules:start … -->` and `<!-- theme-rules:end
 `## Theme overrides (hand-written)` section below the block. That section is the client's to edit ("never touch the
 footer", "headings use the `display` size"); re-running the script never changes it.
 
+**Child themes.** If `style.css` has a `Template:` line, point the script at the child. It loads the parent's
+`theme.json` from the sibling folder (or `--parent DIR`), merges it the way WordPress does, and scans CSS in both
+folders. A child palette replaces the parent's whole, so the script warns when the child lacks parent slugs. It refuses
+`--write` and `--check` when the parent cannot be found, rather than write a partial block.
+
 ## 2. Keep it in sync
 
 ```bash
 python3 SKILL_DIR/scripts/theme_rules.py <theme-dir> --check AGENTS.md   # exit 1 if stale
 ```
 
-The block carries a hash of `theme.json`. Run `--check` in a pre-commit hook or at the start of an update round; on
+The block carries a hash of `theme.json` (parent and child for a child theme). Run `--check` in a pre-commit hook or at the start of an update round; on
 exit 1, regenerate with `--write`.
 
 ## 3. Lint the theme
