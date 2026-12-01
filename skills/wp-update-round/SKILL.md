@@ -30,7 +30,7 @@ Complete workflow for running WordPress updates safely: before/after screenshots
 
 1. **wp-ops installed:** `brew install imagewize/tap/wp-ops` (v5.42.0 or later)
 2. **Per-site manifest:** each site has an `update-manifest.yml` (see below) with host type, PHP/MySQL versions, URLs, SSH access, pages, masks and a skip list
-3. **Playwright:** `npx playwright install chromium` (for screenshot capture; if missing, `update-snapshot` prints the folder to run `npm install` in)
+3. **Playwright:** `update-snapshot` finds it next to its own script or in the current directory, otherwise it stops with "Playwright not found". Add it to the project repo (`npm install -D playwright && npx playwright install chromium`; check the theme's `package.json` first, and never add it to an upstream theme) and run wp-ops from that folder
 4. **ImageMagick 7:** `brew install imagemagick` (for pixel diff)
 
 ## Two ways to call wp-ops

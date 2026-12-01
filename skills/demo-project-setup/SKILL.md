@@ -233,6 +233,21 @@ wp plugin list --path=<parent-dir>/<site> --fields=name,status,version
 
 The first must print `200`. Fix a `404` (missing link) before going on.
 
+**Playwright for screenshots (render checks, `wp-ops update-snapshot`).** Check the theme's own
+`package.json` first: `grep -i playwright <theme-dir>/package.json`. An upstream theme usually
+has none, and it is not ours to edit. Add it to the project's own repo (the child theme or demo
+folder) as a dev dependency, never to the upstream theme:
+
+```bash
+npm install -D playwright --prefix <project-dir>
+npx --prefix <project-dir> playwright install chromium
+```
+
+Add `node_modules/` and `snapshots/` to the project `.gitignore`. `wp-ops update-snapshot` looks for
+Playwright next to its own script or in the current directory and fails with "Playwright not found"
+otherwise, so run it from `<project-dir>`. Valet's HTTPS certificate is self-signed; if a capture
+fails on the certificate, use the `--unsecure` site or `http://` URL.
+
 **Preview the prototype over HTTP, not `file://`.** Some tools refuse `file://` (Playwright's
 browser tools block it), and a page opened from disk behaves differently from a served one. Serve
 the project folder on a local port while you work on `index.html`:
