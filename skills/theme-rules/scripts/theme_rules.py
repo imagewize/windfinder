@@ -9,6 +9,12 @@
                                            only lines added since BASE (default HEAD:
                                            uncommitted work), plus untracked files
   add --strict to --lint to exit 1 on any finding.
+  add --parent DIR for a child theme whose parent is not a sibling folder.
+
+Child themes: if style.css has a `Template:` line, the parent's theme.json is loaded from
+the sibling folder (or --parent) and merged the way WordPress does it (child values win,
+lists such as the color palette are replaced as a whole). CSS is scanned in both folders.
+--write and --check refuse a child theme whose parent cannot be found.
 
 Python 3.8+, standard library only. Only the text between the START/END markers is
 ever rewritten; everything else in FILE (your hand-written overrides) is left alone.
@@ -23,13 +29,71 @@ MARKUP_EXT = (".php", ".html", ".css", ".scss", ".js", ".blade.php")
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 
 
-def load(theme):
+def read_json(theme):
     path = os.path.join(theme, "theme.json")
     if not os.path.isfile(path):
-        sys.exit("no theme.json in %s" % theme)
+        return None, ""
     with open(path, encoding="utf-8") as f:
         raw = f.read()
     return json.loads(raw), raw
+
+
+def template_of(theme):
+    """The `Template:` slug from style.css, or None when the theme is not a child."""
+    path = os.path.join(theme, "style.css")
+    if not os.path.isfile(path):
+        return None
+    head = open(path, encoding="utf-8", errors="ignore").read(8192)
+    m = re.search(r"^[ \t*]*Template:[ \t]*(\S+)", head, re.M | re.I)
+    return m.group(1) if m else None
+
+
+def find_parent(theme, template, explicit=None):
+    if explicit:
+        return os.path.expanduser(explicit)
+    path = os.path.join(os.path.dirname(os.path.abspath(theme)), template)
+    return path if os.path.isdir(path) else None
+
+
+def merge(parent, child):
+    """WordPress theme.json merge: dicts merge by key, everything else (lists) is replaced."""
+    if isinstance(parent, dict) and isinstance(child, dict):
+        out = dict(parent)
+        for k, v in child.items():
+            out[k] = merge(parent[k], v) if k in parent else v
+        return out
+    return child
+
+
+def load(theme, parent_arg=None):
+    """Returns (data, raw, parent_dir, notes). raw is what the staleness hash is built from."""
+    data, raw = read_json(theme)
+    template = template_of(theme)
+    if not template:
+        if data is None:
+            sys.exit("no theme.json in %s" % theme)
+        return data, raw, None, []
+    pdir = find_parent(theme, template, parent_arg)
+    if not pdir or not os.path.isdir(pdir):
+        if data is None:
+            sys.exit("no theme.json in %s, and its parent `%s` was not found (use --parent DIR)" % (theme, template))
+        return data, raw, None, ["child theme of `%s`, but the parent was not found (use --parent DIR)" % template]
+    pdata, praw = read_json(pdir)
+    if pdata is None:
+        sys.exit("no theme.json in parent %s" % pdir)
+    notes = []
+    if data is None:
+        merged, raw = pdata, praw
+    else:
+        merged, raw = merge(pdata, data), praw + "\n" + raw
+        _, pp = settings(pdata)
+        _, cp = settings(data)
+        if cp:
+            missing = [c["slug"] for c in pp if c.get("slug") not in {x.get("slug") for x in cp}]
+            if missing:
+                notes.append("the child palette replaces the parent's and lacks %d parent slug(s): %s"
+                             % (len(missing), ", ".join(missing)))
+    return merged, raw, pdir, notes
 
 
 def norm_hex(h):
@@ -55,20 +119,26 @@ def settings(data):
     return s, palette
 
 
-def css_facts(theme):
+def css_facts(*themes):
     props, important, hexes, files = set(), 0, 0, 0
-    for p in walk(theme, CSS_EXT):
-        if "/public/" in p or p.endswith(".min.css"):
-            continue
-        files += 1
-        t = open(p, encoding="utf-8", errors="ignore").read()
-        props.update(m for m in re.findall(r"(--[a-z0-9-]+)\s*:", t) if not m.startswith("--wp--"))
-        important += t.count("!important")
-        hexes += len(HEX.findall(t))
+    for theme in themes:
+        for p in walk(theme, CSS_EXT):
+            if "/public/" in p or p.endswith(".min.css"):
+                continue
+            files += 1
+            t = open(p, encoding="utf-8", errors="ignore").read()
+            props.update(m for m in re.findall(r"(--[a-z0-9-]+)\s*:", t) if not m.startswith("--wp--"))
+            important += t.count("!important")
+            hexes += len(HEX.findall(t))
     return sorted(props), important, hexes, files
 
 
-def generate(theme, data, raw):
+def variation_dirs(theme, parent):
+    return [d for d in (os.path.join(theme, "styles"), os.path.join(parent, "styles") if parent else None)
+            if d and os.path.isdir(d)]
+
+
+def generate(theme, data, raw, parent=None):
     s, palette = settings(data)
     digest = hashlib.sha1(raw.encode()).hexdigest()[:10]
     out = []
@@ -76,6 +146,9 @@ def generate(theme, data, raw):
     a("%s hash=%s generated-from=theme.json -->" % (START, digest))
     a("## Theme rules (generated from `theme.json`)")
     a("")
+    if parent:
+        a("Child theme: parent `%s` merged with this theme's `theme.json` (the child's color palette, if it has one, replaces the parent's whole)." % os.path.basename(os.path.abspath(parent)))
+        a("")
     a("Regenerate with `theme_rules.py <theme> --write AGENTS.md` after any `theme.json` change. "
       "Do not edit between the markers; put your own rules in the overrides section below.")
     a("")
@@ -127,19 +200,18 @@ def generate(theme, data, raw):
     if custom:
         a("**Custom values** (`--wp--custom--…`): " + ", ".join("`%s`" % k for k in custom))
         a("")
-    vdir = os.path.join(theme, "styles")
-    if os.path.isdir(vdir):
-        names = []
+    names = []
+    for vdir in variation_dirs(theme, parent):
         for fn in sorted(os.listdir(vdir)):
             if fn.endswith(".json"):
                 try:
                     names.append(json.load(open(os.path.join(vdir, fn), encoding="utf-8")).get("title", fn))
                 except ValueError:
                     names.append(fn)
-        if names:
-            a("**Style variations** (`styles/`): " + ", ".join(names) + ". They override the palette, so a slug keeps its meaning but not its hex.")
-            a("")
-    props, imp, hexes, files = css_facts(theme)
+    if names:
+        a("**Style variations** (`styles/`): " + ", ".join(names) + ". They override the palette, so a slug keeps its meaning but not its hex.")
+        a("")
+    props, imp, hexes, files = css_facts(*([theme, parent] if parent else [theme]))
     a("**Existing CSS** (%d files scanned): %d `!important`, %d hex literals. Add none to either." % (files, imp, hexes))
     if props:
         a("Custom properties already defined: " + ", ".join("`%s`" % p for p in props[:20]) + (" …" if len(props) > 20 else ""))
@@ -194,12 +266,11 @@ def changed_lines(theme, base):
     return out
 
 
-def lint(theme, data, only=None):
+def lint(theme, data, only=None, parent=None):
     s, palette = settings(data)
     by_hex = {norm_hex(c["color"]): c["slug"] for c in palette if str(c.get("color", "")).startswith("#")}
     slugs = {c["slug"] for c in palette} | {"current", "transparent"}
-    vdir = os.path.join(theme, "styles")  # variations may define their own slugs
-    if os.path.isdir(vdir):
+    for vdir in variation_dirs(theme, parent):  # variations may define their own slugs
         for fn in os.listdir(vdir):
             if fn.endswith(".json"):
                 try:
@@ -247,17 +318,22 @@ def main():
     ap.add_argument("--changed", nargs="?", const="HEAD", metavar="BASE",
                     help="with --lint: only lines added since BASE (default HEAD) and untracked files")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--parent", metavar="DIR", help="parent theme folder (default: sibling named by `Template:`)")
     a = ap.parse_args()
     theme = os.path.expanduser(a.theme)
-    data, raw = load(theme)
-    block, digest = generate(theme, data, raw)
+    data, raw, parent, notes = load(theme, a.parent)
+    for n in notes:
+        print("warning: " + n, file=sys.stderr)
+    if (a.write or a.check) and any("parent was not found" in n for n in notes):
+        sys.exit("refusing to %s a partial rules block for a child theme without its parent" % ("write" if a.write else "check"))
+    block, digest = generate(theme, data, raw, parent)
     if a.check:
         sys.exit(check(os.path.expanduser(a.check), digest))
     if a.lint:
         only = changed_lines(theme, a.changed) if a.changed else None
         if only is not None:
             print("checking %d changed file(s) since %s" % (len(only), a.changed))
-        f = lint(theme, data, only)
+        f = lint(theme, data, only, parent)
         sys.exit(1 if (f and a.strict) else 0)
     if a.write:
         write(os.path.expanduser(a.write), block)

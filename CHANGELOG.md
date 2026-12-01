@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).
+
 ### Changed
 
 - `ai-seo`, `cold-email`, `competitors`, `copywriting` and `cro` now ship the full upstream skill at the pinned marketingskills commit (`88c79f6`) instead of the condensed 60–70 line versions: complete SKILL.md plus `references/` and `evals/` (`ai-seo` 2.12.0 with 14 reference files, `cold-email` 2.2.1 with deliverability, reply handling and multichannel cadence, `competitors` 2.3.0, `copywriting` 2.3.2, `cro` 2.0.3). Only the frontmatter is adapted (short `description`, `user-invocable`, `license`, `source`). References load on demand, so a session pays for them only when a question needs one. Projects that kept their own copies of these skills can drop them.
