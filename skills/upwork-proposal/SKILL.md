@@ -10,8 +10,8 @@ allowed-tools:
   - todo
   - upwork
 metadata:
-  version: "1.0.0"
-  source: "seo-strategy/.agents/skills/upwork-proposal"
+  version: "1.0.1"
+  source: "windfinder/skills/upwork-proposal"
 ---
 
 # Upwork Proposal
@@ -55,7 +55,7 @@ Chosen from the first argument.
 ## Tool use
 
 - **Upwork MCP for everything Upwork.** `find_jobs`, `get_profile`,
-  `list_freelancer_proposals`, `list_client_proposals`, `manage_proposals`,
+  `get_freelancer_dashboard`, `list_freelancer_proposals`, `list_client_proposals`, `manage_proposals`,
   `confirm_preview`. Never scrape the site for something a tool returns.
 - **`read_file` for files**, with offset and limit. Not `cat`, `sed`, `head`.
 - **One plain command per call.** No loops, no `$(…)`.
@@ -81,7 +81,9 @@ ls -d .agents/upwork-proposal.md .vibe/upwork-proposal.md
 
 2. **Read the account state.** Never guess a balance or a rate.
 
-   - `get_profile` action=`connects_balance` — Connects available now.
+   - `get_freelancer_dashboard` action=`check` — Connects balance
+     (`connects.balance`), plan and renewal (`subscriptions.plan`), invitations.
+     `get_profile` has no balance action; its only action is `get`.
    - `get_profile` action=`get` — profile rate, title, skills, Top Rated status.
 
    Print it before going further:
@@ -252,9 +254,9 @@ head -c 200 <slug>.letter.txt
     the bid, `connects_cost`, the boost bid if any, `connects_balance` before and
     after, and the 200-char slice one final time.
 
-16. **Ask about attachments and highlights** — never skip this. `get_profile`
-    action=`list_highlights` lists portfolio projects and certificates; pass the
-    chosen ids. For a file, `start_attachment_upload` with context `proposals`.
+16. **Ask about attachments and highlights** — never skip this. `list_freelancer_proposals`
+    action=`list_highlights` lists portfolio projects and certificates (it is not
+    a `get_profile` action); pass the chosen ids. For a file, `start_attachment_upload` with context `proposals`.
 
 17. **Only after an explicit yes**, call `confirm_preview`.
 
@@ -376,24 +378,26 @@ be asserted, not verified.
 
 ## Setup
 
-**Install.** The skill lives at `.agents/skills/upwork-proposal/` in this repo,
-matching the code-review skill in `~/code/aludra/.agents`. Vibe discovers it with
-no configuration: it searches `skill_paths` from `config.toml`, then the project's
-`.vibe/skills/` **and** `.agents/skills/`, then `~/.vibe/skills/`, keeping the
-first skill it finds for a name. **No `skill_paths` entry is needed.**
+**Install.** The skill ships in two places: the Claude Code plugin
+(`/plugin install windfinder@windfinder`, invoked as `windfinder:upwork-proposal`)
+and `skills/upwork-proposal/` for Vibe, which finds it through `skill_paths` in
+`~/.vibe/config.toml`. If the project has its own skill of the same name, use that
+one.
 
-`.agents/` rather than `.vibe/` because it is tool-neutral — this repo already
-carries two parallel copies of the same marketing skills in `.claude/skills/` and
-`.vibe/skills/`, which is exactly the drift `.agents/` avoids. Invoked as
-`/upwork-proposal` once `user-invocable: true` is set, which it is.
+**Rules file.** Account-specific rules are not in this repo. Put them in the
+project that bids, at `.agents/upwork-proposal.md` (fallback
+`.vibe/upwork-proposal.md`), as described above. The plugin is public, so never
+add personal rates, client names or proof points to the skill itself.
 
-**MCP.** `config.toml` carries only machine settings — tool permissions, models,
-MCP servers. No rule from this skill belongs in it: TOML holds an allowlist, not
-a rate floor or a proof library, and those need the "why" line that makes them
-checkable. Same split as aludra, whose `.vibe/config.toml` is a bash allowlist
-and nothing else.
+**MCP.** Add the Upwork server (`https://mcp.upwork.com/mcp`, OAuth) to the tool
+you use.
 
-The Upwork server is already configured in this project's `.vibe/config.toml`:
+- **Claude Code:** tools appear as `mcp__upwork__upwork__find_jobs` and so on.
+  Read tools can be allowed; leave the write tools (`manage_proposals`,
+  `confirm_preview`, `update_profile`, `send_message`, `boost_profile`) on ask,
+  since they spend Connects or act in the owner's name. Phase 6 is written to stop
+  at that prompt.
+- **Vibe:** declare it in `.vibe/config.toml`:
 
 ```toml
 [[mcp_servers]]
@@ -406,33 +410,16 @@ type = "oauth"
 scopes = []
 ```
 
-**Permissions.** Three tool classes matter, and they are set differently on
-purpose. All of this is already in `.vibe/config.toml`.
+  Vibe keys MCP tools as `{server}_{tool}` and the Upwork server prefixes its own
+  names with `upwork__`, so the keys double up: `upwork_upwork__find_jobs`. Complete
+  the OAuth flow once from an interactive session, then list the tools and confirm
+  the names before relying on any allowlist. Without that auth the skill cannot
+  run. A project `allowlist` replaces the one in `~/.vibe/config.toml` rather than
+  merging, so keep `head`, `ls`, `grep` and `wc` when rewriting it.
 
-| Class | Setting | Why |
-|---|---|---|
-| `bash` | already allowlisted | The only command is `head -c 200`. `head`, `ls`, `grep`, `wc`, `cat` are in the project list. |
-| `write_file`, `edit` | `ask` + path allowlist | The project overrides the global `always` down to `ask`. Rather than loosen that, the drafts directory and the send log are allowlisted by path, so the skill writes its own artifacts without prompting and nothing else. |
-| Upwork **read** tools | `always` | Nine of them run per proposal; prompting on each makes the skill unusable. |
-| Upwork **write** tools | `ask` — left alone | `manage_proposals`, `confirm_preview`, `update_profile`, `send_message`, `boost_profile` spend Connects or act in Jasper's name. The prompt is the safety, and Phase 6 is written to stop at it. |
-
-**MCP tool naming.** Vibe keys MCP tools as `{server}_{tool}` — verified against
-the wp_ops server in this repo, where Claude's `mcp__wp-ops__wp_cli` appears as
-`wp_ops_wp_cli`. The Upwork server prefixes its own tool names with `upwork__`,
-so the keys double up: `upwork_upwork__find_jobs`.
-
-⚠️ **Prerequisite: the Upwork MCP server must actually be connected in Vibe.**
-Listing tools in a Vibe session on this repo returns the `wp_ops_*` tools but
-**no `upwork_*` tools at all** — the server is declared in `.vibe/config.toml`
-with `auth.type = "oauth"`, and that OAuth flow has not been completed there.
-Until it is, this skill cannot run in Vibe regardless of permissions. Complete
-the auth from an interactive session, then re-list the tools and confirm the
-names above match; correct them in `config.toml` if the server reports different
-ones.
-
-Note that a project `allowlist` **replaces** the one in `~/.vibe/config.toml`
-rather than merging with it, so if the project list is ever rewritten, keep
-`head`, `ls`, `grep` and `wc`.
+**Permissions.** `bash` needs only `head -c 200`. Writes go to the project's
+`outreach/upwork/drafts/` and the send log; allow those paths rather than
+loosening writes everywhere.
 
 ## Tips
 
