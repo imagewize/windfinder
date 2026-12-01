@@ -74,9 +74,10 @@ Rules:
   (© 2026 Google LLC, see the copied `LICENSE`), pinned
   `6e5da5382f41edbba9d73b2c62f33f32e9971f15`. The SKILL.md is authored for this
   repository around the upstream `docs/spec.md` and `examples/`
-- `skills/ai-seo/`, `skills/cold-email/`, `skills/competitors/`, `skills/copywriting/`,
-  `skills/cro/`, `skills/schema/` and `skills/product-marketing/` — adapted and condensed
-  from `github.com/coreyhaines31/marketingskills`, MIT (© 2025 Corey Haines, see the copied
+- `skills/ai-seo/`, `skills/cold-email/`, `skills/competitors/`, `skills/copywriting/`
+  and `skills/cro/` — full upstream (SKILL.md, `references/`, `evals/`; only the frontmatter
+  adapted) from `github.com/coreyhaines31/marketingskills`, MIT; `skills/schema/` and
+  `skills/product-marketing/` — adapted and condensed from the same repository, MIT (© 2025 Corey Haines, see the copied
   `LICENSE` in each), upstream commit `88c79f6528a9347420e57ceb1fff9a60de651768` recorded at 2026-11-05; the
   skills were first imported from an earlier revision in May 2026
 - `skills/publish-hygiene/` — adapted from `skills/clean-user-facing-text` in

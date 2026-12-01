@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `ai-seo`, `cold-email`, `competitors`, `copywriting` and `cro` now ship the full upstream skill at the pinned marketingskills commit (`88c79f6`) instead of the condensed 60–70 line versions: complete SKILL.md plus `references/` and `evals/` (`ai-seo` 2.12.0 with 14 reference files, `cold-email` 2.2.1 with deliverability, reply handling and multichannel cadence, `competitors` 2.3.0, `copywriting` 2.3.2, `cro` 2.0.3). Only the frontmatter is adapted (short `description`, `user-invocable`, `license`, `source`). References load on demand, so a session pays for them only when a question needs one. Projects that kept their own copies of these skills can drop them.
+
 ### Added
 
 - `theme-rules` skill (prototype): `scripts/theme_rules.py` generates agent house rules from a block theme's `theme.json` and CSS, writes them into `AGENTS.md` between markers (hand-written overrides untouched), flags a stale block with `--check`, and lints with `--lint` for hex codes that are presets, `!important` and unknown color slugs. Run on Nynaeve and Elayne. `--lint --changed [BASE]` checks only lines added since `BASE` (default `HEAD`) plus untracked files, so `--strict` works as a gate on themes with existing debt.
