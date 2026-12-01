@@ -54,10 +54,10 @@ Chosen from the first argument.
 
 ## Tool use
 
-- **Upwork MCP for everything Upwork.** `find_jobs`, `get_profile`,
+- **Upwork MCP for everything Upwork** (named `upwork_upwork__*` in Vibe, `mcp__upwork__upwork__*` in Claude Code; the bare names below work in both). `find_jobs`, `get_profile`,
   `get_freelancer_dashboard`, `list_freelancer_proposals`, `list_client_proposals`, `manage_proposals`,
   `confirm_preview`. Never scrape the site for something a tool returns.
-- **`read_file` for files**, with offset and limit. Not `cat`, `sed`, `head`.
+- **The file-reading tool for files** (`read_file` in Vibe, `Read` in Claude Code), with offset and limit. Not `cat`, `sed`, `head`.
 - **One plain command per call.** No loops, no `$(…)`.
 - The one exception is the 200-character check, which is a single `head -c`.
 

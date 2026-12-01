@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `upwork-proposal` 1.0.1: used Upwork MCP actions that do not exist. Connects now come from `get_freelancer_dashboard` (`get_profile` has only `get`), and `list_highlights` is called on `list_freelancer_proposals`. Setup section rewritten: it now covers the plugin and Vibe installs, points the rules file at the bidding project's `.agents/upwork-proposal.md`, and no longer claims the skill lives in a `.agents/skills/` folder or that the server is unconnected in Vibe.
+- `upwork-proposal` 1.0.1: used Upwork MCP actions that do not exist. Connects now come from `get_freelancer_dashboard` (`get_profile` has only `get`), and `list_highlights` is called on `list_freelancer_proposals`. Tool-use wording names both the Vibe and Claude Code tools (file reading, MCP prefix). Setup section rewritten: it now covers the plugin and Vibe installs, points the rules file at the bidding project's `.agents/upwork-proposal.md`, and no longer claims the skill lives in a `.agents/skills/` folder or that the server is unconnected in Vibe.
 - `wp-maintainer`: the Composer-name wording added in 1.23.0 named only the `wpackagist-plugin/` prefix; it now says the prefix depends on the repository (`wp-plugin/` for wp-packages.org) and to copy names from `composer.json` or `composer outdated`.
 
 ### Documentation
