@@ -13,7 +13,7 @@ A round normally runs the full screenshot path. A single semver-safe package (mi
 | [wp-ops](https://github.com/imagewize/wp-ops) 5.42.0+ | `update-snapshot` (screenshots) and `update-compare` (pixel diff + compare page), plus `db-pull`, `files-pull`, `db-backup` | `brew install imagewize/tap/wp-ops` |
 | Playwright Chromium | used by `update-snapshot` | `npx playwright install chromium` (if missing, the command prints where to run `npm install`) |
 | ImageMagick 7 | used by `update-compare` | `brew install imagemagick` |
-| A local copy of the site | updates are tested there first | Trellis VM, or a Valet/other sandbox for shared-host sites |
+| A local copy of the site | updates are tested there first | Trellis VM, or a Valet or DDEV sandbox for shared-host sites (DDEV works on Windows and Linux; see `html-to-block-theme/references/local-environment.md`) |
 
 The wp-ops MCP server is optional: the skill shows both the CLI and the MCP call for each step.
 

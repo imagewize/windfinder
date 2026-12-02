@@ -197,6 +197,11 @@ leave the credits table empty below its header, with the list of photos still ne
 Skip this step when the user has a site already, or the project deploys with Trellis (see
 `html-to-block-theme/references/local-environment.md`, Option B).
 
+**No Valet (Windows, Linux, or a Mac without it):** set the site up with DDEV instead, following
+Option C in that reference, and skip the rest of this step. Use the DDEV URL (from `ddev describe`)
+wherever the later steps and the project files say `https://<site>.test`, and `ddev wp` for WP-CLI
+(`--path` is not needed). Ask the user which environment they run if it is not clear.
+
 ```bash
 wp valet new <site> --in=<parent-dir>
 ```

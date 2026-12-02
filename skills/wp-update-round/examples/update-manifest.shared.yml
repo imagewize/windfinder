@@ -4,7 +4,7 @@
 site: example.com
 host: shared
 webserver: apache
-php: "8.4"                # pin the sandbox to match: valet isolate php@8.4
+php: "8.4"                # pin the sandbox to match: valet isolate php@8.4, or php_version in .ddev/config.yaml
 mysql: "8.0"
 local: ~/code/example-sandbox
 local_url: http://example.test
