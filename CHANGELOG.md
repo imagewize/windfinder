@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `html-page-review` probe: new `form-label-misaligned` finding. For each text field with a label it checks that the label sits above the field, shares its left edge, and that the field fills at least 95% of its container, so inline labels that only show at desktop width are caught (#118). Checkbox, radio and button fields are skipped.
+
 ### Changed
 
 - `html-to-block-theme` fork reference (step 2): the rename is now an ordered procedure: one grep for the affected code files, most-specific-first exact-string renames (`Aviendha\`, `aviendha_`, `aviendha-`, bare `aviendha`), logo `mv`, a hand-written `style.css` header, and a final grep that must come back empty (#119).

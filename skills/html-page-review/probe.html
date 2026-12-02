@@ -209,6 +209,39 @@
       add('missing-accessible-name', sectionOf(el), { element: label(el).split(' "')[0] });
     });
 
+    // 9. Form labels: each label must sit ABOVE its field, on the same left edge, and the
+    //    field must fill its container. Inline labels beside a field and a short field in a
+    //    wide column pass every other check and are only visible by eye. Checkbox, radio and
+    //    button fields are skipped, their labels sit beside them by design.
+    Array.prototype.forEach.call(doc.querySelectorAll('input, select, textarea'), function (el) {
+      var type = (el.getAttribute('type') || 'text').toLowerCase();
+      if (['hidden', 'checkbox', 'radio', 'submit', 'button', 'reset', 'image', 'file', 'range', 'color'].indexOf(type) !== -1) return;
+      if (!el.getClientRects().length) return;
+      var lab = el.labels && el.labels[0];
+      if (!lab || !lab.getClientRects().length) return; // placeholder-only fields are a copy issue, not layout
+      var fb = el.getBoundingClientRect();
+      var lb;
+      if (lab.contains(el)) {
+        // Label wraps the field: measure only the label's own text.
+        var range = doc.createRange();
+        var tn = Array.prototype.filter.call(lab.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
+        if (!tn) return;
+        range.selectNodeContents(tn);
+        lb = range.getBoundingClientRect();
+      } else {
+        lb = lab.getBoundingClientRect();
+      }
+      var problems = [];
+      if (lb.bottom > fb.top + 2) problems.push('label is not above the field (label bottom ' + r(lb.bottom) + ', field top ' + r(fb.top) + ')');
+      if (Math.abs(lb.left - fb.left) > 4) problems.push('label and field start at different left edges (' + r(lb.left) + ' vs ' + r(fb.left) + ')');
+      var wrap = lab.contains(el) ? lab : (el.parentElement || lab.parentElement);
+      var wb = wrap.getBoundingClientRect();
+      var wcs = win.getComputedStyle(wrap);
+      var inner = wb.width - parseFloat(wcs.paddingLeft) - parseFloat(wcs.paddingRight);
+      if (inner > 0 && fb.width < inner * 0.95) problems.push('field is ' + r(fb.width) + 'px wide in a ' + r(inner) + 'px container');
+      if (problems.length) add('form-label-misaligned', sectionOf(el), { field: label(el).split(' "')[0], label: lab.textContent.replace(/\s+/g, ' ').trim().slice(0, 30), problems: problems });
+    });
+
     // Section map, so findings can be placed and the review can reason about rhythm.
     res.sections = Array.prototype.map.call(doc.querySelectorAll('header, section, footer'), function (s) {
       var hd = s.querySelector('h1, h2, h3');

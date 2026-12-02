@@ -1,6 +1,6 @@
 ---
 name: html-page-review
-description: "Review a rendered static HTML/CSS page the way a designer would: render it in headless Chrome at phone, tablet and desktop widths, measure layout faults (overflow, overlapping text, labels crossing drawings, unbalanced columns, empty sides, alignment outliers, tall sticky headers, section padding sums against the project's rhythm budget, small text and tap targets), then judge it against the brief and its own design system. Writes numbered, fixable review notes to REVIEW.md and never edits the page. Use after a page is built or changed, before the next round of change requests."
+description: "Review a rendered static HTML/CSS page the way a designer would: render it in headless Chrome at phone, tablet and desktop widths, measure layout faults (overflow, overlapping text, labels crossing drawings, unbalanced columns, empty sides, alignment outliers, tall sticky headers, section padding sums against the project's rhythm budget, small text and tap targets, form labels beside or misaligned with their fields), then judge it against the brief and its own design system. Writes numbered, fixable review notes to REVIEW.md and never edits the page. Use after a page is built or changed, before the next round of change requests."
 user-invocable: true
 allowed-tools:
   - read_file
@@ -94,6 +94,7 @@ What the finding kinds mean, and how far to trust them:
 | `small-text` | Text under 12px | Certain; judge if it is legible captions or a problem |
 | `small-tap-target` | A link or control under 24×24px, not inline in running text | Certain against WCAG 2.2 target size |
 | `missing-accessible-name` | An image or drawing with no text alternative | Certain |
+| `form-label-misaligned` | A text field whose label is not above it, starts on a different left edge, or whose field is under 95% of its container's width | High; a deliberate inline or two-column form is the only reason to drop it. Run it at 1440 and 390: inline labels often only show on desktop |
 
 "Possible" findings need a second look before they become review notes. Drop the ones that are
 deliberate and consistent with the rest of the page.
