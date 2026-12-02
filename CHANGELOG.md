@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `html-to-block-theme` fork reference (step 2): the rename is now an ordered procedure: one grep for the affected code files, most-specific-first exact-string renames (`Aviendha\`, `aviendha_`, `aviendha-`, bare `aviendha`), logo `mv`, a hand-written `style.css` header, and a final grep that must come back empty (#119).
+
 ### Fixed
 
 - `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).

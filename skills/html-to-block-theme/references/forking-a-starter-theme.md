@@ -43,15 +43,38 @@ the starter repository.
 - Logo filenames in `assets/logos/` (`aviendha-rose-*.svg`) and every reference to them
 - `languages/` text-domain files
 
-Verify each pass with a grep (one command per call):
+Do it in this order, one plain command per step. Bulk in-place edits (`sed -i` pipelines, `xargs`,
+shell loops) get blocked by repo command rules and session approval systems, so use the editor's
+exact-string replace, one expression at a time.
 
-```bash
-grep -rni "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
-```
+1. **List the affected code files with one grep.** Cover php, css, html, json, xml and js; exclude
+   the lineage docs (`CHANGELOG.md`, `README.md`, `readme.txt`, `AGENTS.md`, `CLAUDE.md`),
+   `node_modules` and `vendor`. Keep the list as command output; do not redirect it into a temp
+   file inside a compound command.
 
-The only hit allowed is one lineage comment in a file header, such as
-`Forked from the Aviendha starter theme`. Every identifier, slug, class, text domain and package
-name must be gone.
+   ```bash
+   grep -rli "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --include="*.js" --exclude="CHANGELOG.md" --exclude="README.md" --exclude="readme.txt" --exclude="AGENTS.md" --exclude="CLAUDE.md" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
+   ```
+
+2. **Apply the renames most-specific first**, each as its own exact-string replace over that list:
+   - `Aviendha\` (with the backslash) → the new namespace, e.g. `ScarpaClassica\`
+   - `aviendha_` → `new_slug_` (PHP function prefix)
+   - `aviendha-` → `new-slug-` (CSS class prefixes, text domain, slugs, logo filenames in references)
+   - bare `aviendha` → `new-slug` (composer and npm package names, URIs)
+   - `Aviendha` → the new display name, only in display strings, by hand afterwards (step 4)
+3. **Rename the logo files** with `mv` so they match the renamed references.
+4. **Rewrite the `style.css` header by hand**: Theme Name, Description, Version `1.0.0`, and one
+   lineage comment, `Forked from the Aviendha starter theme`.
+5. **Verify.** This grep must return nothing except that one lineage comment:
+
+   ```bash
+   grep -rni "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --include="*.js" --exclude="CHANGELOG.md" --exclude="README.md" --exclude="readme.txt" --exclude="AGENTS.md" --exclude="CLAUDE.md" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
+   ```
+
+   Prose hits in doc comments count. Every identifier, slug, class, text domain and package name
+   must be gone.
+
+Keep renames sequential, never parallel, so a `git add` cannot race a `git commit`.
 
 ## 3. Keep the lineage docs
 
