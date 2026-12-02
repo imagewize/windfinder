@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `html-page-review` probe: new `form-label-misaligned` finding. For each text field with a label it checks that the label sits above the field, shares its left edge, and that the field fills at least 95% of its container, so inline labels that only show at desktop width are caught (#118). Checkbox, radio and button fields are skipped.
+
 ### Fixed
 
 - `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).
