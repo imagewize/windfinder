@@ -94,7 +94,7 @@ wp-ops files-pull example.com production   # uploads
 ```
 (`wp-ops database-pull` is the Ansible-playbook variant of the DB pull.) MCP: `db_pull`, `files_pull`.
 
-**Shared host (local sandbox, e.g. Valet).** Stream the dump to your machine; never write it to the client's server, and never put the database password on the command line (other users on a shared host can read it from the process list):
+**Shared host (local sandbox: Valet, or DDEV on Windows, Linux and any machine without Valet).** Stream the dump to your machine; never write it to the client's server, and never put the database password on the command line (other users on a shared host can read it from the process list):
 ```bash
 cd ~/code/site-sandbox
 # DB credentials stay in a file on the server, e.g. ~/.my.cnf with a [client] section
@@ -104,10 +104,13 @@ wp search-replace 'https://example.com' 'http://example.test' --all-tables --pre
 rsync -az user@example.com:public_html/wp-content/uploads/ wp-content/uploads/
 ```
 
+On **DDEV** (set-up in `html-to-block-theme/references/local-environment.md`, Option C) the same steps run through `ddev`, from the project folder: `ddev import-db --file=dump.sql.gz`, `ddev wp search-replace 'https://example.com' '<URL from ddev describe>' --all-tables --precise`, `ddev import-files --source=<uploads dir>`. Use the URL `ddev describe` prints, which can carry a port when Valet or another server holds 80/443. Every later `wp …` command becomes `ddev wp …`. `wp-ops update-snapshot` runs on the host against that URL, from a folder that has Playwright (outside the WordPress tree).
+
 Verify PHP parity:
 ```bash
 ssh user@example.com 'php --version'               # production
-php --version                                      # local (pin with: valet isolate php@8.x)
+php --version                                      # local (pin with: valet isolate php@8.x, or php_version in .ddev/config.yaml)
+ddev exec php --version                            # DDEV container
 trellis vm shell -- php --version                  # Trellis (Lima) VM
 ```
 
@@ -374,7 +377,7 @@ Keep manifests in a private location, e.g. `~/code/site-manifests/<site>/update-
 ## Notes
 
 - **Pull DB and uploads before step 3.** A missing image in local uploads shows up as a change once it arrives from production.
-- **Parity:** pin PHP locally (`valet isolate php@8.x`) and match the host's MySQL/MariaDB version. Web server differences (Nginx vs Apache) rarely matter in practice.
+- **Parity:** pin PHP locally (`valet isolate php@8.x`, or `php_version` and `database` in `.ddev/config.yaml`) and match the host's MySQL/MariaDB version. Web server differences (Nginx vs Apache) rarely matter in practice.
 - **No resizing:** tall pages stay full resolution; view them in the compare page, not in tools that downscale.
 - **WooCommerce checkout:** screenshots of checkout need a test product/cart state. Build that against a demo store before relying on it.
 

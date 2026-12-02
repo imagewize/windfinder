@@ -137,7 +137,7 @@ Gather these inputs (ask only if not provided):
 - Design tokens (colors, fonts, spacing)
 - Build system preference (Vite 6 default, or wp-scripts, or none)
 - WooCommerce support (yes/no)
-- Local WordPress to preview on (default: Laravel Valet via `wp valet new <site>` for client sites that move to shared hosting; Trellis/Bedrock VM for pro sites — see `references/local-environment.md`)
+- Local WordPress to preview on (default on macOS: Laravel Valet via `wp valet new <site>` for client sites that move to shared hosting; DDEV in Docker on Windows, Linux or without Valet; Trellis/Bedrock VM for pro sites — see `references/local-environment.md`)
 - Base theme: from scratch, or a fork of a starter theme (e.g. Aviendha — must be fully renamed for the client, see `references/forking-a-starter-theme.md`)
 
 **Pick exactly one build mode and say which in your first reply. Never mix them.**
@@ -268,7 +268,7 @@ For large projects (10+ HTML pages or WooCommerce themes), split delivery across
 
 ### Step 5: Verify — Post-Generation (Principle 4)
 
-**If no local WordPress exists yet, set one up before verifying** — see `references/local-environment.md`. Default for client sites that will move to shared hosting: `wp valet new <site-name>` (Laravel Valet, served at `http://<site-name>.test`). For pro/managed sites with a Trellis production deploy (like imagewize.com): a Trellis/Bedrock VM. Then copy the theme into the site's `wp-content/themes/` (Valet) or `site/web/app/themes/` (Trellis), run `wp theme activate <slug>`, and point the checks below at the local URL.
+**If no local WordPress exists yet, set one up before verifying** — see `references/local-environment.md`. Default for client sites that will move to shared hosting on macOS: `wp valet new <site-name>` (Laravel Valet, served at `http://<site-name>.test`); on Windows, Linux or a machine without Valet use DDEV (Option C, run commands as `ddev wp …`). For pro/managed sites with a Trellis production deploy (like imagewize.com): a Trellis/Bedrock VM. Then copy the theme into the site's `wp-content/themes/` (Valet) or `site/web/app/themes/` (Trellis), run `wp theme activate <slug>`, and point the checks below at the local URL.
 
 **Validate before reporting.** The upstream `scripts/doctor.mjs` is not imported; run plain single commands instead:
 
@@ -364,7 +364,7 @@ Read these on-demand based on the task:
 | `references/multi-turn-strategy.md` | Large projects (10+ pages) | When needed |
 | `references/woocommerce.md` | WooCommerce themes | When needed |
 | `references/validation-checklist.md` | Post-generation verification | After all files |
-| `references/local-environment.md` | Setting up a local WordPress (Valet or Trellis/Bedrock VM) to preview and verify the theme | Before Step 5 verification |
+| `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme | Before Step 5 verification |
 | `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site | When a base/starter theme is given |
 | `references/composing-with-aludra.md` | Mode B: pick `aludra/*` blocks per section, copy markup from Aludra's own patterns, map the palette to the slugs the blocks read, check block names, report gaps | Mode B, before writing any pattern |
 | `references/custom-blocks.md` | Custom block development (block.json schema, edit.js patterns, render.php, deprecations) — **only** when no core block, pattern, block style, or existing plugin block (e.g. Aludra's) fits; the block goes in a plugin, never in the theme | Last resort, explicit user request |
