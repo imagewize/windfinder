@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `html-page-review` probe: new `form-label-misaligned` finding. For each text field with a label it checks that the label sits above the field, shares its left edge, and that the field fills at least 95% of its container, so inline labels that only show at desktop width are caught (#118). Checkbox, radio and button fields are skipped.
 
+### Changed
+
+- `html-to-block-theme` fork reference (step 2): the rename is now an ordered procedure: one grep for the affected code files, most-specific-first exact-string renames (`Aviendha\`, `aviendha_`, `aviendha-`, bare `aviendha`), logo `mv`, a hand-written `style.css` header, and a final grep that must come back empty (#119).
+- `html-to-block-theme` fork reference (step 5): documents the Valet `admin`/`admin` login and the gitignored `.env` alternative (#120), one background sentinel run over `patterns/ parts/` with `--concurrency` and `--cache` plus the `fontSize` and empty-navigation failures seen on forks (#121), and the rule to run checks over ~30 s in the background, reviews as parallel subagents, and never write or commit in parallel (#122).
+
 ### Fixed
 
 - `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).

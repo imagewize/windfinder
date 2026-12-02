@@ -43,15 +43,38 @@ the starter repository.
 - Logo filenames in `assets/logos/` (`aviendha-rose-*.svg`) and every reference to them
 - `languages/` text-domain files
 
-Verify each pass with a grep (one command per call):
+Do it in this order, one plain command per step. Bulk in-place edits (`sed -i` pipelines, `xargs`,
+shell loops) get blocked by repo command rules and session approval systems, so use the editor's
+exact-string replace, one expression at a time.
 
-```bash
-grep -rni "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
-```
+1. **List the affected code files with one grep.** Cover php, css, html, json, xml and js; exclude
+   the lineage docs (`CHANGELOG.md`, `README.md`, `readme.txt`, `AGENTS.md`, `CLAUDE.md`),
+   `node_modules` and `vendor`. Keep the list as command output; do not redirect it into a temp
+   file inside a compound command.
 
-The only hit allowed is one lineage comment in a file header, such as
-`Forked from the Aviendha starter theme`. Every identifier, slug, class, text domain and package
-name must be gone.
+   ```bash
+   grep -rli "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --include="*.js" --exclude="CHANGELOG.md" --exclude="README.md" --exclude="readme.txt" --exclude="AGENTS.md" --exclude="CLAUDE.md" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
+   ```
+
+2. **Apply the renames most-specific first**, each as its own exact-string replace over that list:
+   - `Aviendha\` (with the backslash) → the new namespace, e.g. `ScarpaClassica\`
+   - `aviendha_` → `new_slug_` (PHP function prefix)
+   - `aviendha-` → `new-slug-` (CSS class prefixes, text domain, slugs, logo filenames in references)
+   - bare `aviendha` → `new-slug` (composer and npm package names, URIs)
+   - `Aviendha` → the new display name, only in display strings, by hand afterwards (step 4)
+3. **Rename the logo files** with `mv` so they match the renamed references.
+4. **Rewrite the `style.css` header by hand**: Theme Name, Description, Version `1.0.0`, and one
+   lineage comment, `Forked from the Aviendha starter theme`.
+5. **Verify.** This grep must return nothing except that one lineage comment:
+
+   ```bash
+   grep -rni "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --include="*.js" --exclude="CHANGELOG.md" --exclude="README.md" --exclude="readme.txt" --exclude="AGENTS.md" --exclude="CLAUDE.md" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
+   ```
+
+   Prose hits in doc comments count. Every identifier, slug, class, text domain and package name
+   must be gone.
+
+Keep renames sequential, never parallel, so a `git add` cannot race a `git commit`.
 
 ## 3. Keep the lineage docs
 
@@ -112,6 +135,41 @@ sentinel --trellis --trellis-dir=$HOME/code/imagewize.com/trellis \
 sentinel --trellis --trellis-dir=$HOME/code/imagewize.com/trellis \
   --site=demo.imagewize.com --subsite=<new-slug> patterns/my-pattern.php   # single file
 ```
+
+**Local Valet site.** `wp valet new` always provisions the admin user `admin` with password
+`admin`. Either pass `--url=https://<site>.test --user=admin --pass=admin`, or (preferred, since
+credentials on the command line can trip a session's approval system) put `WP_URL`, `WP_USER` and
+`WP_PASS` in a `.env` in the directory sentinel runs from. Sentinel reads it automatically, so you
+pass only the paths. Add `.env` to the fork's `.gitignore` and never commit it.
+
+**One run for patterns and parts.** A fork also ships template parts (`parts/*.html`), and their
+blocks can fail validation while `patterns/` passes (seen on a fork: `footer.html` and
+`header-dark.html`). Pass both directories in one run instead of one run per directory, and use
+`--concurrency` (see the sentinel README); add `--cache` on re-runs after a pattern change:
+
+```bash
+node_modules/.bin/sentinel --log --concurrency=6 patterns/ parts/
+```
+
+Each run takes 40–60 s, so start it as a **background process** and keep working. When it
+finishes, read the whole output and the exit code: the `Passed: N / Failed: 0` summary plus the
+`sentinel-*.log.json` is the evidence for the gate (`verification-before-completion` applies).
+
+**Background and parallel work.**
+
+- Any check over ~30 s (sentinel, a full PHPCS run, screenshot rounds at 1440 and 390) runs in the
+  background while you continue with file work. Read the result before claiming the gate passed.
+- Independent read-only passes (code review of the fork diff, security scan, `html-page-review`
+  measurements) can run as subagents in parallel with the build agent, each given only the
+  context it needs.
+- Never run two writes to the same files at once. Sequence commits: `git add`, then
+  `git commit`, never in parallel.
+
+**Failures seen on forks.**
+
+- `fontSize` preset attributes fail on WP 7.x (deprecated serialization). Write
+  `"style":{"typography":{"fontSize":"var:preset|font-size|x-small"}}` or drop the attribute.
+- An empty `wp:navigation` block falls back to the page list. Give it a `ref` or explicit links.
 
 Sentinel writes a `sentinel-<timestamp>.log.json` into the current directory on every run. Add
 `sentinel-*.log.json` to the fork's `.gitignore` before the first run, so the logs are never
