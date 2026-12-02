@@ -38,7 +38,11 @@ Not for changing an existing theme or for running the build stages: those are se
   does not carry over between calls, so every command takes its target as a path argument
   (`--path=`, `--in=`, `git -C`).
 - **Never invent image URLs.** Unsplash (or any stock) photo IDs made up by a model give broken
-  images. The user downloads the photos; this skill only lists and checks them.
+  images. Photos come from the user's own download, or from `scripts/fetch-unsplash.mjs` (step 7,
+  only when the project has an `UNSPLASH_ACCESS_KEY`), which takes IDs from real search results.
+- **The Unsplash key stays in the project's gitignored `.env`.** Never write it into a repository
+  file, a prompt, the report or a command line. Only the user puts it in `.env`; you never ask
+  for it in chat.
 - **No real client data in the toolbox.** Everything specific to the project goes into the
   project folder, never into this skill.
 - **AGENTS.md on day one.** The project `AGENTS.md` is written in step 2, filled in once and
@@ -117,7 +121,12 @@ cp SKILL_DIR/scripts/resize-images.sh <project-dir>/scripts/resize-images.sh
 ```
 
 It resizes every image in `images/` to at most 1600px wide in place (macOS `sips`;
-`MAX_WIDTH=2000` to change the limit).
+`MAX_WIDTH=2000` to change the limit). Also copy the Unsplash fetch script (step 7 explains when it
+is used; it needs no key to sit in the project):
+
+```bash
+cp SKILL_DIR/scripts/fetch-unsplash.mjs <project-dir>/scripts/fetch-unsplash.mjs
+```
 
 **Filling the templates.** Replace every `{{…}}` placeholder:
 
@@ -309,6 +318,26 @@ licence of every image and keep `CREDITS.md` complete.
 
 Run when the user has downloaded the photos into `images/` after the set-up, or in step 2 when
 they were there already. Read `PROMPTS.md`, `README.md` and `images/CREDITS.md` first.
+
+**0. No photos yet, and the project has a key?** Check whether `<project-dir>/.env` exists and
+contains an `UNSPLASH_ACCESS_KEY=` line: `grep -c UNSPLASH_ACCESS_KEY <project-dir>/.env` prints
+a count and never the key. With a key, offer to fetch the photos instead of waiting for manual
+downloads, and wait for a yes. Then write `<project-dir>/scripts/photo-needs.json` from the "photos
+still needed" list in `images/CREDITS.md`, one entry per slot (`use`, a concrete `query` taken from
+the brief, `orientation` landscape, portrait or squarish, `count`), and run:
+
+```bash
+node <project-dir>/scripts/fetch-unsplash.mjs <project-dir>/scripts/photo-needs.json
+```
+
+The script reads the key from `.env` itself (do not pass it), refuses to run when `.env` is not in
+`.gitignore`, saves each photo under Unsplash's download name and calls the download endpoint the
+Unsplash API terms ask for. A demo key allows 50 requests per hour (1 per need plus 1 per photo),
+so a long list can stop with a rate-limit message: wait and run the rest. Search returns the best
+text match, not the right photo, so every fetched photo goes through the by-eye check in point 4
+like a downloaded one; replace a poor pick by deleting its file and re-running with a better query.
+Needs that fail go to the user for manual download. Then continue with point 1. No key: say so in
+one line and give the manual list as in step 6.
 
 **1. Resize**, if the project has the script:
 
