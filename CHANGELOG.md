@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `vibe-project-prep` skill: branch prep (clean tree, fast-forward `main`, new branch, repo commit and changelog rules) followed by an audit of `~/.vibe/config.toml` and a project `.vibe/config.toml` — over-broad allowlist entries, denylist gaps, stale `skill_paths`, ignored keys, and a project allowlist that replaces the user one — with a baseline by project type (theme, plugin, Trellis, shared host, docs).
 - `theme-rules` skill (prototype): `scripts/theme_rules.py` generates agent house rules from a block theme's `theme.json` and CSS, writes them into `AGENTS.md` between markers (hand-written overrides untouched), flags a stale block with `--check`, and lints with `--lint` for hex codes that are presets, `!important` and unknown color slugs. Run on Nynaeve and Elayne. `--lint --changed [BASE]` checks only lines added since `BASE` (default `HEAD`) plus untracked files, so `--strict` works as a gate on themes with existing debt.
 
 ### Changed
