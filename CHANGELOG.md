@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `demo-project-setup`: `scripts/fetch-unsplash.mjs` searches Unsplash for the photos a project needs and downloads them under Unsplash's own names (`<photographer>-<id>-unsplash.jpg`), calling the `download_location` endpoint the API terms ask for. The key is read from the project's gitignored `.env` at runtime, never from a command line, and the script refuses to run when `.env` is not in `.gitignore`. Step 7 now offers to fetch the photos when a key exists, instead of stalling on manual downloads; fetched photos still go through the by-eye check. `.env` added to the project `.gitignore` template (#117).
+
 ### Changed
 
 - `html-to-block-theme` fork reference (step 2): the rename is now an ordered procedure: one grep for the affected code files, most-specific-first exact-string renames (`Aviendha\`, `aviendha_`, `aviendha-`, bare `aviendha`), logo `mv`, a hand-written `style.css` header, and a final grep that must come back empty (#119).
