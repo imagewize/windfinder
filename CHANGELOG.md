@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `html-to-block-theme` fork reference (step 5): documents the Valet `admin`/`admin` login and the gitignored `.env` alternative (#120), one background sentinel run over `patterns/ parts/` with `--concurrency` and `--cache` plus the `fontSize` and empty-navigation failures seen on forks (#121), and the rule to run checks over ~30 s in the background, reviews as parallel subagents, and never write or commit in parallel (#122).
+
 ### Fixed
 
 - `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).
