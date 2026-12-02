@@ -136,6 +136,41 @@ sentinel --trellis --trellis-dir=$HOME/code/imagewize.com/trellis \
   --site=demo.imagewize.com --subsite=<new-slug> patterns/my-pattern.php   # single file
 ```
 
+**Local Valet site.** `wp valet new` always provisions the admin user `admin` with password
+`admin`. Either pass `--url=https://<site>.test --user=admin --pass=admin`, or (preferred, since
+credentials on the command line can trip a session's approval system) put `WP_URL`, `WP_USER` and
+`WP_PASS` in a `.env` in the directory sentinel runs from. Sentinel reads it automatically, so you
+pass only the paths. Add `.env` to the fork's `.gitignore` and never commit it.
+
+**One run for patterns and parts.** A fork also ships template parts (`parts/*.html`), and their
+blocks can fail validation while `patterns/` passes (seen on a fork: `footer.html` and
+`header-dark.html`). Pass both directories in one run instead of one run per directory, and use
+`--concurrency` (see the sentinel README); add `--cache` on re-runs after a pattern change:
+
+```bash
+node_modules/.bin/sentinel --log --concurrency=6 patterns/ parts/
+```
+
+Each run takes 40–60 s, so start it as a **background process** and keep working. When it
+finishes, read the whole output and the exit code: the `Passed: N / Failed: 0` summary plus the
+`sentinel-*.log.json` is the evidence for the gate (`verification-before-completion` applies).
+
+**Background and parallel work.**
+
+- Any check over ~30 s (sentinel, a full PHPCS run, screenshot rounds at 1440 and 390) runs in the
+  background while you continue with file work. Read the result before claiming the gate passed.
+- Independent read-only passes (code review of the fork diff, security scan, `html-page-review`
+  measurements) can run as subagents in parallel with the build agent, each given only the
+  context it needs.
+- Never run two writes to the same files at once. Sequence commits: `git add`, then
+  `git commit`, never in parallel.
+
+**Failures seen on forks.**
+
+- `fontSize` preset attributes fail on WP 7.x (deprecated serialization). Write
+  `"style":{"typography":{"fontSize":"var:preset|font-size|x-small"}}` or drop the attribute.
+- An empty `wp:navigation` block falls back to the page list. Give it a `ref` or explicit links.
+
 Sentinel writes a `sentinel-<timestamp>.log.json` into the current directory on every run. Add
 `sentinel-*.log.json` to the fork's `.gitignore` before the first run, so the logs are never
 committed.
