@@ -7,7 +7,7 @@ command; it is the contract for every session in this folder.
 ## Paths — verify before you run
 
 - Repo root: `{{PROJECT_DIR}}`.
-- Local site: **https://{{SITE}}.test** (Laravel Valet, login `admin` / `admin`; `wp --path="{{SITE_DIR_ABS}}"` —
+- Local site: **{{SITE_URL}}** ({{ENV_LABEL}}, login `admin` / `admin`; `wp --path="{{SITE_DIR_ABS}}"` —
   never `~` after `=`).
 - Theme directory: `theme-{{THEME_SLUG}}/` ({{THEME_MODE}}), symlinked to
   `wp-content/themes/{{THEME_SLUG}}` in the site, so edits here are live immediately.

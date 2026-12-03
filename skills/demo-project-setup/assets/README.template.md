@@ -23,4 +23,4 @@
 └── PROMPTS.md           # Every prompt, in order, with outcome and commit
 ```
 
-Local site: `https://{{SITE}}.test` (Laravel Valet){{SITE_PLUGINS}}.
+Local site: `{{SITE_URL}}` ({{ENV_LABEL}}){{SITE_PLUGINS}}.
