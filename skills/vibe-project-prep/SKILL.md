@@ -3,7 +3,7 @@ name: vibe-project-prep
 description: "Prepare a repository for an agent session: clean-tree and branch prep, then audit the user and project Vibe config.toml and recommend a minimal permission baseline by project type (theme, plugin, Trellis, shared host). Flags over-broad allowlist entries, missing denylist items, stale skill_paths and a project allowlist that silently replaces the user one. Use when starting a branch, onboarding a new project to Vibe, or after changing ~/.vibe/config.toml."
 user-invocable: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   source: "github.com/imagewize/windfinder skills/vibe-project-prep"
 ---
 
@@ -71,6 +71,27 @@ Report each as OK, WARN or FIX with the exact key and entry:
    the user list and report how many user entries it drops.
 9. **Dead keys.** Deprecated or ignored keys that produce startup warnings.
 
+### Stalls and timeouts (from the log)
+
+`~/.vibe/logs/vibe.log` is where API-side stalls show up. Read it with grep, never print the whole
+file:
+
+```bash
+grep "Retrying model completion" ~/.vibe/logs/vibe.log
+grep -c "ClassifierTimeout" ~/.vibe/logs/vibe.log
+```
+
+- `StreamStalledError` — no model output within `api_timeout` seconds — blocks the session for
+  that whole time. With `api_timeout = 720.0` one stall costs 12 minutes; a value around 120–180 s
+  makes a stall cost 2–3 minutes instead. The risk of a lower value is slow long generations, so
+  the value stays the user's decision.
+- HTTP 520 and 504 from in front of the API retry on a flat 30 s backoff (520) or under 1 s (504)
+  and surface as 502-style errors in the UI. `ReadError`/`ConnectError` drops retry on their own.
+- `smart_approve` `ClassifierTimeout` events (10 s each) are harmless: they only add approval
+  latency while the API is degraded.
+
+The full write-up is in `docs/install.md` ("Stalls, timeouts and retries").
+
 ### Baseline by project type
 
 Recommend only what the project's work needs. Use placeholders (`/Users/user-name/...`,
@@ -84,6 +105,17 @@ committed.
 | Trellis / Bedrock | the plugin set plus `trellis vm shell`; Trellis, SSH and deploy commands stay at `ask` |
 | Shared-host client site | read-only `wp` subcommands only, SSH at `ask`, no deploy commands allowlisted |
 | Docs or marketing | read-only git and file commands, `gh pr` read commands, no `npm`/`composer` |
+
+### Demo-flow allowlist
+
+When the project is a demo or client theme set up with `demo-project-setup`, also recommend the
+commands the flow repeats on every run: the sentinel run in the theme folder (`npm run validate`
+there), `wp rewrite flush`, `wp plugin install`, `wp plugin activate`, the seed script in the
+project's `scripts/`, and the read-only `wp post` / `wp term` / `wp option get` calls. Entries
+must stay plain single commands: no shell loops, no command substitution, no credentials on the
+command line. Destructive commands (`--force` deletes, a DB reset) stay off the list. A project
+allowlist replaces the user one (see the facts above), so the proposed project file restates the
+user baseline plus these entries.
 
 ## 3. Report
 

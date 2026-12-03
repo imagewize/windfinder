@@ -74,7 +74,7 @@ Only for a theme built on Aludra blocks (see `composing-with-aludra.md`).
 - [ ] No starter design left that the source doesn't have: pill radius, shadows, monospace font family and its references, dark default variations on a light design
 - [ ] Header and footer parts rebuilt from the source; starter-only blocks (WooCommerce mini-cart, account, "Start a project") removed; `blogname` and `blogdescription` set
 - [ ] Source layouts kept: a grid stays a grid, not a carousel
-- [ ] Form fields have visible labels as in the source, not placeholders only
+- [ ] Form controls are styled and match the source, not browser defaults: inputs, selects, textareas, buttons, their labels and focus rings. Compare against the prototype (`index.html`) or `DESIGN.md`, not only the upstream theme. Form fields have visible labels as in the source, not placeholders only
 - [ ] Screenshots of the source and the site at 1440px and 390px compared per section; the remaining differences listed in the report
 - [ ] Aludra (and Contact Form 7, when `aludra/contact-section` is used) is active on the local site
 - [ ] The front page HTML contains a `wp-block-aludra-<name>` wrapper for every block used

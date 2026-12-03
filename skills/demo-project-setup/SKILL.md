@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.9.0"
+  version: "1.9.1"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -56,6 +56,11 @@ Not for changing an existing theme or for running the build stages: those are se
 - **PROMPTS.md is the record of what ran.** In the same session that completes a stage, update that
   stage's Outcome and Commit cells in the status table and its `Result:` line in the project's
   `PROMPTS.md`. A row left at "Not run yet" after the work landed misleads the next reader.
+- **Tool hygiene.** Use the edit tool, not `sed`, for values containing `|`, quotes or `$`; pass
+  long values via files, not inline quoting; copy process IDs from the tool output, never retype
+  them; check a tool's signature before its first call in a session (the
+  [tool-hygiene note](../../docs/install.md#tool-hygiene-edit-tool-process-ids-signatures) in
+  `docs/install.md`).
 
 ## setup.yml
 
