@@ -1,6 +1,6 @@
 {
   "name": "windfinder",
-  "version": "1.26.0",
+  "version": "1.26.1",
   "description": "WordPress block-theme skills and agents: build an FSE theme from an HTML design, review it, run safe update rounds and ship reviewed SEO content.",
   "author": {
     "name": "Imagewize",
