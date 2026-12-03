@@ -37,16 +37,13 @@ Load demo-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt
 
 It resizes the photos, writes one `images/CREDITS.md` row per photo and fits prompt 1 to them.
 
-**Local site.** Laravel Valet{{SITE_PLUGINS}}:
+**Local site.** {{ENV_LABEL}}{{SITE_PLUGINS}}:
 
 ```bash
 {{SITE_COMMANDS}}
 ```
 
-`wp valet new` provisions HTTPS by default (pass `--unsecure` for plain HTTP), so no
-`valet secure` is needed: the site runs at `https://{{SITE}}.test`, login `admin` / `admin`. When
-the parent folder is not parked (`valet paths`), the site needs `valet link` from its own folder,
-or Valet answers with its 404 page.
+{{ENV_NOTE}}
 
 <!-- MODE B START -->
 **Starter and plugin.** In `~/code/aludra`, run `npm run build --workspaces --if-present` if the
@@ -187,10 +184,10 @@ Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for
 - Copy the images from images/ into theme-{{THEME_SLUG}}/assets/img/ and reference them with get_theme_file_uri().
 - Point the front page template at the pattern.
 - Design layer, in this order: block style variations first, then theme.json (radius, shadows, buttons, headings, links, eyebrows), then header and footer parts rebuilt from index.html (header navigation overlayMenu mobile, footer navigation never; no WooCommerce mini-cart or account blocks, no "Start a project" button), and only then the remaining gaps in one block at the end of style.css headed "/* {{NAME}} design layer */", one comment per rule naming the section. Set blogname to "{{NAME}}" with wp option update.
-- Site: {{SITE_DIR}} (Valet{{SITE_PLUGINS}}). Symlink theme-{{THEME_SLUG}}/ to wp-content/themes/{{THEME_SLUG}} and activate it. Use --path="{{SITE_DIR_ABS}}", never ~ after =.
+- Site: {{SITE_DIR}} ({{ENV_LABEL}}{{SITE_PLUGINS}}). Symlink theme-{{THEME_SLUG}}/ to wp-content/themes/{{THEME_SLUG}} and activate it. Use --path="{{SITE_DIR_ABS}}", never ~ after =.
 - README.md and readme.txt in the theme state which plugins must be installed; add the dismissible admin notice from ~/code/winespring/inc/plugin-recommendations.php.
 - AGENTS.md and CHANGELOG.md for the fork are written on creation (the docs-trio conventions in elayne-pattern-generator/references/child-theme-docs.md): the fork is an independent theme, not a child theme, so it needs its own contract and changelog, not Aviendha's. Patterns keep this repo's section rhythm budget, measured against the spacing scale the fork's theme.json defines.
-- Checks, one command per call: php -l every PHP file; composer install and vendor/bin/phpcs --standard=phpcs.xml . in theme-{{THEME_SLUG}}/; sentinel with --url https://{{SITE}}.test --user admin --pass admin after every pattern change until it passes; the aviendha grep; the aludra block-name check; the rendered front page containing a wp-block-aludra-* wrapper for every block used; screenshots of index.html and the site at 1440px and 390px, compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px). Confirm git -C ~/code/aviendha status shows nothing new.
+- Checks, one command per call: php -l every PHP file; composer install and vendor/bin/phpcs --standard=phpcs.xml . in theme-{{THEME_SLUG}}/; sentinel with --url {{SITE_URL}} --user admin --pass admin after every pattern change until it passes; the aviendha grep; the aludra block-name check; the rendered front page containing a wp-block-aludra-* wrapper for every block used; screenshots of index.html and the site at 1440px and 390px, compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px). Confirm git -C ~/code/aviendha status shows nothing new.
 - Report: the section-to-block table (block, source pattern copied, style variation), the gaps, the palette mapping, the design-layer line count, and per section what still differs from index.html.
 ```
 
@@ -233,7 +230,7 @@ Then paste this prompt:
 Load html-to-block-theme and work in Mode A (standalone conversion from core blocks). Read references/mobile-navigation.md before writing any file.
 
 Convert index.html into a block theme in theme-{{THEME_SLUG}}/ for {{NAME}}: theme.json v3 from the --wp--preset--* tokens in index.html, the fonts bundled as woff2 in assets/fonts/ with fontFace, one pattern per <section> with the copy verbatim, a front page template that uses them, and header and footer parts rebuilt from index.html (header navigation overlayMenu mobile, footer navigation never). Copy the images from images/ into theme-{{THEME_SLUG}}/assets/img/ and reference them with get_theme_file_uri(). Prefer core blocks; put what theme.json cannot express in one commented block in style.css. Write the theme's AGENTS.md and CHANGELOG.md on creation (the docs-trio conventions in elayne-pattern-generator/references/child-theme-docs.md). Patterns keep index.html's section rhythm budget.
-Site: {{SITE_DIR}} (Valet). Symlink theme-{{THEME_SLUG}}/ to wp-content/themes/{{THEME_SLUG}} and activate it. Use --path="{{SITE_DIR_ABS}}", never ~ after =.
+Site: {{SITE_DIR}} ({{ENV_LABEL}}). Symlink theme-{{THEME_SLUG}}/ to wp-content/themes/{{THEME_SLUG}} and activate it. Use --path="{{SITE_DIR_ABS}}", never ~ after =.
 Checks, one command per call: php -l every PHP file, WP_DEBUG with an empty debug.log, no block validation errors in the editor, section boundaries measured with html-page-review/measure.mjs against the budget in this repo's AGENTS.md, screenshots of index.html and the site at 1440px and 390px compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px), the mobile menu opened at 390px.
 Report: the section-to-pattern table, the CSS line count, and per section what still differs from index.html.
 ```
@@ -260,7 +257,7 @@ vibe --agent wp-frontend-builder
 Compare round, paste this prompt:
 
 ```
-Load html-to-block-theme and html-page-review. Compare https://{{SITE}}.test with index.html section by section and report the differences. Do not edit any file in this run.
+Load html-to-block-theme and html-page-review. Compare {{SITE_URL}} with index.html section by section and report the differences. Do not edit any file in this run.
 
 Measure with html-page-review/measure.mjs (its folder is in skill_paths in ~/.vibe/config.toml) on file://{{PROJECT_DIR}}/index.html and the site at 1440 and 390: boxes, font sizes, colours, spacing, and the open mobile menu with --click. Take --screenshot --full of both at both widths. Compare the tokens WordPress serves (curl the site, grep the --wp--preset-- definitions) with index.html's :root.
 

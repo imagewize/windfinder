@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -54,6 +54,24 @@ Not for changing an existing theme or for running the build stages: those are se
   Tools write logs into the folder they run in.
 - **Ask before anything outward-facing:** creating a GitHub repository and pushing.
 
+## setup.yml
+
+One file at the project root records the choices that decide which commands and skills apply. The
+skill drafts it in step 1 from the machine and the brief, the user confirms it, and later steps and
+sessions read it. This section is the only place the allowed values are listed, so other skills
+that read the file point here.
+
+| Key | Allowed values | Read by |
+|-----|----------------|---------|
+| `environment` | `valet`, `ddev`, `trellis`, `existing` | step 3; the project files' site URL and commands |
+| `base_theme` | `aviendha-mode-b` (fork of Aviendha, Aludra blocks), `core-blocks-mode-a` (standalone, core blocks only), `elayne-child` | step 2 (`{{THEME_MODE}}`, the prompt 4 variant) |
+
+Only keys that a skill reads belong here. Deploy target and site type are not keys yet: add each
+when a skill branches on it.
+
+A project that already has a `setup.yml` keeps it: read it, do not ask again, and change a value
+only when the user says so.
+
 ## Step 1 — Collect the brief
 
 Ask once, in one message, for what is missing. If the user asked for minimal questions, fill the
@@ -72,9 +90,24 @@ gaps with stated assumptions and go on.
 | References: URL **and what to take from each** | `example.com`: full-bleed photos, name-only captions | prompt 1 |
 | Visuals | own photos in `images/`, or inline SVG drawings | prompt 1 |
 | Design-system categories to search | Food & Beverage | prompt 1 |
-| Build mode | Mode A (core blocks) or Mode B (Aviendha fork + Aludra blocks) | prompt 4 |
+| Local environment | `valet`, `ddev`, `trellis` or `existing` (see "setup.yml") | `setup.yml`, step 3 |
+| Build mode and base theme | Mode A (core blocks), Mode B (Aviendha fork + Aludra blocks) or an Elayne child theme | `setup.yml`, prompt 4 |
 | Local site name and theme slug | `lindeboom-demo`, `lindeboom` | setup, prompt 4 |
 | GitHub repository (optional) | `<owner>/bakery-demo`, private | step 5 |
+
+**Environment and base theme: detect, then confirm.** Do not ask these cold. Check what the
+machine has, propose a value for each, and let the user change it:
+
+```bash
+valet --version
+ddev --version
+```
+
+One answer decides: Valet found means propose `valet`; only DDEV found, `ddev`; both, ask; neither,
+ask whether a site exists already (`existing`) or Docker can be installed. A Trellis project is
+`trellis` and the user says so. For the base theme propose `aviendha-mode-b` unless the brief is a
+plain core-block page (`core-blocks-mode-a`) or the user names Elayne (`elayne-child`). State both
+as assumptions in the one message; a run that must start without questions uses them as stated.
 
 A reference URL alone is not enough: write down what to take from it (layout traits, density,
 photo treatment) and that its name, logo, layout and copy are not copied. The build agent may not
@@ -112,6 +145,7 @@ Then write these files with `write_file`, filled from the brief:
 | `README.md` | `assets/README.template.md` | the brief; the `ux-designer` review reads it |
 | `images/CREDITS.md` | `assets/CREDITS.template.md` | header only; one row per photo |
 | `PROMPTS.md` | `assets/PROMPTS.template.md` | see below |
+| `setup.yml` | `assets/setup.template.yml` | the confirmed environment and base theme; project root, next to `README.md` |
 
 When the project uses photos, also copy the resize script:
 
@@ -133,6 +167,10 @@ cp SKILL_DIR/scripts/fetch-unsplash.mjs <project-dir>/scripts/fetch-unsplash.mjs
 | Placeholder | Filled with |
 |-------------|-------------|
 | `{{NAME}}`, `{{THEME_SLUG}}`, `{{SITE}}` | the name, theme slug and Valet site name |
+| `{{ENVIRONMENT}}`, `{{BASE_THEME}}` | the values confirmed in step 1, spelled as in "setup.yml" above |
+| `{{ENV_LABEL}}` | `Laravel Valet`, `DDEV`, `Trellis VM` or `existing local site` |
+| `{{SITE_URL}}` | `https://<site>.test` for Valet; the URL `ddev describe` prints for DDEV; the site's own URL otherwise |
+| `{{ENV_NOTE}}` | Valet: "`wp valet new` provisions HTTPS by default (pass `--unsecure` for plain HTTP), so no `valet secure` is needed: the site runs at `{{SITE_URL}}`, login `admin` / `admin`. When the parent folder is not parked (`valet paths`), the site needs `valet link` from its own folder, or Valet answers with its 404 page." Other environments: one or two sentences from the matching option in `html-to-block-theme/references/local-environment.md` (DDEV: `ddev start`, `ddev wp`, the router ports) |
 | `{{THEME_MODE}}` | what `theme-{{THEME_SLUG}}/` is: `an Elayne child theme`, `a fork of ~/code/aviendha` or `a standalone block theme` |
 | `{{PROJECT_DIR}}`, `{{PROJECT_FOLDER_NAME}}` | `~/code/bakery-demo`, `bakery-demo` |
 | `{{SITE_DIR}}`, `{{SITE_DIR_ABS}}` | `~/code/lindeboom-demo` and the same path written out in full, `/Users/<user>/code/lindeboom-demo` (the second goes inside `--path=`, where `~` does not expand; no `$HOME`, the agent may not expand variables) |
@@ -184,7 +222,7 @@ grep -n "description" ~/code/aludra/blocks/<block>/src/block.json
 Then check that no placeholder or template comment is left:
 
 ```bash
-grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/images/CREDITS.md
+grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/images/CREDITS.md <project-dir>/setup.yml
 ```
 
 It must print nothing.
@@ -192,15 +230,21 @@ It must print nothing.
 **Photos already in `images/`?** Handle them as in step 7 before the first commit. Otherwise
 leave the credits table empty below its header, with the list of photos still needed above it.
 
-## Step 3 — Local site (Laravel Valet)
+## Step 3 — Local site
 
-Skip this step when the user has a site already, or the project deploys with Trellis (see
-`html-to-block-theme/references/local-environment.md`, Option B).
+Read `environment` from `<project-dir>/setup.yml` and follow only its branch:
 
-**No Valet (Windows, Linux, or a Mac without it):** set the site up with DDEV instead, following
-Option C in that reference, and skip the rest of this step. Use the DDEV URL (from `ddev describe`)
-wherever the later steps and the project files say `https://<site>.test`, and `ddev wp` for WP-CLI
-(`--path` is not needed). Ask the user which environment they run if it is not clear.
+- `valet`: the commands below.
+- `ddev`: Option C in `html-to-block-theme/references/local-environment.md`, then skip the rest of
+  this step. Use the URL `ddev describe` prints wherever the later steps say `https://<site>.test`,
+  and `ddev wp` for WP-CLI (`--path` is not needed).
+- `trellis`: Option B in that reference; skip the rest of this step.
+- `existing`: skip the site creation; ask for the site path and URL, and fill `{{SITE_DIR}}` and
+  `{{SITE_URL}}` from them.
+
+Commands from the other branches do not appear in the project files.
+
+The rest of this step is the Valet branch.
 
 ```bash
 wp valet new <site> --in=<parent-dir>

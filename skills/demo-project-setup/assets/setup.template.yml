@@ -1,0 +1,8 @@
+# Setup choices for this project. The skills read this file; edit a value and say so
+# in the next session. Allowed values are listed in demo-project-setup (SKILL.md).
+
+# Where the local site runs: valet | ddev | trellis | existing
+environment: {{ENVIRONMENT}}
+
+# What the theme is built on: aviendha-mode-b | core-blocks-mode-a | elayne-child
+base_theme: {{BASE_THEME}}
