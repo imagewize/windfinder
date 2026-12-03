@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.9.0"
+  version: "1.10.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, commands/ templates/ scripts/ not imported)"
 ---
 
@@ -366,6 +366,7 @@ Read these on-demand based on the task:
 | `references/validation-checklist.md` | Post-generation verification | After all files |
 | `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme | Before Step 5 verification |
 | `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site | When a base/starter theme is given |
+| `references/block-serialization-gotchas.md` | Markup forms the browser sentinel rejects: deprecated `fontSize` attribute, `clamp()` spacing with spaces, `aria-label` on groups, navigation labels, `sed` vs `var:preset|` — wrong form, right form, sentinel symptom | Whenever writing or editing `patterns/` or `parts/` |
 | `references/composing-with-aludra.md` | Mode B: pick `aludra/*` blocks per section, copy markup from Aludra's own patterns, map the palette to the slugs the blocks read, check block names, report gaps | Mode B, before writing any pattern |
 | `references/custom-blocks.md` | Custom block development (block.json schema, edit.js patterns, render.php, deprecations) — **only** when no core block, pattern, block style, or existing plugin block (e.g. Aludra's) fits; the block goes in a plugin, never in the theme | Last resort, explicit user request |
 | `references/content-migration.md` | Classic-to-block conversion, WP-CLI commands, ACF bindings, CPT templates, page builder migration | When `/wp-migrate` is invoked |

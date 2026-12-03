@@ -112,6 +112,43 @@ alias = "classifier"
 </details>
 
 <details>
+<summary><strong>Stalls, timeouts and retries: reading <code>vibe.log</code></strong></summary>
+
+API-side stalls and retries are logged in `~/.vibe/logs/vibe.log`. Read it with grep, never print
+the whole file:
+
+```bash
+grep "Retrying model completion" ~/.vibe/logs/vibe.log
+grep -c "ClassifierTimeout" ~/.vibe/logs/vibe.log
+```
+
+What the events mean, from a day with 20 retries on `mistral-large-4-0`:
+
+- `StreamStalledError` — no model output within `api_timeout` seconds — blocks the session for
+  that whole time. With `api_timeout = 720.0` in `~/.vibe/config.toml`, one stall costs 12
+  minutes. A value around 120–180 s makes a stall cost 2–3 minutes instead; the risk of lowering
+  it is that slow long generations get cut off, so the value stays your decision.
+- HTTP 520 and 504 from Cloudflare in front of `api.mistral.ai` retry on a flat 30 s backoff
+  (520) or under 1 s (504) and surface as "502 errors" in the UI. `ReadError`/`ConnectError`
+  connection drops retry on their own.
+- `smart_approve` `ClassifierTimeout` events (10 s each) are harmless: they only add approval
+  latency while the API is degraded.
+
+</details>
+
+<details>
+<summary><strong>Tool hygiene: edit tool, process IDs, signatures</strong></summary>
+
+Small tool mistakes each cost a retry mid-run:
+
+- Use the edit tool, not `sed`, for any value containing `|`, quotes or `$` (`var:preset|…`
+  breaks a sed pattern silently). Pass long values via files, not inline quoting.
+- Copy process IDs from the tool output, never retype them.
+- Check a tool's signature before its first call in a session.
+
+</details>
+
+<details>
 <summary><strong>Real-browser access (<code>/real-browser-control</code>)</strong></summary>
 
 The skill drives the user's real, logged-in Chrome through [real-browser-mcp](https://github.com/ofershap/real-browser-mcp) (MIT) — a local MCP server plus an MV3 extension over a localhost WebSocket. It needs two pieces beyond `skill_paths`: the extension loaded in Chrome (recommended: unpacked from the pinned clone at `chrome://extensions` → Developer mode → Load unpacked → `extension/`; the store listing exists but has a thin review base) and a `[[mcp_servers]]` stdio entry in `~/.vibe/config.toml` running the clone's built `mcp-server/dist/index.js`. Full steps: [skills/real-browser-control/SKILL.md](../skills/real-browser-control/SKILL.md).

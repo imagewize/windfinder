@@ -165,6 +165,10 @@ finishes, read the whole output and the exit code: the `Passed: N / Failed: 0` s
   context it needs.
 - Never run two writes to the same files at once. Sequence commits: `git add`, then
   `git commit`, never in parallel.
+- Tool hygiene while a run is in flight: copy process IDs from the tool output, never retype
+  them, and use the edit tool, not `sed`, for values containing `|` (see
+  [the tool-hygiene note](../../../docs/install.md#tool-hygiene-edit-tool-process-ids-signatures)
+  in `docs/install.md`).
 
 **Batch fixes between runs.** A run takes 40–120 s, so one run per edit multiplies the wait and a
 fix for one failure can break another. Collect all findings first — sentinel output, PHPCS,
@@ -177,6 +181,9 @@ failure, fix every failure from that run before re-running.
 - `fontSize` preset attributes fail on WP 7.x (deprecated serialization). Write
   `"style":{"typography":{"fontSize":"var:preset|font-size|x-small"}}` or drop the attribute.
 - An empty `wp:navigation` block falls back to the page list. Give it a `ref` or explicit links.
+
+The full list of serialization gotchas — wrong form, right form, sentinel symptom — is in
+`block-serialization-gotchas.md` in this directory; read it before writing patterns or parts.
 
 Sentinel writes a `sentinel-<timestamp>.log.json` into the current directory on every run. Add
 `sentinel-*.log.json` to the fork's `.gitignore` before the first run, so the logs are never

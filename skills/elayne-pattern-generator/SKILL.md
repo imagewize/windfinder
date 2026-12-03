@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - grep
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   source: "github.com/imagewize/windfinder skills/elayne-pattern-generator"
 ---
 
@@ -142,7 +142,7 @@ propose this one there. Budget every section:
 - **Pass 0**, after a WordPress or WooCommerce upgrade: `./scripts/check-pattern-blocks.sh` from the Elayne repo root.
 - **Pass 1** (Trellis VM; it reads the copy installed on the demo, so sync first): `wp pattern validate <file> --fix`.
 - **Pass 2**: `composer check` or `pt-cli check patterns/<file>.php --theme=elayne`; also `composer check:colors`.
-- **Pass 3**: `npm run validate:file -- patterns/<file>.php` (sentinel, real browser).
+- **Pass 3**: `npm run validate:file -- patterns/<file>.php` (sentinel, real browser). Before editing patterns or parts, check `html-to-block-theme/references/block-serialization-gotchas.md` for the markup forms the sentinel rejects (deprecated `fontSize` attribute, `clamp()` spacing with spaces, `aria-label` on groups, navigation labels).
 - **Pass 4**, when templates or parts changed: `pt-cli check:templates templates/ --theme=elayne`.
 - Then a visual review. None of the passes catch oversized fonts or bad crops.
 

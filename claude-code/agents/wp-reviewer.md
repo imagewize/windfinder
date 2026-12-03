@@ -18,4 +18,6 @@ Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for e
 
 Always read the project's own rules from `.agents/code-review.md` (fallback `.vibe/code-review.md`, then `AGENTS.md`) and apply them on top of the generic checks.
 
+When the review target is a theme fork or conversion with a source design (an `index.html` prototype or a `DESIGN.md`), diff against that source, not only against the upstream starter. Explicitly check form controls: inputs, selects, textareas, buttons, their labels and focus rings must be styled and match the source, not left at browser defaults.
+
 Output: severity-ranked findings with file:line references and the failure scenario each one prevents; the overall verdict follows from CONFIRMED findings only.
