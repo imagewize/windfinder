@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `docs/start-a-site.md`: step 2 now offers two starter prompts: Option A, a short prompt that names the type of site, folder, environment and base theme and tells the agent to invent and state the rest (the `demo-project-setup` step 1 "minimal questions" mode), and Option B, the full brief template.
 - `README.md`: Quick start now comes straight after the short "why" bullets, so the first copy-pasteable command is near the top; the demo GIF follows Quick start and the "From design to live site" table moves below it. The Claude Code block gains `claude --agent windfinder:wp-frontend-builder`, matching `docs/start-a-site.md`, and "Start a new site" points at the `--agent` commands instead of repeating them.
 
 ## [1.26.0] - 2026-12-03
