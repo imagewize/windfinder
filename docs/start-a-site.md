@@ -4,13 +4,22 @@ The one page to read before a new demo or client theme. It says what to tell the
 happens next. The rules for each stage live in the skills and their `references/`, which this page
 links to rather than repeats.
 
-## 1. Make a folder and open the agent
+## 1. Open the agent
+
+Open it anywhere, for example in `~/code`. `demo-project-setup` creates the project folder
+itself, from the path you give it in the prompt.
 
 ```bash
-mkdir ~/code/garden-demo && cd ~/code/garden-demo
 vibe --agent wp-frontend-builder          # Mistral Vibe
-claude                                    # Claude Code with the windfinder plugin; ask for the windfinder:wp-frontend-builder agent
 ```
+
+or, in Claude Code with the windfinder plugin:
+
+```bash
+claude                                    # then ask for the windfinder:wp-frontend-builder agent
+```
+
+For every later stage, `cd` into the project folder first and open a fresh session there.
 
 ## 2. Paste a starter prompt
 
@@ -18,6 +27,7 @@ Fill in what you know. Anything you leave out, the agent proposes and asks you t
 
 ```
 Load demo-project-setup. Set up a new demo for a gardening equipment shop:
+- Project folder: ~/code/garden-demo
 - Business: <name, place, size, what they sell>
 - Audience: <who buys>
 - Main actions: <1–2, e.g. "Browse tools", "Visit the shop">
