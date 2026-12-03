@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/start-a-site.md`: the stage table now matches the stages and numbering in each project's `PROMPTS.md` (0 setup and photos to 5 design pass, with the agent per stage) instead of a separate list. Claude Code starts the builder with `claude --agent windfinder:wp-frontend-builder`, since a subagent cannot ask you to confirm the setup choices, and the page names the `windfinder:demo-project-setup` skill and how to run the Vibe stage commands in Claude Code. New "Fewer approval prompts" note for both tools.
+
 ### Added
 
 - `docs/start-a-site.md`: the single entry point for a new demo or client theme, with a starter prompt, the choices to state, what `demo-project-setup` produces and the stage table that links to each skill. Linked from the README quick start and `docs/workflow.md`. Stage rules stay in the skills, and each project's `PROMPTS.md` is its playbook (#138).

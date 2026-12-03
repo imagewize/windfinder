@@ -16,14 +16,33 @@ vibe --agent wp-frontend-builder          # Mistral Vibe
 or, in Claude Code with the windfinder plugin:
 
 ```bash
-claude                                    # then ask for the windfinder:wp-frontend-builder agent
+claude --agent windfinder:wp-frontend-builder   # Claude Code
 ```
+
+Start the agent with `--agent` so it runs the session itself. Asking a plain `claude` session to
+"use the wp-frontend-builder agent" starts it as a subagent, which cannot stop to ask you
+questions, so the choices in step 3 get made without you.
 
 For every later stage, `cd` into the project folder first and open a fresh session there.
 
+**Fewer approval prompts.** The setup and the stages run `wp`, `valet` or `ddev`, `git`, `node` and
+the toolbox scripts. In Vibe, put them in the project's `[tools.bash] allowlist` and grant the
+toolbox paths, as in [Install → Fewer approval prompts](install.md). In Claude Code, allow them in
+the project's `.claude/settings.json` (or with `/permissions`):
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(wp:*)", "Bash(valet:*)", "Bash(ddev:*)", "Bash(git:*)", "Bash(node:*)"]
+  }
+}
+```
+
 ## 2. Paste a starter prompt
 
-Fill in what you know. Anything you leave out, the agent proposes and asks you to confirm.
+Fill in what you know. Anything you leave out, the agent proposes and asks you to confirm. In
+Claude Code the skill is `windfinder:demo-project-setup`; "Load demo-project-setup" works too, or
+start the prompt with `/windfinder:demo-project-setup`.
 
 ```
 Load demo-project-setup. Set up a new demo for a gardening equipment shop:
@@ -60,15 +79,18 @@ for the chosen environment, and a first commit. The agent ends by naming the nex
 
 ## 5. Then run the stages from `PROMPTS.md`
 
-Open a fresh session in the project folder for each stage and paste its prompt:
+Open a fresh session in the project folder for each stage, with the stage's agent, and paste its
+prompt. The numbers match the stages in `PROMPTS.md`. Its commands are written for Vibe
+(`vibe --agent <agent>`); in Claude Code run `claude --agent windfinder:<agent>` instead.
 
-| Stage | What | Rules live in |
-|-------|------|---------------|
-| Photos | Download into `images/`, then "Load demo-project-setup. Photos added to images/…" | `demo-project-setup` step 7 |
-| 1. Prototype | Brief to one `index.html` | `frontend-design`, `no-ai-design-slop` |
-| 2. Review | Numbered notes in `REVIEW.md`, then a fix round | `html-page-review` |
-| 3. Block theme | Convert to a theme, Mode A or B | `html-to-block-theme` ([forking a starter](../skills/html-to-block-theme/references/forking-a-starter-theme.md), [validation](../skills/html-to-block-theme/references/validation-checklist.md)) |
-| 4. Parity check | Live site against the prototype | `html-page-review` |
+| # | Stage | Agent | What | Rules live in |
+|---|-------|-------|------|---------------|
+| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load demo-project-setup. Photos added to images/…" | `demo-project-setup` steps 1–7 |
+| 1 | Build from brief | `wp-frontend-builder` | Brief to one `index.html` prototype | `frontend-design`, `no-ai-design-slop` |
+| 2 | Review the built page | `ux-designer` | Numbered notes in `REVIEW.md`; the page is not edited | `html-page-review` |
+| 3 | Apply review notes | `wp-frontend-builder` | A few notes from `REVIEW.md` per run, fixed in `index.html` and checked in screenshots | `html-page-review` |
+| 4 | Convert to a block theme | `wp-frontend-builder` | The prototype as a theme, Mode A or B | `html-to-block-theme` ([forking a starter](../skills/html-to-block-theme/references/forking-a-starter-theme.md), [validation](../skills/html-to-block-theme/references/validation-checklist.md)) |
+| 5 | Design pass against `index.html` | `wp-frontend-builder` | The live site compared with the prototype in a report-only round, then apply rounds | `html-to-block-theme`, `html-page-review` |
 
 The `PROMPTS.md` of each project is its playbook. It is generated per project, so a stage rule
 changes in the skill and reaches new projects without a second document to keep in sync.
