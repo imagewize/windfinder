@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md`: Quick start now comes straight after the short "why" bullets, so the first copy-pasteable command is near the top; the demo GIF follows Quick start and the "From design to live site" table moves below it. The Claude Code block gains `claude --agent windfinder:wp-frontend-builder`, matching `docs/start-a-site.md`, and "Start a new site" points at the `--agent` commands instead of repeating them.
+
 ## [1.26.0] - 2026-12-03
 
 ### Added
