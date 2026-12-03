@@ -39,11 +39,32 @@ the project's `.claude/settings.json` (or with `/permissions`):
 
 ## 2. Paste a starter prompt
 
-The prompt below is a template: the gardening equipment shop is only an illustration. The type of
-site steers the design direction, so it is the first thing to fill in. Fill in what you know;
-anything you leave out, the agent proposes and asks you to confirm. In Claude Code the skill is
-`windfinder:demo-project-setup`; "Load demo-project-setup" works too, or start the prompt with
-`/windfinder:demo-project-setup`.
+Pick one of two. In Claude Code the skill is `windfinder:demo-project-setup`; "Load
+demo-project-setup" works too, or start the prompt with `/windfinder:demo-project-setup`.
+
+### Option A: short, the agent fills the gaps
+
+Name the type of site and the choices you care about, and let the agent invent the rest. The type
+steers the design direction, so always give it. The agent drafts the business, audience, sections
+and tone, and states every assumption instead of asking a string of questions:
+
+```
+Load demo-project-setup. Set up a new demo for a gardening equipment shop in ~/code/garden-demo.
+Use valet and aviendha-mode-b. Ask no questions: invent the business, audience, sections and tone,
+list your assumptions, and go on.
+```
+
+Swap the type, folder and choices. Leave "Ask no questions" out to get one message listing what is
+missing instead. Environment and base theme are optional: leave them out and the agent detects
+what the machine has and proposes both (step 3). Anything invented lands in the project's
+`README.md` brief, so you can correct it before stage 1.
+
+### Option B: full brief
+
+Use this when you have a real client, reference sites or a layout in mind. The prompt below is a
+template: the gardening equipment shop is only an illustration. The type of site steers the design
+direction, so it is the first thing to fill in. Fill in what you know; anything you leave out, the
+agent proposes and asks you to confirm.
 
 ```
 Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant>:
