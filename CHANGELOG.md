@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-03
+
 ### Added
 
 - `html-page-review` 1.7.0: a "Real-browser reviews" note — when the page under review needs a logged-in session (wp-admin views, a staging site behind SSO), load `real-browser-control` and run the same measure/screenshot steps through the user's real Chrome, with a one-line pointer to the extension install steps in `real-browser-control` instead of duplicating them (#129). The Inputs section now also documents the parity form: the same page as a `file://` prototype and as a live theme URL, measured at the same widths and diffed box by box (#131).
