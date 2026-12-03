@@ -18,7 +18,7 @@ From an HTML design to a reviewed FSE block theme, a safe update round and SEO c
 [![Agents](https://img.shields.io/badge/agents-9-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/Le%20Chat%20prompts-2-brightgreen)](docs/le-chat-prompts.md)
 
-[Quick start](#quick-start) · [Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Install](docs/install.md)
+[Quick start](#quick-start) · [Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Install](docs/install.md)
 
 </div>
 
@@ -36,6 +36,7 @@ Made by a block-theme developer who uses it daily.
 
 | Step | Agent / skill | You get |
 |------|---------------|---------|
+| Set up | `wp-frontend-builder` + `/demo-project-setup` | A project folder with the brief, a `PROMPTS.md` per stage, a local site (Valet, DDEV or Trellis) and a `setup.yml` recording that choice and the base theme. [How to start](docs/start-a-site.md) |
 | Design | `wp-frontend-builder` | A locked design system and an HTML/CSS prototype, one section per future pattern |
 | Build | `/html-to-block-theme` | A production FSE block theme: `theme.json` v3, patterns and parts |
 | Review | `wp-reviewer`, `/code-review` | WordPress-standards review with a `file:line` and failure scenario per finding |
@@ -117,7 +118,7 @@ Why they behave the way they do: [design principles](docs/principles.md).
 
 ## Documentation
 
-[Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Le Chat prompts](docs/le-chat-prompts.md) · [Install](docs/install.md) · [Principles](docs/principles.md) · [Contributing](docs/contributing.md) · [Sources](docs/sources.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
+[Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Le Chat prompts](docs/le-chat-prompts.md) · [Install](docs/install.md) · [Principles](docs/principles.md) · [Contributing](docs/contributing.md) · [Sources](docs/sources.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
 
 Want this set up for your agency, tuned to your stack and repo? [Imagewize does it at a fixed price](https://imagewize.com/contact/).
 
