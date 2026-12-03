@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.6.1"
+  version: "1.7.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -24,6 +24,10 @@ You review. You do not fix. Never edit the page under review.
 ## Inputs
 
 - **The page:** usually `index.html` in the project root. Ask for the path if there are several.
+- **A second page for a parity check:** when the same page exists twice — a `file://` prototype
+  and a live theme URL — pass both. `measure.mjs` takes either form; measure each at the same
+  widths and diff the numbers box by box (the probe is `file://`-only). This is the parity gate
+  before the first sentinel run in the demo flow (`demo-project-setup`, stage 4).
 - **The brief:** what the page is for, who it is for and the main action. Look in `README.md`,
   `BRIEF.md` or the conversation. Without a brief you can review layout and consistency, but say
   in the review that brief fit was not checked.
@@ -58,6 +62,16 @@ with `kind`, `where` (section and heading) and `detail`, plus `page_height` and 
 The probe only reads `file://` pages: a live site (`https://…`) in its iframe is cross-origin, so
 the probe cannot look inside it. For a live site, an element after a click (an open mobile menu)
 or a hover colour, use `measure.mjs` below.
+
+### Real-browser reviews (logged-in pages)
+
+Headless Chrome has no session. When the page under review needs a login — wp-admin views, a
+staging site behind SSO — load the `real-browser-control` skill and run the same measure and
+screenshot steps through the user's real Chrome (local MCP server + MV3 extension). Confirm the
+extension is installed and connected first: `chrome://extensions` → Developer mode → Load unpacked
+`~/code/real-browser-mcp/extension/`, green dot in the toolbar. The full install steps live in
+`skills/real-browser-control/SKILL.md`; do not duplicate them here. Prefer headless for plain
+public pages.
 
 ### Measuring a live site, a click or a hover: `measure.mjs`
 

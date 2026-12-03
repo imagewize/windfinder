@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `html-page-review` 1.7.0: a "Real-browser reviews" note — when the page under review needs a logged-in session (wp-admin views, a staging site behind SSO), load `real-browser-control` and run the same measure/screenshot steps through the user's real Chrome, with a one-line pointer to the extension install steps in `real-browser-control` instead of duplicating them (#129). The Inputs section now also documents the parity form: the same page as a `file://` prototype and as a live theme URL, measured at the same widths and diffed box by box (#131).
+- `html-to-block-theme` 1.9.0: `references/forking-a-starter-theme.md` step 5 gains a "batch fixes between runs" rule — collect all findings (sentinel, PHPCS, `html-page-review` notes, code review) first, fix them in one pass, then run one background sentinel over `patterns/ parts/`; never start a second run before the first has been read in full, and fix every failure of a run before re-running. Sentinel now runs after every batch of pattern edits, not every single edit (#133).
+
+### Changed
+
+- `demo-project-setup` 1.9.0: the `PROMPTS.template.md` header states the rule that a completed stage updates its Outcome/Commit row and `Result:` line in the same session, and the skill's rules say the same (#139). The Mode B stage 4 prompt gains a parity gate before the first sentinel run — measure `index.html` and the live site with `measure.mjs` at 1440 and 390, diff the numbers as numbered notes, fix all of them in one pass, then start the sentinel — and runs sentinel once per batch of changes instead of after every pattern change (#131, #133). Stage 2 points at `real-browser-control` for pages that need a login (#129).
+
 ## [1.25.0] - 2026-12-03
 
 ### Added

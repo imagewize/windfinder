@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -53,6 +53,9 @@ Not for changing an existing theme or for running the build stages: those are se
 - **Never run anything inside the starter theme (`~/code/aviendha`) or edit the Aludra checkout.**
   Tools write logs into the folder they run in.
 - **Ask before anything outward-facing:** creating a GitHub repository and pushing.
+- **PROMPTS.md is the record of what ran.** In the same session that completes a stage, update that
+  stage's Outcome and Commit cells in the status table and its `Result:` line in the project's
+  `PROMPTS.md`. A row left at "Not run yet" after the work landed misleads the next reader.
 
 ## setup.yml
 
