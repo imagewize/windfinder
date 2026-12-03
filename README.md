@@ -32,21 +32,6 @@ Out of the box, a coding agent doesn't know what a block theme is. It writes cla
 
 Made by a block-theme developer who uses it daily.
 
-## From design to live site
-
-| Step | Agent / skill | You get |
-|------|---------------|---------|
-| Set up | `wp-frontend-builder` + `/demo-project-setup` | A project folder with the brief, a `PROMPTS.md` per stage, a local site (Valet, DDEV or Trellis) and a `setup.yml` recording that choice and the base theme. [How to start](docs/start-a-site.md) |
-| Design | `wp-frontend-builder` | A locked design system and an HTML/CSS prototype, one section per future pattern |
-| Build | `/html-to-block-theme` | A production FSE block theme: `theme.json` v3, patterns and parts |
-| Review | `wp-reviewer`, `/code-review` | WordPress-standards review with a `file:line` and failure scenario per finding |
-| Maintain | `wp-maintainer`, `/wp-update-round` | Before/after screenshots, pixel diff, approval, deploy |
-| Publish | `seo-content-writer` → `seo-publish-reviewer` | Drafted content, reviewed before it goes live |
-
-Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter theme and the [Aludra](https://github.com/imagewize/aludra) block library. See the full [workflow](docs/workflow.md) and the [architect-demo case study](docs/workflow.md#case-study-an-html-design-to-a-block-theme).
-
-![Terminal recording of vibe --agent wp-reviewer reviewing the latest commit in windfinder: the agent loads the code-review skill, runs git checks and reports an OVERALL ASSESSMENT](docs/assets/vibe-agent-demo.gif)
-
 ## Quick start
 
 Windfinder runs in Mistral Vibe and in Claude Code from the same skills; the Claude Code agents are generated from the Vibe profiles, so both follow the same instructions.
@@ -86,6 +71,7 @@ Then, in any WordPress project:
 
 ```bash
 claude                                       # /windfinder:html-to-block-theme, /windfinder:wp-update-round, /windfinder:code-review, …
+claude --agent windfinder:wp-frontend-builder   # design to block theme
 claude "use the windfinder:wp-frontend-builder agent to turn design/index.html into a block theme"
 claude -p "use the windfinder:wp-reviewer agent to review the diff against main"
 ```
@@ -94,13 +80,28 @@ Skills are namespaced as `windfinder:<name>`; the nine agents appear as `windfin
 
 ### Start a new site
 
-What to tell the agent, and what it sets up: [docs/start-a-site.md](docs/start-a-site.md).
+Start `wp-frontend-builder` with the `--agent` command above, then paste the starter prompt. What to tell the agent, and what it sets up: [docs/start-a-site.md](docs/start-a-site.md).
 
 ### Le Chat
 
 No shell access? Paste [`FRONTEND-DEV.md`](prompts/frontend-dev/FRONTEND-DEV.md) into **Agents → New Agent → System Prompt**.
 
 Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
+
+![Terminal recording of vibe --agent wp-reviewer reviewing the latest commit in windfinder: the agent loads the code-review skill, runs git checks and reports an OVERALL ASSESSMENT](docs/assets/vibe-agent-demo.gif)
+
+## From design to live site
+
+| Step | Agent / skill | You get |
+|------|---------------|---------|
+| Set up | `wp-frontend-builder` + `/demo-project-setup` | A project folder with the brief, a `PROMPTS.md` per stage, a local site (Valet, DDEV or Trellis) and a `setup.yml` recording that choice and the base theme. [How to start](docs/start-a-site.md) |
+| Design | `wp-frontend-builder` | A locked design system and an HTML/CSS prototype, one section per future pattern |
+| Build | `/html-to-block-theme` | A production FSE block theme: `theme.json` v3, patterns and parts |
+| Review | `wp-reviewer`, `/code-review` | WordPress-standards review with a `file:line` and failure scenario per finding |
+| Maintain | `wp-maintainer`, `/wp-update-round` | Before/after screenshots, pixel diff, approval, deploy |
+| Publish | `seo-content-writer` → `seo-publish-reviewer` | Drafted content, reviewed before it goes live |
+
+Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter theme and the [Aludra](https://github.com/imagewize/aludra) block library. See the full [workflow](docs/workflow.md) and the [architect-demo case study](docs/workflow.md#case-study-an-html-design-to-a-block-theme).
 
 ## What's inside
 
