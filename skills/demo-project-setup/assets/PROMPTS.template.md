@@ -4,6 +4,10 @@ Every prompt used in this demo, in the order they ran, with the agent, the outco
 Copy a prompt as-is to repeat a run, or adapt it for a new client. The approach follows
 [`architect-demo/PROMPTS.md`](https://github.com/imagewize/architect-demo/blob/main/PROMPTS.md).
 
+When a stage completes, update its row in the table below (Outcome and Commit) and its `Result:`
+line in the same session: this file is the record of what has actually run, and a row left at
+"Not run yet" after the work landed misleads the next reader.
+
 Each run starts a fresh session in this folder with the agent named in its step, in Mistral Vibe
 or in Claude Code with the windfinder plugin; every step shows the exact command for both, then
 the prompt to paste. The model notes name Vibe models; in Claude Code any current Claude model can
@@ -128,6 +132,10 @@ Then paste this prompt:
 Load html-page-review and review index.html against the brief in README.md.
 ```
 
+Reviewing a page that needs a login (wp-admin, a staging site behind SSO)? Load `real-browser-control`
+and run the review through the user's real Chrome instead — see the "Real-browser reviews" note in
+`html-page-review`.
+
 Result: _not run yet._
 
 ## 3. Apply review notes
@@ -194,7 +202,8 @@ Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for
 - Site: {{SITE_DIR}} ({{ENV_LABEL}}{{SITE_PLUGINS}}). Symlink theme-{{THEME_SLUG}}/ to wp-content/themes/{{THEME_SLUG}} and activate it. Use --path="{{SITE_DIR_ABS}}", never ~ after =.
 - README.md and readme.txt in the theme state which plugins must be installed; add the dismissible admin notice from ~/code/winespring/inc/plugin-recommendations.php.
 - AGENTS.md and CHANGELOG.md for the fork are written on creation (the docs-trio conventions in elayne-pattern-generator/references/child-theme-docs.md): the fork is an independent theme, not a child theme, so it needs its own contract and changelog, not Aviendha's. Patterns keep this repo's section rhythm budget, measured against the spacing scale the fork's theme.json defines.
-- Checks, one command per call: php -l every PHP file; composer install and vendor/bin/phpcs --standard=phpcs.xml . in theme-{{THEME_SLUG}}/; sentinel with --url {{SITE_URL}} --user admin --pass admin after every pattern change until it passes; the aviendha grep; the aludra block-name check; the rendered front page containing a wp-block-aludra-* wrapper for every block used; screenshots of index.html and the site at 1440px and 390px, compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px). Confirm git -C ~/code/aviendha status shows nothing new.
+- Parity gate before the first sentinel run: measure index.html (file://) and the live site with html-page-review/measure.mjs at 1440 and 390 — content width, section padding sums, side margins, element boxes — list the differences as numbered notes, fix every note in one pass, and only then start the sentinel. Sentinel never runs while known differences are unfixed.
+- Checks, one command per call: php -l every PHP file; composer install and vendor/bin/phpcs --standard=phpcs.xml . in theme-{{THEME_SLUG}}/; sentinel with --url {{SITE_URL}} --user admin --pass admin as one background run over patterns/ parts/ per batch of changes, never after every single edit — collect all findings (sentinel, phpcs, review notes) first, fix them in one pass, run once, and read the whole result before the next run (forking-a-starter-theme.md step 5); the aviendha grep; the aludra block-name check; the rendered front page containing a wp-block-aludra-* wrapper for every block used; screenshots of index.html and the site at 1440px and 390px, compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px). Confirm git -C ~/code/aviendha status shows nothing new.
 - Report: the section-to-block table (block, source pattern copied, style variation), the gaps, the palette mapping, the design-layer line count, and per section what still differs from index.html.
 ```
 
@@ -209,6 +218,9 @@ Why it is written this way:
 - **Header menu named explicitly:** run 11c lost the hamburger menu when it rebuilt the header.
 - **Screenshots compared:** sentinel and the block checks pass on a page that looks nothing like
   the source; only a visual comparison shows the difference.
+- **Parity gate before the first sentinel run:** differences that pass sentinel still cost a fix
+  round each when they surface after the theme is live; measuring both sides first batches them
+  into one pass.
 
 Result: _not run yet._
 <!-- MODE B END -->

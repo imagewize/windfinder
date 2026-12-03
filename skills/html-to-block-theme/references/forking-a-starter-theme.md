@@ -113,7 +113,8 @@ browser, logging into WP admin, inserting the pattern into a draft page, saving 
 reading back the actual validation/content-mismatch result.
 
 Setup once per fork, **in the fork's own directory** (never in `~/code/aviendha`, see step 1),
-then run **after every pattern iteration, not just once at the end**:
+then run **after every batch of pattern edits, not just once at the end** (see "Batch fixes
+between runs" below):
 
 ```bash
 cd <new-theme-dir>
@@ -164,6 +165,12 @@ finishes, read the whole output and the exit code: the `Passed: N / Failed: 0` s
   context it needs.
 - Never run two writes to the same files at once. Sequence commits: `git add`, then
   `git commit`, never in parallel.
+
+**Batch fixes between runs.** A run takes 40–120 s, so one run per edit multiplies the wait and a
+fix for one failure can break another. Collect all findings first — sentinel output, PHPCS,
+`html-page-review` notes, code review — fix them in one pass, then start one background sentinel
+over `patterns/ parts/`. Do not start a second run until the first has been read in full; after a
+failure, fix every failure from that run before re-running.
 
 **Failures seen on forks.**
 
