@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- README: a "Set up" row in the design-to-live-site table and "Start a site" in the top nav and the documentation list, all linking `docs/start-a-site.md`; the table row names the Valet, DDEV or Trellis choice and `setup.yml`.
 - `html-to-block-theme` fork reference (step 2): the rename is now an ordered procedure: one grep for the affected code files, most-specific-first exact-string renames (`Aviendha\`, `aviendha_`, `aviendha-`, bare `aviendha`), logo `mv`, a hand-written `style.css` header, and a final grep that must come back empty (#119).
 - `html-to-block-theme` fork reference (step 5): documents the Valet `admin`/`admin` login and the gitignored `.env` alternative (#120), one background sentinel run over `patterns/ parts/` with `--concurrency` and `--cache` plus the `fontSize` and empty-navigation failures seen on forks (#121), and the rule to run checks over ~30 s in the background, reviews as parallel subagents, and never write or commit in parallel (#122).
 
