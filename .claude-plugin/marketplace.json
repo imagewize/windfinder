@@ -4,12 +4,12 @@
     "name": "Imagewize",
     "url": "https://imagewize.com"
   },
-  "description": "Windfinder: WordPress block-theme skills and agents by Imagewize.",
+  "description": "Windfinder: steer your AI agent from HTML design to a reviewed WordPress block theme. By Imagewize.",
   "plugins": [
     {
       "name": "windfinder",
       "source": "./claude-code",
-      "description": "WordPress block-theme skills and agents: build an FSE theme from an HTML design, review it, run safe update rounds and ship reviewed SEO content."
+      "description": "WordPress block-theme skills and agents for Claude Code and Mistral Vibe: steer your AI agent from an HTML design to a reviewed FSE theme, run safe update rounds and ship reviewed SEO content."
     }
   ]
 }
