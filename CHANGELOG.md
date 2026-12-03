@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.26.2] - 2026-12-03
+
+### Changed
+
+- Tagline: "Steer your AI agent from HTML design to a reviewed WordPress block theme" with a keyword subline (Claude Code, Mistral Vibe, block themes) in `README.md`, `plugin.json` and the marketplace manifest. A SERP check showed that searches for "windfinder" are owned by the windfinder.com weather service, so the line has to carry the context the name cannot. `README.md` gains an "About the name" note on the Wheel of Time Windfinders. The GitHub repo description uses the same wording.
+
 ## [1.26.1] - 2026-12-03
 
 ### Changed

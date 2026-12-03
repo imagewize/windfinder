@@ -7,8 +7,8 @@
 
 # Windfinder
 
-**Build, review and maintain WordPress block themes with Mistral Vibe or Claude Code.**<br>
-From an HTML design to a reviewed FSE block theme, a safe update round and SEO content that ships after a second opinion.
+**Steer your AI agent from HTML design to a reviewed WordPress block theme.**<br>
+Skills and agents for Claude Code and Mistral Vibe: build, review and maintain block themes, run safe update rounds and ship SEO content after a second opinion.
 
 [![Latest release](https://img.shields.io/github/v/release/imagewize/windfinder?label=release&color=orange)](https://github.com/imagewize/windfinder/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/imagewize/windfinder?color=blue)](LICENSE.md)
@@ -116,6 +116,8 @@ Skills by area: WordPress development (12) · Design & frontend (18) · Developm
 Not everything is for WordPress work. For an agency or freelancer, start with the WordPress development skills plus `wp-update-round`, `html-to-block-theme`, `security-review` and the code-review set; the SEO, marketing and outreach skills (`cold-email`, `upwork-proposal`, `cro`, `linkedin-*`) are optional and come from running a one-person agency.
 
 Why they behave the way they do: [design principles](docs/principles.md).
+
+**About the name.** In Robert Jordan's *The Wheel of Time*, the Windfinders are the Sea Folk channelers who read the winds and steer a ship where it needs to go. This toolbox does the same for a coding agent. The agents and skills carry other names from the books too: Elayne, Nynaeve, Aviendha, Aludra.
 
 ## Documentation
 
