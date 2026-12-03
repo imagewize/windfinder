@@ -7,10 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- `docs/start-a-site.md`: the stage table now matches the stages and numbering in each project's `PROMPTS.md` (0 setup and photos to 5 design pass, with the agent per stage) instead of a separate list. Claude Code starts the builder with `claude --agent windfinder:wp-frontend-builder`, since a subagent cannot ask you to confirm the setup choices, and the page names the `windfinder:demo-project-setup` skill. New "Fewer approval prompts" note for both tools.
-- `demo-project-setup` 1.8.0: the generated `PROMPTS.md` gives every stage command for Mistral Vibe and Claude Code (`vibe --agent <agent>`, with `claude --agent windfinder:<agent>` as a commented line to run instead), and its notes no longer assume Vibe (the `measure.mjs` path, the permission prompt for the toolbox files). The setup report names the next command for the tool the run is in.
+## [1.25.0] - 2026-12-03
 
 ### Added
 
@@ -19,28 +16,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `html-to-block-theme` `references/local-environment.md`: Option C, DDEV (Docker) as the local environment for Windows, Linux and machines without Valet: new and existing sites, importing a dump and uploads, pinning PHP and DB to the host, WP-CLI as `ddev wp`, and gotchas (router ports when Valet holds 80/443, Playwright outside the docroot). `wp-update-round`, `html-to-block-theme` and `demo-project-setup` point at it where they assumed Valet. Tested end to end on DDEV 1.25.6: dump import, plugin update, before/after screenshots with `wp-ops` (4 of 4 shots at 0.000%) (#109).
 - `demo-project-setup`: `scripts/fetch-unsplash.mjs` searches Unsplash for the photos a project needs and downloads them under Unsplash's own names (`<photographer>-<id>-unsplash.jpg`), calling the `download_location` endpoint the API terms ask for. The key is read from the project's gitignored `.env` at runtime, never from a command line, and the script refuses to run when `.env` is not in `.gitignore`. Step 7 now offers to fetch the photos when a key exists, instead of stalling on manual downloads; fetched photos still go through the by-eye check. `.env` added to the project `.gitignore` template (#117).
 - `html-page-review` probe: new `form-label-misaligned` finding. For each text field with a label it checks that the label sits above the field, shares its left edge, and that the field fills at least 95% of its container, so inline labels that only show at desktop width are caught (#118). Checkbox, radio and button fields are skipped.
+- `vibe-project-prep` skill: branch prep (clean tree, fast-forward `main`, new branch, repo commit and changelog rules) followed by an audit of `~/.vibe/config.toml` and a project `.vibe/config.toml` — over-broad allowlist entries, denylist gaps, stale `skill_paths`, ignored keys, and a project allowlist that replaces the user one — with a baseline by project type (theme, plugin, Trellis, shared host, docs).
 
 ### Changed
 
+- `docs/start-a-site.md`: the stage table now matches the stages and numbering in each project's `PROMPTS.md` (0 setup and photos to 5 design pass, with the agent per stage) instead of a separate list. Claude Code starts the builder with `claude --agent windfinder:wp-frontend-builder`, since a subagent cannot ask you to confirm the setup choices, and the page names the `windfinder:demo-project-setup` skill. New "Fewer approval prompts" note for both tools.
+- `demo-project-setup` 1.8.0: the generated `PROMPTS.md` gives every stage command for Mistral Vibe and Claude Code (`vibe --agent <agent>`, with `claude --agent windfinder:<agent>` as a commented line to run instead), and its notes no longer assume Vibe (the `measure.mjs` path, the permission prompt for the toolbox files). The setup report names the next command for the tool the run is in.
 - `docs/start-a-site.md`: step 1 no longer tells people to create and enter the project folder before opening the agent. `demo-project-setup` creates the folder from the path in the prompt, so the agent can be opened anywhere; the prompt gains a `Project folder:` line, and `vibe` and `claude` are shown as alternatives.
 - README: a "Set up" row in the design-to-live-site table and "Start a site" in the top nav and the documentation list, all linking `docs/start-a-site.md`; the table row names the Valet, DDEV or Trellis choice and `setup.yml`.
 - `html-to-block-theme` fork reference (step 2): the rename is now an ordered procedure: one grep for the affected code files, most-specific-first exact-string renames (`Aviendha\`, `aviendha_`, `aviendha-`, bare `aviendha`), logo `mv`, a hand-written `style.css` header, and a final grep that must come back empty (#119).
 - `html-to-block-theme` fork reference (step 5): documents the Valet `admin`/`admin` login and the gitignored `.env` alternative (#120), one background sentinel run over `patterns/ parts/` with `--concurrency` and `--cache` plus the `fontSize` and empty-navigation failures seen on forks (#121), and the rule to run checks over ~30 s in the background, reviews as parallel subagents, and never write or commit in parallel (#122).
-
-### Fixed
-
-- `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).
-
-### Changed
-
 - `wp-frontend-builder` instructions: HPOS compatibility is declared by plugins, not themes. The shop guidance now says `FeaturesUtil::declare_compatibility` goes in the main file of any custom plugin the build adds, and that third-party add-ons are vetted with `wordpress-plugin-audit`. Subagent copy and Claude Code agent regenerated.
 - `wp-frontend-builder` may also load `performance-optimization` (LCP image sizing, font loading, lazy images on photo-heavy pages), with loading guidance in the instructions. Subagent copy and Claude Code agent regenerated.
 - `wp-frontend-builder` may now load the WordPress development skills: `wordpress-block-layout`, `wordpress-coding-standards`, `wordpress-database`, `wordpress-i18n-workflow` and `wordpress-woocommerce` were added to `enabled_skills`, with loading guidance in the instructions (width rules on conversions, PHPCS ruleset, shop templates/variations/HPOS, theme text domains, custom tables). Subagent copy and Claude Code agent regenerated.
 - `ai-seo`, `cold-email`, `competitors`, `copywriting` and `cro` now ship the full upstream skill at the pinned marketingskills commit (`88c79f6`) instead of the condensed 60–70 line versions: complete SKILL.md plus `references/` and `evals/` (`ai-seo` 2.12.0 with 14 reference files, `cold-email` 2.2.1 with deliverability, reply handling and multichannel cadence, `competitors` 2.3.0, `copywriting` 2.3.2, `cro` 2.0.3). Only the frontmatter is adapted (short `description`, `user-invocable`, `license`, `source`). References load on demand, so a session pays for them only when a question needs one. Projects that kept their own copies of these skills can drop them.
 
+### Fixed
+
+- `theme-rules` on a child theme: loads the parent's `theme.json` (`Template:` in `style.css`, sibling folder or `--parent DIR`), merges it like WordPress (child palette replaces the parent's whole), scans CSS in both folders, warns when the child palette lacks parent slugs, and refuses `--write`/`--check` when the parent is missing instead of writing a partial block (#111).
+- `upwork-proposal` 1.0.1: used Upwork MCP actions that do not exist. Connects now come from `get_freelancer_dashboard` (`get_profile` has only `get`), and `list_highlights` is called on `list_freelancer_proposals`. Tool-use wording names both the Vibe and Claude Code tools (file reading, MCP prefix). Setup section rewritten: it now covers the plugin and Vibe installs, points the rules file at the bidding project's `.agents/upwork-proposal.md`, and no longer claims the skill lives in a `.agents/skills/` folder or that the server is unconnected in Vibe.
+
+## [1.24.0] - 2026-11-30
+
 ### Added
 
-- `vibe-project-prep` skill: branch prep (clean tree, fast-forward `main`, new branch, repo commit and changelog rules) followed by an audit of `~/.vibe/config.toml` and a project `.vibe/config.toml` — over-broad allowlist entries, denylist gaps, stale `skill_paths`, ignored keys, and a project allowlist that replaces the user one — with a baseline by project type (theme, plugin, Trellis, shared host, docs).
 - `theme-rules` skill (prototype): `scripts/theme_rules.py` generates agent house rules from a block theme's `theme.json` and CSS, writes them into `AGENTS.md` between markers (hand-written overrides untouched), flags a stale block with `--check`, and lints with `--lint` for hex codes that are presets, `!important` and unknown color slugs. Run on Nynaeve and Elayne. `--lint --changed [BASE]` checks only lines added since `BASE` (default `HEAD`) plus untracked files, so `--strict` works as a gate on themes with existing debt.
 
 ### Changed
@@ -50,7 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `upwork-proposal` 1.0.1: used Upwork MCP actions that do not exist. Connects now come from `get_freelancer_dashboard` (`get_profile` has only `get`), and `list_highlights` is called on `list_freelancer_proposals`. Tool-use wording names both the Vibe and Claude Code tools (file reading, MCP prefix). Setup section rewritten: it now covers the plugin and Vibe installs, points the rules file at the bidding project's `.agents/upwork-proposal.md`, and no longer claims the skill lives in a `.agents/skills/` folder or that the server is unconnected in Vibe.
 - `wp-maintainer`: the Composer-name wording added in 1.23.0 named only the `wpackagist-plugin/` prefix; it now says the prefix depends on the repository (`wp-plugin/` for wp-packages.org) and to copy names from `composer.json` or `composer outdated`.
 
 ### Documentation
