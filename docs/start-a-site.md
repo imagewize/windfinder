@@ -80,8 +80,8 @@ for the chosen environment, and a first commit. The agent ends by naming the nex
 ## 5. Then run the stages from `PROMPTS.md`
 
 Open a fresh session in the project folder for each stage, with the stage's agent, and paste its
-prompt. The numbers match the stages in `PROMPTS.md`. Its commands are written for Vibe
-(`vibe --agent <agent>`); in Claude Code run `claude --agent windfinder:<agent>` instead.
+prompt. The numbers match the stages in `PROMPTS.md`, which gives each command for both
+tools: `vibe --agent <agent>` and `claude --agent windfinder:<agent>`.
 
 | # | Stage | Agent | What | Rules live in |
 |---|-------|-------|------|---------------|

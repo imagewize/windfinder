@@ -1,13 +1,13 @@
 ---
 name: demo-project-setup
-description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste Vibe prompt per stage (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
+description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -351,8 +351,12 @@ licence of every image and keep `CREDITS.md` complete.
 
     ```bash
     cd <project-dir>
-    vibe --agent wp-frontend-builder
+    vibe --agent wp-frontend-builder                  # Mistral Vibe
+    # claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
     ```
+
+    Give only the line for the tool this run is in (Claude Code when the skill was loaded as
+    `windfinder:demo-project-setup`), or both when unsure.
 
     ```
     Load demo-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt 1 to the photos and commit.

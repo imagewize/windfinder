@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `docs/start-a-site.md`: the stage table now matches the stages and numbering in each project's `PROMPTS.md` (0 setup and photos to 5 design pass, with the agent per stage) instead of a separate list. Claude Code starts the builder with `claude --agent windfinder:wp-frontend-builder`, since a subagent cannot ask you to confirm the setup choices, and the page names the `windfinder:demo-project-setup` skill and how to run the Vibe stage commands in Claude Code. New "Fewer approval prompts" note for both tools.
+- `docs/start-a-site.md`: the stage table now matches the stages and numbering in each project's `PROMPTS.md` (0 setup and photos to 5 design pass, with the agent per stage) instead of a separate list. Claude Code starts the builder with `claude --agent windfinder:wp-frontend-builder`, since a subagent cannot ask you to confirm the setup choices, and the page names the `windfinder:demo-project-setup` skill. New "Fewer approval prompts" note for both tools.
+- `demo-project-setup` 1.8.0: the generated `PROMPTS.md` gives every stage command for Mistral Vibe and Claude Code (`vibe --agent <agent>`, with `claude --agent windfinder:<agent>` as a commented line to run instead), and its notes no longer assume Vibe (the `measure.mjs` path, the permission prompt for the toolbox files). The setup report names the next command for the tool the run is in.
 
 ### Added
 

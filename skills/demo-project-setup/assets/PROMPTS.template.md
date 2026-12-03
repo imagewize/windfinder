@@ -4,12 +4,15 @@ Every prompt used in this demo, in the order they ran, with the agent, the outco
 Copy a prompt as-is to repeat a run, or adapt it for a new client. The approach follows
 [`architect-demo/PROMPTS.md`](https://github.com/imagewize/architect-demo/blob/main/PROMPTS.md).
 
-Each run starts a fresh Vibe session in this folder with the agent named in its step; every
-step shows the exact command, then the prompt to paste:
+Each run starts a fresh session in this folder with the agent named in its step, in Mistral Vibe
+or in Claude Code with the windfinder plugin; every step shows the exact command for both, then
+the prompt to paste. The model notes name Vibe models; in Claude Code any current Claude model can
+look at screenshots.
 
 ```bash
 cd {{PROJECT_DIR}}
-vibe --agent <agent>
+vibe --agent <agent>                  # Mistral Vibe
+# claude --agent windfinder:<agent>   # Claude Code: run this line instead
 ```
 
 | # | Step | Agent | Outcome | Commit |
@@ -62,7 +65,8 @@ stage 2 do it.
 
 ```bash
 cd {{PROJECT_DIR}}
-vibe --agent wp-frontend-builder
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
 ```
 
 Then paste this prompt:
@@ -107,14 +111,15 @@ and does not edit the page.
 **Model:** this stage is a look, so it needs image support: Mistral Large 4 or another model with
 `supports_images = true` (switch with `/model` if the session runs a text-only model), then paste
 the prompt. Vibe asks to read `probe.html` and `frame.html` from the toolbox, outside this folder:
-"Allow for remainder of this session" is fine. A good run measures with the probe and takes one
+"Allow for remainder of this session" is fine (Claude Code asks the same; allow it). A good run measures with the probe and takes one
 screenshot per width through `frame.html`, and reports "Visual pass: done". "Not done" means the
 model could not see the screenshots: switch model and run it again. If it calls Chrome with
 `--window-size=390` directly, stop it.
 
 ```bash
 cd {{PROJECT_DIR}}
-vibe --agent ux-designer
+vibe --agent ux-designer                  # Mistral Vibe
+# claude --agent windfinder:ux-designer   # Claude Code: run this line instead
 ```
 
 Then paste this prompt:
@@ -134,7 +139,8 @@ screenshots at 390 and 1440px through `html-page-review/frame.html` at the end o
 
 ```bash
 cd {{PROJECT_DIR}}
-vibe --agent wp-frontend-builder
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
 ```
 
 Then paste this prompt:
@@ -166,7 +172,8 @@ Run it on a branch:
 ```bash
 cd {{PROJECT_DIR}}
 git switch -c feat/block-theme
-vibe --agent wp-frontend-builder
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
 ```
 
 Then paste this prompt:
@@ -221,7 +228,8 @@ Run it on a branch:
 ```bash
 cd {{PROJECT_DIR}}
 git switch -c feat/block-theme
-vibe --agent wp-frontend-builder
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
 ```
 
 Then paste this prompt:
@@ -251,7 +259,8 @@ comparison.
 ```bash
 cd {{PROJECT_DIR}}
 git switch -c feat/design-compare
-vibe --agent wp-frontend-builder
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
 ```
 
 Compare round, paste this prompt:
@@ -259,7 +268,7 @@ Compare round, paste this prompt:
 ```
 Load html-to-block-theme and html-page-review. Compare {{SITE_URL}} with index.html section by section and report the differences. Do not edit any file in this run.
 
-Measure with html-page-review/measure.mjs (its folder is in skill_paths in ~/.vibe/config.toml) on file://{{PROJECT_DIR}}/index.html and the site at 1440 and 390: boxes, font sizes, colours, spacing, and the open mobile menu with --click. Take --screenshot --full of both at both widths. Compare the tokens WordPress serves (curl the site, grep the --wp--preset-- definitions) with index.html's :root.
+Measure with html-page-review/measure.mjs (in the html-page-review skill folder) on file://{{PROJECT_DIR}}/index.html and the site at 1440 and 390: boxes, font sizes, colours, spacing, and the open mobile menu with --click. Take --screenshot --full of both at both widths. Compare the tokens WordPress serves (curl the site, grep the --wp--preset-- definitions) with index.html's :root.
 
 Per section, one numbered line per difference: width, what index.html shows, what the site shows, and the file it likely comes from. Look first for causes several differences share (a token, a theme.json setting). End with the list sorted by how visible each difference is, unsure ones marked.
 ```
