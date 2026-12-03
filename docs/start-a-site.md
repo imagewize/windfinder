@@ -49,15 +49,15 @@ steers the design direction, so always give it. The agent drafts the business, a
 and tone, and states every assumption instead of asking a string of questions:
 
 ```
-Load demo-project-setup. Set up a new demo for a gardening equipment shop in ~/code/garden-demo.
-Use valet and aviendha-mode-b. Ask no questions: invent the business, audience, sections and tone,
+Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
+Use <valet | ddev | trellis | existing> and <aviendha-mode-b | core-blocks-mode-a | elayne-child>. Ask no questions: invent the business, audience, sections and tone,
 list your assumptions, and go on.
 ```
 
-Swap the type, folder and choices. Leave "Ask no questions" out to get one message listing what is
-missing instead. Environment and base theme are optional: leave them out and the agent detects
-what the machine has and proposes both (step 3). Anything invented lands in the project's
-`README.md` brief, so you can correct it before stage 1.
+Replace the placeholders in `<…>` with your own choices. Leave "Ask no questions" out to get one
+message listing what is missing instead. Environment and base theme are optional: delete the
+"Use …" sentence and the agent detects what the machine has and proposes both (step 3). Anything
+invented lands in the project's `README.md` brief, so you can correct it before stage 1.
 
 ### Option B: full brief
 
