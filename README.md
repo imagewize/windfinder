@@ -105,7 +105,7 @@ Per-project installs, approval allowlists and model tips: [docs/install.md](docs
 | [Agents](docs/agents.md) | 9 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy, plus generated Claude Code subagents |
 | [Le Chat prompts](docs/le-chat-prompts.md) | 2 | System prompts for agents without shell access, with recorded runs |
 
-Skills by area: WordPress development (12) · Design & frontend (17) · Development workflow & quality (11) · DevOps & release (12) · SEO & content marketing (15).
+Skills by area: WordPress development (12) · Design & frontend (18) · Development workflow & quality (11) · DevOps & release (12) · SEO & content marketing (16).
 
 Not everything is for WordPress work. For an agency or freelancer, start with the WordPress development skills plus `wp-update-round`, `html-to-block-theme`, `security-review` and the code-review set; the SEO, marketing and outreach skills (`cold-email`, `upwork-proposal`, `cro`, `linkedin-*`) are optional and come from running a one-person agency.
 
