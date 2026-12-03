@@ -9,19 +9,18 @@ links to rather than repeats.
 Open it anywhere, for example in `~/code`. `demo-project-setup` creates the project folder
 itself, from the path you give it in the prompt.
 
-```bash
-vibe --agent wp-frontend-builder          # Mistral Vibe
-```
+Both tools start the agent with `--agent`: the agent profile carries the instructions that say
+which skill to load for which task, so a plain session lacks them. The only difference is the
+plugin namespace prefix in Claude Code:
 
-or, in Claude Code with the windfinder plugin:
+| Tool | Command |
+|------|---------|
+| Mistral Vibe | `vibe --agent wp-frontend-builder` |
+| Claude Code (windfinder plugin) | `claude --agent windfinder:wp-frontend-builder` |
 
-```bash
-claude --agent windfinder:wp-frontend-builder   # Claude Code
-```
-
-Start the agent with `--agent` so it runs the session itself. Asking a plain `claude` session to
-"use the wp-frontend-builder agent" starts it as a subagent, which cannot stop to ask you
-questions, so the choices in step 3 get made without you.
+In Claude Code, asking a plain session to "use the wp-frontend-builder agent" starts it as a
+subagent, which cannot stop to ask you questions — so the choices in step 3 get made without
+you. Always start with `--agent`.
 
 For every later stage, `cd` into the project folder first and open a fresh session there.
 
@@ -40,13 +39,15 @@ the project's `.claude/settings.json` (or with `/permissions`):
 
 ## 2. Paste a starter prompt
 
-Fill in what you know. Anything you leave out, the agent proposes and asks you to confirm. In
-Claude Code the skill is `windfinder:demo-project-setup`; "Load demo-project-setup" works too, or
-start the prompt with `/windfinder:demo-project-setup`.
+The prompt below is a template: the gardening equipment shop is only an illustration. The type of
+site steers the design direction, so it is the first thing to fill in. Fill in what you know;
+anything you leave out, the agent proposes and asks you to confirm. In Claude Code the skill is
+`windfinder:demo-project-setup`; "Load demo-project-setup" works too, or start the prompt with
+`/windfinder:demo-project-setup`.
 
 ```
-Load demo-project-setup. Set up a new demo for a gardening equipment shop:
-- Project folder: ~/code/garden-demo
+Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant>:
+- Project folder: ~/code/<project-name>
 - Business: <name, place, size, what they sell>
 - Audience: <who buys>
 - Main actions: <1–2, e.g. "Browse tools", "Visit the shop">
