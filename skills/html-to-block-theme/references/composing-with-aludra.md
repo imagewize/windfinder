@@ -13,7 +13,18 @@ is a Mode A conversion in the wrong place, even when every check passes.
 
 ## 1. Know what the plugin offers. Read it, don't guess.
 
-The plugin is the source of truth. List the blocks with one description each:
+The plugin is the source of truth. Start with its block catalog, which Aludra generates from the
+blocks and patterns themselves (Aludra 2.45+):
+
+```bash
+ls ~/code/aludra/docs/catalog.md
+```
+
+Read the file. Per block it gives the description, the style variations, the colour slug the block
+**starts on** (`main` is dark in the Aviendha palette; `–` means it has no background and shows the
+page), its BEM parts, its inner blocks, the colour slugs it reads and every pattern that shows it.
+`docs/catalog.json` holds the same data. Without a catalog (an older checkout), list the blocks
+with one description each:
 
 ```bash
 python3 -c "import json,glob; [print(json.load(open(f))['name'], '|', json.load(open(f)).get('description','')[:100]) for f in sorted(glob.glob('$HOME/code/aludra/blocks/*/src/block.json'))]"
@@ -22,8 +33,12 @@ python3 -c "import json,glob; [print(json.load(open(f))['name'], '|', json.load(
 Aludra's own patterns are the working examples. Each one shows a block's exact saved markup:
 
 ```bash
-ls ~/code/aludra/patterns/
+ls ~/code/aludra/patterns/ ~/code/aludra/patterns-dev/
 ```
+
+`patterns-dev/` holds one example for each block and style variation no shipped pattern shows,
+such as the light styles of the dark-by-default blocks and `photo-grid`. It is not in the release
+zip, so it exists only in a Git checkout; the catalog lists which file shows what.
 
 `section-*.php` holds one section per block (`section-hero-split.php`, `section-about.php`,
 `section-testimonials.php`, …). `page-*.php` shows whole pages, and `carousel-*.php` the carousel
@@ -35,6 +50,8 @@ the plugin changes:
 | Source section | First choice | Alternatives |
 |---|---|---|
 | Hero with text and an image or drawing | `aludra/hero-split` | `aludra/hero-banner` (text only, dark) |
+| Hero with a full-bleed photo and the text over it | `aludra/hero-photo` (Bottom left or Centered style, light/medium/strong overlay) | `aludra/carousel` + `aludra/slide` + `core/cover` for several rotating photos |
+| Inline SVG drawing (hero art, a media slot, card art) | `aludra/svg` with `file` (see below) | `core/image` with the `.svg` file, which loses the page's fonts and `currentColor` |
 | Key figures under the hero | `aludra/stat-rail` + `aludra/stat-item` | — |
 | Project, portfolio or case cards in a **grid** (image + title + meta) | `aludra/feature-cards` | `aludra/carousel` with `slidesToShow` set to the source's column count, no `variableWidth` |
 | Project cards that are a **slider** in the source | `aludra/carousel` + `aludra/slide` (see `carousel-portfolio-showcase.php`) | `aludra/photo-grid` (square images, no text) |
@@ -45,6 +62,21 @@ the plugin changes:
 | Closing call to action | `aludra/cta-banner` | `aludra/cta-columns` |
 | FAQ | `aludra/faq-tabs` + `aludra/faq-tab-answer` | — |
 | Pricing | `aludra/pricing-tiers` | — |
+
+**Inline SVG goes in `aludra/svg`, never in `core/html`.** Since WordPress 7.1 a Custom HTML block in
+a pattern loses its content in the editor (imagewize/aludra#87). Save each drawing as a file in the
+theme, `assets/svg/<name>.svg`, and point the block at it, with a `label` when the drawing carries
+meaning (without one it is decorative, `aria-hidden`):
+
+```html
+<!-- wp:aludra/svg {"file":"assets/svg/hero-shop.svg","label":"Drawing of the shop front"} /-->
+```
+
+Use `file`, not the `svg` attribute with pasted markup: WordPress strips HTML from block attributes
+on save for every user without `unfiltered_html`, so pasted markup disappears the first time an
+editor saves the page. The block sanitises the SVG on every render, so `<script>`, `<style>`
+elements and `style="…"` attributes are dropped; put presentation in SVG attributes (`fill`,
+`stroke`, `font-family`) or in the theme's CSS.
 
 Match the source's **layout**, not only its content: a 3-column grid stays a grid, not a carousel
 with one and a half slides visible. Several blocks have style variations (`is-style-night`,
@@ -67,7 +99,7 @@ invalid content").
 
 So for each section:
 
-1. Open the matching `~/code/aludra/patterns/section-*.php`.
+1. Open the matching pattern: the catalog names it, in `~/code/aludra/patterns/` or `patterns-dev/`.
 2. Copy the block from its opening comment to its closing comment.
 3. Change only the inner content: headings, paragraphs, images, buttons. Keep the wrapper, the
    BEM class names and the inner group structure.
