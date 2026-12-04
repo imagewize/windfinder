@@ -69,6 +69,7 @@ Only for a theme built on Aludra blocks (see `composing-with-aludra.md`).
 - [ ] No new files in `~/code/aviendha` (`git -C ~/code/aviendha status --short` shows nothing new)
 - [ ] Every section starts from an `aludra/*` block. Sections built from `core/group` are listed as gaps in the report
 - [ ] Every `aludra/*` block name in `patterns/`, `parts/` and `templates/` exists in `~/code/aludra/blocks/`
+- [ ] No `core/html` block in `patterns/` or `parts/` (`grep -rn "wp:html" patterns parts` prints nothing); inline SVG is an `aludra/svg` block with `file` pointing into `assets/svg/`
 - [ ] `theme.json` defines every colour slug the Aludra blocks read, and has no second set of design-named slugs
 - [ ] The source's design rules (radius, shadows, buttons, headings, links, eyebrows, section lines, form labels) are ported: block variations first, then `theme.json` (`radiusSizes`, shadow presets, `styles.elements`, `styles.blocks["aludra/<name>"]`), then one design-layer block at the end of `style.css` with a comment per rule
 - [ ] No starter design left that the source doesn't have: pill radius, shadows, monospace font family and its references, dark default variations on a light design

@@ -32,7 +32,7 @@
 | `<video>` | `core/video` | |
 | `<audio>` | `core/audio` | |
 | `<iframe>` (YouTube/Vimeo) | `core/embed` | |
-| Icons (inline SVG) | `core/html` | OR custom block style |
+| Icons and drawings (inline SVG) | `core/image` with the `.svg` file (Mode A); `aludra/svg` with `file` (Mode B) | Not `core/html` in a pattern: since WordPress 7.1 it loses its content in the editor. A `core/image` SVG does not inherit the page's fonts or `currentColor` |
 | Carousel / Slider | Pattern + Swiper enqueued | |
 | Modal | Interactivity API pattern | See `modern-blocks.md` |
 | Tabs | Interactivity API pattern | See `modern-blocks.md` |

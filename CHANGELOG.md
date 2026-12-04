@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `html-to-block-theme` 1.11.0, `demo-project-setup` 1.10.0: Mode B builds now pick Aludra blocks from Aludra's generated block catalog (`~/code/aludra/docs/catalog.md`, Aludra 2.45+), with the listings as a fallback, and copy markup from `patterns-dev/` as well as `patterns/`. The dev folder has examples for the blocks and style variations no shipped pattern showed, including the light styles of the dark-by-default blocks.
+- A full-bleed photo hero is now `aludra/hero-photo` instead of `core/cover` listed as a gap. That was the bakery demo's one unfilled section.
+- Inline SVG drawings go in `aludra/svg` with a theme `file`, never in `core/html`. Since WordPress 7.1 a Custom HTML block in a pattern loses its content in the editor; in the boekhandel demo all ten of them failed sentinel and the art moved behind a shortcode. `composing-with-aludra.md` explains the block and why `file` beats pasted markup (WordPress strips HTML from block attributes for users without `unfiltered_html`). The conversion map no longer suggests `core/html` for inline SVG. The Mode B checklist checks for leftover `wp:html` blocks, and the PROMPTS.md template says so in stage 4.
+
 ## [1.26.2] - 2026-12-03
 
 ### Changed

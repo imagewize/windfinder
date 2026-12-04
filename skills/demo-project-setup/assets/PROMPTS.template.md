@@ -193,9 +193,10 @@ Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for
 - Fork: rsync as the reference describes (no .git, node_modules, vendor or sentinel logs), compare both folder listings, then rename every aviendha identifier to {{THEME_SLUG}}. Lineage docs keep naming Aviendha; version 1.0.0. Add sentinel-*.log.json to .gitignore. Run npm and sentinel only inside theme-{{THEME_SLUG}}/, never inside ~/code/aviendha.
 - Palette: give theme.json only the colour slugs the Aludra blocks read (list them with the grep in composing-with-aludra.md), each with a value taken from index.html's :root. Report the mapping.
 - Fonts: bundle the fonts from index.html as woff2 in theme-{{THEME_SLUG}}/assets/fonts/ and register them with theme.json fontFace.
-- patterns/homepage.php: one pattern mirroring index.html section by section, copy verbatim. For every section, copy the block's markup from ~/code/aludra/patterns/ and change only the content:
+- patterns/homepage.php: one pattern mirroring index.html section by section, copy verbatim. For every section, check the block in ~/code/aludra/docs/catalog.md, copy its markup from the named pattern in ~/code/aludra/patterns/ or patterns-dev/ and change only the content:
 {{SECTION_BLOCK_MAP}}
   Do not hand-build a section with core/group + CSS when an aludra block fits. If none fits, build it from core blocks and list it as a gap.
+  Inline SVG drawings go in aludra/svg with "file" pointing at theme-{{THEME_SLUG}}/assets/svg/<name>.svg and a "label" when the drawing carries meaning, never in a core/html block (it loses its content in the editor since WordPress 7.1).
 - Copy the images from images/ into theme-{{THEME_SLUG}}/assets/img/ and reference them with get_theme_file_uri().
 - Point the front page template at the pattern.
 - Design layer, in this order: block style variations first, then theme.json (radius, shadows, buttons, headings, links, eyebrows), then header and footer parts rebuilt from index.html (header navigation overlayMenu mobile, footer navigation never; no WooCommerce mini-cart or account blocks, no "Start a project" button), and only then the remaining gaps in one block at the end of style.css headed "/* {{NAME}} design layer */", one comment per rule naming the section. Set blogname to "{{NAME}}" with wp option update.
@@ -212,6 +213,8 @@ Why it is written this way:
   (architect-demo run 11).
 - **Copy markup from Aludra's own patterns:** the blocks are static, so their wrapper must match
   `save()` exactly. Copying a working pattern is the fastest way to pass sentinel.
+- **SVG in `aludra/svg` with a file:** in the boekhandel demo all ten `core/html` blocks with inline
+  SVG failed sentinel on WordPress 7.1 and the drawings had to move behind a shortcode.
 - **Design layer in the same run:** in architect-demo run 11b the palette was ported but the look
   stayed Aviendha's (pill buttons, shadows, dark bands). Variations, then `theme.json`, then parts,
   then CSS fixes that in order of cost.
