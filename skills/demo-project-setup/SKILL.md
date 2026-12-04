@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.9.1"
+  version: "1.10.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -199,18 +199,21 @@ cp SKILL_DIR/scripts/fetch-unsplash.mjs <project-dir>/scripts/fetch-unsplash.mjs
 Keep exactly one of the two stage 4 variants (Mode A or Mode B) and delete the other. In Mode A,
 also delete the "Starter and plugin" paragraph between the Mode B markers in stage 0. Then delete
 all marker and guidance comments (`<!-- … -->`). In Mode B, fill the section-to-block list from the
-blocks that exist:
+blocks that exist. Read Aludra's generated block catalog, `~/code/aludra/docs/catalog.md`: one
+entry per block with its description, style variations, the background it starts on, its parts and
+the patterns that show it. Fall back to the listings when the checkout has no catalog yet:
 
 ```bash
 ls ~/code/aludra/blocks
-ls ~/code/aludra/patterns
+ls ~/code/aludra/patterns ~/code/aludra/patterns-dev
 ```
 
 Write one line per section, indented two spaces, as `  - <section>: aludra/<block> or
 aludra/<block> (see <pattern>.php)`, for example
-`  - campaign strip: aludra/carousel (see carousel-portfolio-showcase.php)`. Read
+`  - campaign strip: aludra/carousel (see carousel-portfolio-showcase.php)`. A pattern from
+`patterns-dev/` keeps its folder: `(see patterns-dev/stat-rail-light.php)`. Read
 `html-to-block-theme/references/composing-with-aludra.md` for which block suits which section, and
-only name blocks and patterns that the `ls` shows.
+only name blocks and patterns that the catalog or the `ls` shows.
 
 Match the layout the brief and the references ask for, not only the section name. The hero is the
 usual trap:
@@ -218,7 +221,7 @@ usual trap:
 | The brief asks for | Use | Not |
 |--------------------|-----|-----|
 | Heading and text beside a photo or drawing | `aludra/hero-split` (`section-hero-split.php`) | |
-| A full-bleed photo with text over it | `core/cover`, listed as a gap; or, for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
+| A full-bleed photo with text over it | `aludra/hero-photo` (`section-hero-photo.php`, Aludra 2.45+); for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
 | Text only, no image | `aludra/hero-banner` (`section-hero-banner.php`) | |
 
 Check a block's own description before relying on it for an image:
