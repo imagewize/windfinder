@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-06
+
 ### Changed
 
 - `demo-project-setup` 1.10.1: new `base_theme` value `winespring-mode-b`, proposed when the brief is an online shop. `forking-a-starter-theme.md` gains an "Aviendha or Winespring" table and notes that the fork procedure applies to both. The `wp-frontend-builder` profile (Vibe, subagent copy and generated Claude Code agent) names Winespring for WooCommerce shops. `docs/start-a-site.md` lists the new value.
