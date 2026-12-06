@@ -29,8 +29,31 @@ client calls them; nothing in them is specific to one chat product.
   [MCP Adapter](https://github.com/WordPress/mcp-adapter) plugin, add the site as an MCP server and
   authenticate with an application password. WooCommerce 11.3.0 removed its own MCP endpoint, so the
   adapter is the supported route to the WooCommerce abilities too.
-- **Desktop chat apps (Claude, Mistral, ChatGPT)**: these need a remote HTTPS connector with the
-  authentication each app accepts. Test one against a staging site before promising it to a client.
+- **Claude Desktop** (tested end to end): Claude Desktop starts local MCP servers only, so bridge
+  to the site with [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) in
+  `claude_desktop_config.json`, with the application password as a Basic auth header:
+
+  ```json
+  {
+    "mcpServers": {
+      "my-site": {
+        "command": "npx",
+        "args": ["-y", "mcp-remote@0.17.2",
+                 "https://example.com/wp-json/mcp/mcp-adapter-default-server",
+                 "--header", "Authorization:${AUTH_HEADER}", "--transport", "http-only"],
+        "env": { "AUTH_HEADER": "Basic <base64 of user:application-password>" }
+      }
+    }
+  }
+  ```
+
+  The adapter's default server offers three tools (discover, get info, execute), so Claude finds
+  the Waygate, Aludra and WooCommerce abilities through them and asks you to allow each call. A
+  prompt like "create a draft page called X from patterns A and B" lists the patterns, runs
+  `waygate/create-page` and leaves a draft. Restart Claude Desktop (Cmd+Q) after editing the config.
+- **Other desktop chat apps (Mistral, ChatGPT)**: these need a remote HTTPS connector with the
+  authentication each app accepts. Not tested yet; test one against a staging site before promising
+  it to a client.
 - **No terminal at all**: the Waygate admin screen and the block editor need no AI client.
 
 The abilities are also reachable over REST at
@@ -49,6 +72,8 @@ The abilities are also reachable over REST at
 
 ## Check before you rely on it
 
-The abilities above are documented in each plugin's own README. A remote desktop connector, and a
-shop-manager role being unable to delete products, are **not yet tested end to end**. Run a dry-run
-edit and a draft product on a staging site first.
+The abilities above are documented in each plugin's own README. Claude Desktop through
+`mcp-remote` is tested end to end (December 2026: ability discovery, pattern listing and a draft page
+from `waygate/create-page` on a live multisite subsite). Other desktop apps, and a shop-manager role
+being unable to delete products, are **not yet tested end to end**. Run a dry-run edit and a draft
+product on a staging site first.
