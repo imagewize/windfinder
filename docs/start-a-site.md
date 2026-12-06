@@ -50,7 +50,7 @@ and tone, and states every assumption instead of asking a string of questions:
 
 ```
 Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
-Use <valet | ddev | trellis | existing> and <aviendha-mode-b | core-blocks-mode-a | elayne-child>. Ask no questions: invent the business, audience, sections and tone,
+Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>. Ask no questions: invent the business, audience, sections and tone,
 list your assumptions, and go on.
 ```
 
@@ -77,7 +77,7 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 - References: <url> (take: <layout, density, photo treatment>; not its name, logo or copy)
 - Visuals: own photos in images/ (or inline drawings)
 - Environment: <valet | ddev | trellis | existing>   (optional, detected if left out)
-- Base theme: <aviendha-mode-b | core-blocks-mode-a | elayne-child>   (optional, default aviendha-mode-b)
+- Base theme: <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>   (optional, default aviendha-mode-b)
 ```
 
 ## 3. Confirm the choices

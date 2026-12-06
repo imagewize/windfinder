@@ -4,6 +4,20 @@ When a conversion should start from an existing starter theme instead of an empt
 Imagewize stack that is **Aviendha** (`~/code/aviendha`, a GitHub template repository) — fork it
 and rename it. Never ship a client theme that still calls itself `aviendha`.
 
+## Which starter: Aviendha or Winespring
+
+| Brief | Start from | Why |
+|---|---|---|
+| Brochure, portfolio, service, blog | **Aviendha** (`~/code/aviendha`) | General starter, no store templates |
+| Online shop (WooCommerce) | **Winespring** (`~/code/winespring`) | Same lineage, focused on stores: WooCommerce block templates, three style variations (`store`, `skincare`, `twilight`), six page patterns, and `winespring/` already offered to Waygate |
+
+Everything below applies to both: read `winespring` wherever the text says `aviendha`, and run the
+rename on the Winespring copy. Leave Winespring's guarded WooCommerce code (`function_exists()` checks) in place
+rather than stripping it. Winespring ships only six
+patterns, so for a larger page library pair the fork with Aludra, or add patterns of your own under
+the fork's slug prefix and extend the `waygate_pattern_prefixes` filter in its `functions.php`.
+Never run anything inside `~/code/winespring` itself either.
+
 ## 1. Create the fork
 
 - Preferred: on GitHub, **Use this template → Create a new repository** for Aviendha, then in the
