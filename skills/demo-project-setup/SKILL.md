@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.10.0"
+  version: "1.10.1"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -72,7 +72,7 @@ that read the file point here.
 | Key | Allowed values | Read by |
 |-----|----------------|---------|
 | `environment` | `valet`, `ddev`, `trellis`, `existing` | step 3; the project files' site URL and commands |
-| `base_theme` | `aviendha-mode-b` (fork of Aviendha, Aludra blocks), `core-blocks-mode-a` (standalone, core blocks only), `elayne-child` | step 2 (`{{THEME_MODE}}`, the prompt 4 variant) |
+| `base_theme` | `aviendha-mode-b` (fork of Aviendha, Aludra blocks), `winespring-mode-b` (fork of Winespring for a WooCommerce shop, Aludra blocks), `core-blocks-mode-a` (standalone, core blocks only), `elayne-child` | step 2 (`{{THEME_MODE}}`, the prompt 4 variant) |
 
 Only keys that a skill reads belong here. Deploy target and site type are not keys yet: add each
 when a skill branches on it.
@@ -113,7 +113,7 @@ ddev --version
 
 One answer decides: Valet found means propose `valet`; only DDEV found, `ddev`; both, ask; neither,
 ask whether a site exists already (`existing`) or Docker can be installed. A Trellis project is
-`trellis` and the user says so. For the base theme propose `aviendha-mode-b` unless the brief is a
+`trellis` and the user says so. For the base theme propose `aviendha-mode-b` unless the brief is an online shop (`winespring-mode-b`: Winespring is Aviendha focused on WooCommerce, forked the same way) or a
 plain core-block page (`core-blocks-mode-a`) or the user names Elayne (`elayne-child`). State both
 as assumptions in the one message; a run that must start without questions uses them as stated.
 

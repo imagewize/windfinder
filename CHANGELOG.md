@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-06
+
 ### Changed
 
+- `demo-project-setup` 1.10.1: new `base_theme` value `winespring-mode-b`, proposed when the brief is an online shop. `forking-a-starter-theme.md` gains an "Aviendha or Winespring" table and notes that the fork procedure applies to both. The `wp-frontend-builder` profile (Vibe, subagent copy and generated Claude Code agent) names Winespring for WooCommerce shops. `docs/start-a-site.md` lists the new value.
+- New `docs/editing-after-launch.md`: which tool edits what once a site is live (Waygate for pages and patterns, Aludra for sections, Agent Post Text for posts, WooCommerce abilities for products, wp-ops for the operator, the block editor otherwise), how Claude Code, Vibe and desktop chat apps connect through the MCP Adapter, and the safety defaults. Linked from `README.md`.
 - `html-to-block-theme` 1.11.0, `demo-project-setup` 1.10.0: Mode B builds now pick Aludra blocks from Aludra's generated block catalog (`~/code/aludra/docs/catalog.md`, Aludra 2.45+), with the listings as a fallback, and copy markup from `patterns-dev/` as well as `patterns/`. The dev folder has examples for the blocks and style variations no shipped pattern showed, including the light styles of the dark-by-default blocks.
 - A full-bleed photo hero is now `aludra/hero-photo` instead of `core/cover` listed as a gap. That was the bakery demo's one unfilled section.
 - Inline SVG drawings go in `aludra/svg` with a theme `file`, never in `core/html`. Since WordPress 7.1 a Custom HTML block in a pattern loses its content in the editor; in the boekhandel demo all ten of them failed sentinel and the art moved behind a shortcode. `composing-with-aludra.md` explains the block and why `file` beats pasted markup (WordPress strips HTML from block attributes for users without `unfiltered_html`). The conversion map no longer suggests `core/html` for inline SVG. The Mode B checklist checks for leftover `wp:html` blocks, and the PROMPTS.md template says so in stage 4.

@@ -18,7 +18,7 @@ Skills and agents for Claude Code and Mistral Vibe: build, review and maintain b
 [![Agents](https://img.shields.io/badge/agents-9-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/Le%20Chat%20prompts-2-brightgreen)](docs/le-chat-prompts.md)
 
-[Quick start](#quick-start) · [Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Install](docs/install.md)
+[Quick start](#quick-start) · [Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Editing after launch](docs/editing-after-launch.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Install](docs/install.md)
 
 </div>
 
@@ -101,7 +101,7 @@ Per-project installs, approval allowlists and model tips: [docs/install.md](docs
 | Maintain | `wp-maintainer`, `/wp-update-round` | Before/after screenshots, pixel diff, approval, deploy |
 | Publish | `seo-content-writer` → `seo-publish-reviewer` | Drafted content, reviewed before it goes live |
 
-Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter theme and the [Aludra](https://github.com/imagewize/aludra) block library. See the full [workflow](docs/workflow.md) and the [architect-demo case study](docs/workflow.md#case-study-an-html-design-to-a-block-theme).
+Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter theme (or [Winespring](https://github.com/imagewize/winespring) for WooCommerce shops) and the [Aludra](https://github.com/imagewize/aludra) block library. See the full [workflow](docs/workflow.md) and the [architect-demo case study](docs/workflow.md#case-study-an-html-design-to-a-block-theme).
 
 ## What's inside
 
@@ -121,7 +121,7 @@ Why they behave the way they do: [design principles](docs/principles.md).
 
 ## Documentation
 
-[Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Le Chat prompts](docs/le-chat-prompts.md) · [Install](docs/install.md) · [Principles](docs/principles.md) · [Contributing](docs/contributing.md) · [Sources](docs/sources.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
+[Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Editing after launch](docs/editing-after-launch.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Le Chat prompts](docs/le-chat-prompts.md) · [Install](docs/install.md) · [Principles](docs/principles.md) · [Contributing](docs/contributing.md) · [Sources](docs/sources.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
 
 Want this set up for your agency, tuned to your stack and repo? [Imagewize does it at a fixed price](https://imagewize.com/contact/).
 
