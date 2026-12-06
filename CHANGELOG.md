@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/editing-after-launch.md`: Claude Desktop is now tested end to end. It connects through `mcp-remote` with an application-password header (example `claude_desktop_config.json` added), discovers the abilities through the adapter's three default tools and created a draft page with `waygate/create-page` on a live subsite. Mistral and ChatGPT desktop apps stay marked untested.
+
 ## [1.27.1] - 2026-12-06
 
 ### Changed
