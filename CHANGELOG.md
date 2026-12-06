@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.27.1] - 2026-12-06
+
+### Changed
+
+- `docs/editing-after-launch.md`: post text edits now go through Waygate 1.6.0's `waygate/update-post-text`. The Agent Post Text plugin is archived (its last release, 0.2.0, points to Waygate), so its row and the "three plugins" count are gone.
+
 ## [1.27.0] - 2026-12-06
 
 ### Changed

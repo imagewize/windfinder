@@ -2,7 +2,7 @@
 
 A client site built from [Aviendha](https://github.com/imagewize/aviendha) or, for a shop,
 [Winespring](https://github.com/imagewize/winespring) can be changed afterwards without opening the
-theme code. Three plugins and one CLI cover the usual jobs. This page says which tool does what, and
+theme code. Two plugins, WooCommerce's own abilities and one CLI cover the usual jobs. This page says which tool does what, and
 how an AI client (Claude Code, Mistral Vibe, or a desktop chat app) reaches it.
 
 ## Which tool for which job
@@ -12,7 +12,7 @@ how an AI client (Claude Code, Mistral Vibe, or a desktop chat app) reaches it.
 | Build or restructure a page from the theme's patterns | [Waygate](https://github.com/imagewize/waygate) | Tools → Waygate in the admin, or the `waygate/create-page` ability. Drafts only. |
 | Change text, links or images on an existing page | Waygate `waygate/update-page-section` | Dry run by default; a published page needs `allow_published`; WordPress keeps a revision. |
 | Extra sections and store blocks (mega menu, carousel, free-shipping bar, sticky add to cart) | [Aludra](https://github.com/imagewize/aludra) | A block library, not an editing tool. Its patterns widen what Waygate can assemble. |
-| Change text in a post | [Agent Post Text](https://github.com/imagewize/agent-post-text) | The `agent/update-post-text` ability. Dry run first, published posts refused unless allowed. |
+| Change text in a post | Waygate `waygate/update-post-text` (1.6.0+) | Dry run by default; a find that matches more than one text run is refused; published posts need `allow_published`. Replaces the archived Agent Post Text plugin. |
 | Add or edit products, query orders | WooCommerce's own `woocommerce/` abilities | Product create, update, delete and list; order query, note and status. No extra plugin. |
 | Draft and publish a post from a terminal | [wp-ops](https://github.com/imagewize/wp-ops) | An operator tool: it needs SSH access to the server, so it is for the developer, not a typical client. |
 | Anything else | The block editor | The old-fashioned way always works. |
