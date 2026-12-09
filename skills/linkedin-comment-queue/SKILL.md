@@ -4,7 +4,7 @@ description: "Work the LinkedIn soft-funnel by hand — find the next post to co
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   source: "imagewize/windfinder (original, authored 2026-11-05)"
 ---
 
@@ -30,15 +30,27 @@ Works through the user's logged-in Chrome via the Real Browser MCP. The runtime 
 **Search and read (works in Claude Code and Vibe):** navigate to the LinkedIn content search with a past-week or past-24h filter, then read the page as text — it carries author, headline, age and the post's first lines per result.
 
 - Use owner-voice phrases the target would write about their own business ("my shop", "our online store", the local-language equivalents) — platform keywords ("woocommerce") return developer pitches, not owners.
+- English owner-voice phrases do **not** transfer to English-speaking markets ("my online shop", "our online shop", "my boutique" return vendors, hiring posts and craft-marketplace noise; tested Dec 9, 2026). For UK (or other English-market) targets, use People search with the location facet in the URL (`&geoUrn=["101165590"]` for the United Kingdom) plus owner-title keywords ("shop owner") — then platform-check each shop site before adding a row.
 - Search-terms note: short beats long; keep 1-3 words per phrase, OR-join variants.
 - Search text does not include profile URLs or comment counts.
 
-**Profile URLs:** search the web for the person's name + company and extract the `linkedin.com/in/...` slug, then verify by opening the profile and checking the headline — common names return several candidate slugs, and some look-alike profiles exist for the same name.
+**Profile URLs:** search the web for the person's name + company and extract the `linkedin.com/in/...` slug, then verify by opening the profile and checking the headline — common names return several candidate slugs, and some look-alike profiles exist for the same name. Faster when a people search already shows them: extract the `/in/` hrefs from the search page with `browser_run_action` (it returns values in both runtimes).
 
 **Post permalinks:**
 
-- In **Claude Code**, `browser_evaluate` returns values: open the author's `/in/<handle>/recent-activity/all/` page and read the `a[href*="/feed/update/"]` hrefs. Match each link to a post by decoding its activity id into a timestamp and comparing it with the age shown in the post text — do not match by order; drop the link when they disagree.
-- In **Vibe (Mistral)**, `browser_evaluate` is fire-only (returns success with no value), clicks on search and activity pages time out, and the accessibility snapshot does not expose feed links. Fall back: web-search the exact post first line + author (only works for indexed, older posts), or hand the user the author's activity URL (`https://www.linkedin.com/in/<handle>/recent-activity/all/`) plus the post's first line and age, and they click the post by hand.
+- Extract the `a[href*="/feed/update/"]` hrefs from the author's `/in/<handle>/recent-activity/all/` page, then match each link to a post by decoding its activity id into a timestamp and comparing it with the age shown in the post text — do not match by order; when they disagree, drop the link and fall back to the author's activity URL plus the post's first line and age (the user clicks the post by hand).
+- In **Claude Code**, `browser_evaluate` returns values, so it can run the extraction directly.
+- In **Vibe (Mistral)**, `browser_evaluate` is fire-only (returns success with no value) and clicks on search/activity pages time out — use `browser_run_action` instead: it runs a JavaScript action object in the page context via CDP and returns the action's result directly. Pattern:
+
+  ```js
+  ({ name: 'extract', execute: function(p) {
+    const links = [...new Set([...document.querySelectorAll('a[href*="/feed/update/"]')]
+      .map(a => a.href.split('?')[0]))].slice(0, 6);
+    return { content: [{ type: 'text', text: JSON.stringify(links) }] };
+  } })
+  ```
+
+  Tested Dec 9, 2026 in Vibe: resolved a people-search page's profile slugs and extracted two of three activity-page permalinks this way; the third page exposed only links older than the target post — the timestamp check catches that, and the handoff fallback still applies.
 
 **Lane check before listing anyone:** skip people who sell to the same buyers (freelancers, agencies, associations) unless they run a team and could send overflow work. Check the target's site platform when the offer only fits one platform (a quick HTTP request reveals WooCommerce, Shopify or WordPress markers).
 
