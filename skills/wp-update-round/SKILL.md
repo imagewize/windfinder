@@ -4,7 +4,7 @@ description: "Use when running a WordPress update round — orchestrating before
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   source: "github.com/imagewize/windfinder skills/wp-update-round (Imagewize, MIT)"
 ---
 
@@ -71,17 +71,19 @@ Drop everything on the skip list. Flag **major version updates** (x.0.0), WooCom
 
 **Shared host with no SSH and no WP-CLI (FTP-only).** You cannot list pending updates from the server; the wp-admin "N updates available" badge is the only live count and cannot be read headlessly. Reconcile versions by reading the files themselves: for each plugin resolved locally (`wp plugin list --fields=name,version`), download its entry file over FTP (a few KB each), parse the `Version:` header, and diff the two sides — plus `wp-includes/version.php` (core) and the active theme's `style.css`. Also check **activation parity**: a plugin active on production but inactive in the sandbox (or sandbox-only mu-plugins like a mail catcher) is invisible to local testing — record the divergence, because no local screenshot will exercise it. Update counts that differ between environments ("14 there, 13 here") are normal once licence-locked, inactive, or one-side-only plugins are named by the probe.
 
-### Fast path — one semver-safe package, no screenshots
+### Fast path — one semver-safe package, no before-shots
 
-If the round is exactly one minor/patch package whose changelog shows no migration and no security-relevant change, skip the local sync and the screenshot steps (1–6) and run the short round instead:
+If the round is exactly one minor/patch package whose changelog shows no migration and no security-relevant change, skip the local sync and the before/after screenshot steps (1–6) and run the short round instead.
+
+**Never for WordPress core** (`roots/wordpress` in Composer, or `wp core update` on a shared host), at any bump size. A core release changes rendering for every page and is routinely security-relevant, so a core round always takes the local before/after layout check (steps 3 and 5; the step-1 production sync may be skipped only if the local database is already current) plus the step-9 production compare. `curl -sI` returning 200 proves the site is up — it says nothing about whether the layout survived:
 
 1. **Apply locally** (step 4) and smoke-test: `curl -sI <local_url>/` must return 200.
 2. **Back up production when the host has no atomic rollback** — on shared hosts the step-7 backup is mandatory even for one minor plugin. Trellis code rolls back atomically, so only a migration triggers a DB backup there.
 3. **Deploy** (step 8). Run `trellis deploy` as a background process and poll its output — the on-server `composer install` regularly takes 10–15+ minutes (longer on aarch64), so never block on a short command timeout. Shared hosts: apply over `wp_cli`/`ssh` with `confirm: true` after approval.
-4. **Verify with WP-CLI instead of screenshots:** `wp_cli(site, env="production", args=["plugin","list","--update=available","--format=json"])` (or the theme/core equivalent) must no longer list the package, and `curl -sI https://example.com/` must return 200 (run the step 5b HTTPS check too).
+4. **Verify with WP-CLI and a production layout check.** `wp_cli(site, env="production", args=["plugin","list","--update=available","--format=json"])` (or the theme/core equivalent) must no longer list the package, and `curl -sI https://example.com/` must return 200 (run the step 5b HTTPS check too). Then run the step-9 production-vs-local compare: `update-snapshot` production and local with the round's pages and masks, `update-compare` the two. Both sides run the updated code, so expect 0.000% apart from content drift — a flagged shot is something that died visually and no status check could see it.
 5. **Record the round** (step 10), including the `composer audit` line and, for Trellis, the release ID from the deploy output.
 
-Anything beyond that — several packages at once, a major bump (x.0.0), WooCommerce, a page builder, anything with a database migration — takes the full path below.
+Anything beyond that — several packages at once, a major bump (x.0.0), WooCommerce, a page builder, anything with a database migration, or a WordPress core update — takes the full path below.
 
 ### 1. Sync local environment
 
