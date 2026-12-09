@@ -4,7 +4,7 @@ description: "Work the LinkedIn soft-funnel by hand — find the next post to co
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   source: "imagewize/windfinder (original, authored 2026-11-05)"
 ---
 
@@ -22,6 +22,25 @@ Manual LinkedIn soft-funnel workflow: find targets, draft comments, decide on fo
 ## Important: manual only
 
 This skill helps you READ LinkedIn and DRAFT text. It never posts, likes, follows, or connects automatically. You do the actions yourself in the browser.
+
+## Finding posts and post links (real browser, both runtimes)
+
+Works through the user's logged-in Chrome via the Real Browser MCP. The runtime decides what is possible:
+
+**Search and read (works in Claude Code and Vibe):** navigate to the LinkedIn content search with a past-week or past-24h filter, then read the page as text — it carries author, headline, age and the post's first lines per result.
+
+- Use owner-voice phrases the target would write about their own business ("my shop", "our online store", the local-language equivalents) — platform keywords ("woocommerce") return developer pitches, not owners.
+- Search-terms note: short beats long; keep 1-3 words per phrase, OR-join variants.
+- Search text does not include profile URLs or comment counts.
+
+**Profile URLs:** search the web for the person's name + company and extract the `linkedin.com/in/...` slug, then verify by opening the profile and checking the headline — common names return several candidate slugs, and some look-alike profiles exist for the same name.
+
+**Post permalinks:**
+
+- In **Claude Code**, `browser_evaluate` returns values: open the author's `/in/<handle>/recent-activity/all/` page and read the `a[href*="/feed/update/"]` hrefs. Match each link to a post by decoding its activity id into a timestamp and comparing it with the age shown in the post text — do not match by order; drop the link when they disagree.
+- In **Vibe (Mistral)**, `browser_evaluate` is fire-only (returns success with no value), clicks on search and activity pages time out, and the accessibility snapshot does not expose feed links. Fall back: web-search the exact post first line + author (only works for indexed, older posts), or hand the user the author's activity URL (`https://www.linkedin.com/in/<handle>/recent-activity/all/`) plus the post's first line and age, and they click the post by hand.
+
+**Lane check before listing anyone:** skip people who sell to the same buyers (freelancers, agencies, associations) unless they run a team and could send overflow work. Check the target's site platform when the offer only fits one platform (a quick HTTP request reveals WooCommerce, Shopify or WordPress markers).
 
 ## Workflow
 

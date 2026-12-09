@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `linkedin-comment-queue` 1.1.0: new "Finding posts and post links (real browser, both runtimes)" section. Search and read-as-text works in Claude Code and Vibe; post-permalink extraction differs — Claude Code's `browser_evaluate` returns values (extract `/feed/update/` links from the author's activity page, matched by decoded timestamp), while in Vibe evaluate is fire-only and clicks time out, so the skill falls back to the author's activity URL plus the post's first line and age. Adds the owner-voice search lesson (owner phrases find owners; platform keywords return developer pitches) and a lane check with a platform probe.
 - `docs/editing-after-launch.md`: Claude Desktop is now tested end to end. It connects through `mcp-remote` with an application-password header (example `claude_desktop_config.json` added), discovers the abilities through the adapter's three default tools and created a draft page with `waygate/create-page` on a live subsite. Mistral and ChatGPT desktop apps stay marked untested.
 
 ## [1.27.1] - 2026-12-06
