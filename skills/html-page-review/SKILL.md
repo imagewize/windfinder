@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -28,6 +28,12 @@ You review. You do not fix. Never edit the page under review.
   and a live theme URL — pass both. `measure.mjs` takes either form; measure each at the same
   widths and diff the numbers box by box (the probe is `file://`-only). This is the parity gate
   before the first sentinel run in the demo flow (`demo-project-setup`, stage 4).
+  `parity.mjs` does the diff for you: `node /ABS/SKILL/DIR/parity.mjs <prototype> <live>
+  --widths 390,820,1280 --pair '.card|.card'` lists horizontal scroll, heading count, text and
+  font-size differences and the box size of any selector pairs you name, per width. Read each
+  line as a question, not a fault: a container that is a little wider, an accordion left open or
+  a heading class added on purpose will show up. Write the ones that are wanted into REVIEW.md
+  so the next round does not raise them again.
 - **The brief:** what the page is for, who it is for and the main action. Look in `README.md`,
   `BRIEF.md` or the conversation. Without a brief you can review layout and consistency, but say
   in the review that brief fit was not checked.
