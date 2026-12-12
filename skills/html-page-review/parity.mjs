@@ -45,7 +45,7 @@ function readUsage() { return 'node parity.mjs <urlA> <urlB> [--widths 390,820,1
 if (urls.length !== 2) { console.error(readUsage()); process.exit(2); }
 
 function measure(url, width, sel) {
-  const out = execFileSync('node', [join(here, 'measure.mjs'), url, '--width', String(width), '--select', sel, '--all', '--props', 'font-size'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const out = execFileSync('node', [join(here, 'measure.mjs'), url, '--width', String(width), '--select', sel, '--all', '--props', 'font-size,font-weight,line-height'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const data = JSON.parse(out);
   return { scrollWidth: data.scrollWidth, horizontalScroll: data.horizontalScroll, items: data.elements?.[sel]?.items ?? [] };
 }
@@ -71,6 +71,9 @@ for (const w of o.widths) {
     if (norm(a.text) !== norm(b.text)) found.push(`${label}: text differs, B says "${b.text.slice(0, 60)}"`);
     const fa = parseFloat(a.styles['font-size']), fb = parseFloat(b.styles['font-size']);
     if (Math.abs(fa - fb) > 1) found.push(`${label}: font size A ${fa}px, B ${fb}px`);
+    if (a.styles['font-weight'] !== b.styles['font-weight']) found.push(`${label}: font weight A ${a.styles['font-weight']}, B ${b.styles['font-weight']}`);
+    const la = parseFloat(a.styles['line-height']), lb = parseFloat(b.styles['line-height']);
+    if (Number.isFinite(la) && Number.isFinite(lb) && Math.abs(la - lb) > 2) found.push(`${label}: line height A ${Math.round(la)}px, B ${Math.round(lb)}px`);
   }
   for (const [sa, sb] of o.pairs) {
     const a = measure(urls[0], w, sa), b = measure(urls[1], w, sb);
