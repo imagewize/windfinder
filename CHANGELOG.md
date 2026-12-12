@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-12
+
 ### Changed
 
 - `html-page-review` 1.8.2: `parity.mjs` also compares heading font weight and line height. A theme build of a mockup had card headings at weight 600 and 22px line height against 700 and 30px in the mockup, which size-only comparison missed.
