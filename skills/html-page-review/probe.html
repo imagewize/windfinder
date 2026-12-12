@@ -98,6 +98,9 @@
     // 3. Overlapping text: visible text elements whose boxes intersect.
     var textEls = Array.prototype.filter.call(doc.body.querySelectorAll('*'), function (el) {
       if (!el.getClientRects().length) return false;
+      // Content of a closed <details> keeps a box in Chrome but is not shown: not an overlap.
+      var det = el.closest && el.closest('details:not([open])');
+      if (det && !(el.closest('summary') && el.closest('summary').parentNode === det)) return false;
       var st = win.getComputedStyle(el);
       if (st.visibility === 'hidden' || st.opacity === '0') return false;
       return Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
