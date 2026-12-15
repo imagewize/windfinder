@@ -25,7 +25,7 @@ windfinder/
 ├── agents/            # Vibe agent profiles: agents/<name>.toml (linked to ~/.vibe/agents)
 ├── claude-code/       # Claude Code plugin: plugin.json, generated agents/*.md, skills -> ../skills
 ├── .claude-plugin/    # Claude Code marketplace manifest (points at claude-code/)
-├── scripts/           # build-claude-agents.py (TOML profiles -> Claude Code subagents)
+├── scripts/           # build-claude-agents.py (TOML profiles -> Claude Code subagents), real-browser-driver.mjs + examples/ (drive the logged-in Chrome via the Real Browser MCP extension)
 ├── prompts/           # Le Chat prompts + runs, one dir per prompt: prompts/<name>/ROLE.md + <run>/
 ├── skills/            # Vibe skills: skills/<name>/SKILL.md
 ├── docs/              # User docs (workflow, skills, agents, prompts, install, principles, credits, contributing), plans and source notes: sourcing plan, source register, curation notes
