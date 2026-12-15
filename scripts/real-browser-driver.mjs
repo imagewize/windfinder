@@ -81,7 +81,7 @@ async function main() {
     });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  setTimeout(() => {
+  const globalTimer = setTimeout(() => {
     console.error('GLOBAL TIMEOUT');
     child.kill();
     process.exit(3);
@@ -124,6 +124,7 @@ async function main() {
       }
     }
   } finally {
+    clearTimeout(globalTimer);
     child.kill();
   }
 }
