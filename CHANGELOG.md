@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `scripts/real-browser-driver.mjs`: direct stdio driver for the Real Browser MCP server, for sessions where the server is not (yet) registered in the agent's MCP config. Spawns the pinned clone (`~/code/real-browser-mcp`, override with `REAL_BROWSER_MCP_DIR`), retries tool calls while the Chrome extension reconnects (backoff up to 30s), and runs either a single tool call or a batch from a `--calls` file. Pairs with the `real-browser-control` skill.
+- `scripts/examples/social-feed.example.mjs`: generic `--calls` example for reading any social feed (posts rendered as `<article>` / `role="article"`) through the driver — navigate, scroll, extract post text + permalinks via `browser_run_action`. Read-only by design; engagement actions stay manual. Platform-specific presets (LinkedIn, Mastodon, Facebook) intentionally stay out of this public repo.
 
 ### Changed
 
