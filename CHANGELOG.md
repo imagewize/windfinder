@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md`: a GitHub stars badge and a request to star the repo. Plugin installs and updates reach GitHub only as anonymous clones, indistinguishable from mirror bots, so stars are the only usage signal the traffic data can't fake.
+
 ## [1.28.0] - 2026-12-12
 
 ### Changed

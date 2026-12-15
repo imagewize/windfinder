@@ -12,6 +12,7 @@ Skills and agents for Claude Code and Mistral Vibe: build, review and maintain b
 
 [![Latest release](https://img.shields.io/github/v/release/imagewize/windfinder?label=release&color=orange)](https://github.com/imagewize/windfinder/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/imagewize/windfinder?color=blue)](LICENSE.md)
+[![GitHub stars](https://img.shields.io/github/stars/imagewize/windfinder?style=flat&color=yellow)](https://github.com/imagewize/windfinder/stargazers)
 [![Mistral Vibe](https://img.shields.io/badge/Mistral-Vibe-FA520F)](https://docs.mistral.ai/vibe/)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
 [![Skills](https://img.shields.io/badge/skills-69-brightgreen)](docs/skills.md)
@@ -122,6 +123,8 @@ Why they behave the way they do: [design principles](docs/principles.md).
 ## Documentation
 
 [Start a site](docs/start-a-site.md) · [Workflow](docs/workflow.md) · [Editing after launch](docs/editing-after-launch.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Le Chat prompts](docs/le-chat-prompts.md) · [Install](docs/install.md) · [Principles](docs/principles.md) · [Contributing](docs/contributing.md) · [Sources](docs/sources.md) · [Credits](docs/credits.md) · [Changelog](CHANGELOG.md)
+
+**Using Windfinder? Please [star the repo](https://github.com/imagewize/windfinder/stargazers).** Plugin installs and updates show up on GitHub only as anonymous clones, which can't be told apart from bots, so stars are the one signal of how many people actually use it — and what keeps it maintained.
 
 Want this set up for your agency, tuned to your stack and repo? [Imagewize does it at a fixed price](https://imagewize.com/contact/).
 
