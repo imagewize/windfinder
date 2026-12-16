@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `README.md`: a GitHub stars badge and a request to star the repo. Plugin installs and updates reach GitHub only as anonymous clones, indistinguishable from mirror bots, so stars are the only usage signal the traffic data can't fake.
+- `linkedin-comment-queue` 1.3.0: new "Reading your own posts' analytics" block — harvest each post's own `/analytics/post-summary/urn:li:activity:<id>/` link from the activity feed (`main a[href*="post-summary"]`) and record impressions **and members reached** (impressions count repeat views; members reached is the unique-looks number), plus comments, reposts, profile views per post. The feed's "N impressions" matches the analytics page, but the post-page sidebar can count differently, and own posts often expose no `/feed/update/` anchor (timestamp is a span without href) — build the post page from the activity urn and read the "Most relevant" thread. Repost share-urns open the original post's page, so keep the wrapper's and the original's numbers separate. In Vibe, parse `result.content[0].text` from `browser_run_action` (the result is wrapped). Workflow step 4 now reads analytics per post. Batching note: wait on selectors, not fixed delays, and run one batched read — call spam makes the extension flap.
+- `real-browser-control` 1.1.0: workflow step 8 and a new error-scenario row — batch calls into one sequence, prefer `browser_wait({ selector, state })` over fixed `delay`s (fixed-delay call spam makes the extension flap disconnect/reconnect), and use `scripts/real-browser-driver.mjs` retries on cold starts (extension backoff up to 30 s).
 
 ## [1.28.0] - 2026-12-12
 

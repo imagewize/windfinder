@@ -4,7 +4,7 @@ description: "Work the LinkedIn soft-funnel by hand — find the next post to co
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   source: "imagewize/windfinder (original, authored 2026-11-05)"
 ---
 
@@ -52,6 +52,16 @@ Works through the user's logged-in Chrome via the Real Browser MCP. The runtime 
 
   Tested Dec 9, 2026 in Vibe: resolved a people-search page's profile slugs and extracted two of three activity-page permalinks this way; the third page exposed only links older than the target post — the timestamp check catches that, and the handoff fallback still applies.
 
+**Reading your own posts' analytics (impressions vs unique viewers, comments):**
+
+- In `/in/<handle>/recent-activity/all/`, every post card carries a "View analytics" link to `/analytics/post-summary/urn:li:activity:<id>/`. Harvest those hrefs with `browser_run_action` — `[...document.querySelectorAll('main a[href*="post-summary"]')]`, dedupe, keep order — each one is that post's own analytics page.
+- The post-summary page shows **impressions** and **members reached** (unique viewers), plus profile views, comments, reposts, followers. Impressions count repeat views of the same member; **members reached is the unique-looks number** — record both (example read Dec 16, 2026: a post at 18h showed 68 impressions / 10 members reached).
+- The feed line "N impressions" matches the analytics impressions, but the post page sidebar "Post impressions" can count differently — trust the post-summary page for per-post numbers.
+- Own posts often expose **no** `/feed/update/` anchor in the activity feed (the timestamp renders as a span without href). Build the post page from the post-summary urn instead: `/feed/update/urn:li:activity:<id>/`, scroll, read the "Most relevant" comment thread.
+- Reposts: the repost wrapper has its own activity urn with its own post-summary numbers, while `/feed/update/urn:li:share:<id>/` opens the *original* post's page with the original's totals — keep the two separate when recording.
+- In Vibe the `browser_run_action` result is wrapped: parse `result.content[0].text`, not a top-level `content`.
+- Batch the whole read into one driver run (or one program): wait on selectors (`browser_wait({ selector, state: "attached" })`), not fixed `delay`s. Many small calls with fixed waits make the Chrome extension flap disconnect/reconnect.
+
 **Lane check before listing anyone:** skip people who sell to the same buyers (freelancers, agencies, associations) unless they run a team and could send overflow work. Check the target's site platform when the offer only fits one platform (a quick HTTP request reveals WooCommerce, Shopify or WordPress markers).
 
 ## Workflow
@@ -73,7 +83,8 @@ Works through the user's logged-in Chrome via the Real Browser MCP. The runtime 
 - Check their profile: role, company, recent activity — is there a reason to connect?
 
 ### 4. Check engagement on your posts
-- Who liked/reacted? Review their profiles
+- Per post, open its post-summary analytics (see above) and record impressions **and members reached**, comments, reposts, profile views — impressions alone overstate reach
+- Who liked/reacted/commented? Review their profiles
 - Anyone worth a comment on their content? A connection?
 - Note warm signals: someone who engaged twice is warmer than a one-time liker
 

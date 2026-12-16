@@ -4,7 +4,7 @@ description: "Drive the user's real, logged-in Chrome from the agent via Real Br
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   source: "github.com/ofershap/real-browser-mcp skills/real-browser-control @ 173c964c3df3ea247a7b65ef519f664771709f12 (MIT, LICENSE copied alongside)"
 ---
 
@@ -82,6 +82,7 @@ Two parts: the MCP server (local stdio process) and the Chrome extension (execut
 5. After navigation, scroll or overlay: snapshot again — refs go stale.
 6. Dropdowns: click trigger → wait ~400 ms → read menu → click option.
 7. Verify with a snapshot or `browser_text`, not a screenshot alone.
+8. Batch: plan a whole read as one sequence of calls (one driver `--calls` file or one program), and wait on selectors — `browser_wait({ selector, state: "attached" })` — instead of fixed `delay`s. Many small calls with fixed waits make the extension flap disconnect/reconnect; on a cold start, `scripts/real-browser-driver.mjs` already retries while the extension reconnects (backoff up to 30 s).
 
 ## Defaults and guardrails
 
@@ -100,6 +101,7 @@ Upstream also ships `plugin.json` / `mcp.json` / `server.json`, so the repo can 
 | Symptom | Action |
 | ------- | ------ |
 | Tools fail / timeout | Extension disconnected. Ask the user to open the popup (green ON) and check the WebSocket port matches. |
+| Extension flapping (connect/disconnect cycles) | Usually self-inflicted: too many small calls with fixed `delay` waits. Batch calls, wait on selectors, and let the driver retry cold starts. |
 | Wrong page or account | `browser_tabs` list + focus; confirm work vs personal Chrome profile. |
 | Stale ref errors | Re-run `browser_snapshot` after DOM changes. |
 | `browser_evaluate` blocked | Stop evaluating; use snapshot + click/type. |
