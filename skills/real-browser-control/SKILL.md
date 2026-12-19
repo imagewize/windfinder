@@ -4,7 +4,7 @@ description: "Drive the user's real, logged-in Chrome from the agent via Real Br
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   source: "github.com/ofershap/real-browser-mcp skills/real-browser-control @ 173c964c3df3ea247a7b65ef519f664771709f12 (MIT, LICENSE copied alongside)"
 ---
 
@@ -71,7 +71,7 @@ Two parts: the MCP server (local stdio process) and the Chrome extension (execut
 | `browser_scroll` / `browser_wait` | Lazy feeds, SPAs, overlays |
 | `browser_text` / `browser_find` | Read content or locate elements (innerText — misses shadow-DOM text) |
 | `browser_console` / `browser_network` | Debug failures |
-| `browser_evaluate` | Returns only `{success:true}` in this build — never use it to read values; use `browser_run_action` |
+| `browser_evaluate` | The extension wraps the input as a function body, so a bare expression returns `{success:true}` with no value (upstream issue #91). Write `return location.href`, not `location.href`. Prefer `browser_run_action` for anything longer |
 | `browser_handle_dialog` | Register before alert/confirm/prompt |
 
 ## Workflow
@@ -88,7 +88,7 @@ Two parts: the MCP server (local stdio process) and the Chrome extension (execut
 
 ## Exports first — read data from disk, not from the DOM
 
-When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs, …), try it once and read the file from disk — a file that lands is faster and more reliable than a scraped JS table. **Not yet verified through this extension:** in the Dec 19 run the EXPORT click never produced a file (a CDP-dispatched click may not count as a user gesture, so Chrome can block the download). Cap it at one attempt (about three calls). Flow: click EXPORT and the download item **inside one `browser_run_action`** (menus close between tool calls), wait, then verify the file landed (`ls -lat ~/Downloads`) and copy it into the repo (e.g. `results/gsc/…`). If nothing lands after one attempt, do not retry — fall back to the scrape playbook below and write the CSV yourself from the scraped rows.
+When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs, …), try it once and read the file from disk — a file that lands is faster and more reliable than a scraped JS table. **A JS click does not download:** in two runs (Dec 19) clicking the export item from inside `browser_run_action` produced no file. The extension calls `Runtime.evaluate` without `userGesture: true`, so Chrome blocks the download (upstream issue #92). Open the menu inside `run_action`, then click the item with `browser_click` / `browser_click_text` (a trusted `Input.dispatchMouseEvent`) — untested, so this is still one attempt. Cap it at one attempt (about three calls). Flow: open EXPORT, then click the download item with `browser_click_text` right away (menus can close between calls, so do not pause), wait, then verify the file landed (`ls -lat ~/Downloads`) and copy it into the repo (e.g. `results/gsc/…`). If nothing lands after one attempt, do not retry — fall back to the scrape playbook below and write the CSV yourself from the scraped rows.
 
 ## GSC / JS-heavy app playbook (learned Dec 19, 2026)
 
@@ -97,7 +97,7 @@ When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs,
 - Snapshot refs go stale on every re-render of a live SPA — never click a ref from an older snapshot. Query the element and click it **atomically in one `run_action`**.
 - Menus and listboxes (EXPORT, rows-per-page) close between tool calls: open → wait ~1 s → click the item, all inside one `execute: async function() { … }`.
 - Rows per page: click `[aria-label*="rows per page"]`, then the visible `[role="option"]` with text `500` — one view then holds all rows (346 queries in a single scrape).
-- Pagination: click `button[aria-label="Next page"]` via `run_action` (ref/selector clicks silently no-op on this button). Loop scrape → click → wait until the button is disabled.
+- Pagination: click `button[aria-label="Next page"]` via `run_action` (ref/selector clicks silently no-op on this button). Check the row count first: if every row already fits on the 500-row page there is nothing to paginate (a run clicked Next ~12 times for no effect). Otherwise loop scrape → click → wait until the button is disabled.
 - Set the report directly in the URL: `…/performance/search-analytics?resource_id=…&num_of_days=28&breakdown=page|query` — no radio clicking.
 - Save scraped data as CSV following the repo's export convention (`results/gsc/imagewize.com-Performance-on-Search-YYYY-MM-DD/{Pages,Queries}.csv`, header `Top pages,Clicks,Impressions,CTR,Position`) so later reads diff on disk.
 
@@ -105,7 +105,7 @@ When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs,
 
 - If the Claude-in-Chrome tools (`mcp__claude-in-chrome__*`) are available in the session, prefer them for read-only scraping of JS-heavy apps; they were markedly faster than this extension in the same task.
 - **Read-only first on authenticated surfaces** (search consoles, admin panels, inboxes, dashboards): read before any click; never submit forms, post, send, delete or change settings unless the user's prompt explicitly asks for that action.
-- Prefer `browser_run_action` for reading values — it returns results and bypasses CSP, so it works on Google/GitHub. `browser_evaluate` returns no value in this build. Use `browser_snapshot` for interaction refs and re-snapshot after every DOM change.
+- Prefer `browser_run_action` for reading values — it returns results and bypasses CSP, so it works on Google/GitHub. `browser_evaluate` needs an explicit `return` (see the tools table). Use `browser_snapshot` for interaction refs and re-snapshot after every DOM change.
 - Never close tabs you did not create; never leave the user's work tab without saying so.
 - Large pages: scope the snapshot with `selector`.
 - Social feeds: scroll 2000–3000 px, wait ~2 s, re-snapshot.
@@ -118,13 +118,16 @@ Upstream also ships `plugin.json` / `mcp.json` / `server.json`, so the repo can 
 
 | Symptom | Action |
 | ------- | ------ |
+| `Chrome extension not connected` on the first call | Cold start: wait ~5 s and retry once before asking the user. It reconnected on its own in the Dec 19 run. |
+| First call on a signed-in site blocked by the client's approval prompt | Vibe's smart-approve flags reads of authenticated pages as sensitive. Approve it (or add the site to the approved list); it is not a skill or extension fault. |
+| `run_typescript` wrapper fails on `setTimeout` | Vibe's program sandbox rejects zero-delay timers. Use a nonzero delay or `browser_wait`. |
 | Tools fail / timeout | Extension disconnected. Ask the user to open the popup (green ON) and check the WebSocket port matches. |
 | Extension flapping (connect/disconnect cycles) | Usually self-inflicted: too many small calls with fixed `delay` waits. Batch calls, wait on selectors, and let the driver retry cold starts. |
 | Wrong page or account | `browser_tabs` list + focus; confirm work vs personal Chrome profile. |
 | Stale ref errors | Re-run `browser_snapshot` after DOM changes; on live SPAs prefer query+click inside one `browser_run_action`. |
-| `browser_evaluate` returns `{success:true}` with no value | Use `browser_run_action` — it returns the action result directly. |
+| `browser_evaluate` returns `{success:true}` with no value | The input has no `return`: write `return <expr>`, or use `browser_run_action`, which returns the action result directly. |
 | Menu/dropdown closed between calls, or a ref click does nothing | Open → wait → click inside a single `browser_run_action`; re-query the element in the same call instead of reusing a stale ref. |
-| EXPORT click produced no file (seen Dec 19) | Do not retry the menu. Verify with `ls -lat ~/Downloads`; if missing, scrape the table via `run_action` and write the CSV from the rows. |
+| EXPORT click produced no file (seen twice, Dec 19) | A JS click has no user gesture, so Chrome blocks the download. Do not retry the menu from `run_action`; try `browser_click_text` once on the item. Verify with `ls -lat ~/Downloads`; if missing, scrape the table via `run_action` and write the CSV from the rows. |
 | `browser_evaluate` blocked by CSP | Stop evaluating; use `browser_run_action` (bypasses CSP) or snapshot + click/type. |
 | contentEditable did not update | Reload the page and re-type; do not rely on `clear: true` alone. |
 | User asked for CI automation | Recommend a headless Playwright MCP run instead, not this skill. |
