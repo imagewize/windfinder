@@ -4,7 +4,7 @@ description: "Drive the user's real, logged-in Chrome from the agent via Real Br
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   source: "github.com/ofershap/real-browser-mcp skills/real-browser-control @ 173c964c3df3ea247a7b65ef519f664771709f12 (MIT, LICENSE copied alongside)"
 ---
 
@@ -62,7 +62,8 @@ Two parts: the MCP server (local stdio process) and the Chrome extension (execut
 | ---- | ----------- |
 | `browser_navigate` | Open a URL in the active tab |
 | `browser_tabs` | List, create, focus or close tabs |
-| `browser_snapshot` | Accessibility tree + refs (default first step) |
+| `browser_run_action` | **Start here on JS-heavy apps (Google, GitHub, SPAs).** Run a JS action object `{name, execute(params)}` via CDP. Returns the result directly and bypasses CSP — use it to read values, scrape tables, paginate and click (query + click in one call) |
+| `browser_snapshot` | Accessibility tree + refs (default first step on simple pages) |
 | `browser_screenshot` | Visual proof; heavier than snapshot |
 | `browser_click` / `browser_click_text` | Act on a ref or visible text |
 | `browser_type` | Fill inputs (contentEditable needs care) |
@@ -70,7 +71,6 @@ Two parts: the MCP server (local stdio process) and the Chrome extension (execut
 | `browser_scroll` / `browser_wait` | Lazy feeds, SPAs, overlays |
 | `browser_text` / `browser_find` | Read content or locate elements (innerText — misses shadow-DOM text) |
 | `browser_console` / `browser_network` | Debug failures |
-| `browser_run_action` | Run a JS action object `{name, execute(params)}` via CDP. **Returns the result directly and bypasses CSP** — the workhorse for reading values and clicking on JS-heavy apps (Google, GitHub) |
 | `browser_evaluate` | Returns only `{success:true}` in this build — never use it to read values; use `browser_run_action` |
 | `browser_handle_dialog` | Register before alert/confirm/prompt |
 
@@ -83,11 +83,12 @@ Two parts: the MCP server (local stdio process) and the Chrome extension (execut
 5. After navigation, scroll or overlay: snapshot again — refs go stale.
 6. Dropdowns: click trigger → wait ~400 ms → read menu → click option.
 7. Verify with a snapshot or `browser_text`, not a screenshot alone.
-8. Batch: plan a whole read as one sequence of calls (one driver `--calls` file or one program), and wait on selectors — `browser_wait({ selector, state: "attached" })` — instead of fixed `delay`s. Many small calls with fixed waits make the extension flap disconnect/reconnect; on a cold start, `scripts/real-browser-driver.mjs` already retries while the extension reconnects (backoff up to 30 s).
+8. Budget: if the same call fails or no-ops twice (a click that does not change the page, a read that returns no value), change tool instead of retrying — go to `browser_run_action`. A paging loop belongs inside one `execute` (scrape → click → wait, repeat), not one tool call per page; a Dec 19 run burned ~85 calls on `browser_evaluate` reads and Next-page clicks that never advanced.
+9. Batch: plan a whole read as one sequence of calls (one driver `--calls` file or one program), and wait on selectors — `browser_wait({ selector, state: "attached" })` — instead of fixed `delay`s. Many small calls with fixed waits make the extension flap disconnect/reconnect; on a cold start, `scripts/real-browser-driver.mjs` already retries while the extension reconnects (backoff up to 30 s).
 
 ## Exports first — read data from disk, not from the DOM
 
-When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs, …), use it and read the file from disk. It is faster and more reliable than scraping a JS table. Flow: click EXPORT and the download item **inside one `browser_run_action`** (menus close between tool calls), wait, then verify the file landed (`ls -lat ~/Downloads`) and copy it into the repo (e.g. `results/gsc/…`). If the download does not land, fall back to the scrape playbook below and write the CSV yourself from the scraped rows.
+When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs, …), try it once and read the file from disk — a file that lands is faster and more reliable than a scraped JS table. **Not yet verified through this extension:** in the Dec 19 run the EXPORT click never produced a file (a CDP-dispatched click may not count as a user gesture, so Chrome can block the download). Cap it at one attempt (about three calls). Flow: click EXPORT and the download item **inside one `browser_run_action`** (menus close between tool calls), wait, then verify the file landed (`ls -lat ~/Downloads`) and copy it into the repo (e.g. `results/gsc/…`). If nothing lands after one attempt, do not retry — fall back to the scrape playbook below and write the CSV yourself from the scraped rows.
 
 ## GSC / JS-heavy app playbook (learned Dec 19, 2026)
 
@@ -102,6 +103,7 @@ When a site offers an export (GSC EXPORT → Download CSV/Excel, analytics CSVs,
 
 ## Defaults and guardrails
 
+- If the Claude-in-Chrome tools (`mcp__claude-in-chrome__*`) are available in the session, prefer them for read-only scraping of JS-heavy apps; they were markedly faster than this extension in the same task.
 - **Read-only first on authenticated surfaces** (search consoles, admin panels, inboxes, dashboards): read before any click; never submit forms, post, send, delete or change settings unless the user's prompt explicitly asks for that action.
 - Prefer `browser_run_action` for reading values — it returns results and bypasses CSP, so it works on Google/GitHub. `browser_evaluate` returns no value in this build. Use `browser_snapshot` for interaction refs and re-snapshot after every DOM change.
 - Never close tabs you did not create; never leave the user's work tab without saying so.
@@ -122,7 +124,7 @@ Upstream also ships `plugin.json` / `mcp.json` / `server.json`, so the repo can 
 | Stale ref errors | Re-run `browser_snapshot` after DOM changes; on live SPAs prefer query+click inside one `browser_run_action`. |
 | `browser_evaluate` returns `{success:true}` with no value | Use `browser_run_action` — it returns the action result directly. |
 | Menu/dropdown closed between calls, or a ref click does nothing | Open → wait → click inside a single `browser_run_action`; re-query the element in the same call instead of reusing a stale ref. |
-| EXPORT click produced no file | Verify with `ls -lat ~/Downloads`; if missing, scrape the table via `run_action` and write the CSV from the rows. |
+| EXPORT click produced no file (seen Dec 19) | Do not retry the menu. Verify with `ls -lat ~/Downloads`; if missing, scrape the table via `run_action` and write the CSV from the rows. |
 | `browser_evaluate` blocked by CSP | Stop evaluating; use `browser_run_action` (bypasses CSP) or snapshot + click/type. |
 | contentEditable did not update | Reload the page and re-type; do not rely on `clear: true` alone. |
 | User asked for CI automation | Recommend a headless Playwright MCP run instead, not this skill. |
