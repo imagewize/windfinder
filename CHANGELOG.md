@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.1] - 2026-12-25
+
+### Changed
+
+- `demo-project-setup` 1.13.1: the project can be a landing page. Prompt 1 always said "not a landing page"; it now names the kind of page, and for a landing page it loads `landing-page` and forbids invented proof.
+- `docs/start-a-site.md`: a table for one page, a small site, a full site or a landing page, and a prompt to add pages later.
+- `docs/start-a-site.md`: the short starter prompt names the other pages, the blog and the language, and has a filled-in example.
+- `README.md` and `docs/workflow.md`: the overview tables have a step for the secondary pages and the blog templates.
+
 ## [1.34.0] - 2026-12-25
 
 ### Added

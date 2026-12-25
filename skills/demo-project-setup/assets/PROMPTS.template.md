@@ -99,7 +99,7 @@ Build the {{PAGE}} for {{WHAT_FOR}} as one self-contained index.html with embedd
 Brief:
 {{BRIEF_BULLETS}}
 
-This is a {{PAGE}}, not a landing page. Sections: {{SECTIONS}}.
+{{PAGE_RULE}} Sections: {{SECTIONS}}.
 
 {{VISUALS_RULE}}
 
@@ -112,7 +112,8 @@ Checks before you report done: measure the page with html-page-review/measure.mj
 
 Why it is written this way:
 - **A concrete brief:** a name, an audience and the main actions keep the copy specific.
-- **"Not a landing page":** this stops the agent narrowing the page to one conversion goal.
+- **The kind of page named:** a homepage serves several goals, a landing page one. Without the rule the
+  agent narrows a homepage to one conversion goal.
 - **References with what to take from each:** a URL alone gives the agent nothing to work with
   when the site cannot be fetched, and naming the traits keeps it from copying the site.
 - **Local images only:** no broken or made-up URLs, no `url()` backgrounds for the Cover block to

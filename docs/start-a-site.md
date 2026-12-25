@@ -52,14 +52,37 @@ and tone, and states every assumption instead of asking a string of questions:
 
 ```
 Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
-Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>. Ask no questions: invent the business, audience, sections and tone,
-list your assumptions, and go on.
+Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>.
+Other pages: <e.g. About, Services, Contact, or none>. Blog: <title, or no blog>. All copy in <language>.
+Ask no questions: invent the business, audience, sections and tone, list your assumptions, and go on.
+```
+
+Filled in, for a Dutch garden designer on Laravel Valet:
+
+```
+Load demo-project-setup. Set up a new demo for a garden design company in ~/code/garden-demo.
+Use valet and aviendha-mode-b.
+Other pages: Over ons, Diensten, Contact. Blog: Nieuws. All copy in Dutch.
+Ask no questions: invent the business, audience, sections and tone, list your assumptions, and go on.
 ```
 
 Replace the placeholders in `<…>` with your own choices. Leave "Ask no questions" out to get one
 message listing what is missing instead. Environment and base theme are optional: delete the
-"Use …" sentence and the agent detects what the machine has and proposes both (step 3). Anything
+"Use …" sentence and the agent detects what the machine has and proposes both (step 3). Without the
+"Other pages" line it proposes about, services and contact, and a blog only when the brief mentions
+news or articles. The other pages and the blog are built after the homepage, in stages 6 and 7. Anything
 invented lands in the project's `README.md` brief, so you can correct it before stage 1.
+
+**How many pages?**
+
+| You want | Write |
+|----------|-------|
+| One page for a business | `Other pages: none. Blog: no blog.` |
+| A small business site | `Other pages: About, Services, Contact. Blog: no blog.` |
+| A full site | `Other pages: About, Services, Pricing, Team, Contact. Blog: News.` |
+| A landing page: one offer, one action, for example for an ad campaign | "Set up a new landing page for <offer>" instead of "Set up a new demo for …", with `Other pages: none. Blog: no blog.` |
+
+Any page name works. You can also [add pages later](#add-pages-later).
 
 ### Option B: full brief
 
@@ -75,8 +98,8 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 - Audience: <who buys>
 - Main actions: <1–2, e.g. "Browse tools", "Visit the shop">
 - Tone and language: <e.g. practical, plain English>
-- Page and sections: <homepage: header, hero, categories, …>
-- Other pages: <e.g. About, Services, Contact; blog "News" or no blog>
+- Page and sections: <homepage or landing page: header, hero, categories, …>
+- Other pages: <e.g. About, Services, Contact, or none; blog "News" or no blog>
 - References: <url> (take: <layout, density, photo treatment>; not its name, logo or copy)
 - Visuals: own photos in images/ (or inline drawings)
 - Environment: <valet | ddev | trellis | existing>   (optional, detected if left out)
@@ -126,6 +149,19 @@ changes in the skill and reaches new projects without a second document to keep 
 
 A worked example with the commands and what went wrong is the
 [`architect-demo`](https://github.com/imagewize/architect-demo) `PROMPTS.md`.
+
+### Add pages later
+
+A site that started with only a homepage can get more pages at any time, once its block theme is built
+(stage 4). Open a fresh `wp-frontend-builder` session in the project folder and paste:
+
+```
+Load html-to-block-theme and follow references/secondary-pages.md.
+Add these pages: <e.g. Pricing, Team>. Update the menus, setup.yml and PROMPTS.md.
+```
+
+The agent composes them from the homepage's sections and leaves existing pages alone. For a blog, add
+"Also add a blog called <title>".
 
 ### Let the agent search for photos
 

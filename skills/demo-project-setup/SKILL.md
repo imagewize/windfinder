@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.13.0"
+  version: "1.13.1"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -95,8 +95,8 @@ gaps with stated assumptions and go on.
 | Audience | neighbourhood customers, office caterers | brief |
 | Main actions (1–2) | "Order a cake", "Visit the shop" | brief, sections |
 | Tone and language | warm, plain Dutch | brief |
-| Page and sections | homepage: header, hero, … footer | prompt 1 |
-| Other pages, and a blog or not | Over ons, Diensten, Contact; blog "Nieuws". Not given: propose about, services and contact, and a blog only when the brief mentions news or articles | `setup.yml`, prompts 6 and 7 |
+| Page and sections | homepage: header, hero, … footer. A landing page only when the user asks for one or the brief has one offer and one action; a business site with a single page is a homepage | prompt 1 |
+| Other pages, and a blog or not | Over ons, Diensten, Contact; blog "Nieuws"; or none. A landing page: none, unless the user names pages. Not given: propose about, services and contact, and a blog only when the brief mentions news or articles | `setup.yml`, prompts 6 and 7 |
 | Forms and their fields | order form: name, email, date, … | prompt 1, contact section |
 | References: URL **and what to take from each** | `example.com`: full-bleed photos, name-only captions | prompt 1 |
 | Visuals | own photos in `images/`, or inline SVG drawings | prompt 1 |
@@ -191,7 +191,8 @@ cp SKILL_DIR/scripts/fetch-photos.mjs <project-dir>/scripts/fetch-photos.mjs
 | `{{SITE_COMMANDS}}` | the step 3 commands as run, one per line |
 | `{{SETUP_OUTCOME}}` | what step 3 to 5 produced, for example "Site returns 200, Aludra and CF7 active" |
 | `{{MODE_LABEL}}` | `Mode A, core blocks`, `Mode B, Aviendha + Aludra` or `Mode B, Winespring + Aludra + WooCommerce` |
-| `{{PAGE}}`, `{{WHAT_FOR}}` | `homepage`, `a family bakery` |
+| `{{PAGE}}`, `{{WHAT_FOR}}` | `homepage` or `landing page`, `a family bakery` |
+| `{{PAGE_RULE}}` | homepage: "This is a homepage, not a landing page." Landing page: "This is a landing page: one offer (<offer>), one audience (<audience>), one primary action (<action>). Load landing-page for its structure and copy. Use only proof that the brief gives: no invented testimonials, logos, numbers or guarantees. Leave out a section that has no content without them. Repeat the primary action; no other links than anchors on the page and the legal pages." |
 | `{{SUMMARY}}` | one sentence: what is built, in which mode |
 | `{{BRIEF_BULLETS}}` | the brief as `- Label: text` lines, references with what to take from each and "do not copy its name, logo, layout or copy" |
 | `{{SECTIONS}}` | the sections in order, forms with their fields |
