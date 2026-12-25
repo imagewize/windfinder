@@ -191,7 +191,7 @@ Load html-to-block-theme and work in Mode B (Aviendha fork + Aludra blocks). Rea
 
 Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for {{NAME}} and build the homepage as one pattern composed from aludra/* blocks:
 - Fork: rsync as the reference describes (no .git, node_modules, vendor or sentinel logs), compare both folder listings, then rename every aviendha identifier to {{THEME_SLUG}}. Lineage docs keep naming Aviendha; version 1.0.0. Add sentinel-*.log.json to .gitignore. Run npm and sentinel only inside theme-{{THEME_SLUG}}/, never inside ~/code/aviendha.
-- Palette: give theme.json only the colour slugs the Aludra blocks read (list them with the grep in composing-with-aludra.md), each with a value taken from index.html's :root. Report the mapping.
+- Palette: give theme.json only the colour slugs the Aludra blocks read (list them with the grep in composing-with-aludra.md), each with a value taken from index.html's :root (node <html-page-review folder>/tokens.mjs file://{{PROJECT_DIR}}/index.html prints them as presets). Report the mapping, and check it on the live site with tokens.mjs <prototype> <live> and one --map per deliberate rename.
 - Fonts: bundle the fonts from index.html as woff2 in theme-{{THEME_SLUG}}/assets/fonts/ and register them with theme.json fontFace.
 - patterns/homepage.php: one pattern mirroring index.html section by section, copy verbatim. For every section, check the block in ~/code/aludra/docs/catalog.md, copy its markup from the named pattern in ~/code/aludra/patterns/ or patterns-dev/ and change only the content:
 {{SECTION_BLOCK_MAP}}

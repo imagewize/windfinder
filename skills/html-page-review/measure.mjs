@@ -35,10 +35,8 @@
 //            frame.html is needed. Combine with --select to get numbers and a picture in one run.
 // CHROME     Environment variable with the Chrome binary, if it is not in the default place.
 
-import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { sleep, withPage } from './chrome.mjs';
 
 const DEFAULT_PROPS = [
   'display', 'box-sizing', 'color', 'background-color', 'font-size', 'font-weight',
@@ -79,66 +77,6 @@ function fail(msg) {
   console.error(`measure.mjs: ${msg}`);
   usage();
   process.exit(2);
-}
-
-function chromePath() {
-  const candidates = [
-    process.env.CHROME,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-  ].filter(Boolean);
-  const found = candidates.find((p) => existsSync(p));
-  if (!found) fail('Chrome not found; set CHROME=/path/to/chrome');
-  return found;
-}
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function waitForPort(profile, chrome) {
-  const file = join(profile, 'DevToolsActivePort');
-  for (let i = 0; i < 100; i++) {
-    if (chrome.exitCode !== null) throw new Error(`Chrome exited (${chrome.exitCode})`);
-    if (existsSync(file)) {
-      const port = readFileSync(file, 'utf8').split('\n')[0].trim();
-      if (port) return port;
-    }
-    await sleep(100);
-  }
-  throw new Error('Chrome did not open a DevTools port');
-}
-
-function cdp(wsUrl) {
-  const ws = new WebSocket(wsUrl);
-  let id = 0;
-  const pending = new Map();
-  const waiters = [];
-  ws.addEventListener('message', (ev) => {
-    const msg = JSON.parse(typeof ev.data === 'string' ? ev.data : ev.data.toString());
-    if (msg.id && pending.has(msg.id)) {
-      const { resolve, reject } = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) reject(new Error(`${msg.error.message} (${msg.error.code})`));
-      else resolve(msg.result);
-    } else if (msg.method) {
-      for (let i = waiters.length - 1; i >= 0; i--) {
-        if (waiters[i].method === msg.method) { waiters[i].resolve(msg.params); waiters.splice(i, 1); }
-      }
-    }
-  });
-  return {
-    open: () => new Promise((resolve, reject) => { ws.addEventListener('open', resolve, { once: true }); ws.addEventListener('error', reject, { once: true }); }),
-    send: (method, params = {}) => new Promise((resolve, reject) => { const n = ++id; pending.set(n, { resolve, reject }); ws.send(JSON.stringify({ id: n, method, params })); }),
-    once: (method, timeout = 15000) => new Promise((resolve, reject) => {
-      // The timer is cleared on success, so a pending timeout never keeps the process alive.
-      const timer = setTimeout(() => { const i = waiters.indexOf(w); if (i >= 0) { waiters.splice(i, 1); reject(new Error(`timeout waiting for ${method}`)); } }, timeout);
-      const w = { method, resolve: (v) => { clearTimeout(timer); resolve(v); } };
-      waiters.push(w);
-    }),
-    close: () => ws.close(),
-  };
 }
 
 // Runs in the page. Returns plain data only.
@@ -188,30 +126,7 @@ async function centreOf(client, sel) {
 
 async function main() {
   const o = parseArgs(process.argv.slice(2));
-  const profile = mkdtempSync(join(tmpdir(), 'measure-'));
-  const chrome = spawn(chromePath(), [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-    '--force-prefers-reduced-motion', '--allow-file-access-from-files', '--remote-debugging-port=0',
-    `--user-data-dir=${profile}`, `--window-size=${Math.max(o.width, 500)},${o.height}`, 'about:blank',
-  ], { stdio: 'ignore' });
-  let client;
-  try {
-    const port = await waitForPort(profile, chrome);
-    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-    const page = targets.find((t) => t.type === 'page');
-    if (!page) throw new Error('no page target');
-    client = cdp(page.webSocketDebuggerUrl);
-    await client.open();
-    await client.send('Page.enable');
-    await client.send('Runtime.enable');
-    // Exact CSS width, also below Chrome's 500px window floor.
-    await client.send('Emulation.setDeviceMetricsOverride', { width: o.width, height: o.height, deviceScaleFactor: 1, mobile: false });
-    await client.send('Network.enable');
-    await client.send('Network.setCacheDisabled', { cacheDisabled: true });
-    const loaded = client.once('Page.loadEventFired', 30000);
-    const nav = await client.send('Page.navigate', { url: o.url });
-    if (nav.errorText) throw new Error(`navigation failed: ${nav.errorText}`);
-    await loaded;
+  await withPage(o.url, { width: o.width, height: o.height }, async (client) => {
     // Load what a real visitor would see: lazy images (they never enter a headless viewport)
     // and web fonts, then back to the top so the layout is the initial one.
     await client.send('Runtime.evaluate', {
@@ -261,12 +176,7 @@ async function main() {
       data.screenshot = { file: o.screenshot, full: o.full };
     }
     console.log(JSON.stringify(data, null, 1));
-  } finally {
-    try { client && client.close(); } catch (e) { /* ignore */ }
-    chrome.kill();
-    await sleep(200);
-    try { rmSync(profile, { recursive: true, force: true }); } catch (e) { /* ignore */ }
-  }
+  });
 }
 
 main().catch((e) => { console.error(`measure.mjs: ${e.message}`); process.exit(1); });
