@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.11.0"
+  version: "1.11.1"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -592,6 +592,7 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 | `assets/CREDITS.template.md` | Image credits table |
 | `assets/gitignore.txt` | `.gitignore` for a theme project (node_modules, vendor, sentinel logs) |
 | `scripts/resize-images.sh` | Resizes `images/` to at most 1600px wide (macOS `sips`) |
+| `scripts/fetch-unsplash.mjs` | Optional: searches Unsplash and downloads the photos into `images/`, with an `UNSPLASH_ACCESS_KEY` in the project's `.env` (step 7) |
 
 A filled-in example of this setup, with every run recorded, is the
 [Architect Demo `PROMPTS.md`](https://github.com/imagewize/architect-demo/blob/main/PROMPTS.md).

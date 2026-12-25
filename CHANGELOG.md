@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `evals/code-review/`: a repeatable test for the `code-review` skill. A small block theme gets a change with 11 planted bugs and six decoys that look wrong but are fine. `eval.py setup` makes the git repository, `eval.py score` compares a saved review with the answer key. It sits outside `skills/`, so it does not ship with the plugin.
 - `prompts/code-review/`: the prompt for reviewing a branch in Mistral Vibe or Claude Code, with one recorded run on that theme: all 11 bugs found, no decoy reported.
 
+### Changed
+
+- `demo-project-setup` 1.11.1: the option to fetch photos with an Unsplash key is now in the generated `PROMPTS.md` (stage 0, with a prompt to paste) and in `docs/start-a-site.md`. Until now only the skill's step 7 and the script described it, so both pages read as if photos had to be downloaded by hand. The skill's file list names `scripts/fetch-unsplash.mjs`.
+
 ## [1.32.1] - 2026-12-25
 
 ### Added
