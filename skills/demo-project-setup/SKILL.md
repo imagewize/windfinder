@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.10.1"
+  version: "1.10.2"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 

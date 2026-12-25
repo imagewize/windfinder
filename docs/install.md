@@ -30,6 +30,8 @@ allowlist = [
     "jq",
     "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new",
     "node /Users/you/code/windfinder/skills/html-page-review/measure.mjs",
+    "node /Users/you/code/windfinder/skills/html-page-review/parity.mjs",
+    "node /Users/you/code/windfinder/skills/html-page-review/design-tokens.mjs",
     "python3 -m http.server 8765 --bind 127.0.0.1",
     "wp option get",
     "wp option list",

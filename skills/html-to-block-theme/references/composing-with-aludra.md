@@ -121,7 +121,9 @@ some places. List the slugs the blocks actually use:
 grep -rhoE "var\(--wp--preset--color--[a-z-]+" ~/code/aludra/blocks/*/src | sort | uniq -c | sort -rn
 ```
 
-Give each of them a value from the source design's tokens in `theme.json`. At least these:
+List the source's tokens as ready-made presets with
+`node <html-page-review skill folder>/design-tokens.mjs file://<path>/index.html`, and give each slug above
+a value from them in `theme.json`. At least these:
 `base`, `contrast`, `main`, `primary`, `secondary`, `tertiary`, `accent`, `border-light`, `white`,
 `primary-accent`, `main-accent`. When the source design has fewer colours, map several slugs to the
 same value and say which in the report (for example `main` = `contrast` for a two-colour design).
@@ -317,7 +319,12 @@ Run each as one command, from the fork's own directory:
    and shadow. List per section what still differs. Passing sentinel and the block checks says nothing
    about the look. If you can't view images, say so in the report and ask the user to compare.
 
-6. **Tokens by value.** List the preset tokens the design layer uses with
+6. **Tokens by value.** Run
+   `node <html-page-review skill folder>/design-tokens.mjs file://<path>/index.html https://<site>.test/`,
+   with one `--map 'color/<source slug>=<theme slug>'` per deliberate rename in the mapping table. It
+   compares what WordPress serves with the source's `:root` and must end with "Nothing to judge", or
+   the report says why each remaining line is fine. It does not see which names the design layer
+   uses, so check those against the mapping table. By hand, without Node 22: list the preset tokens the design layer uses with
    `grep -o "var(--wp--preset--[a-z-]*--[a-z0-9-]*" style.css | sort -u` (from the design-layer line
    on), and the values WordPress serves for them with
    `curl -s https://<site>.test/ | grep -o -e "--wp--preset--spacing--[a-z0-9-]*: [^;]*" -e "--wp--preset--font-size--[a-z0-9-]*: [^;]*" -e "--wp--preset--color--[a-z0-9-]*: [^;]*" | sort -u`
