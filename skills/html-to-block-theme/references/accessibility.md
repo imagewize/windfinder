@@ -266,67 +266,119 @@ The `core/navigation` block provides full keyboard navigation. For custom naviga
 
 ### Tabs Pattern
 
-```html
-<div
-    role="tablist"
-    aria-label="<?php esc_attr_e( 'Content tabs', 'my-theme' ); ?>"
-    data-wp-interactive="myTheme"
->
-    <button
-        role="tab"
-        data-wp-on--click="actions.setTab"
-        data-tab="overview"
-        data-wp-bind--aria-selected="state.activeTab === 'overview'"
-        data-wp-bind--tabindex="state.activeTab === 'overview' ? '0' : '-1'"
-    >
-        <?php esc_html_e( 'Overview', 'my-theme' ); ?>
-    </button>
-    <button
-        role="tab"
-        data-wp-on--click="actions.setTab"
-        data-tab="details"
-        data-wp-bind--aria-selected="state.activeTab === 'details'"
-        data-wp-bind--tabindex="state.activeTab === 'details' ? '0' : '-1'"
-    >
-        <?php esc_html_e( 'Details', 'my-theme' ); ?>
-    </button>
-</div>
+Since WordPress 7.0 core has a `core/tabs` block with the roles and keyboard handling built in. Use
+it when it fits the design. The markup below is for a custom block's `render.php`; the directives
+cannot go in a pattern (see `modern-blocks.md`, "Implementation Pattern", step 3).
 
-<div
-    role="tabpanel"
-    aria-labelledby="tab-overview"
-    data-wp-bind--hidden="state.activeTab !== 'overview'"
->
-    <!-- Overview content -->
-</div>
-<div
-    role="tabpanel"
-    aria-labelledby="tab-details"
-    data-wp-bind--hidden="state.activeTab !== 'details'"
->
-    <!-- Details content -->
+A directive value is a path, never an expression, so "is this tab the active one" is a getter in the
+store. Each tab and panel names itself in its own `data-wp-context`, and the wrapper's context holds
+the active one, so two tab sets on a page do not affect each other.
+
+```html
+<div data-wp-interactive="myTheme" data-wp-context='{"activeTab":"overview"}'>
+    <div
+        role="tablist"
+        aria-label="<?php esc_attr_e( 'Content tabs', 'my-theme' ); ?>"
+        data-wp-on--keydown="actions.onTabKeydown"
+    >
+        <button
+            type="button"
+            role="tab"
+            id="tab-overview"
+            aria-controls="panel-overview"
+            aria-selected="true"
+            tabindex="0"
+            data-wp-context='{"tab":"overview"}'
+            data-wp-on--click="actions.selectTab"
+            data-wp-bind--aria-selected="state.isTabSelected"
+            data-wp-bind--tabindex="state.tabIndex"
+        >
+            <?php esc_html_e( 'Overview', 'my-theme' ); ?>
+        </button>
+        <button
+            type="button"
+            role="tab"
+            id="tab-details"
+            aria-controls="panel-details"
+            aria-selected="false"
+            tabindex="-1"
+            data-wp-context='{"tab":"details"}'
+            data-wp-on--click="actions.selectTab"
+            data-wp-bind--aria-selected="state.isTabSelected"
+            data-wp-bind--tabindex="state.tabIndex"
+        >
+            <?php esc_html_e( 'Details', 'my-theme' ); ?>
+        </button>
+    </div>
+
+    <div
+        role="tabpanel"
+        id="panel-overview"
+        aria-labelledby="tab-overview"
+        tabindex="0"
+        data-wp-context='{"tab":"overview"}'
+        data-wp-bind--hidden="!state.isTabSelected"
+    >
+        <!-- Overview content -->
+    </div>
+    <div
+        role="tabpanel"
+        id="panel-details"
+        aria-labelledby="tab-details"
+        tabindex="0"
+        hidden
+        data-wp-context='{"tab":"details"}'
+        data-wp-bind--hidden="!state.isTabSelected"
+    >
+        <!-- Details content -->
+    </div>
 </div>
 ```
 
-**Arrow key navigation in tab list:**
+The `id` values must be unique on the page: build them from `wp_unique_id()` when the block can appear
+twice.
+
+**The store, with arrow key navigation:**
 
 ```js
-actions: {
-    onTabKeydown( event ) {
-        const tabs = Array.from( document.querySelectorAll( '[role="tab"]' ) );
-        const index = tabs.indexOf( event.target );
+import { store, getContext, getElement, withSyncEvent } from '@wordpress/interactivity';
 
-        if ( event.key === 'ArrowRight' ) {
-            tabs[ ( index + 1 ) % tabs.length ].focus();
-        } else if ( event.key === 'ArrowLeft' ) {
-            tabs[ ( index - 1 + tabs.length ) % tabs.length ].focus();
-        } else if ( event.key === 'Home' ) {
-            tabs[0].focus();
-        } else if ( event.key === 'End' ) {
-            tabs[ tabs.length - 1 ].focus();
-        }
+store( 'myTheme', {
+    state: {
+        get isTabSelected() {
+            const { activeTab, tab } = getContext();
+            return activeTab === tab;
+        },
+        get tabIndex() {
+            const { activeTab, tab } = getContext();
+            return activeTab === tab ? 0 : -1;
+        },
     },
-},
+    actions: {
+        selectTab() {
+            const context = getContext();
+            context.activeTab = context.tab;
+        },
+        // withSyncEvent (WordPress 6.8+) is required for event.preventDefault().
+        onTabKeydown: withSyncEvent( ( event ) => {
+            const { ref } = getElement();
+            const tabs = Array.from( ref.querySelectorAll( '[role="tab"]' ) );
+            const index = tabs.indexOf( event.target );
+            const next = {
+                ArrowRight: ( index + 1 ) % tabs.length,
+                ArrowLeft: ( index - 1 + tabs.length ) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1,
+            }[ event.key ];
+
+            if ( index === -1 || next === undefined ) return;
+
+            event.preventDefault();
+            tabs[ next ].focus();
+            tabs[ next ].click();
+        } ),
+    },
+} );
 ```
 
 ### Disclosure (Details/Summary)
@@ -602,14 +654,36 @@ Any content that auto-plays (carousel, slideshow, video) must have a pause butto
 ```html
 <button
     data-wp-on--click="actions.toggleAutoplay"
-    data-wp-bind--aria-pressed="!state.isPlaying"
-    data-wp-bind--aria-label="state.isPlaying
-        ? '<?php esc_attr_e( 'Pause slideshow', 'my-theme' ); ?>'
-        : '<?php esc_attr_e( 'Play slideshow', 'my-theme' ); ?>'"
+    aria-label="<?php esc_attr_e( 'Pause slideshow', 'my-theme' ); ?>"
+    data-wp-bind--aria-label="state.autoplayLabel"
 >
-    <span data-wp-bind--hidden="!state.isPlaying">⏸</span>
-    <span data-wp-bind--hidden="state.isPlaying">▶</span>
+    <span aria-hidden="true" data-wp-bind--hidden="!state.isPlaying">⏸</span>
+    <span aria-hidden="true" data-wp-bind--hidden="state.isPlaying" hidden>▶</span>
 </button>
+```
+
+The label changes with the state, so the button has no `aria-pressed`: both together would announce
+"Play, pressed". The label is a getter, with the translated texts passed from PHP:
+
+```php
+wp_interactivity_config( 'myTheme', array(
+    'labels' => array(
+        'pause' => __( 'Pause slideshow', 'my-theme' ),
+        'play'  => __( 'Play slideshow', 'my-theme' ),
+    ),
+) );
+```
+
+```js
+const { state } = store( 'myTheme', {
+    state: {
+        isPlaying: true,
+        get autoplayLabel() {
+            const { labels } = getConfig( 'myTheme' );
+            return state.isPlaying ? labels.pause : labels.play;
+        },
+    },
+} );
 ```
 
 ---

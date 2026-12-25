@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `html-to-block-theme` 1.12.1: the Interactivity API examples in `accessibility.md` and `interactivity-api-advanced.md` used comparisons, ternaries and joined strings as directive values. WordPress reads a directive value as a path, so the tabs, slideshow, search and like examples did not work. They now use getters, with translated texts passed from PHP. The tab example also gained ids, arrow keys and support for several tab sets on a page, and names `core/tabs` (WordPress 7.0+) first. List examples put `data-wp-each` on a `<template>` with `data-wp-each-key`; on a `<ul>` they rendered nothing. Run in Chrome with WordPress 7.2's Interactivity module.
+
 ## [1.30.0] - 2026-12-25
 
 ### Added

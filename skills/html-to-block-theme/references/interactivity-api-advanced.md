@@ -63,7 +63,7 @@ Block A (the toggle button — any instance anywhere on the page):
     data-wp-interactive="myTheme"
     data-wp-on--click="actions.toggleFilter"
     data-wp-bind--aria-expanded="state.isFilterOpen"
-    data-wp-bind--aria-controls="filter-panel"
+    aria-controls="filter-panel"
 >
     <?php esc_html_e( 'Toggle Filters', 'my-theme' ); ?>
 </button>
@@ -194,6 +194,10 @@ const { state } = store( 'myTheme', {
         get isEmpty() {
             return state.filteredItems.length === 0 && ! state.isLoading;
         },
+
+        get resultText() {
+            return getConfig( 'myTheme' ).labels.results.replace( '%d', state.resultCount );
+        },
     },
 } );
 ```
@@ -201,10 +205,26 @@ const { state } = store( 'myTheme', {
 In a directive:
 
 ```html
-<p data-wp-text="state.resultCount + ' results'"></p>
+<p data-wp-text="state.resultText"></p>
 <div data-wp-class--is-empty="state.isEmpty">
     <p><?php esc_html_e( 'No results found.', 'my-theme' ); ?></p>
 </div>
+```
+
+**A directive value is a path, not an expression.** It is a dotted path into `state`, `context`,
+`actions` or `callbacks`, optionally with `!` in front. Joined strings, comparisons and ternaries are
+looked up as a path, find nothing and give an empty value. Put them in a getter. Texts for a getter
+come from PHP, translated:
+
+```php
+wp_interactivity_config( 'myTheme', array(
+    'labels' => array(
+        /* translators: %d: number of results. */
+        'results' => __( 'Results: %d', 'my-theme' ),
+        'like'    => __( 'Like', 'my-theme' ),
+        'unlike'  => __( 'Unlike', 'my-theme' ),
+    ),
+) );
 ```
 
 **Getters are the primary tool for avoiding stale state.** Never manually compute derived values inside actions — use a getter instead.
@@ -272,10 +292,12 @@ Block markup for "Load More" button:
     data-wp-context="{}"
 >
     <!-- Post list -->
-    <ul data-wp-each="state.posts">
-        <li data-wp-key="context.item.id">
-            <a data-wp-bind--href="context.item.url" data-wp-text="context.item.title"></a>
-        </li>
+    <ul>
+        <template data-wp-each="state.posts" data-wp-each-key="context.item.id">
+            <li>
+                <a data-wp-bind--href="context.item.url" data-wp-text="context.item.title"></a>
+            </li>
+        </template>
     </ul>
 
     <!-- Load More button -->
@@ -345,7 +367,7 @@ In markup — a sentinel element at the end of the list:
 ### Debounced Search Pattern
 
 ```js
-import { store } from '@wordpress/interactivity';
+import { store, getConfig } from '@wordpress/interactivity';
 
 let debounceTimer;
 
@@ -363,6 +385,12 @@ const { state } = store( 'myTheme', {
         },
         get resultCount() {
             return state.filteredItems.length;
+        },
+        get resultText() {
+            return getConfig( 'myTheme' ).labels.results.replace( '%d', state.resultCount );
+        },
+        get isEmpty() {
+            return state.resultCount === 0;
         },
     },
     actions: {
@@ -387,7 +415,6 @@ In markup:
         id="filter-search"
         type="search"
         data-wp-on--input="actions.onSearchInput"
-        data-wp-bind--aria-label="'Search — ' + state.resultCount + ' results'"
         placeholder="<?php esc_attr_e( 'Search…', 'my-theme' ); ?>"
     >
 
@@ -396,13 +423,15 @@ In markup:
         aria-live="polite"
         aria-atomic="true"
         class="screen-reader-text"
-        data-wp-text="state.resultCount + ' <?php esc_attr_e( 'results', 'my-theme' ); ?>'"
+        data-wp-text="state.resultText"
     ></p>
 
-    <ul data-wp-each="state.filteredItems">
-        <li data-wp-key="context.item.id">
-            <a data-wp-bind--href="context.item.url" data-wp-text="context.item.title"></a>
-        </li>
+    <ul>
+        <template data-wp-each="state.filteredItems" data-wp-each-key="context.item.id">
+            <li>
+                <a data-wp-bind--href="context.item.url" data-wp-text="context.item.title"></a>
+            </li>
+        </template>
     </ul>
 
     <p data-wp-bind--hidden="!state.isEmpty">
@@ -427,6 +456,10 @@ const { state } = store( 'myTheme', {
         liked: false,       // Hydrated from server
         likeCount: 0,       // Hydrated from server
         isLiking: false,
+        get likeLabel() {
+            const { labels } = getConfig( 'myTheme' );
+            return state.liked ? labels.unlike : labels.like;
+        },
     },
     actions: {
         *toggleLike() {
@@ -476,8 +509,7 @@ In markup:
     data-wp-on--click="actions.toggleLike"
     data-wp-class--is-liked="state.liked"
     data-wp-class--is-loading="state.isLiking"
-    data-wp-bind--aria-pressed="state.liked"
-    data-wp-bind--aria-label="state.liked ? '<?php esc_attr_e( 'Unlike', 'my-theme' ); ?>' : '<?php esc_attr_e( 'Like', 'my-theme' ); ?>'"
+    data-wp-bind--aria-label="state.likeLabel"
 >
     <span aria-hidden="true">♥</span>
     <span data-wp-text="state.likeCount"></span>
@@ -647,7 +679,7 @@ In markup:
     data-wp-on--click="actions.openModal"
     aria-haspopup="dialog"
     data-wp-bind--aria-expanded="state.isModalOpen"
-    data-wp-bind--aria-controls="modal-dialog"
+    aria-controls="modal-dialog"
 >
     <?php esc_html_e( 'Open', 'my-theme' ); ?>
 </button>
@@ -910,7 +942,8 @@ test( 'modal traps focus', async ( { page } ) => {
 | Sharing state via global variables | Use the shared `state` in `store()` |
 | Using `data-wp-text` for HTML content | Use `data-wp-text` for text only; use `data-wp-bind--innerHTML` is NOT available — use a callback with `getElement().ref.innerHTML` (carefully — escape first) |
 | Forgetting to handle loading states | Always set `isLoading = true` before fetch and `= false` in `finally` |
-| Inline expressions in directives | All logic in `store()` — no `data-wp-on--click="state.x = !state.x"` |
+| Inline expressions in directives | All logic in `store()` — no `data-wp-on--click="state.x = !state.x"`, no ternaries, comparisons or joined strings; use an action or a getter |
+| `data-wp-each` on the `<ul>` or `<li>` | Only on a `<template>` inside the list, with `data-wp-each-key` |
 | Not announcing dynamic changes to screen readers | Add `aria-live="polite"` region that reflects state changes |
 | Not returning focus after closing modal | Store trigger element reference; restore focus in `onModalClose` callback |
 | Calling `wp_interactivity_state()` with user input | Always sanitize — `esc_html()`, `absint()`, `sanitize_text_field()` before passing to state |

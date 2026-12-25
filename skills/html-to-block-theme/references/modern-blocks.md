@@ -149,8 +149,8 @@ and ARIA (`mobile-navigation.md`). For a plain show/hide, `core/details` needs n
 | `data-wp-style--{prop}` | Bind CSS property | `data-wp-style--opacity="state.opacity"` |
 | `data-wp-watch` | Run callback on state change | `data-wp-watch="callbacks.onUpdate"` |
 | `data-wp-init` | Run once on mount | `data-wp-init="callbacks.init"` |
-| `data-wp-each` | Loop over array | `data-wp-each="state.items"` |
-| `data-wp-key` | Unique key in loops | `data-wp-key="context.item.id"` |
+| `data-wp-each` | Loop over array, only on `<template>` | `<template data-wp-each="state.items">` |
+| `data-wp-each-key` | Unique key in loops, on the same `<template>` | `data-wp-each-key="context.item.id"` |
 
 ### Context Scope
 
