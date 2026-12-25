@@ -4,7 +4,7 @@ description: "Pick a named design system for a vertical (music, retail, retro, f
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/plugin87/ux-ui-agent-skills design-systems/catalog.md + design-systems/library/ + taste/aesthetic-systems.md @ def84a70fadc3490d80901295a4f1951fdb2cc69 (MIT, LICENSE copied alongside; only the 76 Music & Audio, Retro & Nostalgic, Retail & E-commerce and E-commerce & Retail specs are vendored — the full 30 MB library/, tokens/, scripts/ and the fetch tooling are not imported)"
 ---
 
@@ -29,7 +29,7 @@ Skip it when the brief already locks an aesthetic anchor (`frontend-design`) or 
 3. **Read the spec.** Vendored specs live at `design-systems/library/<slug>/DESIGN.md` — read with `read_file`. If the slug you want is not vendored, read it with your URL-reading tool from the pinned upstream commit:
    `https://raw.githubusercontent.com/plugin87/ux-ui-agent-skills/def84a70fadc3490d80901295a4f1951fdb2cc69/design-systems/library/<slug>/DESIGN.md`.
    **Never write a spec from memory** — if it cannot be fetched, pick a vendored or archetype direction instead.
-4. **Apply the tokens.** Map the spec's token groups to the page's CSS custom properties using preset-named variables with exact `var()` matching (`--wp--preset--color--<slug>` etc.) so the output converts to WordPress block patterns; never use a `--wp--preset--border-radius--*` namespace — WordPress does not expose one, so map radii to your own `--radius-*` tokens. Follow the same token discipline as `frontend-design` (one locked system, no mixing). See `references/aesthetic-systems.md` (the upstream Library Contract) if you need the archetype recipes instead of a named system.
+4. **Apply the tokens.** Map the spec's token groups to the page's CSS custom properties using preset-named variables with exact `var()` matching (`--wp--preset--color--<slug>` etc.) so the output converts to WordPress block patterns; map radii to `--wp--preset--border-radius--<slug>` (WordPress 6.9+), or to your own `--radius-*` tokens for older versions. Follow the same token discipline as `frontend-design` (one locked system, no mixing). See `references/aesthetic-systems.md` (the upstream Library Contract) if you need the archetype recipes instead of a named system.
 5. **Make it the client's.** Replace brand names, logos and signature imagery with the client's own, and adjust the palette or type where the result would pass for the source brand.
 6. **Verify contrast.** Every text/background color pair must reach WCAG AA (4.5:1 normal text, 3:1 large). A brand value that fails must be adjusted and the adjustment noted — accessibility beats the brand value.
 

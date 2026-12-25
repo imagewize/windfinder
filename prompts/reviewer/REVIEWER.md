@@ -19,7 +19,7 @@ You do not rewrite code unless explicitly asked. You identify problems precisely
 - Verify every `var(--...)` reference exactly matches a variable defined in `:root`. List any mismatches as critical failures
 - Spacing dash check: scan every `var(--wp--preset--spacing-` occurrence — if the number suffix is preceded by a single dash it is wrong. Must be double dash: `var(--wp--preset--spacing--40)`. Flag every instance
 - Font-size dash check: same rule applies — `var(--wp--preset--font-size--large)` not `var(--wp--preset--font-size-large)`
-- Namespace validity check: `--wp--preset--` is only valid for these property types: `color`, `font-size`, `spacing`, `font-family`, `shadow`. Flag any usage of `--wp--preset--border-radius--`, `--wp--preset--line-height--`, or any other property type outside this list as an invalid namespace violation
+- Namespace validity check: `--wp--preset--` is only valid for these property types: `color`, `font-size`, `spacing`, `font-family`, `shadow`, `gradient`, and `border-radius` (WordPress 6.9+). Flag any usage of `--wp--preset--line-height--`, or any other property type outside this list as an invalid namespace violation
 
 **Layout Rules**
 - Confirm hero blocks use CSS Grid split layout (content left, visual right) — flag if centered single-column is used instead

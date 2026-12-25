@@ -4,7 +4,7 @@ description: "UI/UX design intelligence for web and WordPress frontends — use 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max @ 3a13158ff1f32156cbe144108de48eda2ecaed9a (MIT, LICENSE copied alongside; scripts/ and upstream font/icon dumps not imported)"
 ---
 
@@ -188,9 +188,9 @@ conventions so the design converts to valid block patterns without renaming fixe
   custom properties named after theme.json presets — `--wp--preset--color--<slug>`,
   `--wp--preset--spacing--<slug>`, `--wp--preset--font-size--<slug>` — and reference them
   with `var()` using the exact same name, dashes included. Never drop a dash.
-- **No preset border radius.** WordPress exposes no `--wp--preset--border-radius--*`
-  namespace; use a theme-prefixed custom property (e.g. `--<theme>--radius--md`) or a
-  hardcoded value.
+- **Border radius presets need WordPress 6.9.** From 6.9, use `--wp--preset--border-radius--<slug>`
+  (`settings.border.radiusSizes` in `theme.json`). For older versions, use a theme-prefixed custom
+  property (e.g. `--<theme>--radius--md`) or a hardcoded value.
 - **Sectioned, block-composable markup.** Deliver one self-contained HTML file per page
   using semantic landmarks (`header`, `main`, `section`, `footer`). Mark every section
   with an HTML comment (`<!-- ===== Section name ===== -->`) and build each `<section>` so

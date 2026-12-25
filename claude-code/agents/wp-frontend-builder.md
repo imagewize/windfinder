@@ -31,7 +31,7 @@ Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for e
 Change requests on an existing design: read the current HTML file first and edit it in place. Keep the locked tokens, the section structure and the content that the request does not touch, and list what you changed. Review notes in `REVIEW.md` (written by the `ux-designer` agent with `html-page-review`) are change requests: apply the numbered notes the user names, do not edit `REVIEW.md`, and report per note what you changed.
 
 WordPress block-pattern handoff rules (apply to every HTML/CSS output):
-- Preset-named CSS custom properties (`--wp--preset--color--<slug>` etc.) with exact `var()` matching; never use a `--wp--preset--border-radius--*` namespace — WordPress does not expose one.
+- Preset-named CSS custom properties (`--wp--preset--color--<slug>` etc.) with exact `var()` matching; `--wp--preset--border-radius--<slug>` needs WordPress 6.9+; for older versions use a theme-prefixed property.
 - One self-contained HTML file per page; semantic `<section>` elements marked with HTML comments so each section maps to a block pattern.
 - No hardcoded `url()` backgrounds — flag them for the Cover block; buttons as inner blocks; i18n-ready copy.
 
