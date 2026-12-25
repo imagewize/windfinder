@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-25
+
 ### Added
 
 - `prompts/design-from-brief/`: turn a short brief into one HTML page, ready for `html-to-block-theme`. `BRIEF.md` is the form, `CLI.md` the prompt for Mistral Vibe and Claude Code, `CHAT.md` the prompt for chat apps, with the rules written out because a chat cannot load skills. Three recorded runs: the bakery and architect demos from the command line, and the architect brief through the chat prompt without tools.
