@@ -39,6 +39,8 @@ the project's `.claude/settings.json` (or with `/permissions`):
 
 ## 2. Paste a starter prompt
 
+Only want one designed page, or working in a chat app? Use [`prompts/design-from-brief/`](../prompts/design-from-brief/) instead.
+
 Pick one of two. In Claude Code the skill is `windfinder:demo-project-setup`; "Load
 demo-project-setup" works too, or start the prompt with `/windfinder:demo-project-setup`.
 

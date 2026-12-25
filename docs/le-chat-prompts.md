@@ -1,4 +1,24 @@
-# Le Chat prompts
+# Prompts
+
+Two kinds: prompts for designing a page from a brief, for the command line and for chat apps, and system prompts for a Mistral Le Chat agent.
+
+## Design a page from a brief
+
+[`prompts/design-from-brief/`](../prompts/design-from-brief/) turns a short brief into one `index.html`, ready for [`html-to-block-theme`](../skills/html-to-block-theme/SKILL.md).
+
+| File | Use it in |
+|------|-----------|
+| [BRIEF.md](../prompts/design-from-brief/BRIEF.md) | Fill this in first; both prompts take it |
+| [CLI.md](../prompts/design-from-brief/CLI.md) | Mistral Vibe and Claude Code, with the skills installed |
+| [CHAT.md](../prompts/design-from-brief/CHAT.md) | Claude, Le Chat, ChatGPT and other chat apps; the rules are in the prompt |
+
+| Run | Prompt | Result |
+|-----|--------|--------|
+| [bakery-cli](../prompts/design-from-brief/bakery-cli/) | CLI, photos | Built, later converted to a block theme |
+| [architect-cli](../prompts/design-from-brief/architect-cli/) | CLI, SVG drawings | Built, later converted to a block theme |
+| [architect-chat](../prompts/design-from-brief/architect-chat/) | CHAT, SVG drawings | Built without tools, measured afterwards |
+
+## Le Chat system prompts
 
 System prompts you paste into a [Mistral Le Chat](https://chat.mistral.ai) agent. Le Chat has no file or shell access, so these work on what you paste in — to work on real files, use the [Vibe agents](agents.md).
 

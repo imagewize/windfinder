@@ -44,6 +44,9 @@ windfinder/
 - Structure: role and scope, critical rules, output format, examples of expected output.
 - The WordPress prompts target Imagewize's Elayne (FSE block theme), Nynaeve (Sage 11 hybrid
   theme) and imagewize.com. Project conventions live in the prompts themselves.
+- `prompts/design-from-brief/` is the exception: one task with a `BRIEF.md`, a `CLI.md` (Vibe and Claude
+  Code, uses the skills) and a `CHAT.md` (any chat app, rules written out). Keep the two prompts' output
+  the same kind of file, and when a rule in `CHAT.md` comes from a skill, change both together.
 - When a prompt's behaviour changes, add or update an example run under `prompts/<name>/<run>/`.
 
 ## Working on Vibe agent profiles

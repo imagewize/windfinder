@@ -8,4 +8,4 @@ What makes these different from a pile of prompts:
 - **Project rules live in the project.** Skills stay generic across WordPress projects. Per-repo rules go in `.agents/` files such as `.agents/code-review.md`, so one skill serves many codebases.
 - **Honest provenance.** 52 of the 69 skills are adapted from permissively licensed open-source collections. Each keeps its upstream `LICENSE`, records the pinned commit in `metadata.source`, and is logged in [`NOTICE.md`](../NOTICE.md) and [sources.md](sources.md). The upstream collections are listed in [credits.md](credits.md).
 - **Public-safe.** No client hostnames, credentials or per-client lists; real values live in private per-site files.
-- **Le Chat prompts are tested.** Each prompt ships with recorded runs (input, raw output, review feedback), including failures, so you can see how it behaves before pasting it ([le-chat-prompts.md](le-chat-prompts.md)).
+- **Prompts are tested.** Each prompt ships with recorded runs (input, raw output, review feedback), including failures, so you can see how it behaves before pasting it ([le-chat-prompts.md](le-chat-prompts.md)).

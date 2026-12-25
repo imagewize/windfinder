@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `prompts/design-from-brief/`: turn a short brief into one HTML page, ready for `html-to-block-theme`. `BRIEF.md` is the form, `CLI.md` the prompt for Mistral Vibe and Claude Code, `CHAT.md` the prompt for chat apps, with the rules written out because a chat cannot load skills. Three recorded runs: the bakery and architect demos from the command line, and the architect brief through the chat prompt without tools.
+
 ### Fixed
 
 - `html-to-block-theme` 1.12.1: the Interactivity API examples in `accessibility.md` and `interactivity-api-advanced.md` used comparisons, ternaries and joined strings as directive values. WordPress reads a directive value as a path, so the tabs, slideshow, search and like examples did not work. They now use getters, with translated texts passed from PHP. The tab example also gained ids, arrow keys and support for several tab sets on a page, and names `core/tabs` (WordPress 7.0+) first. List examples put `data-wp-each` on a `<template>` with `data-wp-each-key`; on a `<ul>` they rendered nothing. Run in Chrome with WordPress 7.2's Interactivity module.
+- Border radius presets: ten design skills, `wp-frontend-builder` and both Le Chat prompts said WordPress has no `--wp--preset--border-radius--*`. It does since 6.9 (`settings.border.radiusSizes`), and the reviewer prompt rejected valid code. Patch versions bumped.
 
 ## [1.30.0] - 2026-12-25
 

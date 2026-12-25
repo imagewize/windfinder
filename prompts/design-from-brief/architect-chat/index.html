@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bureau Kadewerk, architecten in Rotterdam</title>
+<meta name="description" content="Bureau Kadewerk is een architectenbureau in Rotterdam voor villa's, woonblokken en de herbestemming van pakhuizen en kerken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --wp--preset--color--base: #f1f4f3;
+  --wp--preset--color--base-2: #dbe2e1;
+  --wp--preset--color--contrast: #172022;
+  --wp--preset--color--primary: #1d3a3d;
+  --wp--preset--color--secondary: #4a585a;
+  --wp--preset--color--accent: #c4281b;
+
+  --wp--preset--font-family--body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --wp--preset--font-family--heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --wp--preset--font-size--small: 0.9375rem;
+  --wp--preset--font-size--medium: 1.0625rem;
+  --wp--preset--font-size--large: 1.3125rem;
+  --wp--preset--font-size--x-large: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --wp--preset--font-size--xx-large: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  --wp--preset--spacing--20: 0.5rem;
+  --wp--preset--spacing--30: 0.75rem;
+  --wp--preset--spacing--40: 1rem;
+  --wp--preset--spacing--50: 1.5rem;
+  --wp--preset--spacing--60: 2.25rem;
+  --wp--preset--spacing--70: clamp(2rem, 1rem + 3.2vw, 3.5rem);
+  --wp--preset--spacing--80: clamp(2.5rem, 1rem + 5vw, 6rem);
+
+  --wp--preset--border-radius--small: 2px;
+  --wp--preset--shadow--menu: 0 12px 24px rgb(23 32 34 / 0.16);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast);
+  font-family: var(--wp--preset--font-family--body);
+  font-size: var(--wp--preset--font-size--medium);
+  line-height: 1.6;
+}
+h1, h2, h3, p, ol, ul, figure, blockquote, address { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+svg { display: block; width: 100%; height: auto; }
+h1, h2, h3 {
+  font-family: var(--wp--preset--font-family--heading);
+  font-weight: 500;
+  font-stretch: 112%;
+  text-wrap: balance;
+}
+h1 { font-size: var(--wp--preset--font-size--xx-large); line-height: 1.05; letter-spacing: -0.025em; }
+h2 { font-size: var(--wp--preset--font-size--x-large); line-height: 1.15; letter-spacing: -0.015em; }
+h3 { font-size: var(--wp--preset--font-size--large); line-height: 1.3; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.section {
+  padding-block: var(--wp--preset--spacing--70);
+  padding-inline: max(var(--wp--preset--spacing--50), (100% - 80rem) / 2);
+}
+.skip-link {
+  position: absolute;
+  left: var(--wp--preset--spacing--40);
+  top: -6rem;
+  z-index: 20;
+  padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+  background: var(--wp--preset--color--contrast);
+  color: var(--wp--preset--color--base);
+}
+.skip-link:focus { top: var(--wp--preset--spacing--20); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--50);
+  border: 1px solid var(--wp--preset--color--primary);
+  border-radius: var(--wp--preset--border-radius--small);
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--wp--preset--color--contrast);
+  border-color: var(--wp--preset--color--contrast);
+}
+.button:focus-visible { outline-color: var(--wp--preset--color--contrast); }
+
+/* ---------- Drawing language: black = existing, red = new ---------- */
+.d-old, .d-new, .d-thin, .d-gone { fill: none; stroke-linejoin: miter; }
+.d-old  { stroke: var(--wp--preset--color--contrast); stroke-width: 4; }
+.d-new  { stroke: var(--wp--preset--color--accent); stroke-width: 4; }
+.d-thin { stroke: var(--wp--preset--color--secondary); stroke-width: 1.25; }
+.d-gone { stroke: var(--wp--preset--color--accent); stroke-width: 2.5; stroke-dasharray: 9 7; }
+.d-fine { stroke-width: 2; }
+.d-old-fill { fill: var(--wp--preset--color--contrast); }
+.d-new-fill { fill: var(--wp--preset--color--accent); }
+.d-paper { fill: var(--wp--preset--color--base); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+  padding-inline: max(var(--wp--preset--spacing--50), (100% - 80rem) / 2);
+}
+.site-name {
+  font-size: var(--wp--preset--font-size--large);
+  font-weight: 600;
+  font-stretch: 112%;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-toggle summary {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--20);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.nav-toggle summary::-webkit-details-marker { display: none; }
+.nav-toggle summary svg { width: 1.5rem; }
+.nav-toggle nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50) var(--wp--preset--spacing--50);
+  background: var(--wp--preset--color--base);
+  border-top: 1px solid var(--wp--preset--color--contrast);
+  box-shadow: var(--wp--preset--shadow--menu);
+}
+.nav-list a:not(.button) {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  text-decoration: none;
+}
+.nav-list a:not(.button):hover { text-decoration: underline; }
+.nav-list .button { margin-top: var(--wp--preset--spacing--20); }
+
+/* ---------- Hero ---------- */
+.hero { padding: var(--wp--preset--spacing--60) 0 var(--wp--preset--spacing--70); }
+.hero-text {
+  display: grid;
+  gap: var(--wp--preset--spacing--50);
+  padding-inline: max(var(--wp--preset--spacing--50), (100% - 80rem) / 2);
+}
+.hero-intro { display: grid; gap: var(--wp--preset--spacing--50); justify-items: start; }
+.hero-drawing { margin-top: var(--wp--preset--spacing--50); }
+.hero-drawing svg { height: max(18rem, 36.11vw); }
+.hero-drawing figcaption {
+  padding: var(--wp--preset--spacing--40) max(var(--wp--preset--spacing--50), (100% - 80rem) / 2) 0;
+}
+.is-new { color: var(--wp--preset--color--accent); font-weight: 600; }
+.is-old { font-weight: 600; }
+
+/* ---------- Projects ---------- */
+.projects-head { display: grid; gap: var(--wp--preset--spacing--40); margin-bottom: var(--wp--preset--spacing--60); }
+.projects-head p { max-width: 34rem; }
+.projects-grid { display: grid; gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50); }
+.project svg { background: var(--wp--preset--color--base); border-bottom: 1px solid var(--wp--preset--color--contrast); }
+.project h3 { margin-top: var(--wp--preset--spacing--40); }
+.project p { max-width: 36rem; }
+.project .project-meta { color: var(--wp--preset--color--secondary); font-size: var(--wp--preset--font-size--small); }
+
+/* ---------- Approach ---------- */
+.approach { background: var(--wp--preset--color--base-2); }
+.approach h2 { max-width: 18em; margin-bottom: var(--wp--preset--spacing--60); }
+.steps { display: grid; gap: var(--wp--preset--spacing--60) 0; }
+.step { display: grid; grid-template-columns: 7rem 1fr; gap: var(--wp--preset--spacing--40); align-items: start; }
+.step h3 { margin-bottom: var(--wp--preset--spacing--20); }
+
+/* ---------- Studio ---------- */
+.studio { display: grid; gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--80); }
+.studio-text { display: grid; gap: var(--wp--preset--spacing--40); max-width: 40rem; }
+.studio-text h2 { margin-bottom: var(--wp--preset--spacing--20); }
+.studio-team figcaption {
+  margin-top: var(--wp--preset--spacing--30);
+  color: var(--wp--preset--color--secondary);
+  font-size: var(--wp--preset--font-size--small);
+}
+
+/* ---------- Quote ---------- */
+.quote { padding-top: 0; }
+.quote figure { padding-top: var(--wp--preset--spacing--60); border-top: 1px solid var(--wp--preset--color--contrast); }
+.quote blockquote {
+  max-width: 24em;
+  font-size: var(--wp--preset--font-size--x-large);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.quote figcaption { margin-top: var(--wp--preset--spacing--50); color: var(--wp--preset--color--secondary); }
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--80);
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--base);
+}
+.contact-text { display: grid; gap: var(--wp--preset--spacing--50); align-content: start; }
+.contact-text p { max-width: 32rem; }
+.contact-form { display: grid; gap: var(--wp--preset--spacing--50); }
+.field { display: grid; gap: var(--wp--preset--spacing--20); min-width: 0; }
+.field label { font-weight: 500; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--wp--preset--spacing--30);
+  border: 1px solid var(--wp--preset--color--base);
+  border-radius: var(--wp--preset--border-radius--small);
+  background: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast);
+  font: inherit;
+}
+.field textarea { min-height: 9rem; resize: vertical; }
+.contact-form .button {
+  justify-self: start;
+  background: var(--wp--preset--color--base);
+  border-color: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast);
+}
+.contact-form .button:hover { background: var(--wp--preset--color--base-2); }
+.contact-form .button:focus-visible { outline-color: var(--wp--preset--color--base); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: grid;
+  gap: var(--wp--preset--spacing--50);
+  padding-block: var(--wp--preset--spacing--60);
+  font-size: var(--wp--preset--font-size--small);
+}
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--wp--preset--spacing--50); }
+.site-footer li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* ---------- From 768px ---------- */
+@media (min-width: 48rem) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .project-wide { grid-column: span 2; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step { grid-template-columns: 1fr; align-content: start; }
+  .step-text { padding-right: var(--wp--preset--spacing--60); }
+  .contact-form { grid-template-columns: 1fr 1fr; }
+  .field-full { grid-column: 1 / -1; }
+  .site-footer { grid-template-columns: 1fr auto; align-items: start; }
+}
+
+/* ---------- From 1024px ---------- */
+@media (min-width: 64rem) {
+  .nav-toggle summary { display: none; }
+  .nav-toggle nav { position: static; padding: 0; border: 0; box-shadow: none; }
+  .nav-list { display: flex; align-items: center; gap: var(--wp--preset--spacing--60); }
+  .nav-list .button { margin-top: 0; }
+
+  .hero-text { grid-template-columns: 2fr 1fr; gap: var(--wp--preset--spacing--80); align-items: end; }
+
+  .projects-head { grid-template-columns: 2fr 1fr; align-items: end; gap: var(--wp--preset--spacing--50); }
+  .projects-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .project-wide { grid-column: span 8; }
+  .project-narrow { grid-column: span 4; }
+  .project-half { grid-column: span 6; }
+  .project svg { height: min(28vw, 25rem); }
+
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .studio { grid-template-columns: 7fr 5fr; align-items: end; }
+  .quote blockquote, .quote figcaption { margin-left: 16.666%; }
+  .contact { grid-template-columns: 5fr 7fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button { transition: background-color 0.15s ease; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <a class="site-name" href="#top">Bureau Kadewerk</a>
+  <details class="nav-toggle">
+    <summary aria-label="Menu">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8H22M2 16H22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </summary>
+    <nav aria-label="Hoofdmenu">
+      <ul class="nav-list">
+        <li><a href="#projecten">Projecten</a></li>
+        <li><a href="#werkwijze">Werkwijze</a></li>
+        <li><a href="#bureau">Bureau</a></li>
+        <li><a class="button" href="#contact">Plan een gesprek</a></li>
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<main id="inhoud">
+
+<!-- ===== Section: Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Elk ontwerp begint met wat er al staat.</h1>
+    <div class="hero-intro">
+      <p>Bureau Kadewerk is een architectenbureau in Rotterdam. We ontwerpen villa’s en woonblokken, en maken van oude pakhuizen en kerken nieuwe woningen en kantoren.</p>
+      <a class="button" href="#contact">Plan een gesprek</a>
+    </div>
+  </div>
+  <figure class="hero-drawing">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Doorsnede over een Rotterdamse kade. Een bestaand pakhuis op palen is zwart getekend. Nieuwe vloeren, een trap, een aanbouw en een steiger zijn rood.">
+      <defs>
+        <g id="mens"><circle cx="0" cy="-31" r="4"/><path d="M-5 0L-5 -22Q0 -28 5 -22L5 0H1V-10H-1V0Z"/></g>
+        <g id="boom"><path d="M0 0V-92M0 -48L-18 -74M0 -58L16 -84"/><circle cx="0" cy="-92" r="42"/></g>
+      </defs>
+      <!-- Brug en overkant -->
+      <path class="d-thin" d="M0 384H330M0 392H330M112 392L94 232L150 58L128 234L132 392M150 58L20 384M146 72L60 384M150 58L322 384M146 74L290 384M141 92L258 384M137 110L226 384M133 130L194 384"/>
+      <!-- Water en schip -->
+      <path class="d-thin" d="M0 446H330M20 462H120M170 462H300M60 478H210M250 478H320M0 494H90M140 494H280"/>
+      <path class="d-old-fill" d="M36 424H292L280 450H52Z"/>
+      <path class="d-old d-fine" d="M58 424V400H98V424M120 424V414H270V424"/>
+      <!-- Kademuur en maaiveld -->
+      <path class="d-old-fill" d="M330 400H1440V410H364V476H346V520H330Z"/>
+      <!-- Houten palen -->
+      <path class="d-old" d="M478 410V520M530 410V520M586 410V520M642 410V520M700 410V520M758 410V520M814 410V520M870 410V520M922 410V520"/>
+      <!-- Bestaand pakhuis -->
+      <path class="d-old-fill" d="M470 400V190L585 112L700 190L815 112L930 190V400H916V198L815 129L707 202V400H693V202L585 129L484 198V400Z"/>
+      <path class="d-old-fill" d="M484 326H693V334H484ZM484 258H693V266H484Z"/>
+      <path class="d-old d-fine" d="M536 334V400M590 334V400M644 334V400M536 266V326M590 266V326M644 266V326"/>
+      <!-- Verwijderde vloeren -->
+      <path class="d-gone" d="M707 330H800M707 262H800"/>
+      <!-- Nieuw: vloeren, trap, daklicht -->
+      <path class="d-new" d="M484 198H693M800 330H916M800 262H916M800 198H916M800 198V400"/>
+      <path class="d-new d-fine" d="M716 400H724V391H732V382H740V373H748V364H756V355H764V346H772V337H780V330H800M796 330H788V321H780V312H772V303H764V294H756V285H748V276H740V267H732V262H707"/>
+      <path class="d-new" d="M768 142L790 104H840L862 142"/>
+      <!-- Nieuw: aanbouw met eigen palen -->
+      <path class="d-new" d="M930 230H1058V400M930 262H1058M930 330H1058M952 410V520M994 410V520M1036 410V520"/>
+      <path class="d-new d-fine" d="M1058 262H1082V240M1058 330H1082V308M994 262V330M994 330V400"/>
+      <!-- Nieuw: steiger -->
+      <path class="d-new" d="M330 404H318V414H306V424H294M302 424V520"/>
+      <!-- Mensen -->
+      <g class="d-old-fill">
+        <use href="#mens" x="412" y="400"/><use href="#mens" x="432" y="400"/>
+        <use href="#mens" x="562" y="326"/><use href="#mens" x="618" y="258"/>
+        <use href="#mens" x="560" y="196"/><use href="#mens" x="850" y="328"/>
+        <use href="#mens" x="872" y="260"/><use href="#mens" x="1026" y="328"/>
+        <use href="#mens" x="966" y="400"/><use href="#mens" x="1190" y="400"/>
+      </g>
+      <!-- Straat en buren -->
+      <g class="d-thin"><use href="#boom" x="1132" y="400"/><use href="#boom" x="1246" y="400"/></g>
+      <path class="d-thin" d="M1290 400V236L1328 200L1366 236V400M1366 236L1404 200L1440 234M1304 260H1322V292H1304ZM1334 260H1352V292H1334ZM1304 316H1322V348H1304ZM1334 316H1352V348H1334ZM1380 260H1398V292H1380ZM1410 260H1428V292H1410ZM1380 316H1398V348H1380ZM1410 316H1428V348H1410Z"/>
+    </svg>
+    <figcaption>In onze tekeningen is <span class="is-old">zwart</span> wat er staat en <span class="is-new">rood</span> wat wij toevoegen.</figcaption>
+  </figure>
+</section>
+
+<!-- ===== Section: Projecten ===== -->
+<section class="section projects" id="projecten">
+  <div class="projects-head">
+    <h2>Zes projecten</h2>
+    <p>Van een dijkhuis voor één gezin tot een woonblok voor een corporatie. Bij nieuwbouw is het hele huis rood en de plek zwart.</p>
+  </div>
+  <div class="projects-grid">
+
+    <article class="project project-wide">
+      <svg viewBox="0 0 840 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gevel van een bakstenen pakhuis in zwart, met een nieuwe dakverdieping en balkons in rood.">
+        <path class="d-old-fill" d="M50 330H840V340H66V400H50Z"/>
+        <path class="d-thin" d="M0 362H50M0 378H36"/>
+        <path class="d-old" d="M120 330V110H640V330M112 110H648"/>
+        <g fill="none" stroke="var(--wp--preset--color--contrast)" stroke-width="36" stroke-dasharray="28 36"><path d="M142 152H620M142 216H620"/></g>
+        <path fill="none" stroke="var(--wp--preset--color--contrast)" stroke-width="50" stroke-dasharray="28 36" d="M142 305H346M462 305H620"/>
+        <path class="d-new" d="M160 108V58H600V108M148 58H612"/>
+        <path class="d-new d-fine" d="M204 58V108M248 58V108M292 58V108M336 58V108M380 58V108M424 58V108M468 58V108M512 58V108M556 58V108"/>
+        <path class="d-new d-fine" d="M200 172H240V156H200ZM210 172V156M220 172V156M230 172V156M392 172H432V156H392ZM402 172V156M412 172V156M422 172V156M264 236H304V220H264ZM274 236V220M284 236V220M294 236V220M520 236H560V220H520ZM530 236V220M540 236V220M550 236V220"/>
+        <path class="d-new" d="M350 330V264H442V330M396 264V330"/>
+        <g class="d-thin"><use href="#boom" x="736" y="330"/></g>
+        <g class="d-old-fill"><use href="#mens" x="90" y="330"/><use href="#mens" x="374" y="330"/><use href="#mens" x="682" y="330"/><use href="#mens" x="698" y="330"/></g>
+      </svg>
+      <h3>Pakhuis Maashaven</h3>
+      <p class="project-meta">Rotterdam, herbestemming tot woningen, 2023</p>
+      <p>De betonnen vloeren bleven, de gevel ook. Een lichte dakverdieping maakt het plan haalbaar.</p>
+    </article>
+
+    <article class="project project-narrow">
+      <svg viewBox="0 0 404 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Doorsnede van een kerk in zwart, met daarin een vrijstaand kantoor van drie lagen in rood.">
+        <path class="d-old-fill" d="M0 340H404V350H0Z"/>
+        <path class="d-old" d="M102 340V184L202 84L302 184V340M102 226L54 256V340M302 226L350 256V340M202 84V34M194 48H210"/>
+        <path class="d-old d-fine" d="M114 340V214Q124 142 202 112Q280 142 290 214V340M66 340V284Q80 262 94 284M338 340V284Q324 262 310 284"/>
+        <path class="d-new" d="M138 340V188H266V340M138 238H266M138 289H266"/>
+        <path class="d-new d-fine" d="M212 340L250 289M212 289L250 238"/>
+        <g class="d-old-fill"><use href="#mens" x="166" y="340"/><use href="#mens" x="184" y="287"/><use href="#mens" x="164" y="236"/><use href="#mens" x="376" y="340"/></g>
+      </svg>
+      <h3>Kerk aan de haven</h3>
+      <p class="project-meta">Schiedam, herbestemming tot kantoor, 2021</p>
+      <p>Drie werkvloeren staan los in het schip. Ze raken de muren nergens en kunnen er ooit weer uit.</p>
+    </article>
+
+    <article class="project project-narrow">
+      <svg viewBox="0 0 404 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aanzicht van een lage villa in rood aan het water, tussen zwarte bomen en riet.">
+        <g class="d-old d-fine"><use href="#boom" x="180" y="310"/><use href="#boom" x="366" y="310"/></g>
+        <path class="d-paper" d="M142 218H344V310H142ZM222 156H326V218H222Z"/>
+        <path class="d-old-fill" d="M96 310H404V320H110L84 356H70Z"/>
+        <path class="d-thin" d="M0 344H78M10 360H62M0 376H90M120 376H230"/>
+        <path class="d-old d-fine" d="M72 350L66 296M78 346L80 286M84 340L92 298"/>
+        <path class="d-new" d="M120 216H358M142 216V310M344 216V310M222 216V156H326V216M214 156H334"/>
+        <path class="d-new d-fine" d="M176 216V310M210 216V310M244 216V310M244 262H344M240 172H276V200H240ZM290 172H310V200H290Z"/>
+        <path class="d-new" d="M142 308H30M42 308V372M74 308V340"/>
+        <g class="d-old-fill"><use href="#mens" x="58" y="306"/><use href="#mens" x="194" y="308"/></g>
+      </svg>
+      <h3>Villa aan de Rotte</h3>
+      <p class="project-meta">Bergschenhoek, nieuwbouw villa, 2022</p>
+      <p>Een laag huis langs het water. De slaapkamers liggen boven, net onder de boomkruinen.</p>
+    </article>
+
+    <article class="project project-wide">
+      <svg viewBox="0 0 840 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Straatgevel met een nieuw woonblok van vijf lagen in rood, tussen bestaande zwarte buurpanden.">
+        <path class="d-old-fill" d="M0 340H840V350H0Z"/>
+        <path class="d-old" d="M0 140H180V340M90 140V340M662 340V164H840M752 164V340"/>
+        <path fill="none" stroke="var(--wp--preset--color--contrast)" stroke-width="34" stroke-dasharray="22 23" d="M12 182H170M12 244H170M674 206H840M674 262H840"/>
+        <path class="d-old d-fine" d="M20 340V288H44V340M110 340V288H134V340M682 340V296H706V340M772 340V296H796V340"/>
+        <path class="d-new" d="M186 340V76H656V340M178 76H664M186 284H656"/>
+        <path class="d-new d-fine" d="M186 232H656M186 180H656M186 128H656"/>
+        <g fill="none" stroke="var(--wp--preset--color--accent)" stroke-width="30"><path stroke-dasharray="20 38" d="M206 104H640M206 156H640M206 208H640M206 260H640"/></g>
+        <path class="d-new d-fine" d="M236 122H254V88H236ZM352 122H370V88H352ZM468 122H486V88H468ZM584 122H602V88H584ZM294 174H312V140H294ZM410 174H428V140H410ZM526 174H544V140H526ZM236 226H254V192H236ZM352 226H370V192H352ZM468 226H486V192H468ZM584 226H602V192H584ZM294 278H312V244H294ZM410 278H428V244H410ZM526 278H544V244H526Z"/>
+        <path class="d-new" d="M244 340V286M302 340V286M380 340V286M462 340V286M540 340V286M598 340V286"/>
+        <g class="d-old-fill"><use href="#mens" x="414" y="340"/><use href="#mens" x="430" y="340"/><use href="#mens" x="570" y="340"/><use href="#mens" x="218" y="340"/></g>
+      </svg>
+      <h3>Woonblok Bospolder</h3>
+      <p class="project-meta">Rotterdam, nieuwbouw sociale huur, 2024</p>
+      <p>Het blok sluit een gat in de straat. Een brede poort brengt bewoners en buren bij de gezamenlijke tuin.</p>
+    </article>
+
+    <article class="project project-half">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Doorsnede van een zwarte dijk met een rood huis dat tegen het talud staat, met ingang op de dijk en een lager gelegen tuin.">
+        <path class="d-old-fill" d="M0 330H314V222H410L520 344H600V400H0Z"/>
+        <path class="d-thin" d="M516 332H600M536 320H590"/>
+        <g class="d-old d-fine"><use href="#boom" x="80" y="330"/></g>
+        <path class="d-new" d="M176 328V164L244 92L312 164V328H176M176 222H312M176 276H312M176 164H312"/>
+        <path class="d-new d-fine" d="M176 276H140V256M140 276V328M190 328V288H226V328M190 264V234H226V264M288 220V178H308M244 328L280 276M256 276L292 222"/>
+        <g class="d-old-fill"><use href="#mens" x="342" y="222"/><use href="#mens" x="156" y="274"/><use href="#mens" x="126" y="330"/><use href="#mens" x="246" y="220"/></g>
+      </svg>
+      <h3>Dijkhuis Alblasserdam</h3>
+      <p class="project-meta">Alblasserdam, nieuwbouw woonhuis, 2019</p>
+      <p>Aan de weg bescheiden, aan de polder drie lagen hoog. Je komt binnen op de dijk en daalt af naar de tuin.</p>
+    </article>
+
+    <article class="project project-half">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Doorsnede van een zwarte havenloods met zaagtanddak, met rode werkruimtes als losse dozen erin.">
+        <path class="d-old-fill" d="M0 330H600V340H0Z"/>
+        <path class="d-old" d="M60 330V186L60 118L180 186V118L300 186V118L420 186V118L540 186V330M60 186H540"/>
+        <path class="d-old d-fine" d="M180 186V330M300 186V330M420 186V330M60 152L180 186M180 152L300 186M300 152L420 186M420 152L540 186"/>
+        <path class="d-new" d="M84 330V262H276V330M324 330V210H516V330M324 270H516"/>
+        <path class="d-new d-fine" d="M148 262V330M212 262V330M388 210V330M452 210V330M84 262V242H276V262M276 330L324 270"/>
+        <g class="d-old-fill"><use href="#mens" x="116" y="330"/><use href="#mens" x="236" y="260"/><use href="#mens" x="356" y="268"/><use href="#mens" x="486" y="330"/><use href="#mens" x="570" y="330"/></g>
+      </svg>
+      <h3>Loods Merwe-Vierhavens</h3>
+      <p class="project-meta">Rotterdam, herbestemming tot kantoren, 2025</p>
+      <p>Alleen de werkkamers worden verwarmd. De hal eromheen blijft wat hij was: hoog, koel en open.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== Section: Werkwijze ===== -->
+<section class="section approach" id="werkwijze">
+  <h2>Eerst meten, dan tekenen. Zo werken we in vier stappen.</h2>
+  <ol class="steps">
+    <li class="step">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Een bestaand gebouw in zwart met maatlijnen.">
+        <path class="d-old" d="M0 152H300M80 152V82L130 44L180 82V152"/>
+        <path class="d-thin" d="M80 168H180M80 162V174M180 162V174M58 44V152M52 44H64M52 82H64M52 152H64"/>
+        <g class="d-old-fill"><use href="#mens" x="214" y="150"/></g>
+      </svg>
+      <div class="step-text">
+        <h3>1. Kijken en meten</h3>
+        <p>We bezoeken de plek, meten in en lezen het archief. U weet daarna wat kan blijven en wat niet.</p>
+      </div>
+    </li>
+    <li class="step">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Hetzelfde gebouw met een uitbreiding als rode stippellijn.">
+        <path class="d-old" d="M0 152H300M80 152V82L130 44L180 82V152"/>
+        <path class="d-gone" d="M180 96H250V152M80 104H180M130 44V20H214V96"/>
+      </svg>
+      <div class="step-text">
+        <h3>2. Schetsen en kiezen</h3>
+        <p>We leggen varianten naast elkaar, elk met een kostenraming. Samen kiezen we er één.</p>
+      </div>
+    </li>
+    <li class="step">
+      <svg viewBox="0 0 300 180" role="img" aria-label="De gekozen uitbreiding uitgewerkt in vaste rode lijnen.">
+        <path class="d-old" d="M0 152H300M80 152V82L130 44L180 82V152"/>
+        <path class="d-new" d="M180 96H250V152M82 104H178"/>
+        <path class="d-new d-fine" d="M204 96V152M227 96V152M100 152L140 104M180 124H250"/>
+      </svg>
+      <div class="step-text">
+        <h3>3. Uitwerken en vergunnen</h3>
+        <p>We tekenen het plan uit met constructeur en adviseurs, en begeleiden de aanvraag bij de gemeente.</p>
+      </div>
+    </li>
+    <li class="step">
+      <svg viewBox="0 0 300 180" role="img" aria-label="Het voltooide gebouw met een gevulde rode uitbreiding en mensen ervoor.">
+        <path class="d-old" d="M0 152H300M80 152V82L130 44L180 82V152"/>
+        <path class="d-new-fill" d="M182 94H252V150H182Z"/>
+        <path class="d-new" d="M82 104H178"/>
+        <g class="d-old-fill"><use href="#mens" x="110" y="150"/><use href="#mens" x="146" y="102"/><use href="#mens" x="272" y="150"/><use href="#mens" x="40" y="150"/></g>
+      </svg>
+      <div class="step-text">
+        <h3>4. Bouwen en opleveren</h3>
+        <p>We blijven op de bouwplaats komen tot de oplevering. Wat op tekening staat, controleren we in het werk.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ===== Section: Bureau ===== -->
+<section class="section studio" id="bureau">
+  <div class="studio-text">
+    <h2>Een bureau van twaalf mensen, sinds 2009 in Rotterdam</h2>
+    <p>We zijn klein genoeg om elk project aan één tafel te bespreken. Wie bij het eerste gesprek zit, zit ook bij de oplevering.</p>
+    <p>We werken voor particulieren die één keer in hun leven een huis laten bouwen, en voor woningcorporaties die dat elk jaar doen. De eersten vragen om uitleg, de tweeden om zekerheid over beheer en onderhoud. Beide vragen maken ons werk beter.</p>
+    <p>Herbestemming en nieuwbouw doen we bewust naast elkaar. Een oud pakhuis leert je wat een gebouw lang bruikbaar houdt: ruime maten, daglicht en een constructie die je begrijpt.</p>
+  </div>
+  <figure class="studio-team">
+    <svg viewBox="0 0 600 100" role="img" aria-label="Twaalf mensen naast elkaar, getekend als schaalfiguren.">
+      <path class="d-old" d="M0 92H600"/>
+      <g class="d-old-fill">
+        <use href="#mens" transform="translate(30 90) scale(2)"/><use href="#mens" transform="translate(78 90) scale(1.85)"/>
+        <use href="#mens" transform="translate(128 90) scale(2.15)"/><use href="#mens" transform="translate(176 90) scale(1.9)"/>
+        <use href="#mens" transform="translate(228 90) scale(2.05)"/><use href="#mens" transform="translate(274 90) scale(1.8)"/>
+        <use href="#mens" transform="translate(324 90) scale(2.1)"/><use href="#mens" transform="translate(374 90) scale(1.95)"/>
+        <use href="#mens" transform="translate(422 90) scale(2.2)"/><use href="#mens" transform="translate(472 90) scale(1.85)"/>
+        <use href="#mens" transform="translate(522 90) scale(2)"/><use href="#mens" transform="translate(570 90) scale(1.9)"/>
+      </g>
+    </svg>
+    <figcaption>Het hele bureau, op schaal.</figcaption>
+  </figure>
+</section>
+
+<!-- ===== Section: Citaat ===== -->
+<section class="section quote" aria-label="Een opdrachtgever over Bureau Kadewerk">
+  <figure>
+    <blockquote>
+      <p>“Ze vroegen eerst wat we wilden houden. Pas weken later ging het over wat er nieuw moest komen.”</p>
+    </blockquote>
+    <figcaption>Opdrachtgever van het dijkhuis in Alblasserdam</figcaption>
+  </figure>
+</section>
+
+<!-- ===== Section: Contact ===== -->
+<section class="section contact" id="contact">
+  <div class="contact-text">
+    <h2>Plan een gesprek</h2>
+    <p>Het eerste gesprek gaat over de plek, uw wensen en het budget. Een uitgewerkt plan is niet nodig. Een adres en een paar zinnen zijn genoeg.</p>
+    <address>
+      Bureau Kadewerk<br>
+      Sint-Jobskade, Rotterdam<br>
+      <a href="mailto:gesprek@bureaukadewerk.example">gesprek@bureaukadewerk.example</a>
+    </address>
+  </div>
+  <form class="contact-form" action="mailto:gesprek@bureaukadewerk.example" method="post" enctype="text/plain">
+    <div class="field">
+      <label for="naam">Naam</label>
+      <input id="naam" name="naam" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">E-mailadres</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="soort">Soort project</label>
+      <select id="soort" name="soort">
+        <option>Villa of woonhuis</option>
+        <option>Woonblok</option>
+        <option>Herbestemming</option>
+        <option>Dat weet ik nog niet</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="plaats">Adres of plaats van het project</label>
+      <input id="plaats" name="plaats" type="text">
+    </div>
+    <div class="field field-full">
+      <label for="bericht">Wat wilt u bouwen of veranderen?</label>
+      <textarea id="bericht" name="bericht" rows="5" required></textarea>
+    </div>
+    <button class="button" type="submit">Verstuur aanvraag</button>
+  </form>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="section site-footer">
+  <p><strong>Bureau Kadewerk</strong><br>Architectuur en herbestemming, Rotterdam</p>
+  <nav aria-label="Voettekst">
+    <ul>
+      <li><a href="#projecten">Projecten</a></li>
+      <li><a href="#werkwijze">Werkwijze</a></li>
+      <li><a href="#bureau">Bureau</a></li>
+      <li><a href="#contact">Plan een gesprek</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<script>
+const mq = matchMedia('(min-width: 64rem)'), d = document.querySelector('.nav-toggle'); const sync = () => { d.open = mq.matches; }; sync(); mq.addEventListener('change', sync);
+</script>
+</body>
+</html>
