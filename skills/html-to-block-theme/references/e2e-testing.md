@@ -189,9 +189,12 @@ test.describe( 'Site navigation', () => {
         const skipLink = page.locator( '.skip-link' );
         await expect( skipLink ).toBeFocused();
 
+        // Core points the link at the template's <main> and sets its id when it has none.
+        const mainId = await page.locator( 'main' ).getAttribute( 'id' );
+        await expect( skipLink ).toHaveAttribute( 'href', `#${ mainId }` );
+
         await page.keyboard.press( 'Enter' );
-        const mainContent = page.locator( '#main-content' );
-        await expect( mainContent ).toBeFocused();
+        await expect( page ).toHaveURL( new RegExp( `#${ mainId }$` ) );
     } );
 } );
 ```
@@ -482,7 +485,7 @@ jobs:
 
 - [ ] All public pages have a basic render test (page loads, no 500 errors)
 - [ ] Navigation renders and links are not broken
-- [ ] Skip link focuses `#main-content`
+- [ ] Skip link jumps to `<main>`
 - [ ] Mobile menu toggle works (if applicable)
 - [ ] All interactive components tested (modals, tabs, accordions, load more)
 - [ ] Visual snapshot tests cover home, blog, and 404 pages

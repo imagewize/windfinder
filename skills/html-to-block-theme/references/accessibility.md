@@ -34,7 +34,7 @@ Read this file during Phase 8 (Accessibility & Performance) or when any accessib
 | **Understandable** | Page language set, labels for inputs, error identification and suggestion, consistent navigation |
 | **Robust** | Valid HTML, ARIA used correctly, name/role/value for all UI components |
 
-WordPress block themes start with strong semantic HTML via `tagName` attributes. The main gaps are: skip links, interactive component ARIA, motion, and color contrast.
+WordPress block themes start with strong semantic HTML via `tagName` attributes. The main gaps are: interactive component ARIA, motion, and color contrast.
 
 ---
 
@@ -44,73 +44,37 @@ Skip links allow keyboard and screen reader users to bypass repeated navigation.
 
 ### Implementation
 
-Every theme must have a skip link as the first focusable element in `parts/header.html`.
+WordPress adds the skip link itself. For every block template that contains a `<main>` element, core
+prints `<a class="skip-link screen-reader-text" id="wp-skip-link">` as the first element on the page,
+with its own stylesheet and a translated "Skip to content". Since WordPress 7.0 this happens in PHP
+(`_block_template_add_skip_link()` in `wp-includes/block-template.php`); older versions insert it with
+a script.
 
-**In `parts/header.html` (at the very top, before everything else):**
+**Do not add one in `parts/header.html`.** The page would have two, and the usual way to write it, a
+`core/html` block, loses its content in the editor since WordPress 7.1. PHP does not run in `.html`
+parts either.
 
-```html
-<!-- wp:html -->
-<a class="skip-link screen-reader-text" href="#main-content">
-    <?php esc_html_e( 'Skip to content', 'my-theme' ); ?>
-</a>
-<!-- /wp:html -->
-
-<!-- wp:group {"tagName":"header","className":"site-header",...} -->
-...
-<!-- /wp:group -->
-```
-
-**In the main content template** (`templates/index.html` and all page templates), the target:
+What the theme has to do is give **every template exactly one `<main>`**:
 
 ```html
-<!-- wp:group {"tagName":"main","anchor":"main-content","layout":{"type":"constrained"}} -->
-<main class="wp-block-group" id="main-content" tabindex="-1">
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group">
     <!-- content -->
 </main>
 <!-- /wp:group -->
 ```
 
-`tabindex="-1"` on `<main>` allows focus to be programmatically moved to it (required for the skip link to work correctly with all browsers).
+Core sets `id="wp--skip-link--target"` on it. If the group has its own `anchor`, core keeps that id and
+links to it. Do not write a `tabindex` on `<main>` by hand: the group block does not save that
+attribute, so the block fails validation.
 
-**CSS — visible on focus, hidden otherwise:**
+**Check it** on a rendered page. This must print exactly one link:
 
-```css
-.skip-link {
-    position: absolute;
-    inset-inline-start: -9999px;
-    inset-block-start: 0;
-    z-index: 999;
-    padding-block: var(--wp--preset--spacing--30);
-    padding-inline: var(--wp--preset--spacing--50);
-    background-color: var(--wp--preset--color--primary);
-    color: var(--wp--preset--color--background);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.skip-link:focus {
-    inset-inline-start: var(--wp--preset--spacing--40);
-}
+```bash
+curl -s https://<site>.test/ | grep -o '<a[^>]*skip-link[^>]*>'
 ```
 
-**Mirror in `assets/css/editor.css`:**
-
-```css
-/* Skip link not visible in editor — pattern intentionally omitted */
-```
-
-### Multiple Skip Links (for complex pages)
-
-For pages with a sidebar or a long secondary navigation:
-
-```html
-<a class="skip-link screen-reader-text" href="#main-content">
-    <?php esc_html_e( 'Skip to content', 'my-theme' ); ?>
-</a>
-<a class="skip-link screen-reader-text" href="#site-navigation">
-    <?php esc_html_e( 'Skip to navigation', 'my-theme' ); ?>
-</a>
-```
+To restyle the link, target `.skip-link.screen-reader-text:focus` in the theme's CSS.
 
 ---
 
@@ -152,12 +116,14 @@ Every page must have exactly:
 - Multiple `<nav>` elements are allowed but each MUST have a unique `aria-label`
 
 ```html
-<!-- Primary navigation -->
-<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Primary', 'my-theme' ); ?>"} /-->
+<!-- wp:navigation {"ariaLabel":"Primary"} /-->
 
-<!-- Secondary/footer navigation -->
-<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Footer', 'my-theme' ); ?>"} /-->
+<!-- wp:navigation {"ariaLabel":"Footer"} /-->
 ```
+
+PHP does not run in `parts/*.html` or `templates/*.html`, so a label there is plain text. For a
+translatable label, put the navigation in a `patterns/*.php` file, where
+`<?php esc_attr_e( 'Primary', 'my-theme' ); ?>` works, and reference that pattern from the part.
 
 ### Heading Hierarchy
 
@@ -725,7 +691,7 @@ For most block themes, testing with **NVDA + Firefox** and **VoiceOver + Safari 
 
 ### Key Items to Test Manually
 
-1. **Skip link** — Tab from address bar; first Tab should focus the skip link; Enter should move focus to `#main-content`
+1. **Skip link** — Tab from address bar; first Tab should focus the skip link; Enter should jump to `<main>`, and the next Tab should land inside it
 2. **Page heading structure** — Use screen reader heading navigation (H key in NVDA/JAWS) to verify `h1` → `h2` → `h3` hierarchy
 3. **Navigation landmarks** — Use screen reader landmark navigation (D key / Rotor) to verify header, main, nav, footer
 4. **Interactive elements** — Tab through all buttons/links; verify accessible name is announced; activate with Enter/Space
@@ -824,7 +790,7 @@ npm install --save-dev stylelint-a11y
 
 ### Structure
 
-- [ ] Skip link is first focusable element, visible on focus, target has `tabindex="-1"`
+- [ ] Exactly one skip link (core's), first focusable element, visible on focus; every template has one `<main>`
 - [ ] Page has exactly one `<h1>`
 - [ ] Heading levels are not skipped (`h1 → h2 → h3`, not `h1 → h3`)
 - [ ] Page has `<header>`, `<main>`, `<footer>` landmarks

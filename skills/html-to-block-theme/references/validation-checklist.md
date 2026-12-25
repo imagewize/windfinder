@@ -44,6 +44,8 @@ After Claude generates the theme, run through these checks. Provide this checkli
 - [ ] No inline `<style>` tags in templates/parts/patterns
 - [ ] No inline `<script>` tags in templates/parts/patterns
 - [ ] No `style=""` attributes (use block attributes instead)
+- [ ] No `core/html` block in `patterns/`, `parts/` or `templates/` (`grep -rn "wp:html" patterns parts templates` prints nothing): since WordPress 7.1 it loses its content in the editor
+- [ ] No PHP in `parts/*.html` or `templates/*.html`; it does not run there
 - [ ] All asset URLs use `<?php echo esc_url( get_template_directory_uri() ); ?>`
 - [ ] All images have `alt` attribute (or `alt=""` for decorative)
 - [ ] Heading hierarchy is logical (no skipped levels)
@@ -59,7 +61,7 @@ scripts first.
 - [ ] `npm install && npm run setup` run once in the theme directory
 - [ ] `npm run validate` (`sentinel --log patterns/`) passes with zero validation errors
 - [ ] On the Imagewize stack: `sentinel --trellis --trellis-dir=$HOME/code/imagewize.com/trellis --site=demo.imagewize.com --subsite=<theme-slug> patterns/` passes against the Trellis demo VM (never a standalone `--url`)
-- [ ] Sentinel re-run after EVERY pattern edit, not just once at the end — `wp pattern validate`'s PHP `parse_blocks()` pass does not catch JS `save()` serializer issues (class ordering, auto-injected styles), only the browser-based sentinel does
+- [ ] Sentinel re-run after every batch of pattern or part edits, not after each single edit and not just once at the end (see "Batch fixes between runs" in `forking-a-starter-theme.md`) — `wp pattern validate`'s PHP `parse_blocks()` pass does not catch JS `save()` serializer issues (class ordering, auto-injected styles), only the browser-based sentinel does
 
 ## Mode B: Aviendha fork + Aludra blocks
 
@@ -69,7 +71,7 @@ Only for a theme built on Aludra blocks (see `composing-with-aludra.md`).
 - [ ] No new files in `~/code/aviendha` (`git -C ~/code/aviendha status --short` shows nothing new)
 - [ ] Every section starts from an `aludra/*` block. Sections built from `core/group` are listed as gaps in the report
 - [ ] Every `aludra/*` block name in `patterns/`, `parts/` and `templates/` exists in `~/code/aludra/blocks/`
-- [ ] No `core/html` block in `patterns/` or `parts/` (`grep -rn "wp:html" patterns parts` prints nothing); inline SVG is an `aludra/svg` block with `file` pointing into `assets/svg/`
+- [ ] Inline SVG is an `aludra/svg` block with `file` pointing into `assets/svg/`
 - [ ] `theme.json` defines every colour slug the Aludra blocks read, and has no second set of design-named slugs
 - [ ] The source's design rules (radius, shadows, buttons, headings, links, eyebrows, section lines, form labels) are ported: block variations first, then `theme.json` (`radiusSizes`, shadow presets, `styles.elements`, `styles.blocks["aludra/<name>"]`), then one design-layer block at the end of `style.css` with a comment per rule
 - [ ] No starter design left that the source doesn't have: pill radius, shadows, monospace font family and its references, dark default variations on a light design
@@ -130,7 +132,7 @@ Only for a theme built on Aludra blocks (see `composing-with-aludra.md`).
 
 ## Accessibility Validation (WCAG 2.1 AA)
 
-- [ ] Skip-link in header part
+- [ ] Exactly one skip link on the rendered page (core's); every template has one `<main>`
 - [ ] All ARIA landmarks present (`<header>`, `<main>`, `<footer>`, `<nav>`)
 - [ ] Color contrast ≥ 4.5:1 for body text (test with WebAIM Contrast Checker)
 - [ ] Color contrast ≥ 3:1 for large text and UI components

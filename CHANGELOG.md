@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-25
+
 ### Added
 
 - `scripts/real-browser-driver.mjs`: direct stdio driver for the Real Browser MCP server, for sessions where the server is not (yet) registered in the agent's MCP config. Spawns the pinned clone (`~/code/real-browser-mcp`, override with `REAL_BROWSER_MCP_DIR`), retries tool calls while the Chrome extension reconnects (backoff up to 30s), and runs either a single tool call or a batch from a `--calls` file. Pairs with the `real-browser-control` skill.
@@ -20,6 +22,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `real-browser-control` 1.2.0: new "Exports first" rule and a GSC/JS-heavy-app playbook, learned from a Dec 19, 2026 Search Console read — use site exports (EXPORT → Download CSV) and read the file from disk instead of scraping JS tables; `browser_run_action` (returns the result directly, bypasses CSP) is now the read workhorse and `browser_evaluate` is documented as value-less in this build; query+click atomically in one `run_action` because snapshot refs go stale on SPAs and menus/listboxes close between calls; GSC specifics: scrape `tr`/`td` (the a11y `role="table"` is not in the light DOM, `browser_text`/innerText misses shadow-DOM content), set rows-per-page to 500 via the listbox, paginate with the `Next page` button clicked through `run_action`, set the report in the URL (`num_of_days`/`breakdown`), and save scrapes as CSV in the repo export convention. Error-scenario rows added for each observed failure mode.
 - `real-browser-control` 1.3.0: after a Vibe run that burned ~85 calls — `browser_run_action` is now the first tool listed and the default for JS-heavy apps; new workflow step 8 ("budget": change tool after the same call fails twice; paging loops go inside one `execute`); "Exports first" now says the export was **not** seen to work through the extension (no file landed), caps it at one attempt and falls back to scraping; guardrail pointing at the Claude-in-Chrome tools when available. 1.1.0–1.3.0 are all unreleased, so they ship together.
 - `real-browser-control` 1.4.0: findings from a verification run (8 browser calls vs ~85 before) and a read of the extension source. `browser_evaluate` is not broken — it wraps input as a function body, so write `return <expr>` (upstream [#91](https://github.com/ofershap/real-browser-mcp/issues/91)). A download clicked from `browser_run_action` is blocked because `Runtime.evaluate` has no `userGesture` (upstream [#92](https://github.com/ofershap/real-browser-mcp/issues/92)); the export flow now opens the menu then clicks the item with `browser_click_text` (untested). Skip pagination when all rows fit the 500-row page. New error rows: cold-start `not connected` (retry once after ~5 s), client approval prompt on signed-in sites, `run_typescript` zero-delay `setTimeout`.
+
+### Fixed
+
+- `html-to-block-theme` 1.11.1: the skill contradicted itself in places that affect builds.
+  - The Mode A/B table had the mobile-navigation row pasted into its "Read" row, so Mode B's required reading was no longer in the Mode B column. The row is back in the reference table.
+  - No reference recommends `core/html` in patterns, parts or templates any more; since WordPress 7.1 it loses its content in the editor (#153). The page-builder tables keep it for post content only, and icons go in as image files. The checklist check now covers both modes and `templates/`.
+  - The theme no longer adds a skip link. Core prints one for every block template with a `<main>`, so the old advice gave pages two, and its `parts/header.html` example used PHP, which does not run there. The rule is now one `<main>` per template. Checked against WordPress 7.2 core.
+  - The Interactivity API example in `modern-blocks.md` puts directives on core blocks with a `render_block` filter instead of in the pattern markup, and no longer uses a ternary as a directive value.
+  - Sentinel runs once per batch of edits everywhere, matching the fork guide (#133).
+  - References to commands and scripts that were never imported (`/wp-debug`, `/wp-migrate`, `/wp-plugin-theme`, three `scripts/*.mjs`) are gone.
+  - `html-page-review/parity.mjs` is now a named step before the first sentinel run.
 
 ## [1.28.0] - 2026-12-12
 

@@ -366,7 +366,7 @@ These need patterns + JS or recommend plugins:
 
 ## Pitfalls
 
-1. **DON'T** convert every `<div>` to `core/group` — sometimes a simple `<div>` inside a `core/html` block is fine for static markup
-2. **DON'T** use `core/html` as an escape hatch for everything — defeats the purpose of FSE
+1. **DON'T** convert every `<div>` to `core/group` — drop wrappers that carry no layout, background or semantics
+2. **DON'T** use `core/html` in patterns, parts or templates — since WordPress 7.1 it loses its content in the editor
 3. **DON'T** forget the `wp-block-{name}` class on the wrapper element — required for block styles to apply
 4. **DON'T** put custom classes in `className` block attribute when there's a registered style variation — use `is-style-{name}` instead
