@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-25
+
 ### Added
 
 - `html-page-review` 1.9.0: new `design-tokens.mjs`. With one URL it prints a prototype's `:root` tokens as proposed `theme.json` presets. With two it compares them with the values the live WordPress site serves, resolved at several widths, and lists each token whose name means another value there, is missing, or lives on under another slug. It replaces the grep-and-compare by hand in the conversion steps. Tested on the bakery and Scarpa Classica demos on WordPress 7.2, where it finds the `secondary`/`tertiary` clash that once painted the bakery's mobile menu brown.
