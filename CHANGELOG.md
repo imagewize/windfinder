@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-25
+
 ### Added
 
 - `demo-project-setup` 1.11.0: a shop demo (`winespring-mode-b`) now gets WooCommerce itself, with currency, categories, products and a check that a category page really is one. Step 3 installed only Aludra and Contact Form 7, so the shop links of a Winespring demo had nothing behind them. Every Valet site also gets pretty permalinks (with plain ones, unknown paths show the homepage with status 200) and an HTTPS check: `valet secure`, `valet trust` when it asks for a password, and a search-replace of the stored `http://` addresses. The shop commands were run on a WordPress 7.2 site with WooCommerce 11.4.
