@@ -191,7 +191,8 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 
 ## Accessibility Rules (WCAG 2.1 AA)
 
-- **ALWAYS** include skip-link in header part
+- **ALWAYS** give every template exactly one `<main>`, so core prints its skip link
+- **NEVER** add a second skip link in the header part
 - **ALWAYS** ensure heading hierarchy is logical (no skipped levels)
 - **ALWAYS** ensure color contrast ≥ 4.5:1 for body text
 - **ALWAYS** ensure color contrast ≥ 3:1 for large text (18pt+ or 14pt+ bold)

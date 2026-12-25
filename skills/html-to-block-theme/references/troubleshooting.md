@@ -1,6 +1,6 @@
 # Block Theme Troubleshooting Reference
 
-Comprehensive symptom → cause → fix reference for WordPress block theme development. Use this alongside `/wp-debug` for guided diagnosis, or read directly when you know what you are looking for.
+Comprehensive symptom → cause → fix reference for WordPress block theme development. Start with "The 'Nothing Works' Flowchart" if you do not know the category yet.
 
 ---
 
@@ -1241,7 +1241,7 @@ START: Something is broken on your block theme.
 │
 ├── Did this work before and break after a recent change?
 │   After WP update → Block validation errors (Category 1) or block support changes.
-│   After plugin install/update → Plugin conflict; use /wp-plugin-theme.
+│   After plugin install/update → Plugin conflict; see plugin-compatibility.md.
 │   After theme file edit → DB template override (Category 4).
 │   After deploying to new server → Asset path issue (Category 6).
 │
@@ -1527,12 +1527,8 @@ if (empty($templates)) {
 
 ## Read Also
 
-- `commands/wp-debug.md` — interactive guided diagnostic workflow (use `/wp-debug` in chat)
 - `references/theme-json-schema.md` — complete theme.json key reference by WP version
 - `references/validation-checklist.md` — post-deployment sign-off checklist
 - `references/quality-rules.md` — non-negotiable code rules that prevent many of these issues
-- `commands/wp-migrate.md` — systematic migration of classic content to blocks
-- `commands/wp-plugin-theme.md` — plugin compatibility debugging
-- `scripts/validate-theme-json.mjs` — automated theme.json validation script
-- `scripts/check-patterns.mjs` — automated pattern file header validation script
-- `scripts/lint-block-markup.mjs` — automated block HTML linting script
+- `references/content-migration.md` — systematic migration of classic content to blocks
+- `references/plugin-compatibility.md` — plugin compatibility debugging

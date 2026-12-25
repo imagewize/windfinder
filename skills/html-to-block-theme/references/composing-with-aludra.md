@@ -289,7 +289,8 @@ Run each as one command, from the fork's own directory:
    flags: `npx sentinel --log --url=https://<site>.test --user=<admin> --pass=<password> patterns/`
    (the local dev login is in the project notes or `AGENTS.md`; ask the user if it is not). See
    `references/forking-a-starter-theme.md`. The site sentinel validates against must have Aludra
-   active, or every `aludra/*` block fails. Re-run it after every pattern or part change.
+   active, or every `aludra/*` block fails. Re-run it after every batch of
+   pattern or part changes.
    **Coding standards.** Run `composer install` once in the fork, then
    `vendor/bin/phpcs --standard=phpcs.xml .` and fix what it reports (`vendor/bin/phpcbf` for the
    auto-fixable). A fork that adds PHP (the plugin notice, an enqueue) must stay clean.

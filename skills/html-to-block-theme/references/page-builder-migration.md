@@ -1,6 +1,10 @@
 # Page Builder Migration Reference
 
-Comprehensive reference for migrating from popular page builders to native WordPress block themes. Read this when `/wp-migrate` is invoked for sites that use Elementor, Divi, WPBakery, or Beaver Builder.
+Comprehensive reference for migrating from popular page builders to native WordPress block themes. Read this when the source site uses Elementor, Divi, WPBakery, or Beaver Builder.
+
+> **Where `core/html` is allowed.** The tables below map some elements to `core/html`. That is for
+> **post content** only. In the theme's `patterns/`, `parts/` and `templates/` do not use it: since
+> WordPress 7.1 it loses its content in the editor. Icons go in as image files in both places.
 
 ---
 
@@ -170,7 +174,7 @@ wp post meta get <post_id> _elementor_data | python3 -m json.tool > elementor-pa
 | Button widget | `core/button` inside `core/buttons` | |
 | Divider widget | `core/separator` | |
 | Spacer widget | `core/spacer` | Map `space.size` to `height` |
-| Icon Box widget | `core/group` + `core/html` (for SVG icon) + `core/heading` + `core/paragraph` | No native icon block; use custom pattern |
+| Icon Box widget | `core/group` + `core/image` (the `.svg` file; `aludra/svg` in Mode B) + `core/heading` + `core/paragraph` | No native icon block; use custom pattern |
 | Image Box widget | `core/media-text` | |
 | Testimonial widget | Custom pattern (group + quote + image + cite) | |
 | Accordion widget | `core/details` (WP 6.3+) | One `details` per accordion item |
@@ -636,7 +640,7 @@ wp post get <post_id> --field=post_content | \
 | `[vc_wp_archives]` | `core/archives` |
 | `[vc_text_separator]` | `core/separator` with custom label (custom CSS needed) |
 | `[vc_cta]` | Custom CTA pattern |
-| `[vc_icon]` | `core/html` with SVG or Dashicon |
+| `[vc_icon]` | `core/image` with the `.svg` file (`aludra/svg` in Mode B) |
 | `[vc_progress_bar]` | `core/html` with custom markup |
 | `[vc_pie]` | `core/html` with canvas or SVG |
 
@@ -745,8 +749,8 @@ wp post meta get <post_id> _fl_builder_data_preview > bb-preview-<post_id>.html
 | `photo` | `core/image` |
 | `video` | `core/video` or `core/embed` |
 | `button` | `core/button` |
-| `icon` | `core/html` with SVG |
-| `icon-group` | `core/group` + multiple `core/html` icons |
+| `icon` | `core/image` with the `.svg` file (`aludra/svg` in Mode B) |
+| `icon-group` | `core/group` + one `core/image` with the `.svg` file (`aludra/svg` in Mode B) per icon |
 | `html` | `core/html` |
 | `separator` | `core/separator` |
 | `spacer` | `core/spacer` |

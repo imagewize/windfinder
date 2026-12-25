@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.11.0"
+  version: "1.11.1"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, commands/ templates/ scripts/ not imported)"
 ---
 
@@ -148,8 +148,9 @@ Gather these inputs (ask only if not provided):
 | Content built from | Core blocks, patterns, block styles in theme.json | `aludra/*` blocks first; core blocks only for what no Aludra block covers |
 | Section styling | theme.json first, then small per-section CSS | The source's design rules ported onto the blocks: variations, then theme.json (`styles.elements`, `styles.blocks["aludra/…"]`), then one design-layer CSS block. The palette alone leaves the starter's look |
 | Theme folder | The folder the prompt names | The folder the prompt names (not a generic `theme/`) |
-| Read | `references/methodology.md`, `references/block-conversion-map.md` | `references/mobile-navigation.md` | Header navigation: a basic no-JS hamburger in the HTML prototype, the options (collapse, always, never; icon; 1024px breakpoint), the 375/800/1280px check, and the `overlayMenu` mapping | Any page with a header nav, before and after conversion |
-| `references/forking-a-starter-theme.md`, then `references/composing-with-aludra.md` |
+| Read | `references/methodology.md`, `references/block-conversion-map.md` | `references/forking-a-starter-theme.md`, then `references/composing-with-aludra.md` |
+
+In both modes, read `references/mobile-navigation.md` for any page with a header nav.
 
 In Mode B, hand-building a section from `core/group` + class names + CSS when an Aludra block
 fits is a failure, even when every check passes. If no Aludra block fits a section, build it from
@@ -181,6 +182,17 @@ define the source's spacing slugs with its values, turn fluid type and core's de
 `defaultFontSizes: false`), remove the block gap between sections that touch in the source, and compare
 the values WordPress serves with the source's `:root` (`references/composing-with-aludra.md`,
 steps 3 and 5). End the conversion with the report in `conversion-report.md`.
+
+**Parity gate, before the first sentinel run.** Run `html-page-review/parity.mjs` on the prototype
+and the live site. It prints the differences in horizontal scroll, headings (count, text, size,
+weight, line height) and the boxes of the selector pairs you name, per width:
+
+```bash
+node <html-page-review skill folder>/parity.mjs file://<project>/index.html https://<site>.test/ --widths 390,820,1280 --pair '.card|.wp-block-group.card'
+```
+
+Fix what is wrong in one pass, then start sentinel. Not every line is a fault: `html-page-review`
+explains how to read the output.
 
 **After the conversion: the design pass.** Run it in two kinds of rounds, never mixed:
 
@@ -278,8 +290,8 @@ npx phpcs --standard=WordPress-Extra .
 
 **If the theme has a `patterns/` directory and its `package.json` carries
 `@imwz/wp-pattern-sentinel` (every Aviendha fork does): run `npm run validate`, and on the
-Imagewize stack the `--trellis` form against the demo VM — after every pattern iteration,
-not once at the end.** `wp pattern validate`'s PHP `parse_blocks()` pass never runs the JS
+Imagewize stack the `--trellis` form against the demo VM — once per batch of pattern or part
+edits, not after every single edit and not only at the end.** `wp pattern validate`'s PHP `parse_blocks()` pass never runs the JS
 `save()` serializer, so only the browser-based sentinel catches the validation failures the
 real editor will show. Exact commands: `references/forking-a-starter-theme.md`.
 
@@ -309,7 +321,7 @@ PASS Run Lighthouse → Confirm accessibility score ≥ 90
 
 **If any verification step fails, loop back to the relevant phase and fix it before reporting done. Don't declare success past a failed check.**
 
-If the user reports a problem with a generated theme, direct them to `/wp-debug`. See `references/troubleshooting.md` for the full symptom → root cause → fix reference.
+If the user reports a problem with a generated theme, diagnose it with `references/troubleshooting.md` (symptom → root cause → fix).
 
 ---
 
@@ -359,6 +371,7 @@ Read these on-demand based on the task:
 | `references/modern-blocks.md` | **Any JS/interactivity work.** Interactivity API, Block Bindings, per-block CSS, Section Styles, dark mode, RTL | Before Phase 6 |
 | `references/file-structure.md` | Full conversions (directory layout) | Always |
 | `references/block-conversion-map.md` | Converting HTML → block markup | During Phase 3-4 |
+| `references/mobile-navigation.md` | Header navigation: a basic no-JS hamburger in the HTML prototype, the options (collapse, always, never; icon; 1024px breakpoint), the 375/800/1280px check, and the `overlayMenu` mapping | Any page with a header nav, before and after conversion |
 | `references/theme-json-schema.md` | Generating theme.json (v3 schema + examples) | During Phase 2 |
 | `references/quality-rules.md` | Every task (do's and don'ts) | Always |
 | `references/multi-turn-strategy.md` | Large projects (10+ pages) | When needed |
@@ -369,9 +382,9 @@ Read these on-demand based on the task:
 | `references/block-serialization-gotchas.md` | Markup forms the browser sentinel rejects: deprecated `fontSize` attribute, `clamp()` spacing with spaces, `aria-label` on groups, navigation labels, `sed` vs `var:preset|` — wrong form, right form, sentinel symptom | Whenever writing or editing `patterns/` or `parts/` |
 | `references/composing-with-aludra.md` | Mode B: pick `aludra/*` blocks per section, copy markup from Aludra's own patterns, map the palette to the slugs the blocks read, check block names, report gaps | Mode B, before writing any pattern |
 | `references/custom-blocks.md` | Custom block development (block.json schema, edit.js patterns, render.php, deprecations) — **only** when no core block, pattern, block style, or existing plugin block (e.g. Aludra's) fits; the block goes in a plugin, never in the theme | Last resort, explicit user request |
-| `references/content-migration.md` | Classic-to-block conversion, WP-CLI commands, ACF bindings, CPT templates, page builder migration | When `/wp-migrate` is invoked |
+| `references/content-migration.md` | Classic-to-block conversion, WP-CLI commands, ACF bindings, CPT templates, page builder migration | When migrating existing WordPress content |
 | `references/asset-optimization.md` | Fonts (subsetting, preload, self-hosting), images (WebP, lazy load, LCP), per-block CSS, JS deferral, Core Web Vitals | During Phase 8 (Performance) |
-| `references/plugin-compatibility.md` | Plugin detection, CSS conflict resolution, plugin-specific hooks, caching compat | When `/wp-plugin-theme` is invoked |
+| `references/plugin-compatibility.md` | Plugin detection, CSS conflict resolution, plugin-specific hooks, caching compat | When the site uses third-party plugins the theme must support |
 | `references/interactivity-api-advanced.md` | Shared store, server hydration, pagination, optimistic UI, ARIA live regions, focus traps, async actions, testing | When Interactivity API work is complex (shared state, async fetch, focus management) |
 | `references/accessibility.md` | Skip links, semantic HTML, color contrast, focus management, ARIA patterns, forms, motion, dark mode, screen reader testing | During Phase 8 (Accessibility) or when a11y question arises |
 | `references/ci-cd.md` | GitHub Actions workflows, PHPCS config, ESLint/Stylelint config, Theme Check, accessibility scan, SSH deployment | When user asks about CI/CD, automated testing, or deployment pipelines |
@@ -379,7 +392,7 @@ Read these on-demand based on the task:
 | `references/e2e-testing.md` | Playwright setup, block render tests, visual regression, a11y scans, CI integration | When user asks about automated browser tests or visual regression |
 | `references/i18n.md` | All i18n functions, plural forms, context strings, JS translations, .pot generation, RTL | During Phase 9 (i18n) or when multilingual questions arise |
 | `references/troubleshooting.md` | Symptom→cause→fix for all common FSE/block-theme failures; WP-CLI cheat sheet; environment checklist | When user reports a problem with a generated theme; always cross-link from Step 5 |
-| `references/page-builder-migration.md` | Elementor, Divi, WPBakery, Beaver Builder migration playbooks; element→block mapping tables; 9-step general workflow | When `/wp-migrate` detects an active page builder |
+| `references/page-builder-migration.md` | Elementor, Divi, WPBakery, Beaver Builder migration playbooks; element→block mapping tables; 9-step general workflow | When the source site uses a page builder |
 
 ## Templates
 

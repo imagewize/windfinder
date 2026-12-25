@@ -81,42 +81,60 @@ store( '{{themeSlugCamel}}', {
 } );
 ```
 
-**3. Use directives in block pattern markup:**
+**3. Keep the pattern plain and add the directives in PHP.** Two things do not work in a pattern:
+`data-wp-*` attributes on a core block (its `save()` does not write them, so the block fails
+validation) and a `core/html` button (since WordPress 7.1 it loses its content in the editor). Build
+the pattern from core blocks with class names:
 
 ```php
-<!-- wp:group {
-    "tagName":"div",
-    "metadata":{"name":"Mobile Menu"},
-    "interactivity":{"namespace":"{{themeSlugCamel}}"}
-} -->
-<div
-    class="wp-block-group"
-    data-wp-interactive="{{themeSlugCamel}}"
-    data-wp-context='{"isOpen": false}'
->
-    <!-- wp:html -->
-    <button
-        data-wp-on--click="actions.toggleMenu"
-        data-wp-bind--aria-expanded="state.isMenuOpen"
-        aria-label="<?php esc_attr_e( 'Toggle menu', '{{text-domain}}' ); ?>"
-    >
-        <span data-wp-text="state.isMenuOpen ? '<?php esc_attr_e( 'Close', '{{text-domain}}' ); ?>' : '<?php esc_attr_e( 'Menu', '{{text-domain}}' ); ?>'"></span>
-    </button>
-    <!-- /wp:html -->
+<!-- wp:group {"className":"{{theme-slug}}-toggle","layout":{"type":"constrained"}} -->
+<div class="wp-block-group {{theme-slug}}-toggle"><!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"tagName":"button"} -->
+<div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Opening hours', '{{text-domain}}' ); ?></button></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
 
-    <!-- wp:group {"className":"mobile-nav","metadata":{"name":"Menu Panel"}} -->
-    <div
-        class="wp-block-group mobile-nav"
-        data-wp-class--is-open="state.isMenuOpen"
-        data-wp-bind--aria-hidden="!state.isMenuOpen"
-        role="region"
-    >
-        <!-- nav items here -->
-    </div>
-    <!-- /wp:group -->
-</div>
+<!-- wp:group {"className":"{{theme-slug}}-toggle__panel","layout":{"type":"constrained"}} -->
+<div class="wp-block-group {{theme-slug}}-toggle__panel"><!-- panel blocks here --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 ```
+
+Then add the directives when the block renders, and load the module only on pages that use it:
+
+```php
+function {{theme_slug_underscored}}_toggle_directives( $content, $block ) {
+    $classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
+    if ( ! in_array( '{{theme-slug}}-toggle', $classes, true ) ) {
+        return $content;
+    }
+
+    $tags = new WP_HTML_Tag_Processor( $content );
+    if ( $tags->next_tag( array( 'class_name' => '{{theme-slug}}-toggle' ) ) ) {
+        $tags->set_attribute( 'data-wp-interactive', '{{themeSlugCamel}}' );
+        $tags->set_attribute( 'data-wp-context', '{"isOpen":false}' );
+    }
+    if ( $tags->next_tag( 'button' ) ) {
+        $tags->set_attribute( 'data-wp-on--click', 'actions.toggleMenu' );
+        $tags->set_attribute( 'data-wp-bind--aria-expanded', 'state.isMenuOpen' );
+        $tags->set_attribute( 'aria-expanded', 'false' );
+    }
+    if ( $tags->next_tag( array( 'class_name' => '{{theme-slug}}-toggle__panel' ) ) ) {
+        $tags->set_attribute( 'data-wp-bind--hidden', '!state.isMenuOpen' );
+        $tags->set_attribute( 'hidden', true );
+    }
+
+    wp_enqueue_script_module( '{{theme-slug}}-interactions' );
+    return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/group', '{{theme_slug_underscored}}_toggle_directives', 10, 2 );
+```
+
+A directive value is a path (`state.isMenuOpen`, `context.isOpen`), optionally negated with `!`. It is
+not a JavaScript expression: a ternary belongs in a `state` getter.
+
+For the site's main menu use `core/navigation`, whose overlay already has the toggle, focus handling
+and ARIA (`mobile-navigation.md`). For a plain show/hide, `core/details` needs no script.
 
 ### Key Directives Reference
 
@@ -311,7 +329,7 @@ assets/css/
 | CSS Type | File | Loading |
 |----------|------|---------|
 | Root styles, body typography, root spacing | `theme.json` styles section | Always loaded |
-| Global utilities, layout helpers, skip-link | `assets/css/style.css` | Always loaded |
+| Global utilities, layout helpers | `assets/css/style.css` | Always loaded |
 | Block-specific customizations | `assets/css/blocks/{block}.css` | Only when block is used |
 | Custom block styles (`.is-style-*`) | `assets/css/blocks/{block}.css` | Only when block is used |
 | Editor parity | `assets/css/editor.css` | Editor only |

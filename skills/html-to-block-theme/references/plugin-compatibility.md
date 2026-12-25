@@ -1,6 +1,6 @@
 # Plugin Compatibility Reference
 
-Patterns for detecting, integrating with, and styling third-party WordPress plugins inside a block theme. Read this when `/wp-plugin-theme` is invoked or when plugin-specific code is required during any conversion.
+Patterns for detecting, integrating with, and styling third-party WordPress plugins inside a block theme. Read this when plugin-specific code is required during any conversion.
 
 ---
 
@@ -86,7 +86,7 @@ add_action( 'wp_enqueue_scripts', function(): void {
 
 ### Detection in block patterns and templates
 
-Do not call plugin functions directly inside `.html` template/pattern files. Use a PHP template part instead:
+Do not call plugin functions directly inside `.html` template/pattern files:
 
 ```html
 <!-- This does NOT work in .html files -->
@@ -97,24 +97,16 @@ Do not call plugin functions directly inside `.html` template/pattern files. Use
 
 PHP only executes in `.php` files. For plugin output inside FSE templates:
 
-**Option A:** Use a `<!-- wp:html -->` block inside a `.php` pattern file (registered in `patterns/`):
+**Option A:** Use a block. For breadcrumbs, core has `core/breadcrumbs` since WordPress 7.0:
 
-```php
-// patterns/breadcrumbs.php
-/**
- * Title: Breadcrumbs
- * Slug: my-theme/breadcrumbs
- * Inserter: false
- */
-?>
-<!-- wp:group {"tagName":"nav"} -->
-<nav class="wp-block-group">
-    <?php if ( function_exists( 'yoast_breadcrumb' ) ) : ?>
-        <?php yoast_breadcrumb( '<p>', '</p>' ); ?>
-    <?php endif; ?>
-</nav>
-<!-- /wp:group -->
+```html
+<!-- wp:breadcrumbs /-->
 ```
+
+For other plugin output, use the plugin's own block, or its shortcode in a `core/shortcode` block.
+Do not use a `core/html` block (since WordPress 7.1 it loses its content in the editor), and do not
+call the plugin function in a `patterns/*.php` file: a pattern's PHP runs once, when WordPress first
+loads the pattern, and the stored result is reused, so it is not tied to the post being viewed.
 
 **Option B:** Use a dynamic block (`render.php`) that calls the plugin function.
 

@@ -122,21 +122,10 @@ See `theme-json-schema.md` for complete structure.
 6. For repeating sections, reference patterns: `<!-- wp:pattern {"slug":"theme/hero"} /-->`
 7. Convert all remaining HTML to block markup (see `block-conversion-map.md`)
 
-**Skip-link requirement:** Add to `parts/header.html`:
-
-```html
-<!-- wp:html -->
-<a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to main content</a>
-<!-- /wp:html -->
-```
-
-And add the target in templates before `<main>`:
-
-```html
-<!-- wp:html -->
-<div id="wp--skip-link--target"></div>
-<!-- /wp:html -->
-```
+**Skip link: core adds it, the theme does not.** For a block template with a `<main>` element,
+WordPress prints a "Skip to content" link before the page and points it at that `<main>`. A second one
+in `parts/header.html` gives keyboard users two. The theme's part of the work is step 3: exactly one
+`<main>` group in every template. See `accessibility.md`, "Skip Links".
 
 ---
 
@@ -197,9 +186,9 @@ add_action( 'init', '{{theme_slug_underscored}}_register_pattern_categories' );
 
 **Patterns are auto-discovered** from the `/patterns/` directory in WordPress 6.0+. No manual registration needed for individual patterns — only categories.
 
-**Validate each pattern as you write it.** When the theme's `package.json` carries
+**Validate patterns per batch.** When the theme's `package.json` carries
 `@imwz/wp-pattern-sentinel` (every Aviendha fork does), run `npm run validate` after every
-pattern iteration — `wp pattern validate`'s PHP `parse_blocks()` pass does not run the JS
+batch of pattern edits, not after each single edit — `wp pattern validate`'s PHP `parse_blocks()` pass does not run the JS
 `save()` serializer, so only the browser-based sentinel catches class-ordering and
 auto-injected-style mismatches that fail in the real editor. See
 `references/forking-a-starter-theme.md` for the exact `sentinel --trellis` commands on the
@@ -441,7 +430,7 @@ All in a function hooked to `after_setup_theme`.
 
 **Accessibility checklist:**
 
-- [ ] Skip-link in header part
+- [ ] One `<main>` per template, so core prints its skip link; none added by the theme
 - [ ] ARIA landmarks via `tagName` (header, main, footer, aside, nav)
 - [ ] All `core/image` blocks have `alt` attribute
 - [ ] Heading hierarchy is logical (no skipped levels)

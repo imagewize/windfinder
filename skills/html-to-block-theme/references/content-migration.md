@@ -1,6 +1,6 @@
 # Content Migration Reference
 
-Deep-dive reference for migrating existing WordPress content — Classic Editor, ACF, shortcodes, widget areas, Custom Post Types, and page builder templates — into a block theme. Read this when `/wp-migrate` is invoked.
+Deep-dive reference for migrating existing WordPress content — Classic Editor, ACF, shortcodes, widget areas, Custom Post Types, and page builder templates — into a block theme. Read this when migrating existing content.
 
 ---
 
