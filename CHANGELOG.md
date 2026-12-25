@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-25
+
 ### Added
 
 - `project-preflight` 1.0.0: checks that the machine has the tools a project needs (Node 22+, Chrome, WP-CLI, the `wp valet` package, a database server, the starter theme, …) for the chosen environment and base theme. It shows every check as OK, WARN, MISSING, NOT CHECKED or SKIPPED, the install command for what is missing and a verdict, and installs nothing itself.
