@@ -4,7 +4,7 @@ description: Design or rewrite a high-converting landing page — one offer, one
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/MengTo/Skills agent-skills/web-design/landing-page @ ef5f85130d083d33e08cb19f6ee23cdde2d406ab (MIT, LICENSE copied alongside)"
 ---
 
@@ -223,9 +223,9 @@ conventions so the design converts to valid block patterns without renaming fixe
   custom properties named after theme.json presets — `--wp--preset--color--<slug>`,
   `--wp--preset--spacing--<slug>`, `--wp--preset--font-size--<slug>` — and reference them
   with `var()` using the exact same name, dashes included. Never drop a dash.
-- **No preset border radius.** WordPress exposes no `--wp--preset--border-radius--*`
-  namespace; use a theme-prefixed custom property (e.g. `--<theme>--radius--md`) or a
-  hardcoded value.
+- **Border radius presets need WordPress 6.9.** From 6.9, use `--wp--preset--border-radius--<slug>`
+  (`settings.border.radiusSizes` in `theme.json`). For older versions, use a theme-prefixed custom
+  property (e.g. `--<theme>--radius--md`) or a hardcoded value.
 - **Sectioned, block-composable markup.** Deliver one self-contained HTML file per page
   using semantic landmarks (`header`, `main`, `section`, `footer`). Mark every section
   with an HTML comment (`<!-- ===== Section name ===== -->`) and build each `<section>` so
