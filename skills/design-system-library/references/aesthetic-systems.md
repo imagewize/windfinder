@@ -5,7 +5,7 @@ Taste is not one look. It is the ability to choose the *right* look for the brie
 1. **Archetypes**: a small set of reusable aesthetic directions, each mapped to our token system. Use these to reason about *what kind* of design fits.
 2. **The Library**: 2,144 concrete, named design-system specs in `design-systems/library/`. Use these when the brief points at a specific vibe (or a specific brand reference).
 
-> Taste serves the **Aesthetics** tier of the Decision Framework. An archetype or library system may set the *visual direction* but must still pass every Accessibility, Consistency, and token rule. See [`taste/design-taste.md`](./design-taste.md) for the anti-slop doctrine and [`taste/motion-choreography.md`](./motion-choreography.md) for motion.
+> Taste serves the **Aesthetics** tier of the Decision Framework. An archetype or library system may set the *visual direction* but must still pass every Accessibility, Consistency, and token rule. For the anti-slop doctrine load the `no-ai-design-slop` skill; for motion, the `better-ui` skill.
 
 ---
 
@@ -14,8 +14,8 @@ Taste is not one look. It is the ability to choose the *right* look for the brie
 1. **Read the brief.** Infer audience, domain, and emotional tone. Don't apply a direction the brief didn't ask for.
 2. **Pick a direction**: either an Archetype (below) or a named system from the library (see "Finding a system in the library").
 3. **Resolve to tokens.** Translate the chosen direction's color/type/space/radius/shadow/motion into our token files (`tokens/*.json`), overriding semantic tokens where needed (see the contract below).
-4. **Render** through the target framework via the [Framework Adapter Protocol](../frameworks/adapter-protocol.md).
-5. **Run the pre-flight aesthetic check** in `taste/design-taste.md` before shipping.
+4. **Render** through the target framework via the project's own framework; for a WordPress block theme, as `theme.json` presets.
+5. **Run the `no-ai-design-slop` quality gate** before shipping.
 
 ---
 
@@ -95,7 +95,7 @@ To apply one:
 | `spacing:` / Layout / Spacing | Map to `tokens/spacing.json` scale + `tokens/breakpoints.json` grid. |
 | `rounded:` / Shapes / Radius / geometry | `tokens/borders.json`. |
 | Elevation & Depth / shadow / effects | `tokens/shadows.json`, plus `tokens/blur.json` / `tokens/gradients.json` for morphism systems. |
-| Motion | `tokens/motion.json` + `taste/motion-choreography.md`. |
+| Motion | `tokens/motion.json`; see the `better-ui` skill for motion rules. |
 | `components:` / Components | Render via component specs in `components/` through the framework adapter. |
 
 A measured value is what the site shipped, not what this kit allows. Brand
@@ -114,8 +114,7 @@ open face - then say which values you changed.
 > `sizing.screen.box-max-viewport-share` of the viewport still has to carry
 > content. `apply-aesthetic` **states the adaptation it made** in its output - a
 > silent adaptation is as bad as a silent override, because the next person
-> cannot tell which happened. Measured by `scripts/verify_screen_economy.mjs`;
-> the rule itself is in `taste/design-taste.md` -> Screen economy.
+> cannot tell which happened.
 
 ---
 

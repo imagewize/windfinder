@@ -4,7 +4,7 @@ description: "Pick a named design system for a vertical (music, retail, retro, f
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/plugin87/ux-ui-agent-skills design-systems/catalog.md + design-systems/library/ + taste/aesthetic-systems.md @ def84a70fadc3490d80901295a4f1951fdb2cc69 (MIT, LICENSE copied alongside; only the 76 Music & Audio, Retro & Nostalgic, Retail & E-commerce and E-commerce & Retail specs are vendored — the full 30 MB library/, tokens/, scripts/ and the fetch tooling are not imported)"
 ---
 
