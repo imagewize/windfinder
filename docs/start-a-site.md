@@ -54,6 +54,7 @@ and tone, and states every assumption instead of asking a string of questions:
 Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
 Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>.
 Other pages: <e.g. About, Services, Contact, or none>. Blog: <title, or no blog>. All copy in <language>.
+Visuals: <photos, added after setup | inline drawings>.
 Ask no questions: invent the business, audience, sections and tone, list your assumptions, and go on.
 ```
 
@@ -63,6 +64,7 @@ Filled in, for a Dutch garden designer on Laravel Valet:
 Load demo-project-setup. Set up a new demo for a garden design company in ~/code/garden-demo.
 Use valet and aviendha-mode-b.
 Other pages: Over ons, Diensten, Contact. Blog: Nieuws. All copy in Dutch.
+Visuals: photos, added after setup.
 Ask no questions: invent the business, audience, sections and tone, list your assumptions, and go on.
 ```
 
@@ -72,6 +74,10 @@ message listing what is missing instead. Environment and base theme are optional
 "Other pages" line it proposes about, services and contact, and a blog only when the brief mentions
 news or articles. The other pages and the blog are built after the homepage, in stages 6 and 7. Anything
 invented lands in the project's `README.md` brief, so you can correct it before stage 1.
+
+**No Unsplash key is needed here.** After setup you add photos yourself or
+[let the agent search](#let-the-agent-search-for-photos). Only the Unsplash search needs a key, which
+you put in the project's `.env`, never in a prompt.
 
 **How many pages?**
 
