@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-25
+
 ### Added
 
 - `evals/code-review/`: a repeatable test for the `code-review` skill. A small block theme gets a change with 11 planted bugs and six decoys that look wrong but are fine. `eval.py setup` makes the git repository, `eval.py score` compares a saved review with the answer key. It sits outside `skills/`, so it does not ship with the plugin.
