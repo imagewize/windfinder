@@ -4,8 +4,9 @@
 // Compares the same page in two places (a file:// prototype and the live theme URL, or two
 // builds) at the same widths and prints what differs: horizontal scroll, headings (count, text,
 // font size) and any extra selector pairs you name (count, box width and height).
-// It runs measure.mjs from this folder once per page, width and selector, so it needs nothing
-// beyond Node 22+ and Chrome, like measure.mjs itself. It only reads the pages.
+// It runs measure.mjs from this folder once per page and width, with every selector in that one
+// run, so extra pairs cost almost nothing. Progress goes to stderr, the report to stdout. It needs
+// nothing beyond Node 22+ and Chrome, like measure.mjs itself. It only reads the pages.
 //
 // Usage:
 //   node parity.mjs <urlA> <urlB> [--widths 390,820,1280] [--headings 'h1,h2,h3']
@@ -44,10 +45,19 @@ for (let i = 0; i < args.length; i++) {
 function readUsage() { return 'node parity.mjs <urlA> <urlB> [--widths 390,820,1280] [--headings SEL] [--pair "selA|selB" ...] [--tolerance 8]'; }
 if (urls.length !== 2) { console.error(readUsage()); process.exit(2); }
 
-function measure(url, width, sel) {
-  const out = execFileSync('node', [join(here, 'measure.mjs'), url, '--width', String(width), '--select', sel, '--all', '--props', 'font-size,font-weight,line-height'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+for (const p of o.pairs) if (p.length !== 2 || !p[0] || !p[1]) { console.error(`parity.mjs: --pair needs "selA|selB", got "${p.join('|')}"`); process.exit(2); }
+
+const runs = o.widths.length * 2;
+let run = 0;
+function measure(name, url, width, selectors) {
+  const started = Date.now();
+  process.stderr.write(`[${++run}/${runs}] ${name} at ${width}px … `);
+  const select = [...new Set(selectors)].flatMap((sel) => ['--select', sel]);
+  const out = execFileSync('node', [join(here, 'measure.mjs'), url, '--width', String(width), ...select, '--all', '--props', 'font-size,font-weight,line-height'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  process.stderr.write(`${((Date.now() - started) / 1000).toFixed(1)}s\n`);
   const data = JSON.parse(out);
-  return { scrollWidth: data.scrollWidth, horizontalScroll: data.horizontalScroll, items: data.elements?.[sel]?.items ?? [] };
+  for (const [sel, e] of Object.entries(data.elements)) if (e.error) { console.error(`parity.mjs: invalid selector "${sel}"`); process.exit(2); }
+  return { scrollWidth: data.scrollWidth, horizontalScroll: data.horizontalScroll, items: (sel) => data.elements[sel].items };
 }
 const norm = (t) => (t || '').replace(/\s+/g, ' ').trim().toLowerCase();
 const pct = (a, b) => (a === 0 ? (b === 0 ? 0 : 100) : Math.round(Math.abs(b - a) / a * 1000) / 10);
@@ -61,8 +71,10 @@ for (const w of o.widths) {
   say();
   say(`## ${w}px`);
   const found = [];
-  const hA = measure(urls[0], w, o.headings), hB = measure(urls[1], w, o.headings);
-  if (hA.horizontalScroll || hB.horizontalScroll) found.push(`horizontal scroll: A ${hA.horizontalScroll ? 'yes' : 'no'} (${hA.scrollWidth}px), B ${hB.horizontalScroll ? 'yes' : 'no'} (${hB.scrollWidth}px)`);
+  const pageA = measure('A', urls[0], w, [o.headings, ...o.pairs.map((p) => p[0])]);
+  const pageB = measure('B', urls[1], w, [o.headings, ...o.pairs.map((p) => p[1])]);
+  if (pageA.horizontalScroll || pageB.horizontalScroll) found.push(`horizontal scroll: A ${pageA.horizontalScroll ? 'yes' : 'no'} (${pageA.scrollWidth}px), B ${pageB.horizontalScroll ? 'yes' : 'no'} (${pageB.scrollWidth}px)`);
+  const hA = { items: pageA.items(o.headings) }, hB = { items: pageB.items(o.headings) };
   if (hA.items.length !== hB.items.length) found.push(`heading count: A ${hA.items.length}, B ${hB.items.length}`);
   const n = Math.min(hA.items.length, hB.items.length);
   for (let i = 0; i < n; i++) {
@@ -76,7 +88,8 @@ for (const w of o.widths) {
     if (Number.isFinite(la) && Number.isFinite(lb) && Math.abs(la - lb) > 2) found.push(`${label}: line height A ${Math.round(la)}px, B ${Math.round(lb)}px`);
   }
   for (const [sa, sb] of o.pairs) {
-    const a = measure(urls[0], w, sa), b = measure(urls[1], w, sb);
+    const a = { items: pageA.items(sa) }, b = { items: pageB.items(sb) };
+    if (a.items.length === 0 && b.items.length === 0) found.push(`pair ${sa} | ${sb}: matches nothing on either page, check the selectors`);
     if (a.items.length !== b.items.length) found.push(`pair ${sa} | ${sb}: count A ${a.items.length}, B ${b.items.length}`);
     const m = Math.min(a.items.length, b.items.length);
     for (let i = 0; i < m; i++) {
