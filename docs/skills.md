@@ -73,6 +73,7 @@ Skills run inside your project with Vibe's tools and are invoked as slash comman
 | [`/release-readiness`](../skills/release-readiness/SKILL.md) | Release gate: changelog, versioning, rollback, migrations, monitoring. | NotHarshhaa |
 | [`/git-workflow`](../skills/git-workflow/SKILL.md) | Branching strategies, PR workflows and release management. | BagelHole |
 | [`/create-pull-request`](../skills/create-pull-request/SKILL.md) | Opens/edits PRs with `gh` safely — body via `--body-file`, single-quoted titles, verified with `gh pr view`. | Imagewize |
+| [`/project-preflight`](../skills/project-preflight/SKILL.md) | Checks that the machine has the tools a project needs (Node, Chrome, WP-CLI, Valet or DDEV, database, starter themes) and shows every check, the install commands and a verdict: Ready, Ready with gaps or Not ready. Installs nothing. | Imagewize |
 | [`/vibe-project-prep`](../skills/vibe-project-prep/SKILL.md) | Clean-tree branch prep, then audits user and project Vibe `config.toml`: broad allowlist entries, denylist gaps, stale `skill_paths`, project allowlist replacing the user one. | Imagewize |
 
 ## SEO & content marketing

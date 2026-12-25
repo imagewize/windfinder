@@ -115,9 +115,10 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 ## 3. Confirm the choices
 
 The agent checks the machine (`valet`, `ddev`) and proposes the environment and base theme. It then
-checks the tools that choice needs, such as Node 22+, Chrome, WP-CLI and the starter theme, and lists
-what is missing with the install command; it installs nothing itself. After that it writes `setup.yml`
-at the project root:
+runs [`project-preflight`](../skills/project-preflight/SKILL.md) for that choice: a table shows every tool
+checked, the install command for what is missing and a verdict (Ready, Ready with gaps or Not ready). It
+installs nothing itself. To check a machine beforehand, paste "Load project-preflight. I want to use
+valet and aviendha-mode-b." After that the agent writes `setup.yml` at the project root:
 
 ```yaml
 environment: ddev

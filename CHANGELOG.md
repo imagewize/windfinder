@@ -9,7 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `demo-project-setup` 1.14.0: a tool check before any file is written. It checks only what the chosen environment and base theme need (Node 22+, Chrome, WP-CLI, the `wp valet` package, a database server, the starter theme, …), lists what is missing with the install command and installs nothing itself. Until now a missing tool showed up partway through a stage.
+- `project-preflight` 1.0.0: checks that the machine has the tools a project needs (Node 22+, Chrome, WP-CLI, the `wp valet` package, a database server, the starter theme, …) for the chosen environment and base theme. It shows every check as OK, WARN, MISSING, NOT CHECKED or SKIPPED, the install command for what is missing and a verdict, and installs nothing itself.
+- `demo-project-setup` 1.14.0: runs `project-preflight` before any file is written and stops when setup cannot work. Until now a missing tool showed up partway through a stage.
+- `wp-frontend-builder`: can load `project-preflight`.
 
 ### Changed
 
