@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Base", "color": "#fbf8f2" },
+				{ "slug": "contrast", "name": "Contrast", "color": "#1c2b33" },
+				{ "slug": "primary", "name": "Primary", "color": "#0f5c6e" }
+			]
+		},
+		"border": {
+			"radiusSizes": [
+				{ "slug": "card", "name": "Card", "size": "12px" }
+			]
+		},
+		"spacing": {
+			"spacingSizes": [
+				{ "slug": "40", "name": "Medium", "size": "1.5rem" },
+				{ "slug": "60", "name": "Large", "size": "4rem" }
+			]
+		},
+		"layout": { "contentSize": "720px", "wideSize": "1200px" }
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

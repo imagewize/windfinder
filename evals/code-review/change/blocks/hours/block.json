@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "harbour/hours",
+	"version": "1.0.0",
+	"title": "Opening hours",
+	"category": "widgets",
+	"textdomain": "harbour",
+	"attributes": {
+		"status": { "type": "string", "default": "open" }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

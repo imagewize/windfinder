@@ -1,0 +1,4 @@
+.wp-block-harbour-notice {
+	border-left: 4px solid var(--wp--preset--color--primary);
+	padding: var(--wp--preset--spacing--40);
+}

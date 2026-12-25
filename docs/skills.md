@@ -118,6 +118,8 @@ Three agents split the pipeline: [`seo-content-writer`](../agents/seo-content-wr
 /code-review --help          # usage and valid targets
 ```
 
+A prompt with a recorded run: [`prompts/code-review/CLI.md`](../prompts/code-review/CLI.md). How the skill is tested: [`evals/code-review/`](../evals/code-review/README.md).
+
 ## `/wp-update-round` usage
 
 Needs [wp-ops](https://github.com/imagewize/wp-ops) 5.42.0+ and a private `update-manifest.yml` per site (host type, versions, pages to screenshot, skip list). Requirements, manifest fields, example files and a dry run for a new site: [skills/wp-update-round/README.md](../skills/wp-update-round/README.md).

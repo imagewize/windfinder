@@ -28,6 +28,7 @@ windfinder/
 ├── .github/workflows/ # checks.yml: runs the checks below on every pull request and on main
 ├── scripts/           # check-repo.py (links, frontmatter, counts, generated copies), build-claude-agents.py (TOML profiles -> Claude Code subagents), real-browser-driver.mjs + examples/ (drive the logged-in Chrome via the Real Browser MCP extension)
 ├── prompts/           # Le Chat prompts + runs, one dir per prompt: prompts/<name>/ROLE.md + <run>/
+├── evals/             # Repeatable tests of a skill, one dir per skill: test project, answer key, script (outside skills/, so they do not ship with the plugin)
 ├── skills/            # Vibe skills: skills/<name>/SKILL.md
 ├── docs/              # User docs (workflow, skills, agents, prompts, install, principles, credits, contributing), plans and source notes: sourcing plan, source register, curation notes
 ├── README.md          # Short public overview: badges, counts, quick start, principles
@@ -48,6 +49,8 @@ windfinder/
 - `prompts/design-from-brief/` is the exception: one task with a `BRIEF.md`, a `CLI.md` (Vibe and Claude
   Code, uses the skills) and a `CHAT.md` (any chat app, rules written out). Keep the two prompts' output
   the same kind of file, and when a rule in `CHAT.md` comes from a skill, change both together.
+- `prompts/code-review/` has a `CLI.md` only: it uses the `code-review` skill, and its run is the recorded
+  result of `evals/code-review/`.
 - When a prompt's behaviour changes, add or update an example run under `prompts/<name>/<run>/`.
 
 ## Working on Vibe agent profiles
@@ -156,6 +159,9 @@ windfinder/
   copies, the README counts and the plugin version against the CHANGELOG.
 - `.github/workflows/checks.yml` runs it on every pull request, with
   `python3 scripts/build-claude-agents.py --check` and a syntax check of every script.
+
+- When you change `skills/code-review/`, run its eval ([`evals/code-review/`](evals/code-review/)) and give
+  the score in the PR. It uses a model, so it does not run in CI.
 
 ## Commits and releases
 
