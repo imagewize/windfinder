@@ -98,6 +98,7 @@ Per-project installs, approval allowlists and model tips: [docs/install.md](docs
 | Set up | `wp-frontend-builder` + `/demo-project-setup` | A project folder with the brief, a `PROMPTS.md` per stage, a local site (Valet, DDEV or Trellis) and a `setup.yml` recording that choice and the base theme. [How to start](docs/start-a-site.md) |
 | Design | `wp-frontend-builder` | A locked design system and an HTML/CSS prototype, one section per future pattern |
 | Build | `/html-to-block-theme` | A production FSE block theme: `theme.json` v3, patterns and parts |
+| Complete | `wp-frontend-builder` + `/html-to-block-theme` | About, services and contact pages from the homepage's sections, plus blog index, archive, search and 404 templates |
 | Review | `wp-reviewer`, `/code-review` | WordPress-standards review with a `file:line` and failure scenario per finding |
 | Maintain | `wp-maintainer`, `/wp-update-round` | Before/after screenshots, pixel diff, approval, deploy |
 | Publish | `seo-content-writer` → `seo-publish-reviewer` | Drafted content, reviewed before it goes live |

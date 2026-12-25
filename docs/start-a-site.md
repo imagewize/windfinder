@@ -52,13 +52,25 @@ and tone, and states every assumption instead of asking a string of questions:
 
 ```
 Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
-Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>. Ask no questions: invent the business, audience, sections and tone,
-list your assumptions, and go on.
+Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>.
+Other pages: <e.g. About, Services, Contact>. Blog: <title, or no blog>. All copy in <language>.
+Ask no questions: invent the business, audience, sections and tone, list your assumptions, and go on.
+```
+
+Filled in, for a Dutch garden designer on Laravel Valet:
+
+```
+Load demo-project-setup. Set up a new demo for a garden design company in ~/code/garden-demo.
+Use valet and aviendha-mode-b.
+Other pages: Over ons, Diensten, Contact. Blog: Nieuws. All copy in Dutch.
+Ask no questions: invent the business, audience, sections and tone, list your assumptions, and go on.
 ```
 
 Replace the placeholders in `<…>` with your own choices. Leave "Ask no questions" out to get one
 message listing what is missing instead. Environment and base theme are optional: delete the
-"Use …" sentence and the agent detects what the machine has and proposes both (step 3). Anything
+"Use …" sentence and the agent detects what the machine has and proposes both (step 3). Without the
+"Other pages" line it proposes about, services and contact, and a blog only when the brief mentions
+news or articles. The other pages and the blog are built after the homepage, in stages 6 and 7. Anything
 invented lands in the project's `README.md` brief, so you can correct it before stage 1.
 
 ### Option B: full brief
