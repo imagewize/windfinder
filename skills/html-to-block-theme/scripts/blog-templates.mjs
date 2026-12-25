@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 /**
- * Give an Aviendha or Winespring fork a finished blog index, category/tag/author archive and search page.
+ * Give an Aviendha or Winespring fork a finished blog index, category/tag/author archive, search page
+ * and 404 page.
  *
  *   node blog-templates.mjs --theme=/abs/project/theme-acme --title="Nieuws" [--lang=nl|en] [--force]
  *
- * Writes templates/home.html, archive.html and search.html, and one marked block in style.css.
- * A template that is no longer the starter's plain list is left alone unless --force is given.
+ * Writes templates/home.html, archive.html, search.html and 404.html, and one marked block in style.css.
+ * A template that is no longer the starter's plain version is left alone unless --force is given.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const STRINGS = {
-	en: { none: 'No posts found.', noResults: 'No results found. Try another word.', search: 'Search', previous: 'Previous', next: 'Next' },
-	nl: { none: 'Geen berichten gevonden.', noResults: 'Niets gevonden. Probeer een ander woord.', search: 'Zoeken', previous: 'Vorige', next: 'Volgende' },
+	en: { none: 'No posts found.', noResults: 'No results found. Try another word.', search: 'Search', notFound: 'Page not found', notFoundText: 'This page does not exist, or not any more. Try a search.', previous: 'Previous', next: 'Next' },
+	nl: { none: 'Geen berichten gevonden.', noResults: 'Niets gevonden. Probeer een ander woord.', search: 'Zoeken', notFound: 'Pagina niet gevonden', notFoundText: 'Deze pagina bestaat niet of niet meer. Probeer het met zoeken.', previous: 'Vorige', next: 'Volgende' },
 };
 const fail = ( message ) => {
 	console.error( `blog-templates: ${ message }` );
@@ -50,12 +51,12 @@ if ( missing.length ) fail( `theme.json lacks presets the templates use: ${ miss
 
 const escape = ( s ) => s.replaceAll( '&', '&amp;' ).replaceAll( '<', '&lt;' ).replaceAll( '>', '&gt;' );
 const source = join( dirname( fileURLToPath( import.meta.url ) ), '..', 'assets', 'blog-templates' );
-const values = { SLUG: slug, TITLE: escape( args.title ), NONE: strings.none, NO_RESULTS: strings.noResults, SEARCH: strings.search, PREVIOUS: strings.previous, NEXT: strings.next };
+const values = { SLUG: slug, TITLE: escape( args.title ), NONE: strings.none, NO_RESULTS: strings.noResults, SEARCH: strings.search, NOT_FOUND: strings.notFound, NOT_FOUND_TEXT: strings.notFoundText, PREVIOUS: strings.previous, NEXT: strings.next };
 const fill = ( name ) =>
 	readFileSync( join( source, name ), 'utf8' )
 		.replace( /\{\{([A-Z_]+)\}\}/g, ( _, key ) => values[ key ] );
 
-for ( const name of [ 'home.html', 'archive.html', 'search.html' ] ) {
+for ( const name of [ 'home.html', 'archive.html', 'search.html', '404.html' ] ) {
 	const file = join( theme, 'templates', name );
 	const current = existsSync( file ) ? readFileSync( file, 'utf8' ) : '';
 	const next = fill( name );
@@ -63,7 +64,8 @@ for ( const name of [ 'home.html', 'archive.html', 'search.html' ] ) {
 		console.log( `unchanged  templates/${ name }` );
 		continue;
 	}
-	const plain = current === '' || ( current.includes( '<!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->' ) && ! current.includes( `${ slug }-posts` ) );
+	const starter = name === '404.html' ? '<!-- wp:heading {"level":1,"fontSize":"x-large"} -->' : '<!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->';
+	const plain = current === '' || ( current.includes( starter ) && ! current.includes( `${ slug }-posts` ) );
 	if ( ! plain && ! args.force ) {
 		console.log( `skipped    templates/${ name } (already customised; --force replaces it)` );
 		continue;

@@ -7,6 +7,7 @@
  *
  * Each argument is <slug>="<Title>" and uses the pattern <theme>/page-<slug>. A slug that exists in any
  * status is skipped, never overwritten. All patterns are checked before the first page is made.
+ * When the theme has a custom template "page-sections", the pages use it.
  */
 
 if ( ! defined( 'WP_CLI' ) ) {
@@ -58,15 +59,18 @@ foreach ( $args as $arg ) {
 	$new_pages[ $page_slug ] = array( $page_title, $expand( $pattern['content'] ) );
 }
 
+$template = isset( wp_get_theme()->get_page_templates( null, 'page' )['page-sections'] ) ? 'page-sections' : '';
+
 foreach ( $new_pages as $page_slug => list( $page_title, $page_content ) ) {
 	$page_id = wp_insert_post(
 		wp_slash(
 			array(
-				'post_type'    => 'page',
-				'post_status'  => 'publish',
-				'post_name'    => $page_slug,
-				'post_title'   => $page_title,
-				'post_content' => $page_content,
+				'post_type'     => 'page',
+				'post_status'   => 'publish',
+				'post_name'     => $page_slug,
+				'post_title'    => $page_title,
+				'post_content'  => $page_content,
+				'page_template' => $template,
 			)
 		),
 		true

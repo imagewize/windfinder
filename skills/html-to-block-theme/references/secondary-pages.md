@@ -26,6 +26,18 @@ A section used on several pages with the same text (closing call to action, cont
 referenced, not copied. A section that needs other text on another page becomes a new section
 file: a pattern reference takes no parameters for its content.
 
+**The design layer must work outside the homepage.** Rules in `style.css` that are scoped to a front-page
+class (`.acme-front .feature-cards__inner`) leave the same section unstyled on every other page. Scope
+them to a class for any page made of sections, `.<theme>-sections`, and put that class on the direct
+parent of the sections: `main` in `front-page.html`, and the `post-content` block in the template below.
+The same goes for PHP: a script or style loaded on `is_front_page()` only has to load on every page that
+has the section.
+
+**Links to an anchor in a section** need a leading slash in every section that can stand on another
+page (`/#request`, not `#request`). When a script ties sections together, such as a product card that fills in a
+choice in the form further down, click it from another page too: the choice has to travel in the URL
+(`/?boat=sloop#request`).
+
 ## 2. Plan the pages before writing
 
 Make one table and check it against the brief, before any file:
@@ -73,11 +85,18 @@ Usual content, to cut down to what the brief can fill:
 
    From then on the page holds its own copy: a later change to a pattern does not reach it. So get the
    patterns right first, or, on a local site where nobody has edited the page, delete it and run this again.
-3. Use `templates/page.html`, which has no title of its own, because the page header holds the H1. Its `main`
-   needs a block gap of 0 between full-width sections, like the front page.
+3. Give these pages their own template, `templates/page-sections.html`, listed under `customTemplates` in
+   `theme.json` (before step 2, `create-pages.php` assigns it when it exists). It has no title, because the page
+   header holds the H1. Keep `page.html` for plain text such as a privacy policy, which needs its
+   paragraph spacing:
+
+   ```html
+   <!-- wp:group {"tagName":"main","style":{"spacing":{"blockGap":"0","margin":{"top":"0"}}},"layout":{"type":"default"}} -->
+   <main class="wp-block-group" style="margin-top:0"><!-- wp:post-content {"className":"acme-sections","layout":{"type":"default"}} /--></main>
+   <!-- /wp:group -->
+   ```
 4. Replace the homepage's anchor links in the header and footer with links to the new pages where a page
-   now covers the subject. An anchor that stays needs a leading slash (`/#boats`), or it does nothing
-   on other pages.
+   now covers the subject. Check that the menu still fits on one line just above its breakpoint.
 5. Run the checks once for the whole batch: `php -l`, PHPCS, one sentinel run over `patterns/` and
    `parts/`, then every page at 1440 and 390 (status 200, one H1, no horizontal scroll, section
    boundaries inside the rhythm budget, a screenshot that you look at). Collect the faults, fix them in one
@@ -85,16 +104,16 @@ Usual content, to cut down to what the brief can fill:
 
 ## 4. Blog templates
 
-Aviendha and Winespring ship a designed `single.html`, but the blog index, archive and search page
-are a plain list without a page title. In a fork, replace those three with the bundled ones:
+Aviendha and Winespring ship a designed `single.html`, but the blog index, archive, search and
+404 page are plain, the first two without a page title. In a fork, replace those four with the bundled ones:
 
 ```bash
 node <this skill's folder>/scripts/blog-templates.mjs --theme=/abs/project/theme-acme --title="Nieuws" --lang=nl
 ```
 
-It writes `home.html` (blog index), `archive.html` (category, tag, author and date) and `search.html`: a
+It writes `home.html` (blog index), `archive.html` (category, tag, author and date) `search.html`: a
 title band and a responsive grid of post cards with pagination, in the theme's own colours, sizes and
-radius. It adds one block to `style.css`. It stops without writing when `theme.json` lacks a preset
+radius. `404.html` gets the same title band with a search field. It adds one block to `style.css`. It stops without writing when `theme.json` lacks a preset
 that the templates use, and leaves a customised template alone unless you pass `--force`. `--lang` is `en` or `nl`;
 for another language run it in `en` and translate the few words in the templates.
 
@@ -105,7 +124,8 @@ Then:
 - Read `single.html`, `404.html` and `search.html` for the starter's leftover English text and sample call to
   action. Remove the avatar, author card or comments when the site does not use them.
 - Test with content: on a local site, add at least one more post than `posts_per_page`, with and
-  without a featured image, one long title and one category description. Name them "Demo: …" and delete
+  without a featured image, one long title and one category description. Give the posts an
+  author and an excerpt: `single.html` shows both, and without an excerpt it repeats the first lines. Name them "Demo: …" and delete
   them before launch. An empty blog proves nothing.
 - Check the blog index, its page 2, a category, a single post, search with and without results, and an
   unknown address (must give status 404), all at 1440 and 390.
