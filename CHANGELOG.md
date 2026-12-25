@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-25
+
 ### Added
 
 - `html-to-block-theme` 1.13.0: `references/secondary-pages.md`, for the pages after the homepage. About, services and contact are composed from the homepage's section patterns and Aludra's page patterns, without an HTML prototype per page, and checked in one batch.
