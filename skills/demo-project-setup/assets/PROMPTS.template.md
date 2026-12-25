@@ -44,6 +44,17 @@ Load demo-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt
 
 It resizes the photos, writes one `images/CREDITS.md` row per photo and fits prompt 1 to them.
 
+**With an Unsplash key** the agent can fetch the photos instead. Put the Access Key of a free
+[Unsplash app](https://unsplash.com/oauth/applications) in `{{PROJECT_DIR}}/.env` yourself, as
+`UNSPLASH_ACCESS_KEY=<key>`, never in a prompt; `.env` is already in `.gitignore`. Then start a
+fresh session and paste this instead:
+
+```
+Load demo-project-setup and run step 7. No photos yet: the Unsplash key is in .env. Yes, fetch the photos listed in images/CREDITS.md with scripts/fetch-unsplash.mjs, check each one by eye, fill in the credits, fit prompt 1 to the photos and commit.
+```
+
+Search returns the best text match, not always the right photo: look at the result before stage 1.
+
 **Local site.** {{ENV_LABEL}}{{SITE_PLUGINS}}:
 
 ```bash

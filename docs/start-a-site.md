@@ -109,7 +109,7 @@ tools: `vibe --agent <agent>` and `claude --agent windfinder:<agent>`.
 
 | # | Stage | Agent | What | Rules live in |
 |---|-------|-------|------|---------------|
-| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load demo-project-setup. Photos added to images/…" | `demo-project-setup` steps 1–7 |
+| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load demo-project-setup. Photos added to images/…", or [let the agent fetch them](#photos-with-an-unsplash-key) | `demo-project-setup` steps 1–7 |
 | 1 | Build from brief | `wp-frontend-builder` | Brief to one `index.html` prototype | `frontend-design`, `no-ai-design-slop` |
 | 2 | Review the built page | `ux-designer` | Numbered notes in `REVIEW.md`; the page is not edited | `html-page-review` |
 | 3 | Apply review notes | `wp-frontend-builder` | A few notes from `REVIEW.md` per run, fixed in `index.html` and checked in screenshots | `html-page-review` |
@@ -121,3 +121,17 @@ changes in the skill and reaches new projects without a second document to keep 
 
 A worked example with the commands and what went wrong is the
 [`architect-demo`](https://github.com/imagewize/architect-demo) `PROMPTS.md`.
+
+### Photos with an Unsplash key
+
+The agent can fetch the photos for you. Create a free app at
+[unsplash.com/oauth/applications](https://unsplash.com/oauth/applications) and put its Access Key in
+the project's `.env` yourself, never in a prompt (the generated `.gitignore` already lists `.env`):
+
+```
+UNSPLASH_ACCESS_KEY=<key>
+```
+
+Then paste the "With an Unsplash key" prompt from stage 0 of the project's `PROMPTS.md`. The agent
+fetches the photos listed in `images/CREDITS.md`, checks them by eye and fills in the credits. A demo
+key allows 50 requests per hour. Without a key, download the photos by hand.
