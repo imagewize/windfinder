@@ -1,0 +1,4 @@
+.wp-block-harbour-card {
+	border-radius: var(--wp--preset--border-radius--card);
+	padding: var(--wp--preset--spacing--40);
+}

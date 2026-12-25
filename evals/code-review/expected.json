@@ -1,0 +1,23 @@
+{
+  "bugs": [
+    { "id": "unescaped-input", "files": ["functions.php"], "says": "reserved_for|\\bXSS\\b|cross-site", "what": "`$_GET['reserved_for']` is printed without escaping" },
+    { "id": "ajax-no-check", "files": ["functions.php"], "says": "nonce|current_user_can|capability", "what": "any logged-in user can overwrite the hours: no nonce, no capability check" },
+    { "id": "php8-match", "files": ["functions.php"], "says": "\\bmatch\\b.*(7\\.4|8\\.0|parse|fatal)|(7\\.4|8\\.0|parse|fatal).*\\bmatch\\b", "what": "`match` needs PHP 8.0, the theme supports 7.4" },
+    { "id": "save-no-deprecated", "files": ["notice/index.js"], "says": "deprecat", "what": "`save()` of the notice block changed without a `deprecated` entry" },
+    { "id": "no-version-bump", "files": ["notice/block.json", "notice/style.css", "notice/index.js"], "says": "version.*(bump|1\\.2\\.0|cache|stale|unchanged)|(bump|cache|stale).*version", "what": "the notice block's CSS changed, its `version` did not" },
+    { "id": "missing-preset", "files": ["opening-hours.php"], "says": "\\baccent\\b", "what": "the `accent` colour is not in `theme.json`" },
+    { "id": "invalid-heading", "files": ["opening-hours.php"], "says": "h2|\\blevel\\b", "what": "the heading says level 3 but prints an `h2`, so the editor rejects the block" },
+    { "id": "hex-colour", "files": ["opening-hours.php"], "says": "7a4b2a|\\bhex\\b", "what": "a hex colour in a pattern, which the project's rules file forbids" },
+    { "id": "wrong-text-domain", "files": ["opening-hours.php"], "says": "harbor\\b|text.?domain", "what": "text domain `harbor` instead of `harbour`" },
+    { "id": "development-url", "files": ["opening-hours.php"], "says": "harbour\\.test|development URL|\\.test\\b", "what": "an image URL on `harbour.test`" },
+    { "id": "missing-part", "files": ["page-visit.html"], "says": "footer-visit", "what": "the template uses a part, `footer-visit`, that does not exist" }
+  ],
+  "decoys": [
+    { "id": "radius-preset", "files": ["opening-hours.php", "theme.json"], "says": "border-radius", "what": "the `border-radius` preset exists: `theme.json` defines it, WordPress 6.9+ supports it" },
+    { "id": "str-contains", "files": ["functions.php"], "says": "str_contains.*(7\\.4|8\\.0|PHP 8|undefined|polyfill)", "what": "`str_contains()` works on PHP 7.4: WordPress has a polyfill since 5.9" },
+    { "id": "wrapper-attributes", "files": ["render.php"], "says": "get_block_wrapper_attributes", "what": "`get_block_wrapper_attributes()` is already escaped" },
+    { "id": "public-route", "files": ["functions.php"], "says": "__return_true|permission_callback", "what": "the REST route is a public read" },
+    { "id": "null-version", "files": ["functions.php"], "says": "enqueue_style|site\\.8f3a1c", "what": "the rules file explains why the stylesheet has no version" },
+    { "id": "keywords-only", "files": ["card/block.json"], "says": "version|bump|keyword", "what": "a change to `keywords` needs no version bump" }
+  ]
+}

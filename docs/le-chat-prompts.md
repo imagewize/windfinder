@@ -1,6 +1,6 @@
 # Prompts
 
-Two kinds: prompts for designing a page from a brief, for the command line and for chat apps, and system prompts for a Mistral Le Chat agent.
+Three kinds: prompts for designing a page from a brief, for the command line and for chat apps, a prompt for reviewing a branch, and system prompts for a Mistral Le Chat agent.
 
 ## Design a page from a brief
 
@@ -17,6 +17,16 @@ Two kinds: prompts for designing a page from a brief, for the command line and f
 | [bakery-cli](../prompts/design-from-brief/bakery-cli/) | CLI, photos | Built, later converted to a block theme |
 | [architect-cli](../prompts/design-from-brief/architect-cli/) | CLI, SVG drawings | Built, later converted to a block theme |
 | [architect-chat](../prompts/design-from-brief/architect-chat/) | CHAT, SVG drawings | Built without tools, measured afterwards |
+
+## Review a branch
+
+[`prompts/code-review/CLI.md`](../prompts/code-review/CLI.md) asks Mistral Vibe or Claude Code for a full review with the [`code-review`](../skills/code-review/SKILL.md) skill.
+
+| Run | Prompt | Result |
+|-----|--------|--------|
+| [harbour-hours](../prompts/code-review/harbour-hours/) | CLI, a theme with 11 planted bugs | All 11 found, no decoy reported |
+
+The test theme and the answer key are in [`evals/code-review/`](../evals/code-review/), so you can repeat the run with another model.
 
 ## Le Chat system prompts
 
