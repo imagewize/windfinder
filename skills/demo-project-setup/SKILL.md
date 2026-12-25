@@ -1,13 +1,13 @@
 ---
 name: demo-project-setup
-description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
+description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass, secondary pages, blog templates), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -73,6 +73,8 @@ that read the file point here.
 |-----|----------------|---------|
 | `environment` | `valet`, `ddev`, `trellis`, `existing` | step 3; the project files' site URL and commands |
 | `base_theme` | `aviendha-mode-b` (fork of Aviendha, Aludra blocks), `winespring-mode-b` (fork of Winespring for a WooCommerce shop, Aludra blocks), `core-blocks-mode-a` (standalone, core blocks only), `elayne-child` | step 2 (`{{THEME_MODE}}`, the prompt 4 variant) |
+| `pages` | list of page titles, such as `[Over ons, Diensten, Contact]`, or `[]` | step 2 (`{{PAGES}}`, stage 6) |
+| `blog` | title of the blog index, such as `Nieuws`, or `false` | step 2 (`{{BLOG_NOTE}}`, stage 7) |
 
 Only keys that a skill reads belong here. Deploy target and site type are not keys yet: add each
 when a skill branches on it.
@@ -94,6 +96,7 @@ gaps with stated assumptions and go on.
 | Main actions (1–2) | "Order a cake", "Visit the shop" | brief, sections |
 | Tone and language | warm, plain Dutch | brief |
 | Page and sections | homepage: header, hero, … footer | prompt 1 |
+| Other pages, and a blog or not | Over ons, Diensten, Contact; blog "Nieuws". Not given: propose about, services and contact, and a blog only when the brief mentions news or articles | `setup.yml`, prompts 6 and 7 |
 | Forms and their fields | order form: name, email, date, … | prompt 1, contact section |
 | References: URL **and what to take from each** | `example.com`: full-bleed photos, name-only captions | prompt 1 |
 | Visuals | own photos in `images/`, or inline SVG drawings | prompt 1 |
@@ -176,6 +179,8 @@ cp SKILL_DIR/scripts/fetch-photos.mjs <project-dir>/scripts/fetch-photos.mjs
 |-------------|-------------|
 | `{{NAME}}`, `{{THEME_SLUG}}`, `{{SITE}}` | the name, theme slug and Valet site name |
 | `{{ENVIRONMENT}}`, `{{BASE_THEME}}` | the values confirmed in step 1, spelled as in "setup.yml" above |
+| `{{PAGES}}`, `{{PAGES_YAML}}` | the pages as `Over ons, Diensten, Contact`; in `setup.yml` as `[Over ons, Diensten, Contact]`. No other pages: `[]`, and delete stage 6 and its table row |
+| `{{BLOG_NOTE}}`, `{{BLOG_YAML}}` | with a blog: "The blog index is called Nieuws; the site is in Dutch." and `Nieuws`. Without: "This site has no blog: check only the 404, search and page templates." and `false` |
 | `{{ENV_LABEL}}` | `Laravel Valet`, `DDEV`, `Trellis VM` or `existing local site` |
 | `{{SITE_URL}}` | `https://<site>.test` for Valet; the URL `ddev describe` prints for DDEV; the site's own URL otherwise |
 | `{{ENV_NOTE}}` | Valet: "`wp valet new` provisions HTTPS by default (pass `--unsecure` for plain HTTP), so no `valet secure` is needed: the site runs at `{{SITE_URL}}`, login `admin` / `admin`. When the parent folder is not parked (`valet paths`), the site needs `valet link` from its own folder, or Valet answers with its 404 page." Other environments: one or two sentences from the matching option in `html-to-block-theme/references/local-environment.md` (DDEV: `ddev start`, `ddev wp`, the router ports) |
@@ -619,7 +624,7 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 
 | File | What it is |
 |------|------------|
-| `assets/PROMPTS.template.md` | Stage plan with prompts 1–5, a status table and "why it is written this way" notes, Mode A and Mode B variants for stage 4 |
+| `assets/PROMPTS.template.md` | Stage plan with prompts 1–7, a status table and "why it is written this way" notes, Mode A and Mode B variants for stage 4 |
 | `assets/AGENTS.template.md` | Project `AGENTS.md`: paths, section rhythm budget, tooling guardrails, review and commit rules |
 | `assets/README.template.md` | Project README holding the brief |
 | `assets/CREDITS.template.md` | Image credits table |

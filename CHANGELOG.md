@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `html-to-block-theme` 1.13.0: `references/secondary-pages.md`, for the pages after the homepage. About, services and contact are composed from the homepage's section patterns and Aludra's page patterns, without an HTML prototype per page, and checked in one batch.
+- `html-to-block-theme`: `scripts/fork-theme.mjs` copies and renames a starter theme in one command and fails when an old name is left. Until now the agent did this with one text replacement at a time.
+- `html-to-block-theme`: `scripts/blog-templates.mjs` gives an Aviendha or Winespring fork a blog index, archive and search page with a title and post cards. The starters have a plain list without a title there.
+- `html-to-block-theme`: `scripts/create-pages.php` (WP-CLI) creates all pages from the theme's page patterns in one command, with editable blocks, and leaves existing pages alone.
+- `wp-frontend-builder`: uses the secondary-pages reference for pages after the homepage.
+- `demo-project-setup` 1.13.0: stages 6 (secondary pages) and 7 (blog and other templates) in the generated `PROMPTS.md`, and the keys `pages` and `blog` in `setup.yml`.
+
+### Changed
+
+- `demo-project-setup`: stage 4 now makes one pattern per homepage section instead of one pattern for the whole page, so other pages can reuse the sections.
+
 ## [1.33.0] - 2026-12-25
 
 ### Added

@@ -76,6 +76,7 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 - Main actions: <1–2, e.g. "Browse tools", "Visit the shop">
 - Tone and language: <e.g. practical, plain English>
 - Page and sections: <homepage: header, hero, categories, …>
+- Other pages: <e.g. About, Services, Contact; blog "News" or no blog>
 - References: <url> (take: <layout, density, photo treatment>; not its name, logo or copy)
 - Visuals: own photos in images/ (or inline drawings)
 - Environment: <valet | ddev | trellis | existing>   (optional, detected if left out)
@@ -90,6 +91,8 @@ The agent checks the machine (`valet`, `ddev`), proposes the environment and bas
 ```yaml
 environment: ddev
 base_theme: aviendha-mode-b
+pages: [About, Services, Contact]
+blog: News
 ```
 
 The allowed values are listed in [`demo-project-setup`](../skills/demo-project-setup/SKILL.md)
@@ -115,6 +118,8 @@ tools: `vibe --agent <agent>` and `claude --agent windfinder:<agent>`.
 | 3 | Apply review notes | `wp-frontend-builder` | A few notes from `REVIEW.md` per run, fixed in `index.html` and checked in screenshots | `html-page-review` |
 | 4 | Convert to a block theme | `wp-frontend-builder` | The prototype as a theme, Mode A or B | `html-to-block-theme` ([forking a starter](../skills/html-to-block-theme/references/forking-a-starter-theme.md), [validation](../skills/html-to-block-theme/references/validation-checklist.md)) |
 | 5 | Design pass against `index.html` | `wp-frontend-builder` | The live site compared with the prototype in a report-only round, then apply rounds | `html-to-block-theme`, `html-page-review` |
+| 6 | Secondary pages | `wp-frontend-builder` | About, services, contact and so on, composed from the homepage's sections without a prototype per page | `html-to-block-theme` ([secondary pages](../skills/html-to-block-theme/references/secondary-pages.md)) |
+| 7 | Blog and other templates | `wp-frontend-builder` | Blog index, category, single post, search and 404, tested with demo posts | same reference, section 4 |
 
 The `PROMPTS.md` of each project is its playbook. It is generated per project, so a stage rule
 changes in the skill and reaches new projects without a second document to keep in sync.
