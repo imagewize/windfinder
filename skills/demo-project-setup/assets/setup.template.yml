@@ -4,5 +4,5 @@
 # Where the local site runs: valet | ddev | trellis | existing
 environment: {{ENVIRONMENT}}
 
-# What the theme is built on: aviendha-mode-b | core-blocks-mode-a | elayne-child
+# What the theme is built on: aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child
 base_theme: {{BASE_THEME}}
