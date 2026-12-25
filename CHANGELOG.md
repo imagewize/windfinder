@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.34.1] - 2026-12-25
+
 ### Changed
 
 - `docs/start-a-site.md`: the short starter prompt names the other pages, the blog and the language, and has a filled-in example.
