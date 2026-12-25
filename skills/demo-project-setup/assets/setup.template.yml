@@ -6,3 +6,9 @@ environment: {{ENVIRONMENT}}
 
 # What the theme is built on: aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child
 base_theme: {{BASE_THEME}}
+
+# Pages besides the homepage, built in stage 6. [] for a one-page site
+pages: {{PAGES_YAML}}
+
+# Title of the blog index, set up in stage 7. false for no blog
+blog: {{BLOG_YAML}}

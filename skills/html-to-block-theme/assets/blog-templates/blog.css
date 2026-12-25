@@ -1,0 +1,27 @@
+/* Blog index, archive and search: post cards
+ * ------------------------------------------------------------------------- */
+
+.{{SLUG}}-posts .wp-block-post-template > li {
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--border-light);
+	border-radius: var(--wp--preset--border-radius--lg, var(--wp--preset--border-radius--small, 0));
+	overflow: hidden;
+	padding-bottom: var(--wp--preset--spacing--medium);
+}
+
+.{{SLUG}}-posts .wp-block-post-template > li > * {
+	margin-block: var(--wp--preset--spacing--x-small) 0;
+	margin-inline: var(--wp--preset--spacing--small);
+}
+
+.{{SLUG}}-posts .wp-block-post-template > li > :first-child {
+	margin-top: var(--wp--preset--spacing--small);
+}
+
+.{{SLUG}}-posts .wp-block-post-template > li > .wp-block-post-featured-image {
+	margin: 0 0 var(--wp--preset--spacing--small);
+}
+
+.{{SLUG}}-posts .wp-block-query-pagination {
+	margin-top: var(--wp--preset--spacing--large);
+}

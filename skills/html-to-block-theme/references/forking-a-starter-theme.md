@@ -23,12 +23,17 @@ Never run anything inside `~/code/winespring` itself either.
 - Preferred: on GitHub, **Use this template → Create a new repository** for Aviendha, then in the
   new repo run **Actions → "Rename theme from template" → Run workflow**. GitHub fires no workflow
   event at template creation, so this one step is manual. Review and merge the PR it opens.
-- Working locally instead: copy the **whole** repository without its build and run output, then do
-  the rename by hand as below. Copy into the folder the prompt names. Don't pick your own:
+- Working locally: run the fork script. It copies the starter without its build output, renames
+  every identifier and the logo files, resets the version to `1.0.0` and fails when an old name is left
+  in the code. It reads the starter and writes only to the folder the prompt names; that folder must be
+  new or empty:
 
   ```bash
-  rsync -a --exclude .git --exclude node_modules --exclude vendor --exclude 'sentinel-*.log.json' ~/code/aviendha/ <new-theme-dir>/
+  node <this skill's folder>/scripts/fork-theme.mjs --from=/abs/aviendha --to=/abs/project/theme-acme --name="Acme" --description="Block theme for Acme."
   ```
+
+  The slug comes from the name; pass `--slug=` for another one. This replaces section 2. Go on with
+  sections 3 and 4, which are still done by hand.
 
   Then check that the fork has everything the starter has. Run both and compare the lists:
 
@@ -46,6 +51,8 @@ It is the upstream starter. Tools write logs into the folder they run in, and th
 the starter repository.
 
 ## 2. Rename every mechanical identifier
+
+`fork-theme.mjs` has done this. Follow the steps below only when the script cannot run.
 
 `aviendha` / `Aviendha` → the new slug / name, everywhere except the lineage docs in step 3:
 

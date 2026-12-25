@@ -27,6 +27,8 @@ vibe --agent <agent>                  # Mistral Vibe
 | 3 | Apply review notes | `wp-frontend-builder` | Not run yet | – |
 | 4 | Convert to a block theme ({{MODE_LABEL}}) | `wp-frontend-builder` | Not run yet | – |
 | 5 | Design pass against `index.html` | `wp-frontend-builder` | Not run yet | – |
+| 6 | Secondary pages: {{PAGES}} | `wp-frontend-builder` | Not run yet | – |
+| 7 | Blog and other templates | `wp-frontend-builder` | Not run yet | – |
 
 ## 0. Setup
 
@@ -203,11 +205,11 @@ Then paste this prompt:
 ```
 Load html-to-block-theme and work in Mode B (Aviendha fork + Aludra blocks). Read references/forking-a-starter-theme.md, references/composing-with-aludra.md and references/mobile-navigation.md before writing any file.
 
-Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for {{NAME}} and build the homepage as one pattern composed from aludra/* blocks:
-- Fork: rsync as the reference describes (no .git, node_modules, vendor or sentinel logs), compare both folder listings, then rename every aviendha identifier to {{THEME_SLUG}}. Lineage docs keep naming Aviendha; version 1.0.0. Add sentinel-*.log.json to .gitignore. Run npm and sentinel only inside theme-{{THEME_SLUG}}/, never inside ~/code/aviendha.
+Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for {{NAME}} and build the homepage from aludra/* blocks, one pattern per section:
+- Fork: run html-to-block-theme/scripts/fork-theme.mjs with --name="{{NAME}}" and --slug={{THEME_SLUG}}, as the reference describes; it copies, renames and checks. Lineage docs keep naming Aviendha; version 1.0.0. Add sentinel-*.log.json to .gitignore. Run npm and sentinel only inside theme-{{THEME_SLUG}}/, never inside ~/code/aviendha.
 - Palette: give theme.json only the colour slugs the Aludra blocks read (list them with the grep in composing-with-aludra.md), each with a value taken from index.html's :root (node <html-page-review folder>/design-tokens.mjs file://{{PROJECT_DIR}}/index.html prints them as presets). Report the mapping, and check it on the live site with design-tokens.mjs <prototype> <live> and one --map per deliberate rename.
 - Fonts: bundle the fonts from index.html as woff2 in theme-{{THEME_SLUG}}/assets/fonts/ and register them with theme.json fontFace.
-- patterns/homepage.php: one pattern mirroring index.html section by section, copy verbatim. For every section, check the block in ~/code/aludra/docs/catalog.md, copy its markup from the named pattern in ~/code/aludra/patterns/ or patterns-dev/ and change only the content:
+- patterns/section-<name>.php: one pattern per <section> of index.html, copy verbatim, so that stage 6 can reuse them. patterns/homepage.php holds only the wp:pattern references, in order. Scope design-layer rules to .{{THEME_SLUG}}-sections on the sections' parent, never to a front-page class. For every section, check the block in ~/code/aludra/docs/catalog.md, copy its markup from the named pattern in ~/code/aludra/patterns/ or patterns-dev/ and change only the content:
 {{SECTION_BLOCK_MAP}}
   Do not hand-build a section with core/group + CSS when an aludra block fits. If none fits, build it from core blocks and list it as a gap.
   Inline SVG drawings go in aludra/svg with "file" pointing at theme-{{THEME_SLUG}}/assets/svg/<name>.svg and a "label" when the drawing carries meaning, never in a core/html block (it loses its content in the editor since WordPress 7.1).
@@ -315,5 +317,51 @@ Fix each point with a block style variation or theme.json first; use the design-
 
 The todo instruction belongs in the prompt: in the bakery demo the same rule in the agent profile
 was skipped in two rounds out of three.
+
+Result: _not run yet._
+
+## 6. Secondary pages
+
+Agent: `wp-frontend-builder`, with `html-to-block-theme`. One run for all pages, after the homepage is
+approved: they reuse its sections, so a later change to the homepage design would have to be made twice.
+There is no HTML prototype per page.
+
+```bash
+cd {{PROJECT_DIR}}
+git switch -c feat/secondary-pages
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
+```
+
+Then paste this prompt:
+
+```
+Load html-to-block-theme and read references/secondary-pages.md. Build these pages in theme-{{THEME_SLUG}}/ and on {{SITE_URL}}: {{PAGES}}.
+
+Start with the page table (sections, source of each, missing facts), then go on without waiting. Reuse the homepage's section patterns first; split patterns/homepage.php into sections if it is still one file. No HTML prototypes. Take facts only from README.md; what is missing gets the "to confirm" label from the brief.
+Update the header and footer menus to the new pages. Do not overwrite a page that already has content.
+Build all pages first, then run the checks of the reference once for the whole batch, fix everything in one pass and run them once more. Report as the reference describes.
+```
+
+Result: _not run yet._
+
+## 7. Blog and other templates
+
+Agent: `wp-frontend-builder`, with `html-to-block-theme`. {{BLOG_NOTE}}
+
+```bash
+cd {{PROJECT_DIR}}
+git switch -c feat/blog-templates
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
+```
+
+Then paste this prompt:
+
+```
+Load html-to-block-theme and follow section 4 of references/secondary-pages.md for theme-{{THEME_SLUG}}/ on {{SITE_URL}}. {{BLOG_NOTE}}
+
+Check every template that visitors can reach at 1440 and 390, look at the screenshots, and look for leftover starter text. Fix everything in one pass and check once more. List the demo posts you added, so they can be deleted before launch.
+```
 
 Result: _not run yet._
