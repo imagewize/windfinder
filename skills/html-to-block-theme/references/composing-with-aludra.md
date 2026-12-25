@@ -122,7 +122,7 @@ grep -rhoE "var\(--wp--preset--color--[a-z-]+" ~/code/aludra/blocks/*/src | sort
 ```
 
 List the source's tokens as ready-made presets with
-`node <html-page-review skill folder>/tokens.mjs file://<path>/index.html`, and give each slug above
+`node <html-page-review skill folder>/design-tokens.mjs file://<path>/index.html`, and give each slug above
 a value from them in `theme.json`. At least these:
 `base`, `contrast`, `main`, `primary`, `secondary`, `tertiary`, `accent`, `border-light`, `white`,
 `primary-accent`, `main-accent`. When the source design has fewer colours, map several slugs to the
@@ -320,7 +320,7 @@ Run each as one command, from the fork's own directory:
    about the look. If you can't view images, say so in the report and ask the user to compare.
 
 6. **Tokens by value.** Run
-   `node <html-page-review skill folder>/tokens.mjs file://<path>/index.html https://<site>.test/`,
+   `node <html-page-review skill folder>/design-tokens.mjs file://<path>/index.html https://<site>.test/`,
    with one `--map 'color/<source slug>=<theme slug>'` per deliberate rename in the mapping table. It
    compares what WordPress serves with the source's `:root` and must end with "Nothing to judge", or
    the report says why each remaining line is fine. It does not see which names the design layer

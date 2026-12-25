@@ -11,8 +11,8 @@
 // their pixels, font families by their first family. It only reads the pages and writes nothing.
 //
 // Usage:
-//   node tokens.mjs <prototype>                    proposed theme.json presets
-//   node tokens.mjs <prototype> <live> [--widths 390,820,1440] [--map 'color/secondary=tertiary' …]
+//   node design-tokens.mjs <prototype>                    proposed theme.json presets
+//   node design-tokens.mjs <prototype> <live> [--widths 390,820,1440] [--map 'color/secondary=tertiary' …]
 //
 // --widths  Viewport widths in CSS pixels at which values are compared (default 390,820,1440).
 // --map     A deliberate rename: the source token, "=", the slug that carries its value on the
@@ -25,10 +25,10 @@
 import { sleep, withPage } from './chrome.mjs';
 
 const GROUPS = ['color', 'gradient', 'font-family', 'font-size', 'spacing', 'border-radius', 'shadow'];
-const USAGE = "node tokens.mjs <prototype> [<live>] [--widths 390,820,1440] [--map 'color/secondary=tertiary' ...]";
+const USAGE = "node design-tokens.mjs <prototype> [<live>] [--widths 390,820,1440] [--map 'color/secondary=tertiary' ...]";
 
 function fail(msg) {
-  console.error(`tokens.mjs: ${msg}`);
+  console.error(`design-tokens.mjs: ${msg}`);
   console.error(USAGE);
   process.exit(2);
 }
@@ -266,4 +266,4 @@ async function main() {
   process.exitCode = res.judge ? 1 : 0;
 }
 
-main().catch((e) => { console.error(`tokens.mjs: ${e.message}`); process.exit(2); });
+main().catch((e) => { console.error(`design-tokens.mjs: ${e.message}`); process.exit(2); });

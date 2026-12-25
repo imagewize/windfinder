@@ -1,4 +1,4 @@
-// html-page-review: shared headless Chrome helper for measure.mjs and tokens.mjs. Not run directly.
+// html-page-review: shared headless Chrome helper for measure.mjs and design-tokens.mjs. Not run directly.
 //
 // No npm packages: Node 22+ (built-in fetch and WebSocket) and Google Chrome or Chromium.
 // It starts its own Chrome with a throwaway profile (deleted afterwards) and never touches yours.

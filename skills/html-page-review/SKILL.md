@@ -104,15 +104,15 @@ or "differs". Use it, never a DevTools script of your own, `node -e` or `python3
 allowlists the scripts by their path, so they run without a prompt. (`chrome.mjs` is their shared
 helper; it is not run directly.)
 
-### Design tokens: `tokens.mjs`
+### Design tokens: `design-tokens.mjs`
 
-`tokens.mjs` reads the custom properties a page defines on `:root`. With one URL it prints them as
+`design-tokens.mjs` reads the custom properties a page defines on `:root`. With one URL it prints them as
 proposed `theme.json` settings. With two it checks the prototype's tokens against the values the live
 WordPress site serves:
 
 ```
-node /ABS/SKILL/DIR/tokens.mjs file:///ABS/PROJECT/index.html
-node /ABS/SKILL/DIR/tokens.mjs file:///ABS/PROJECT/index.html https://site.test/ --map 'color/secondary=tertiary'
+node /ABS/SKILL/DIR/design-tokens.mjs file:///ABS/PROJECT/index.html
+node /ABS/SKILL/DIR/design-tokens.mjs file:///ABS/PROJECT/index.html https://site.test/ --map 'color/secondary=tertiary'
 ```
 
 Values are resolved in Chrome at 390, 820 and 1440 (`--widths` changes that), so `1.0625rem` equals
