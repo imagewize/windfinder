@@ -114,8 +114,10 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 
 ## 3. Confirm the choices
 
-The agent checks the machine (`valet`, `ddev`), proposes the environment and base theme, and writes
-`setup.yml` at the project root:
+The agent checks the machine (`valet`, `ddev`) and proposes the environment and base theme. It then
+checks the tools that choice needs, such as Node 22+, Chrome, WP-CLI and the starter theme, and lists
+what is missing with the install command; it installs nothing itself. After that it writes `setup.yml`
+at the project root:
 
 ```yaml
 environment: ddev

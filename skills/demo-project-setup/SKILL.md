@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.13.2"
+  version: "1.14.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -119,6 +119,36 @@ ask whether a site exists already (`existing`) or Docker can be installed. A Tre
 `trellis` and the user says so. For the base theme propose `aviendha-mode-b` unless the brief is an online shop (`winespring-mode-b`: Winespring is Aviendha focused on WooCommerce, forked the same way) or a
 plain core-block page (`core-blocks-mode-a`) or the user names Elayne (`elayne-child`). State both
 as assumptions in the one message; a run that must start without questions uses them as stated.
+
+**Tool check.** Once the environment and base theme are known, check the tools they need, before
+any file is written. Run only the rows that apply, one command per call:
+
+| Needed for | Check | Missing: the user installs it with (macOS) |
+|------------|-------|---------------------------------------------|
+| every project | `git --version` | `xcode-select --install` |
+| every project: page review, photo search | `node --version`, 22 or later | `brew install node` |
+| every project: screenshots, contact sheets | `ls "/Applications/Google Chrome.app"` (Chromium works for the page review with `CHROME=<path>`) | `brew install --cask google-chrome` |
+| `valet` | `valet --version` | `brew install php composer`, `composer global require laravel/valet`, `valet install` |
+| `valet`, `existing` | `wp --version` | `brew install wp-cli` |
+| `valet` | `wp package list --fields=name`, lists `aaemnnosttv/wp-cli-valet-command` | `wp package install aaemnnosttv/wp-cli-valet-command:@stable` |
+| `valet` | `mysqladmin ping`, prints `mysqld is alive` | `brew install mariadb`, `brew services start mariadb` |
+| `ddev` | `ddev --version` and `docker info` | `brew install ddev/ddev/ddev`, plus a Docker provider such as OrbStack or Docker Desktop |
+| `trellis` | `trellis --version` | `brew install roots/tap/trellis-cli` |
+| any theme: PHP and coding standards checks | `php --version` and `composer --version` | `brew install php composer` |
+| `aviendha-mode-b` | `ls ~/code/aviendha ~/code/aludra` | `git clone https://github.com/imagewize/<repo>.git ~/code/<repo>` for each |
+| `winespring-mode-b` | `ls ~/code/winespring ~/code/aludra` | the same |
+| `elayne-child` | `ls ~/code/elayne` | the same |
+| GitHub repository asked for | `gh auth status` | `brew install gh`, `gh auth login` |
+
+- **An error is not always "missing".** Only `command not found` or `No such file or directory` is.
+  `valet --version` can stop at `sudo: a password is required`: Valet is installed, see "HTTPS" in
+  step 3.
+- **Never install anything yourself.** Give the user one list: what is missing, which stage needs it
+  and the command. On Linux or Windows name the tool and leave the macOS command out.
+- **Stop or go on.** Stop when step 2 or 3 needs the tool: `git`, the environment's own tools, or in
+  Mode B the Aludra checkout. This also holds when the user asked for no questions. Anything else is
+  needed in a later stage: go on and repeat it in the step 6 report.
+- Everything present: say so in one line.
 
 A reference URL alone is not enough: write down what to take from it (layout traits, density,
 photo treatment) and that its name, logo, layout and copy are not copied. The build agent may not
@@ -440,6 +470,7 @@ their credit in either case.
 - the folder, the files written and the commit
 - the local URL and the plugin list
 - the photos found and what is still missing (orientations, credits)
+- tools from the step 1 check that are still missing, with the stage that needs them
 - what comes next:
   - **Photos come later:** the list of photos to download (how many, orientation, section, about
     1600px wide, Unsplash's own download names kept), then the step 7 run in a fresh session:

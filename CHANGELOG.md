@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `demo-project-setup` 1.14.0: a tool check before any file is written. It checks only what the chosen environment and base theme need (Node 22+, Chrome, WP-CLI, the `wp valet` package, a database server, the starter theme, …), lists what is missing with the install command and installs nothing itself. Until now a missing tool showed up partway through a stage.
+
 ### Changed
 
+- `docs/contributing.md`: how to run `check-repo.py` with `uv`, without installing PyYAML.
 - `demo-project-setup` 1.13.2: when the photos come later, the setup report also says that the agent can search for them, and that an Unsplash key goes in the project's `.env`. It only listed photos to download by hand.
 - `docs/start-a-site.md`: the short starter prompt and its example say whether the site uses photos or drawings, and a note says that setup needs no Unsplash key.
 
