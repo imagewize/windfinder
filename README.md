@@ -83,6 +83,8 @@ Skills are namespaced as `windfinder:<name>`; the nine agents appear as `windfin
 
 Start `wp-frontend-builder` with the `--agent` command above, then paste the starter prompt. What to tell the agent, and what it sets up: [docs/start-a-site.md](docs/start-a-site.md).
 
+It first checks that your machine has the tools the project needs and shows what is missing; it installs nothing itself. To run only that check, use `/project-preflight` (`/windfinder:project-preflight` in Claude Code).
+
 ### Chat apps
 
 No shell access? [`CHAT.md`](prompts/design-from-brief/CHAT.md) turns a brief into an HTML design in Claude, Le Chat or ChatGPT. For a Le Chat agent, paste [`FRONTEND-DEV.md`](prompts/frontend-dev/FRONTEND-DEV.md) into **Agents → New Agent → System Prompt**.
@@ -95,7 +97,7 @@ Per-project installs, approval allowlists and model tips: [docs/install.md](docs
 
 | Step | Agent / skill | You get |
 |------|---------------|---------|
-| Set up | `wp-frontend-builder` + `/demo-project-setup` | A project folder with the brief, a `PROMPTS.md` per stage, a local site (Valet, DDEV or Trellis) and a `setup.yml` recording that choice and the base theme. [How to start](docs/start-a-site.md) |
+| Set up | `wp-frontend-builder` + `/project-preflight`, `/demo-project-setup` | A check that your machine has the tools, then a project folder with the brief, a `PROMPTS.md` per stage, a local site (Valet, DDEV or Trellis) and a `setup.yml` recording that choice and the base theme. [How to start](docs/start-a-site.md) |
 | Design | `wp-frontend-builder` | A locked design system and an HTML/CSS prototype, one section per future pattern |
 | Build | `/html-to-block-theme` | A production FSE block theme: `theme.json` v3, patterns and parts |
 | Complete | `wp-frontend-builder` + `/html-to-block-theme` | About, services and contact pages from the homepage's sections, plus blog index, archive, search and 404 templates |

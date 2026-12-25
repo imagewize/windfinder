@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md`: mentions `project-preflight` in "Start a new site" and in the set-up step.
+
 ## [1.35.0] - 2026-12-25
 
 ### Added
