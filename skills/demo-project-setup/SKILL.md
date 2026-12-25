@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.13.2"
+  version: "1.14.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -114,11 +114,17 @@ valet --version
 ddev --version
 ```
 
-One answer decides: Valet found means propose `valet`; only DDEV found, `ddev`; both, ask; neither,
+An error about a `sudo` password still means that Valet is installed. One answer decides: Valet found means propose `valet`; only DDEV found, `ddev`; both, ask; neither,
 ask whether a site exists already (`existing`) or Docker can be installed. A Trellis project is
 `trellis` and the user says so. For the base theme propose `aviendha-mode-b` unless the brief is an online shop (`winespring-mode-b`: Winespring is Aviendha focused on WooCommerce, forked the same way) or a
 plain core-block page (`core-blocks-mode-a`) or the user names Elayne (`elayne-child`). State both
 as assumptions in the one message; a run that must start without questions uses them as stated.
+
+**Tool check.** Once the environment and base theme are known, and before any file is written, load
+`project-preflight` and run it for those two choices. Show its table and verdict to the user, also when
+everything is OK. "Not ready": stop until the user has fixed it, also in a run without questions.
+"Ready with gaps": go on, and repeat the gaps in the step 6 report. When the skill is not available,
+say that the tools were not checked.
 
 A reference URL alone is not enough: write down what to take from it (layout traits, density,
 photo treatment) and that its name, logo, layout and copy are not copied. The build agent may not
@@ -440,6 +446,7 @@ their credit in either case.
 - the folder, the files written and the commit
 - the local URL and the plugin list
 - the photos found and what is still missing (orientations, credits)
+- the preflight verdict from step 1, and each gap with the stage that needs it
 - what comes next:
   - **Photos come later:** the list of photos to download (how many, orientation, section, about
     1600px wide, Unsplash's own download names kept), then the step 7 run in a fresh session:

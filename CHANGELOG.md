@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `project-preflight` 1.0.0: checks that the machine has the tools a project needs (Node 22+, Chrome, WP-CLI, the `wp valet` package, a database server, the starter theme, …) for the chosen environment and base theme. It shows every check as OK, WARN, MISSING, NOT CHECKED or SKIPPED, the install command for what is missing and a verdict, and installs nothing itself.
+- `demo-project-setup` 1.14.0: runs `project-preflight` before any file is written and stops when setup cannot work. Until now a missing tool showed up partway through a stage.
+- `wp-frontend-builder`: can load `project-preflight`.
+
 ### Changed
 
+- `docs/contributing.md`: how to run `check-repo.py` with `uv`, without installing PyYAML.
 - `demo-project-setup` 1.13.2: when the photos come later, the setup report also says that the agent can search for them, and that an Unsplash key goes in the project's `.env`. It only listed photos to download by hand.
 - `docs/start-a-site.md`: the short starter prompt and its example say whether the site uses photos or drawings, and a note says that setup needs no Unsplash key.
 

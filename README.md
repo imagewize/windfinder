@@ -15,7 +15,7 @@ Skills and agents for Claude Code and Mistral Vibe: build, review and maintain b
 [![GitHub stars](https://img.shields.io/github/stars/imagewize/windfinder?style=flat&color=yellow)](https://github.com/imagewize/windfinder/stargazers)
 [![Mistral Vibe](https://img.shields.io/badge/Mistral-Vibe-FA520F)](https://docs.mistral.ai/vibe/)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
-[![Skills](https://img.shields.io/badge/skills-69-brightgreen)](docs/skills.md)
+[![Skills](https://img.shields.io/badge/skills-70-brightgreen)](docs/skills.md)
 [![Agents](https://img.shields.io/badge/agents-9-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/prompts-4-brightgreen)](docs/le-chat-prompts.md)
 
@@ -109,11 +109,11 @@ Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter th
 
 | Kind | Count | |
 |------|:-----:|---|
-| [Skills](docs/skills.md) | 69 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
+| [Skills](docs/skills.md) | 70 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
 | [Agents](docs/agents.md) | 9 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy, plus generated Claude Code subagents |
 | [Prompts](docs/le-chat-prompts.md) | 4 | Design a page from a brief (command line and chat), review a branch, plus two Le Chat system prompts, with recorded runs |
 
-Skills by area: WordPress development (12) · Design & frontend (18) · Development workflow & quality (11) · DevOps & release (12) · SEO & content marketing (16).
+Skills by area: WordPress development (12) · Design & frontend (18) · Development workflow & quality (11) · DevOps & release (13) · SEO & content marketing (16).
 
 Not everything is for WordPress work. For an agency or freelancer, start with the WordPress development skills plus `wp-update-round`, `html-to-block-theme`, `security-review` and the code-review set; the SEO, marketing and outreach skills (`cold-email`, `upwork-proposal`, `cro`, `linkedin-*`) are optional and come from running a one-person agency.
 

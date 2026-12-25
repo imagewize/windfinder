@@ -5,7 +5,7 @@ Contributions are welcome — for any domain, not just WordPress.
 1. Fork the repository and create a branch
 2. Add your prompt, skill or agent profile following [AGENTS.md](../AGENTS.md)
 3. Update the docs tables ([skills](skills.md), [agents](agents.md), [prompts](le-chat-prompts.md)) and the README count badges and `CHANGELOG.md` under `[Unreleased]`
-4. Run `python3 scripts/check-repo.py` (needs PyYAML) and fix what it reports; CI runs the same check
+4. Run `python3 scripts/check-repo.py` (needs Python 3.11+ and PyYAML) and fix what it reports; CI runs the same check. No PyYAML? Homebrew has no formula for it; with [uv](https://docs.astral.sh/uv/) (`brew install uv`) you need not install it: `uv run --no-project --with pyyaml==6.0.3 python scripts/check-repo.py`
 5. Open a pull request with a semantic title (`feat:`, `fix:`, `docs:` …)
 
 <details>
