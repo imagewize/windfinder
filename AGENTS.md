@@ -25,7 +25,8 @@ windfinder/
 ├── agents/            # Vibe agent profiles: agents/<name>.toml (linked to ~/.vibe/agents)
 ├── claude-code/       # Claude Code plugin: plugin.json, generated agents/*.md, skills -> ../skills
 ├── .claude-plugin/    # Claude Code marketplace manifest (points at claude-code/)
-├── scripts/           # build-claude-agents.py (TOML profiles -> Claude Code subagents), real-browser-driver.mjs + examples/ (drive the logged-in Chrome via the Real Browser MCP extension)
+├── .github/workflows/ # checks.yml: runs the checks below on every pull request and on main
+├── scripts/           # check-repo.py (links, frontmatter, counts, generated copies), build-claude-agents.py (TOML profiles -> Claude Code subagents), real-browser-driver.mjs + examples/ (drive the logged-in Chrome via the Real Browser MCP extension)
 ├── prompts/           # Le Chat prompts + runs, one dir per prompt: prompts/<name>/ROLE.md + <run>/
 ├── skills/            # Vibe skills: skills/<name>/SKILL.md
 ├── docs/              # User docs (workflow, skills, agents, prompts, install, principles, credits, contributing), plans and source notes: sourcing plan, source register, curation notes
@@ -147,6 +148,14 @@ windfinder/
   "Skills by area" counts in `README.md`; the imported-skills count in `docs/principles.md`; and the
   upstream list in `docs/credits.md` when a new source is added. `agents/README.md` lists agent
   profiles too. Keep the README short: details belong in `docs/` (workflow, principles, credits).
+
+## Checks
+
+- Run `python3 scripts/check-repo.py` before you open a PR (Python 3.11+ and PyYAML). It checks
+  relative links and their headings, skill frontmatter, `enabled_skills`, the `-subagent.toml`
+  copies, the README counts and the plugin version against the CHANGELOG.
+- `.github/workflows/checks.yml` runs it on every pull request, with
+  `python3 scripts/build-claude-agents.py --check` and a syntax check of every script.
 
 ## Commits and releases
 

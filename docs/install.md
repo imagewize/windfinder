@@ -138,6 +138,8 @@ What the events mean, from a day with 20 retries on `mistral-large-4-0`:
 
 </details>
 
+<a id="tool-hygiene-edit-tool-process-ids-signatures"></a>
+
 <details>
 <summary><strong>Tool hygiene: edit tool, process IDs, signatures</strong></summary>
 

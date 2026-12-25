@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/check-repo.py` and a GitHub Actions workflow, `checks.yml`, that runs it on every pull request and on `main`. It fails on broken relative links and headings, invalid skill frontmatter, agents that name a missing skill, stale `-subagent.toml` copies, README counts that differ from the repository, and a plugin version that differs from the latest release here. The workflow also runs `build-claude-agents.py --check` and a syntax check of every script.
+
+### Fixed
+
+- `security-and-hardening` 1.0.2 and `performance-optimization` 1.0.2: every link to the pattern files was dead, because `hardening-patterns.md` and `optimization-patterns.md` sat next to `SKILL.md` instead of in `references/`. Both files moved.
+- `design-system-library` 1.0.3: `aesthetic-systems.md` pointed to upstream taste, motion, adapter and script files that were never imported. It now names the `no-ai-design-slop` and `better-ui` skills instead.
+- `docs/install.md`: the tool-hygiene note has the anchor that `demo-project-setup` and `html-to-block-theme` link to.
+
 ## [1.32.0] - 2026-12-25
 
 ### Added

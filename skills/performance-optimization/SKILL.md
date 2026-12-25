@@ -4,7 +4,7 @@ description: "Optimize performance across frontend, backend, queries and databas
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/addyosmani/agent-skills skills/performance-optimization @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
 ---
 

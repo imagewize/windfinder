@@ -1,0 +1,31 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install PyYAML==6.0.3
+      - name: Links, frontmatter, counts and generated copies
+        run: python3 scripts/check-repo.py
+      - name: Claude Code agents are up to date
+        if: ${{ !cancelled() }}
+        run: python3 scripts/build-claude-agents.py --check
+      - name: Python syntax
+        if: ${{ !cancelled() }}
+        run: git ls-files -z '*.py' | xargs -0 python3 -m py_compile
+      - name: JavaScript syntax
+        if: ${{ !cancelled() }}
+        run: git ls-files -z '*.mjs' | xargs -0 -n1 node --check
