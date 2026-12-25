@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `html-to-block-theme` 1.12.2: broken examples in `interactivity-api-advanced.md`. Hydrated keys were declared again in `store()` (`posts: []`), which overwrites the server state, so the list PHP rendered disappeared when the script ran; the hydration, load more, search, like and status examples now leave them out. The modal used an undefined `state` and never called `onModalClose`, so closing it left the focus trap active and did not return focus; one watch callback with a cleanup function now does both, and `hidden` keeps the closed modal out of the tab order. Load more added raw REST posts to a list that reads `title` and `url`, so new items had no text or link; they are now converted to the hydrated shape. The REST fetch example had both faults. Request URLs also work with plain permalinks. The load-more and modal examples were run in Chrome with WordPress 7.2's Interactivity module.
+
 ## [1.31.0] - 2026-12-25
 
 ### Added

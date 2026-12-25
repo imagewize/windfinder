@@ -105,7 +105,8 @@ $initial_posts = get_posts( array(
 $posts_data = array_map( function( WP_Post $post ): array {
     return array(
         'id'      => $post->ID,
-        'title'   => get_the_title( $post ),
+        // data-wp-text prints plain text, so decode entities such as &#8217;.
+        'title'   => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
         'url'     => get_permalink( $post ),
         'excerpt' => get_the_excerpt( $post ),
         'image'   => get_the_post_thumbnail_url( $post, 'card' ) ?: '',
@@ -115,14 +116,14 @@ $posts_data = array_map( function( WP_Post $post ): array {
 // Pass server state — merges with client-side store state.
 wp_interactivity_state( 'myTheme', array(
     'posts'      => $posts_data,
-    'totalPosts' => wp_count_posts()->publish,
+    'totalPosts' => (int) wp_count_posts()->publish,
     'page'       => 1,
     'isLoading'  => false,
 ) );
 
 // Pass config (static, non-reactive) — available as config.restUrl etc.
 wp_interactivity_config( 'myTheme', array(
-    'restUrl'  => esc_url( rest_url( 'wp/v2/posts' ) ),
+    'restUrl'  => esc_url_raw( rest_url( 'wp/v2/posts' ) ),
     'nonce'    => wp_create_nonce( 'wp_rest' ),
     'perPage'  => 6,
 ) );
@@ -137,22 +138,22 @@ $wrapper_attributes = get_block_wrapper_attributes();
 **In assets/js/interactions.js:**
 
 ```js
-import { store, getConfig } from '@wordpress/interactivity';
+import { store } from '@wordpress/interactivity';
 
 const { state, actions } = store( 'myTheme', {
     state: {
-        posts: [],      // Hydrated from wp_interactivity_state()
-        totalPosts: 0,
-        page: 1,
-        isLoading: false,
+        // posts, totalPosts, page and isLoading come from wp_interactivity_state().
         get hasMore() {
-            const config = getConfig( 'myTheme' );
             return state.posts.length < state.totalPosts;
         },
     },
     // actions below...
 } );
 ```
+
+**Do not declare hydrated keys again in `store()`.** The server state is loaded first, and the values
+passed to `store()` overwrite it: with `posts: []` in the store, the posts that PHP rendered disappear as
+soon as the script runs. Declare only getters and state that PHP does not set.
 
 **`wp_interactivity_state()` vs `wp_interactivity_config()`:**
 
@@ -235,17 +236,32 @@ wp_interactivity_config( 'myTheme', array(
 
 ### Load More Pattern
 
+The REST API does not return the shape that `render.php` hydrates: the title is an object
+(`title.rendered`, HTML with entities) and the address is called `link`. Convert each post before adding
+it to the list, or the new items render without a title and a link.
+
 ```js
 import { store, getConfig } from '@wordpress/interactivity';
 
+const decodeHtml = ( html ) =>
+    new DOMParser().parseFromString( html, 'text/html' ).body.textContent;
+
+// REST post -> the item shape render.php hydrates. Add excerpt or image here if the list shows them.
+const toItem = ( post ) => ( {
+    id: post.id,
+    title: decodeHtml( post.title.rendered ),
+    url: post.link,
+} );
+
 const { state, actions } = store( 'myTheme', {
     state: {
-        posts: [],       // Hydrated from server
-        page: 1,
-        isLoading: false,
+        // posts, totalPosts, page and isLoading are hydrated from the server: not declared here.
+        hasError: false,
         get hasMore() {
-            const config = getConfig( 'myTheme' );
             return state.posts.length < state.totalPosts;
+        },
+        get isEmpty() {
+            return state.posts.length === 0 && ! state.isLoading;
         },
     },
     actions: {
@@ -253,27 +269,31 @@ const { state, actions } = store( 'myTheme', {
             if ( state.isLoading || ! state.hasMore ) return;
 
             state.isLoading = true;
+            state.hasError = false;
             const config = getConfig( 'myTheme' );
             const nextPage = state.page + 1;
 
+            // URL keeps the ?rest_route= that restUrl has on sites with plain permalinks.
+            const url = new URL( config.restUrl );
+            url.searchParams.set( 'per_page', config.perPage );
+            url.searchParams.set( 'page', nextPage );
+            url.searchParams.set( '_fields', 'id,title,link' );
+
             try {
-                const response = yield fetch(
-                    `${ config.restUrl }?per_page=${ config.perPage }&page=${ nextPage }`,
-                    {
-                        headers: {
-                            'X-WP-Nonce': config.nonce,
-                        },
-                    }
-                );
+                const response = yield fetch( url, {
+                    headers: {
+                        'X-WP-Nonce': config.nonce,
+                    },
+                } );
 
                 if ( ! response.ok ) throw new Error( response.statusText );
 
                 const newPosts = yield response.json();
-                state.posts = [ ...state.posts, ...newPosts ];
+                state.posts = [ ...state.posts, ...newPosts.map( toItem ) ];
                 state.page = nextPage;
             } catch ( error ) {
-                // Handle error — don't expose error details to users
-                state.error = true;
+                // Shown by the error message in the markup — don't expose error details to users
+                state.hasError = true;
             } finally {
                 state.isLoading = false;
             }
@@ -314,6 +334,11 @@ Block markup for "Load More" button:
             <?php esc_html_e( 'Loading…', 'my-theme' ); ?>
         </span>
     </button>
+
+    <!-- Error message -->
+    <p data-wp-bind--hidden="!state.hasError" role="alert">
+        <?php esc_html_e( 'Loading failed. Please try again.', 'my-theme' ); ?>
+    </p>
 
     <!-- No results message -->
     <p
@@ -374,7 +399,7 @@ let debounceTimer;
 const { state } = store( 'myTheme', {
     state: {
         searchQuery: '',
-        allItems: [],   // Full dataset (hydrated from server)
+        // allItems, the full dataset, is hydrated from the server: not declared here.
         get filteredItems() {
             const q = state.searchQuery.toLowerCase().trim();
             if ( ! q ) return state.allItems;
@@ -453,8 +478,7 @@ import { store, getConfig } from '@wordpress/interactivity';
 
 const { state } = store( 'myTheme', {
     state: {
-        liked: false,       // Hydrated from server
-        likeCount: 0,       // Hydrated from server
+        // liked and likeCount are hydrated from the server: not declared here.
         isLiking: false,
         get likeLabel() {
             const { labels } = getConfig( 'myTheme' );
@@ -556,7 +580,7 @@ In store:
 const { state } = store( 'myTheme', {
     state: {
         statusMessage: '',
-        posts: [],
+        // posts is hydrated from the server: not declared here.
         get filteredCount() {
             return state.posts.length;
         },
@@ -595,19 +619,24 @@ When content changes dynamically, move focus to the relevant element.
 
 ### Modal Focus Trap
 
+One `data-wp-watch` callback handles both opening and closing. The function it returns is its cleanup:
+it runs before the next run, so when `isModalOpen` turns false, and when the modal is removed.
+
 ```js
 import { store, getElement } from '@wordpress/interactivity';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-store( 'myTheme', {
+let triggerElement = null; // A DOM node, not something to render: keep it out of the state.
+
+const { state } = store( 'myTheme', {
     state: {
         isModalOpen: false,
-        _triggerElement: null,
     },
     actions: {
-        openModal( event ) {
-            state._triggerElement = event.target;
+        openModal() {
+            // The element with the directive, also when an icon inside the button was clicked
+            triggerElement = getElement().ref;
             state.isModalOpen = true;
         },
         closeModal() {
@@ -615,18 +644,21 @@ store( 'myTheme', {
         },
     },
     callbacks: {
-        onModalOpen() {
+        onModalToggle() {
             if ( ! state.isModalOpen ) return;
 
             // Move focus to first focusable element in modal
             const { ref } = getElement();
-            const firstFocusable = ref.querySelector( FOCUSABLE );
-            firstFocusable?.focus();
+            ref.querySelector( FOCUSABLE )?.focus();
 
-            // Trap focus inside modal
             const handleKeydown = ( event ) => {
+                if ( event.key === 'Escape' ) {
+                    state.isModalOpen = false;
+                    return;
+                }
                 if ( event.key !== 'Tab' ) return;
 
+                // Trap focus inside modal
                 const focusable = Array.from( ref.querySelectorAll( FOCUSABLE ) );
                 const first = focusable[0];
                 const last = focusable[ focusable.length - 1 ];
@@ -640,31 +672,14 @@ store( 'myTheme', {
                 }
             };
 
-            // Close on Escape
-            const handleEscape = ( event ) => {
-                if ( event.key === 'Escape' ) {
-                    state.isModalOpen = false;
-                }
+            document.addEventListener( 'keydown', handleKeydown );
+
+            // Cleanup on close: stop listening and return focus to the trigger
+            return () => {
+                document.removeEventListener( 'keydown', handleKeydown );
+                triggerElement?.focus();
+                triggerElement = null;
             };
-
-            ref.addEventListener( 'keydown', handleKeydown );
-            document.addEventListener( 'keydown', handleEscape );
-
-            // Cleanup stored on element to allow removal
-            ref._cleanupTrap = () => {
-                ref.removeEventListener( 'keydown', handleKeydown );
-                document.removeEventListener( 'keydown', handleEscape );
-            };
-        },
-        onModalClose() {
-            if ( state.isModalOpen ) return;
-
-            const { ref } = getElement();
-            ref._cleanupTrap?.();
-
-            // Return focus to trigger
-            state._triggerElement?.focus();
-            state._triggerElement = null;
         },
     },
 } );
@@ -692,8 +707,9 @@ In markup:
     aria-labelledby="modal-title"
     data-wp-interactive="myTheme"
     data-wp-class--is-open="state.isModalOpen"
-    data-wp-bind--aria-hidden="!state.isModalOpen"
-    data-wp-watch="callbacks.onModalOpen"
+    data-wp-bind--hidden="!state.isModalOpen"
+    data-wp-watch="callbacks.onModalToggle"
+    hidden
 >
     <h2 id="modal-title"><?php esc_html_e( 'Dialog Title', 'my-theme' ); ?></h2>
     <button data-wp-on--click="actions.closeModal">
@@ -702,6 +718,9 @@ In markup:
     <!-- modal content -->
 </div>
 ```
+
+`hidden` keeps the closed modal out of the tab order and away from screen readers; `aria-hidden` alone
+leaves its buttons focusable. A `display` rule on the modal overrides `hidden`, so put it on `.is-open`.
 
 ---
 
@@ -745,7 +764,8 @@ store( 'myTheme', {
 ### Approach 2: `wp_interactivity_state()` as shared server context
 
 ```php
-// Both blocks' render.php share state via the same namespace
+// Both blocks' render.php share state via the same namespace.
+// Then leave activeCategory and allPosts out of the store() calls, or they overwrite these values.
 wp_interactivity_state( 'myTheme', array(
     'activeCategory' => 'all',
     'allPosts'       => $posts_data,
@@ -786,20 +806,23 @@ actions: {
 ```js
 import { store, getConfig } from '@wordpress/interactivity';
 
-store( 'myTheme', {
+// toItem() is in "Load More Pattern" above
+const { state } = store( 'myTheme', {
     actions: {
         *fetchPosts() {
             const config = getConfig( 'myTheme' );
 
-            const response = yield fetch(
-                `${ config.restUrl }?page=${ state.page }&per_page=${ config.perPage }&_fields=id,title,link,excerpt`,
-                {
-                    headers: {
-                        'X-WP-Nonce': config.nonce,
-                        'Accept': 'application/json',
-                    },
-                }
-            );
+            const url = new URL( config.restUrl );
+            url.searchParams.set( 'page', state.page );
+            url.searchParams.set( 'per_page', config.perPage );
+            url.searchParams.set( '_fields', 'id,title,link' );
+
+            const response = yield fetch( url, {
+                headers: {
+                    'X-WP-Nonce': config.nonce,
+                    'Accept': 'application/json',
+                },
+            } );
 
             if ( ! response.ok ) {
                 state.error = `HTTP ${ response.status }`;
@@ -811,7 +834,7 @@ store( 'myTheme', {
             state.totalPosts = total;
 
             const posts = yield response.json();
-            state.posts = posts;
+            state.posts = posts.map( toItem );
         },
     },
 } );
@@ -837,7 +860,7 @@ export const { state: modalState, actions: modalActions } = store( 'myTheme', {
 // assets/js/store/posts.js
 import { store } from '@wordpress/interactivity';
 export const { state: postsState } = store( 'myTheme', {
-    state: { posts: [], page: 1, isLoading: false },
+    // posts, page and isLoading are hydrated from the server: not declared here.
     actions: { /* ... */ },
 } );
 
@@ -863,6 +886,7 @@ import { store } from '@wordpress/interactivity';
 jest.mock( '@wordpress/interactivity', () => ( {
     store: jest.fn( ( namespace, config ) => config ),
     getContext: jest.fn( () => ( { isOpen: false } ) ),
+    getElement: jest.fn( () => ( { ref: document.createElement( 'button' ) } ) ),
     getConfig: jest.fn( () => ( { restUrl: 'https://example.com/wp-json/', nonce: 'abc' } ) ),
 } ) );
 
@@ -879,7 +903,7 @@ describe( 'myTheme store', () => {
 
     it( 'opens the modal', () => {
         expect( state.isModalOpen ).toBe( false );
-        actions.openModal( { target: document.createElement( 'button' ) } );
+        actions.openModal();
         expect( state.isModalOpen ).toBe( true );
     } );
 
@@ -944,7 +968,9 @@ test( 'modal traps focus', async ( { page } ) => {
 | Forgetting to handle loading states | Always set `isLoading = true` before fetch and `= false` in `finally` |
 | Inline expressions in directives | All logic in `store()` — no `data-wp-on--click="state.x = !state.x"`, no ternaries, comparisons or joined strings; use an action or a getter |
 | `data-wp-each` on the `<ul>` or `<li>` | Only on a `<template>` inside the list, with `data-wp-each-key` |
+| Declaring a hydrated key again in `store()` (`posts: []`) | Leave it out: `store()` values overwrite the server state |
+| Adding REST API posts to a hydrated list as they are | Convert them to the hydrated shape first (`title.rendered` → `title`, `link` → `url`) |
 | Not announcing dynamic changes to screen readers | Add `aria-live="polite"` region that reflects state changes |
-| Not returning focus after closing modal | Store trigger element reference; restore focus in `onModalClose` callback |
+| Not returning focus after closing modal | Store trigger element reference; restore focus in the cleanup function the `data-wp-watch` callback returns |
 | Calling `wp_interactivity_state()` with user input | Always sanitize — `esc_html()`, `absint()`, `sanitize_text_field()` before passing to state |
 | Multiple `store()` calls for different namespaces on same element | One `data-wp-interactive` per element — one namespace per interactive tree |
