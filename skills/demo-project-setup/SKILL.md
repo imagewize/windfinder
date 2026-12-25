@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.10.2"
+  version: "1.11.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -179,13 +179,13 @@ cp SKILL_DIR/scripts/fetch-unsplash.mjs <project-dir>/scripts/fetch-unsplash.mjs
 | `{{ENV_LABEL}}` | `Laravel Valet`, `DDEV`, `Trellis VM` or `existing local site` |
 | `{{SITE_URL}}` | `https://<site>.test` for Valet; the URL `ddev describe` prints for DDEV; the site's own URL otherwise |
 | `{{ENV_NOTE}}` | Valet: "`wp valet new` provisions HTTPS by default (pass `--unsecure` for plain HTTP), so no `valet secure` is needed: the site runs at `{{SITE_URL}}`, login `admin` / `admin`. When the parent folder is not parked (`valet paths`), the site needs `valet link` from its own folder, or Valet answers with its 404 page." Other environments: one or two sentences from the matching option in `html-to-block-theme/references/local-environment.md` (DDEV: `ddev start`, `ddev wp`, the router ports) |
-| `{{THEME_MODE}}` | what `theme-{{THEME_SLUG}}/` is: `an Elayne child theme`, `a fork of ~/code/aviendha` or `a standalone block theme` |
+| `{{THEME_MODE}}` | what `theme-{{THEME_SLUG}}/` is: `an Elayne child theme`, `a fork of ~/code/aviendha`, `a fork of ~/code/winespring` or `a standalone block theme` |
 | `{{PROJECT_DIR}}`, `{{PROJECT_FOLDER_NAME}}` | `~/code/bakery-demo`, `bakery-demo` |
 | `{{SITE_DIR}}`, `{{SITE_DIR_ABS}}` | `~/code/lindeboom-demo` and the same path written out in full, `/Users/<user>/code/lindeboom-demo` (the second goes inside `--path=`, where `~` does not expand; no `$HOME`, the agent may not expand variables) |
-| `{{SITE_PLUGINS}}` | `, with Aludra and Contact Form 7`, or empty |
+| `{{SITE_PLUGINS}}` | `, with Aludra and Contact Form 7`, for a shop `, with WooCommerce, Aludra and Contact Form 7`, or empty |
 | `{{SITE_COMMANDS}}` | the step 3 commands as run, one per line |
 | `{{SETUP_OUTCOME}}` | what step 3 to 5 produced, for example "Site returns 200, Aludra and CF7 active" |
-| `{{MODE_LABEL}}` | `Mode A, core blocks` or `Mode B, Aviendha + Aludra` |
+| `{{MODE_LABEL}}` | `Mode A, core blocks`, `Mode B, Aviendha + Aludra` or `Mode B, Winespring + Aludra + WooCommerce` |
 | `{{PAGE}}`, `{{WHAT_FOR}}` | `homepage`, `a family bakery` |
 | `{{SUMMARY}}` | one sentence: what is built, in which mode |
 | `{{BRIEF_BULLETS}}` | the brief as `- Label: text` lines, references with what to take from each and "do not copy its name, logo, layout or copy" |
@@ -195,6 +195,11 @@ cp SKILL_DIR/scripts/fetch-unsplash.mjs <project-dir>/scripts/fetch-unsplash.mjs
 | `{{FONT_AND_COLOUR_RULE}}` | the user's wishes, plus "fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them" |
 | `{{IMAGE_NEEDS}}`, `{{IMAGE_INSTRUCTIONS}}` | how many photos, which orientations, for which sections |
 | `{{SECTION_BLOCK_MAP}}` | Mode B only, see below |
+
+**Shop (`winespring-mode-b`).** The Mode B texts in the template name Aviendha. Write Winespring and
+`~/code/winespring` there instead, and in prompt 4 replace "no WooCommerce mini-cart or account
+blocks" with "keep the mini-cart and account blocks". Add to its checks: every category in the menu
+shows its products, and a product can be added to the cart.
 
 Keep exactly one of the two stage 4 variants (Mode A or Mode B) and delete the other. In Mode A,
 also delete the "Starter and plugin" paragraph between the Mode B markers in stage 0. Then delete
@@ -261,8 +266,9 @@ The rest of this step is the Valet branch.
 wp valet new <site> --in=<parent-dir>
 ```
 
-This creates `<parent-dir>/<site>` with HTTPS (no `valet secure` needed; `--unsecure` gives
-HTTP) and an `admin` / `admin` login for the local site. Then make Valet serve it. Valet serves
+This creates `<parent-dir>/<site>` with HTTPS (`--unsecure` gives HTTP) and an `admin` / `admin`
+login for the local site. The HTTPS part needs `sudo`, so it can fail and leave an HTTP site: see
+"HTTPS" below. Then make Valet serve it. Valet serves
 only folders in its parked paths and links:
 
 ```bash
@@ -277,6 +283,42 @@ If `<parent-dir>` is not listed, the site needs a link, or Valet answers with it
 ```bash
 ln -s <parent-dir>/<site> <valet-sites-dir>/<site>
 ```
+
+**HTTPS.** Check that the site answers over HTTPS and which address WordPress stored:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://<site>.test/
+wp option get home --path=<parent-dir>/<site>
+```
+
+`000` means there is no certificate. Secure the site by name:
+
+```bash
+valet secure <site>
+```
+
+If that asks for a password (`sudo: a terminal is required`), ask the user to run `valet trust` once
+in their own terminal; Valet then runs without one. The rule covers only Homebrew's
+`bin/valet`. When the password is still asked for, `which -a valet` shows a Composer copy first: call
+the Homebrew path in full, `/opt/homebrew/bin/valet secure <site>` on Apple silicon.
+
+A certificate does not change the addresses in the database. If `home` still starts with `http://`,
+export the database first when the site has content worth keeping, then replace them. `guid` stays as
+it is: it is an identifier, not a link.
+
+```bash
+wp db export <backup-dir>/<site>-before-https.sql --path=<parent-dir>/<site>
+wp search-replace http://<site>.test https://<site>.test --all-tables --skip-columns=guid --path=<parent-dir>/<site>
+```
+
+**Pretty permalinks**, for every site and before any link is checked:
+
+```bash
+wp rewrite structure '/%postname%/' --path=<parent-dir>/<site>
+```
+
+With plain permalinks WordPress answers every unknown path, such as `/shop/` or `/contact/`, with
+the homepage and status 200, so broken links look as if they work.
 
 **Plugins for Mode B** (Aludra, and Contact Form 7 when a section has a form):
 
@@ -293,6 +335,40 @@ stale build breaks the site, so check that the blocks are built (`ls <aludra-dir
 shows a `build` folder). Prefer `wp plugin install aludra` when the user wants the released
 version instead.
 
+**WooCommerce**, when `base_theme` is `winespring-mode-b` or the brief sells products online.
+Winespring brings the store templates, not the plugin: without it there is no shop, category or cart.
+
+```bash
+wp plugin install woocommerce --activate --path=<parent-dir>/<site>
+wp option update woocommerce_currency EUR --path=<parent-dir>/<site>
+wp rewrite flush --path=<parent-dir>/<site>
+```
+
+Activation creates the shop, cart, checkout and account pages; do not create them by hand. Then add
+the categories and a few products from the brief. Each command prints the new ID, which goes into
+the next one:
+
+```bash
+wp wc product_cat create --name="Accessories" --slug=accessories --user=admin --porcelain --path=<parent-dir>/<site>
+wp media import <project-dir>/images/<file>.jpg --title="Leather belt" --alt="Chestnut leather belt" --porcelain --path=<parent-dir>/<site>
+wp wc product create --name="Leather Belt" --type=simple --status=publish --regular_price=89 --categories='[{"id":<category-id>}]' --images='[{"id":<image-id>}]' --user=admin --porcelain --path=<parent-dir>/<site>
+```
+
+Photos not there yet: create the products without `--images` and add them in step 7 with
+`wp wc product update <product-id> --images='[{"id":<image-id>}]' --user=admin`. Every category the
+menus link to needs at least one product. If `wp option get woocommerce_coming_soon` prints `yes`,
+visitors see a placeholder: set it to `no`. An "option does not exist" error is fine.
+
+Check a category by what the page is, not by its status:
+
+```bash
+curl -s -o /tmp/<site>-category.html https://<site>.test/product-category/accessories/
+grep -o "tax-product_cat term-[a-z0-9-]*" /tmp/<site>-category.html
+```
+
+It must print `tax-product_cat term-accessories`. Nothing printed means WooCommerce is inactive, the
+category is missing or permalinks are plain.
+
 **Check:**
 
 ```bash
@@ -300,7 +376,8 @@ curl -s -o /dev/null -w "%{http_code}\n" https://<site>.test/
 wp plugin list --path=<parent-dir>/<site> --fields=name,status,version
 ```
 
-The first must print `200`. Fix a `404` (missing link) before going on.
+The first must print `200`. Fix a `404` (missing link) before going on. Once the header and footer
+exist, request every internal path they link to as well: each needs a page, or the link goes.
 
 **Playwright for screenshots (render checks, `wp-ops update-snapshot`).** Check the theme's own
 `package.json` first: `grep -i playwright <theme-dir>/package.json`. An upstream theme usually

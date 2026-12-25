@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `demo-project-setup` 1.11.0: a shop demo (`winespring-mode-b`) now gets WooCommerce itself, with currency, categories, products and a check that a category page really is one. Step 3 installed only Aludra and Contact Form 7, so the shop links of a Winespring demo had nothing behind them. Every Valet site also gets pretty permalinks (with plain ones, unknown paths show the homepage with status 200) and an HTTPS check: `valet secure`, `valet trust` when it asks for a password, and a search-replace of the stored `http://` addresses. The shop commands were run on a WordPress 7.2 site with WooCommerce 11.4.
+
 ### Fixed
 
 - `html-to-block-theme` 1.12.2: broken examples in `interactivity-api-advanced.md`. Hydrated keys were declared again in `store()` (`posts: []`), which overwrites the server state, so the list PHP rendered disappeared when the script ran; the hydration, load more, search, like and status examples now leave them out. The modal used an undefined `state` and never called `onModalClose`, so closing it left the focus trap active and did not return focus; one watch callback with a cleanup function now does both, and `hidden` keeps the closed modal out of the tab order. Load more added raw REST posts to a list that reads `title` and `url`, so new items had no text or link; they are now converted to the hydrated shape. The REST fetch example had both faults. Request URLs also work with plain permalinks. The load-more and modal examples were run in Chrome with WordPress 7.2's Interactivity module.
