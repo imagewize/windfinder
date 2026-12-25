@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `demo-project-setup` 1.13.2: when the photos come later, the setup report also says that the agent can search for them, and that an Unsplash key goes in the project's `.env`. It only listed photos to download by hand.
+- `docs/start-a-site.md`: the short starter prompt and its example say whether the site uses photos or drawings, and a note says that setup needs no Unsplash key.
+
 ## [1.34.1] - 2026-12-25
 
 ### Changed

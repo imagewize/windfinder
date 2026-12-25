@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.13.1"
+  version: "1.13.2"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -457,7 +457,11 @@ their credit in either case.
     Load demo-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt 1 to the photos and commit.
     ```
 
-    Say plainly that stage 1 waits until that run is done.
+    Also say that the agent can search for the photos instead, with the "Or let the agent search"
+    prompt in stage 0 of `PROMPTS.md`. Openverse needs no key; for Unsplash the user first puts
+    `UNSPLASH_ACCESS_KEY=<key>` in `<project-dir>/.env` themselves, never in a prompt.
+
+    Say plainly that stage 1 waits until one of these two runs is done.
   - **Photos in place or no photos:** the same command, then paste prompt 1 from `PROMPTS.md`.
     Each stage is a fresh session with the agent its section names; after each run, fill in its
     Result line and the table at the top.
