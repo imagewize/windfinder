@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.11.1"
+  version: "1.12.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -38,8 +38,8 @@ Not for changing an existing theme or for running the build stages: those are se
   does not carry over between calls, so every command takes its target as a path argument
   (`--path=`, `--in=`, `git -C`).
 - **Never invent image URLs.** Unsplash (or any stock) photo IDs made up by a model give broken
-  images. Photos come from the user's own download, or from `scripts/fetch-unsplash.mjs` (step 7,
-  only when the project has an `UNSPLASH_ACCESS_KEY`), which takes IDs from real search results.
+  images. Photos come from the user's own download, or from `scripts/fetch-photos.mjs` (step 7),
+  which takes them from real search results on Unsplash (needs a key) or Openverse (no key).
 - **The Unsplash key stays in the project's gitignored `.env`.** Never write it into a repository
   file, a prompt, the report or a command line. Only the user puts it in `.env`; you never ask
   for it in chat.
@@ -163,11 +163,11 @@ cp SKILL_DIR/scripts/resize-images.sh <project-dir>/scripts/resize-images.sh
 ```
 
 It resizes every image in `images/` to at most 1600px wide in place (macOS `sips`;
-`MAX_WIDTH=2000` to change the limit). Also copy the Unsplash fetch script (step 7 explains when it
+`MAX_WIDTH=2000` to change the limit). Also copy the photo search script (step 7 explains when it
 is used; it needs no key to sit in the project):
 
 ```bash
-cp SKILL_DIR/scripts/fetch-unsplash.mjs <project-dir>/scripts/fetch-unsplash.mjs
+cp SKILL_DIR/scripts/fetch-photos.mjs <project-dir>/scripts/fetch-photos.mjs
 ```
 
 **Filling the templates.** Replace every `{{…}}` placeholder:
@@ -426,7 +426,8 @@ gh repo create <owner>/<repo> --private --source=<project-dir> --remote=origin -
 ```
 
 Photos from Unsplash may be committed to a private repository; for a public one, check the
-licence of every image and keep `CREDITS.md` complete.
+licence of every image and keep `CREDITS.md` complete. CC BY and CC BY-SA photos (Openverse) need
+their credit in either case.
 
 ## Step 6 — Report
 
@@ -460,25 +461,57 @@ licence of every image and keep `CREDITS.md` complete.
 Run when the user has downloaded the photos into `images/` after the set-up, or in step 2 when
 they were there already. Read `PROMPTS.md`, `README.md` and `images/CREDITS.md` first.
 
-**0. No photos yet, and the project has a key?** Check whether `<project-dir>/.env` exists and
-contains an `UNSPLASH_ACCESS_KEY=` line: `grep -c UNSPLASH_ACCESS_KEY <project-dir>/.env` prints
-a count and never the key. With a key, offer to fetch the photos instead of waiting for manual
-downloads, and wait for a yes. Then write `<project-dir>/scripts/photo-needs.json` from the "photos
-still needed" list in `images/CREDITS.md`, one entry per slot (`use`, a concrete `query` taken from
-the brief, `orientation` landscape, portrait or squarish, `count`), and run:
+**0. No photos yet?** Offer to search for them instead of waiting for manual downloads, and wait for
+a yes. There are two sources, chosen per need:
+
+| Source | Use it for | Needs | Licence |
+|--------|------------|-------|---------|
+| `unsplash` | mood photos: hero, people, materials, food | `UNSPLASH_ACCESS_KEY` in `<project-dir>/.env`; a demo key allows 50 requests per hour | Unsplash License, no credit required |
+| `openverse` | a real place, building or event | no key, but only 10 searches a day | CC0, public domain, CC BY or CC BY-SA; the last two need a visible credit on the site |
+
+`grep -c UNSPLASH_ACCESS_KEY <project-dir>/.env` prints a count and never the key. Without a key, say
+so in one line, offer Openverse for the needs it suits and give the manual list from step 6 for the rest.
+
+Write `<project-dir>/scripts/photo-needs.json` from the "photos still needed" list in
+`images/CREDITS.md`: a JSON array with one entry per slot (`use`; a concrete `query` taken from the
+brief; `orientation` landscape, portrait or squarish; `source`, default `unsplash`; optional
+`candidates`, default 8). Check that `photo-candidates/` is in the project's `.gitignore`. Then search:
 
 ```bash
-node <project-dir>/scripts/fetch-unsplash.mjs <project-dir>/scripts/photo-needs.json
+node <project-dir>/scripts/fetch-photos.mjs search <project-dir>/scripts/photo-needs.json
 ```
 
-The script reads the key from `.env` itself (do not pass it), refuses to run when `.env` is not in
-`.gitignore`, saves each photo under Unsplash's download name and calls the download endpoint the
-Unsplash API terms ask for. A demo key allows 50 requests per hour (1 per need plus 1 per photo),
-so a long list can stop with a rate-limit message: wait and run the rest. Search returns the best
-text match, not the right photo, so every fetched photo goes through the by-eye check in point 4
-like a downloaded one; replace a poor pick by deleting its file and re-running with a better query.
-Needs that fail go to the user for manual download. Then continue with point 1. No key: say so in
-one line and give the manual list as in step 6.
+This puts nothing in `images/`. It saves previews and a numbered contact sheet in
+`<project-dir>/photo-candidates/`, reads the key from `.env` itself (do not pass it) and refuses to run
+when `.env` is not in `.gitignore`. Take one screenshot of the sheet, with a window height of about
+300 × rows + 60 × needs (4 photos per row):
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1280,2400 --screenshot=<project-dir>/photo-candidates/sheet.png file://<project-dir>/photo-candidates/sheet.html
+```
+
+Open it and choose by tile number; open a pick's own preview (`photo-candidates/<number>.jpg`) when the
+tile is too small to judge. The first result is often not the right one, and Openverse also returns
+maps, scans and drawings. When this session cannot see images (point 4), ask the user to open
+`sheet.html` and name the numbers. Download only the chosen ones:
+
+```bash
+node <project-dir>/scripts/fetch-photos.mjs get 3 12 17
+```
+
+It saves them in `images/` and prints a `CREDITS.md` row for each, with the photographer, source page
+and licence: use those rows in point 3. A new search replaces the candidates and their numbers, so
+download first, then search again with a better query, with only the open needs in the file. A need that
+stays without a good photo goes to the user for manual download. When all needs are covered:
+
+```bash
+rm -r <project-dir>/photo-candidates
+```
+
+**A photo of a real place** may only be named as that place when its source page says so. **CC BY and
+CC BY-SA** photos need the maker, the licence and a link on the site itself, near the photo or in a
+credits line: add that to prompt 1. An edited CC BY-SA photo keeps that licence. Openverse does not
+check licences, so open the source page of every photo you use from it.
 
 **1. Resize**, if the project has the script:
 
@@ -500,13 +533,13 @@ is taller than wide, landscape wider than tall.
 `-unsplash` and may itself contain `-` or `_`: in `rafaella-mendes-diniz-AoL-mVxprmk-unsplash.jpg`
 the ID is `AoL-mVxprmk` and the photographer is Rafaella Mendes Diniz. Write one row per photo:
 
-| File | Orientation | Use | Photographer | Unsplash URL |
-|------|-------------|-----|--------------|--------------|
-| `rafaella-mendes-diniz-AoL-mVxprmk-unsplash.jpg` | portrait | featured models | Rafaella Mendes Diniz | https://unsplash.com/photos/AoL-mVxprmk |
+| File | Orientation | Use | Photographer | Source page | Licence |
+|------|-------------|-----|--------------|-------------|---------|
+| `rafaella-mendes-diniz-AoL-mVxprmk-unsplash.jpg` | portrait | featured models | Rafaella Mendes Diniz | https://unsplash.com/photos/AoL-mVxprmk | [Unsplash License](https://unsplash.com/license) |
 
 Capitalise the name from the filename; it may lose accents or a surname particle, so tell the user
-to check names that look odd. For a file that does not follow the Unsplash pattern, leave
-Photographer and URL empty and list it in the report: never guess a name or an ID. Remove the
+to check names that look odd. For any other file without a row from `fetch-photos.mjs`, leave
+Photographer, Source page and Licence empty and list it in the report: never guess a name or an ID. Remove the
 "photos still needed" list once every need is covered, or shorten it to what is still missing.
 
 **4. Look at the photos.** Orientation alone is not enough: a landscape photo of a man with a phone
@@ -592,7 +625,7 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 | `assets/CREDITS.template.md` | Image credits table |
 | `assets/gitignore.txt` | `.gitignore` for a theme project (node_modules, vendor, sentinel logs) |
 | `scripts/resize-images.sh` | Resizes `images/` to at most 1600px wide (macOS `sips`) |
-| `scripts/fetch-unsplash.mjs` | Optional: searches Unsplash and downloads the photos into `images/`, with an `UNSPLASH_ACCESS_KEY` in the project's `.env` (step 7) |
+| `scripts/fetch-photos.mjs` | Optional: searches Unsplash (with an `UNSPLASH_ACCESS_KEY` in the project's `.env`) and Openverse (no key), makes a numbered contact sheet, and downloads only the chosen photos into `images/` (step 7) |
 
 A filled-in example of this setup, with every run recorded, is the
 [Architect Demo `PROMPTS.md`](https://github.com/imagewize/architect-demo/blob/main/PROMPTS.md).

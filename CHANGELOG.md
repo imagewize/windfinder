@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `demo-project-setup` 1.12.0: photos are now chosen before they are downloaded. `scripts/fetch-unsplash.mjs` took the first search results unseen; on a boat rental demo one of the first nine photos was usable. Its replacement, `scripts/fetch-photos.mjs`, has two steps: `search` saves previews and a numbered contact sheet outside `images/`, `get` downloads the chosen numbers and prints their `CREDITS.md` rows. It also searches Openverse, which needs no key and has photos of real places. The credits table has a licence column, and the generated `.gitignore` lists `photo-candidates/`.
+- `html-page-review` 1.9.1: `parity.mjs` measures all selectors in one Chrome start per page and width instead of one start per selector, and shows its progress. A comparison with 30 pairs at three widths takes 14 seconds; before, it was stopped after five minutes without output. An invalid selector or pair is now an error instead of counting as zero elements, and a pair that matches nothing on either page is reported instead of passing as "no difference".
 - `demo-project-setup` 1.11.1: the option to fetch photos with an Unsplash key is now in the generated `PROMPTS.md` (stage 0, with a prompt to paste) and in `docs/start-a-site.md`. Until now only the skill's step 7 and the script described it, so both pages read as if photos had to be downloaded by hand. The skill's file list names `scripts/fetch-unsplash.mjs`.
 
 ## [1.32.1] - 2026-12-25
