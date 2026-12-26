@@ -11,6 +11,8 @@ How to use it:
 - **Photos decide.** The "Needs" column says what the design falls apart without.
 - Read the spec before using a system (`SKILL.md`, step 3). The lines here are a summary.
 - Fonts: "free" means the spec's own fonts are open licence. Otherwise see [`font-matches.md`](font-matches.md).
+- **Between types.** When the main action is a form or a booking, look for a structure that puts it in the
+  hero, also in another list: `palmetto` (form card) and `ace-hotel` (booking bar).
 - It is a starting point, not a ranking. A system outside the list that fits better wins.
 
 ## Fashion, beauty, talent
@@ -29,7 +31,7 @@ How to use it:
 | `savor` | Cream and maroon, tall serif | Very large headline and one big food photo, few words | One excellent close-up of the food | Roslindale Condensed, Suisse Intl |
 | `blue-bottle` | White and off-white, square, quiet | Full-width photo, headline below it, then photo and text in alternating halves | Photos of the place and the product | ABC Marfa, ABC Diatype |
 | `graza` | Peach, olive and bright green, playful | Condensed headline on a darkened photo, rounded cream cards | A product with personality; a light tone in the copy | ITC Garamond Condensed, GT Alpina Typewriter |
-| `starbucks-reserve` | White gallery, one copper accent | Overlapping square photos that switch sides, a thin line down the middle | Many detail photos of the craft | Trade Gothic Condensed, Avenir |
+| `starbucks-reserve` | White gallery, one copper accent | Overlapping square photos that switch sides, a thin line down the middle | Many detail photos of the craft; product shots on white lose their edge on the white page | Trade Gothic Condensed, Avenir |
 
 ## Trades, building, home and garden
 
@@ -62,7 +64,7 @@ Dentists, physiotherapists, coaches, wellness.
 | `oscar-health` | Warm paper, brown ink, bright blue | Very large serif headline, coloured tiles | No photos needed; plain-spoken copy | Heldane Display, Lettera Text |
 | `odyssee` | Warm white and navy, square | Full-bleed close-up, small centred statements | Close-up photos of skin, hands or material | PS Times, Basel Grotesk |
 
-## Hotels, travel, venues
+## Hotels, travel, venues, rental and days out
 
 | System | Look | Structure | Needs | Fonts |
 |--------|------|-----------|-------|-------|

@@ -21,6 +21,8 @@ three systems:
 
 - They differ in **structure**: where the headline sits, how photos are arranged, how dense the page is.
   Three colour variants of one layout is not a choice.
+- They fit the business, not only the list: a boat rental with a request form was well served by a system
+  from the trades list.
 - The project has what the "Needs" column asks for. Do not offer a design that lives on a strong portrait
   when there is none.
 - Leave out designs, fonts and hero types of recent projects ("Recent designs" in `SKILL.md`, step 2),
@@ -59,12 +61,20 @@ node <html-page-review-dir>/measure.mjs file://<project-dir>/design-options/opti
 node <html-page-review-dir>/measure.mjs file://<project-dir>/design-options/option-a.html --width 390 --full --screenshot <project-dir>/design-options/option-a-phone.png
 ```
 
-Look at all six before you show them. Fix a headline that covers a face, unreadable text on a photo and
-sideways scroll. An option that does not work with these photos is replaced, not shown.
+Then put the three next to each other, one image per width. Side by side shows at once whether they really
+differ:
+
+```bash
+magick <project-dir>/design-options/option-a.png <project-dir>/design-options/option-b.png <project-dir>/design-options/option-c.png -resize 660x -gravity north -background white +append <project-dir>/design-options/desktop.jpg
+magick <project-dir>/design-options/option-a-phone.png <project-dir>/design-options/option-b-phone.png <project-dir>/design-options/option-c-phone.png -gravity north -background white +append <project-dir>/design-options/phone.jpg
+```
+
+Look at both before you show them. Fix a headline that covers a face, unreadable text on a photo and
+sideways scroll, and check that photos with a white background keep an edge on a white page. An option that does not work with these photos is replaced, not shown.
 
 ## 4. Let the user choose
 
-Show or link the three files, with two lines per option: what it does for this business, and its weak spot.
+Show or link both images and the three files, with two lines per option: what it does for this business, and its weak spot.
 Recommend one and say why. The user can also combine ("A, with the colours of C"); if that changes the look a
 lot, update that one mock-up and show it again.
 
