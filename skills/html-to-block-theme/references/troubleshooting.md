@@ -762,7 +762,13 @@ The other source is the HTML. The stylesheet is loaded, but the editor's markup 
 
    If it is missing, or names only a separate `editor.css`, fix that first (step 1 below).
 
-3. If it is loaded, find the selector that misses. In DevTools, select the element inside the `editor-canvas` iframe and compare its parents with the front end:
+3. If it is loaded, find the selector that misses. List the rules that need a class the editor does not have:
+
+   ```bash
+   node <html-page-review skill folder>/editor-css.mjs wp-content/themes/my-theme
+   ```
+
+   For the other causes, use DevTools: select the element inside the `editor-canvas` iframe and compare its parents with the front end:
 
    | What you see in the editor | Cause | Fix |
    |---|---|---|
@@ -771,6 +777,7 @@ The other source is the HTML. The stylesheet is loaded, but the editor's markup 
    | A `.parent > .child` rule does nothing | The same two wrappers | In the block |
    | An image ignores `height: 100%` | The editor writes `height: auto` on the `<img>` | `!important`, in the block's editor stylesheet |
    | A page-specific rule does nothing | `.home`, `.single`, `.page-id-*` and other `body_class()` classes are not on the canvas body | In the theme |
+   | Spacing or styles inside the post content are missing | `.entry-content` is only added on the front end; the editor's wrapper has `.wp-block-post-content` | In the theme |
    | A gap appears above a section | A one-class rule such as `.my-home > *` ties with core's block-gap rule, and the editor loads core's rule last | In the theme: add one class |
 
 #### Step-by-Step Fix
@@ -801,6 +808,8 @@ The other source is the HTML. The stylesheet is loaded, but the editor's markup 
 
      For a block you cannot change, `display: contents` on both wrappers has the same effect. A block from a plugin is fixed in the plugin, not worked around in every theme.
    - **In the theme:** key page-specific rules to something in the template, not to a body class. With `<main class="my-home">` in `front-page.html`, `.wp-site-blocks:has(> .my-home) .site-header` matches in both places, where `.home .site-header` matches only on the front end.
+   - **For post content:** list both wrappers, and use `.post-type-post` for `.single`: `.single .entry-content blockquote, .post-type-post .wp-block-post-content blockquote`. The post editor's canvas has `.post-type-*` on its body. For a class of your own that only the Single template uses, `:is(.single, .editor-styles-wrapper) .my-tags` is enough.
+   - **When core still wins:** the editor loads core's layout CSS after the theme's, so at equal weight core's `.is-layout-flex > *` margin reset wins there and loses on the front end. Give the editor's selector one element more, without changing the front end's: `body:where(.editor-styles-wrapper) .wp-block-post-content h2 + p`.
 
 3. For per-block styles, prefer `wp_enqueue_block_style()` over separate front-end and editor enqueue calls — it handles both automatically:
 

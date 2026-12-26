@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -200,13 +200,15 @@ Fix what is wrong in one pass, then start sentinel. Not every line is a fault: `
 explains how to read the output.
 
 **Editor gate, after sentinel passes.** Sentinel proves that the blocks are valid, not that they look
-right in the editor. Compare each template you built with the same template in the Site Editor:
+right in the editor. First list the theme CSS that cannot match there, then compare each template you
+built with the same template in the Site Editor:
 
 ```bash
+node <html-page-review skill folder>/editor-css.mjs <theme folder>
 node <html-page-review skill folder>/editor-parity.mjs https://<site>.test/ --template <theme-slug>//front-page
 ```
 
-It needs `WP_USER` and `WP_PASS` in the environment or in the `.env` that sentinel reads. Causes and
+`editor-parity.mjs` needs `WP_USER` and `WP_PASS` in the environment or in the `.env` that sentinel reads. Causes and
 fixes are in `references/troubleshooting.md`, "Editor Parity Gap".
 
 **After the conversion: the design pass.** Run it in two kinds of rounds, never mixed:
