@@ -1,13 +1,13 @@
 ---
 name: demo-project-setup
-description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass, secondary pages, blog templates), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
+description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass, secondary pages, blog templates), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames, lets the user choose the design from three mock-ups and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.14.0"
+  version: "1.15.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -203,10 +203,41 @@ cp SKILL_DIR/scripts/fetch-photos.mjs <project-dir>/scripts/fetch-photos.mjs
 | `{{BRIEF_BULLETS}}` | the brief as `- Label: text` lines, references with what to take from each and "do not copy its name, logo, layout or copy" |
 | `{{SECTIONS}}` | the sections in order, forms with their fields |
 | `{{VISUALS_RULE}}` | photos: "Images: use only the files in images/ (credits in images/CREDITS.md), as <img> with width, height, alt text and loading=\"lazy\" except the hero. No url() backgrounds, no external image URLs." Drawings: "Use inline SVG line drawings or CSS compositions, so the file needs no images." |
-| `{{DESIGN_CATEGORIES}}` | one to three category names from `design-system-library`'s `design-systems/catalog.md` (`## Fashion & Apparel` and so on) |
-| `{{FONT_AND_COLOUR_RULE}}` | the user's wishes, plus "fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them" |
+| `{{DESIGN_CATEGORIES}}` | one to three category names from `design-system-library`'s `design-systems/catalog.md` (`## Fashion & Apparel` and so on). A category that a recent project used is fine: `{{AVOID_RULE}}` keeps the agent from taking the same system from it |
+| `{{FONT_AND_COLOUR_RULE}}` | the user's wishes, plus "fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them". Name a font only when the user did: a font you suggest here is the font every run picks |
+| `{{AVOID_RULE}}` | the designs of recent projects, see "Recent designs" below. Nothing to avoid: remove the placeholder |
 | `{{IMAGE_NEEDS}}`, `{{IMAGE_INSTRUCTIONS}}` | how many photos, which orientations, for which sections |
 | `{{SECTION_BLOCK_MAP}}` | Mode B only, see below |
+
+**Recent designs.** Left alone, an agent picks the same fonts and the same hero for every project.
+Look at what the neighbouring projects used, before you write the new `PROMPTS.md`.
+`<projects-dir>` is the folder that `<project-dir>` is in:
+
+```bash
+grep -n "^| 1 |" <projects-dir>/*/PROMPTS.md
+```
+
+"No such file" or "no matches found" means there are no earlier projects: remove the placeholder.
+
+- Use only rows of a stage 1 that has run and picked a design. Skip "Not run yet" and projects
+  without a prototype, such as an Elayne child theme.
+- With more than four left, use the four whose `index.html` was committed last:
+  `git -C <projects-dir>/<project> log -1 --format=%as -- index.html`.
+- The Outcome cell holds `Design: …; Fonts: …; Hero: …`. In an older project a part can be missing:
+  look for it in the text under stage 1 of that file, then in the font tokens and the first section
+  of its `index.html`. Leave out what you cannot find; do not guess.
+
+Fill `{{AVOID_RULE}}` with the names you found, each font on its own and not as a pair (two projects
+can share a heading font and differ in the body font):
+
+> Variety: recent projects already used the following, so choose something else. Design systems or
+> anchors: Savor, Muuto. Fonts: Fraunces, Hanken Grotesk, Literata. Hero: full-bleed photo with the
+> text at the bottom. What the brief asks for always wins, and a repeat is allowed when it clearly
+> fits best: then add "Repeat: <reason>" to the Outcome cell.
+
+Leave out anything the user asked for in this brief. Write design names only, never the names of the
+other projects or clients. The starter theme and Aludra are shared by every Mode B project on
+purpose: they are not something to vary.
 
 **Shop (`winespring-mode-b`).** The Mode B texts in the template name Aviendha. Write Winespring and
 `~/code/winespring` there instead, and in prompt 4 replace "no WooCommerce mini-cart or account
@@ -241,6 +272,9 @@ usual trap:
 | A full-bleed photo with text over it | `aludra/hero-photo` (`section-hero-photo.php`, Aludra 2.45+); for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
 | Text only, no image | `aludra/hero-banner` (`section-hero-banner.php`) | |
 
+When the brief leaves the hero open, stage 1 chooses it. Write the hero line in the section-to-block
+list with the candidates and "whichever matches the hero in index.html".
+
 Check a block's own description before relying on it for an image:
 
 ```bash
@@ -255,7 +289,8 @@ grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <proj
 
 It must print nothing.
 
-**Photos already in `images/`?** Handle them as in step 7 before the first commit. Otherwise
+**Photos already in `images/`, or a site with drawings?** Handle the photos as in step 7 and choose the
+design (step 7, point 6) before the first commit. Otherwise
 leave the credits table empty below its header, with the list of photos still needed above it.
 
 ## Step 3 — Local site
@@ -610,14 +645,18 @@ mark a photo that fits no section as "spare — <why>" so the build skips it. If
 subject the sections need is missing, say which, and adjust prompt 1 instead of asking for photos
 that are not there (for example: build the campaign strip from portrait crops, or shorten it).
 
-**6. Fit prompt 1.** Name the hero file and the primary photo per section in it. Check the hero
+**6. Choose the design.** Follow `references/design-choice.md`: three mock-ups from systems that suit this
+type of site, with the project's own photos and matching open-licence fonts; the user picks one. That file
+says when to skip it. Wait for the choice before you go on.
+
+**7. Fit prompt 1.** Write the chosen design into it. Name the hero file and the primary photo per section in it. Check the hero
 block in prompt 4 against the hero photo: a full-bleed photo needs `core/cover` or the hero
 carousel, not `aludra/hero-split` (see the table in step 2), so fix that line too. Check that no
 placeholder is left, as in step 2.
 
-**7. Commit:**
+**8. Commit:**
 
-Check `git -C <project-dir> status --short` first (the contact sheet must be gone), then stage only
+Check `git -C <project-dir> status --short` first (the contact sheet and the mock-ups must not be in it), then stage only
 the photos, the credits and the prompts (a folder argument, not `-A`, so nothing else slips in):
 
 ```bash
@@ -627,7 +666,7 @@ git -C <project-dir> commit -m "chore: add photos and credits"
 
 Push only if the project has a remote and the user asked for it.
 
-**8. Report** the primary photo per section, the spares and why, whether the photos were checked by
+**9. Report** the chosen design and fonts, the primary photo per section, the spares and why, whether the photos were checked by
 eye, the names to check, any missing orientation or subject, and how prompts 1 and 4 changed, then
 the command and prompt 1 for stage 1. Ask the user to open the primaries before stage 1: the build
 writes alt text and picks crops from these descriptions, so a wrong one ends up on the page.
@@ -640,7 +679,8 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 | `assets/AGENTS.template.md` | Project `AGENTS.md`: paths, section rhythm budget, tooling guardrails, review and commit rules |
 | `assets/README.template.md` | Project README holding the brief |
 | `assets/CREDITS.template.md` | Image credits table |
-| `assets/gitignore.txt` | `.gitignore` for a theme project (node_modules, vendor, sentinel logs) |
+| `assets/gitignore.txt` | `.gitignore` for a theme project (node_modules, vendor, sentinel logs, mock-ups) |
+| `references/design-choice.md` | How to choose the design from three mock-ups (step 7, point 6) |
 | `scripts/resize-images.sh` | Resizes `images/` to at most 1600px wide (macOS `sips`) |
 | `scripts/fetch-photos.mjs` | Optional: searches Unsplash (with an `UNSPLASH_ACCESS_KEY` in the project's `.env`) and Openverse (no key), makes a numbered contact sheet, and downloads only the chosen photos into `images/` (step 7) |
 

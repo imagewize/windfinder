@@ -7,8 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-26
+
+### Added
+
+- `design-system-library` 1.1.0: `references/site-types.md` lists four systems for each of eight types of site, with their structure and what they need, and `references/font-matches.md` gives open-licence matches for the commercial fonts they use.
+- `demo-project-setup` 1.15.0: a step to choose the design. After the photos are in, the agent makes three mock-ups with the project's own photos, from systems that suit the type of site, and the user picks one (`references/design-choice.md`).
+- `demo-project-setup` 1.15.0: set-up reads the designs, fonts and heroes of recent projects from their `PROMPTS.md` and avoids them, and stage 1 records its own as `Design: …; Fonts: …; Hero: …`.
+
 ### Changed
 
+- `html-to-block-theme` 1.13.1: the phone menu button and the open menu follow the design. The reference now also names the word "Menu" (`"hasIcon":false`) next to the two icons.
+- `demo-project-setup` 1.15.0: prompt 1 no longer asks for a standard hamburger, and each mock-up has its own phone menu.
+- `prompts/design-from-brief`: both prompts ask for a phone menu in the page's own design.
 - `README.md`: mentions `project-preflight` in "Start a new site" and in the set-up step.
 
 ## [1.35.0] - 2026-12-25

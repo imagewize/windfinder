@@ -8,6 +8,11 @@ When a stage completes, update its row in the table below (Outcome and Commit) a
 line in the same session: this file is the record of what has actually run, and a row left at
 "Not run yet" after the work landed misleads the next reader.
 
+The Outcome of stage 1 always starts with the design that was chosen, in this form (semicolons, no
+`|`, which would split the table cell):
+`Design: <system or anchor>; Fonts: <heading font> + <body font>; Hero: <image or not, text position>`.
+The set-up of a later project reads it, so that the next site does not get the same design.
+
 Each run starts a fresh session in this folder with the agent named in its step, in Mistral Vibe
 or in Claude Code with the windfinder plugin; every step shows the exact command for both, then
 the prompt to paste. The model notes name Vibe models; in Claude Code any current Claude model can
@@ -105,9 +110,11 @@ Brief:
 
 Minimal questions: state your assumptions at the top of your reply, then build.
 
-Design: load design-system-library and check the {{DESIGN_CATEGORIES}} categories for a fitting system; adapt it, never copy a brand. If none fits, load frontend-design and pick one anchor. {{FONT_AND_COLOUR_RULE}} Lock the tokens as --wp--preset--* custom properties. One <section> per future block pattern, marked with HTML comments. Mobile-first, accessible, a hamburger menu under 1024px. Run the no-ai-design-slop gate before you hand off.
+Design: load design-system-library and check the {{DESIGN_CATEGORIES}} categories for a fitting system; adapt it, never copy a brand. If none fits, load frontend-design and pick one anchor. {{FONT_AND_COLOUR_RULE}} {{AVOID_RULE}} Lock the tokens as --wp--preset--* custom properties. One <section> per future block pattern, marked with HTML comments. Mobile-first, accessible. Under 1024px the links collapse behind a menu button; the button (two lines, three lines or the word Menu), its place and the open menu follow this design, not a standard hamburger. Run the no-ai-design-slop gate before you hand off.
 
 Checks before you report done: measure the page with html-page-review/measure.mjs at 1440 and 390 — every section boundary stays inside the rhythm budget in AGENTS.md (the two adjoining paddings together ≤ 112px at 1440, ≤ 64px at 390), one padding layer per section. A spacing value you did not measure is "expected", not a fact: report the numbers.
+
+When done, update stage 1 in PROMPTS.md: its Result line, and its Outcome cell starting with "Design: <system or anchor>; Fonts: <heading font> + <body font>; Hero: <image or not, text position>" (semicolons, no | character).
 ```
 
 Why it is written this way:
@@ -118,6 +125,8 @@ Why it is written this way:
   when the site cannot be fetched, and naming the traits keeps it from copying the site.
 - **Local images only:** no broken or made-up URLs, no `url()` backgrounds for the Cover block to
   untangle, and the same files go into the theme.
+- **Recent designs named:** without the names, the agent falls back on the same fonts and hero every
+  time. The starter theme and block plugin are shared between projects on purpose.
 - **Measured spacing:** sections that pad themselves at the top of the scale are the
   most-expensive fix in review. The budget is checked with `measure.mjs`, not by eye, and lives in
   the project `AGENTS.md` so later stages inherit the same numbers.

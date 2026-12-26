@@ -4,3 +4,4 @@ sentinel-*.log.json
 .DS_Store
 .env
 photo-candidates/
+design-options/

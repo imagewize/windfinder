@@ -144,7 +144,7 @@ tools: `vibe --agent <agent>` and `claude --agent windfinder:<agent>`.
 
 | # | Stage | Agent | What | Rules live in |
 |---|-------|-------|------|---------------|
-| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load demo-project-setup. Photos added to images/…", or [let the agent search for them](#let-the-agent-search-for-photos) | `demo-project-setup` steps 1–7 |
+| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load demo-project-setup. Photos added to images/…", or [let the agent search for them](#let-the-agent-search-for-photos). In that run you also pick the design from three mock-ups | `demo-project-setup` steps 1–7 |
 | 1 | Build from brief | `wp-frontend-builder` | Brief to one `index.html` prototype | `frontend-design`, `no-ai-design-slop` |
 | 2 | Review the built page | `ux-designer` | Numbered notes in `REVIEW.md`; the page is not edited | `html-page-review` |
 | 3 | Apply review notes | `wp-frontend-builder` | A few notes from `REVIEW.md` per run, fixed in `index.html` and checked in screenshots | `html-page-review` |
