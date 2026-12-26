@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.39.0] - 2026-12-26
+
+### Added
+
+- `html-page-review` 1.11.0: `editor-css.mjs` lists theme CSS that only matches on the front end, because it needs `.entry-content` or a body class such as `.home` or `.single`. It reads files only. On Aviendha 1.18.14 it lists 44 rules; `editor-parity.mjs` sees only the templates and pages it is pointed at.
+- `html-page-review` 1.11.0: `editor-parity.mjs --exact` lists every difference over 1px.
+- `html-to-block-theme` 1.16.0: the fix for post content styles, and for core's flex margin reset winning in the editor, in `troubleshooting.md`.
+
+### Changed
+
+- `html-page-review` 1.11.0: `editor-parity.mjs` says how many smaller differences it left out per section, and how large they are. It used to say "No differences beyond the tolerance" for a section that was up to 8% off.
+- `html-to-block-theme` 1.16.0 and `demo-project-setup` 1.18.0: the editor gate starts with `editor-css.mjs`.
+
 ## [1.38.0] - 2026-12-26
 
 ### Added
