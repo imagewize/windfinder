@@ -66,7 +66,7 @@ Single-turn delivery for this scale risks:
 - `inc/block-styles.php` (block style registration)
 - `inc/block-variations.php`
 - All `styles/*.json` (style variations, if any)
-- Matching CSS for block styles in `assets/css/style.css` and `editor.css`
+- Matching CSS for block styles in `assets/css/style.css`, which the editor loads too
 
 **Stop with:**
 > PASS **Turn 2 complete: Patterns and styles delivered.**

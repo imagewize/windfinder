@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.14.0"
+  version: "1.15.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -75,7 +75,7 @@ For every task, define verifiable success criteria BEFORE writing code:
 | Generate theme.json | JSON validates against v3 schema. Color palette matches source. Typography scale matches source. |
 | Create a block pattern | Pattern appears in inserter under correct category. Content is editable. No inline styles. All strings translatable. |
 | Add WooCommerce support | Product archive/single/cart/checkout templates render. HPOS compatibility declared. WC blocks load correctly. |
-| Fix editor parity | Every frontend CSS rule has a matching rule in editor.css. Visual diff between editor and frontend is zero. |
+| Fix editor parity | `html-page-review/editor-parity.mjs` reports only placeholders and form shortcodes at 390, 820 and 1280px. |
 
 Transform imperative task descriptions into verifiable goals before starting:
 
@@ -199,6 +199,16 @@ node <html-page-review skill folder>/parity.mjs file://<project>/index.html http
 Fix what is wrong in one pass, then start sentinel. Not every line is a fault: `html-page-review`
 explains how to read the output.
 
+**Editor gate, after sentinel passes.** Sentinel proves that the blocks are valid, not that they look
+right in the editor. Compare each template you built with the same template in the Site Editor:
+
+```bash
+node <html-page-review skill folder>/editor-parity.mjs https://<site>.test/ --template <theme-slug>//front-page
+```
+
+It needs `WP_USER` and `WP_PASS` in the environment or in the `.env` that sentinel reads. Causes and
+fixes are in `references/troubleshooting.md`, "Editor Parity Gap".
+
 **After the conversion: the design pass.** Run it in two kinds of rounds, never mixed:
 
 1. **Compare, no edits.** Screenshots of the source and the site at 1440px and 390px (open mobile
@@ -316,6 +326,7 @@ PASS theme.json validates against the v3 schema; `npx phpcs --standard=WordPress
 PASS Activate theme → Confirm no PHP errors in debug.log
 PASS Visit front page → Confirm visual match with source
 PASS Open Site Editor → Confirm all templates listed
+PASS Run `html-page-review/editor-parity.mjs` per template → Confirm the editor has the front end's layout
 PASS Insert block → Confirm all patterns appear under correct categories
 PASS Run `npm run validate` (wp-pattern-sentinel) on themes with a `patterns/` dir → Confirm zero pattern validation errors
 PASS Mode B only: every `aludra/*` block name in the patterns exists in `~/code/aludra/blocks/` → Report the section-to-block map with the reason per section, the gaps, the exceptions and the CSS lines per section
@@ -354,7 +365,7 @@ PASS **ALWAYS:**
 - Use semantic HTML via `tagName` attribute
 - Wrap user-facing strings in `__()`, `_e()`, `esc_html__()`, etc.
 - Version assets with `filemtime()` for cache-busting
-- Mirror frontend CSS in editor.css for editor parity
+- Load the front-end stylesheet in the editor with `add_editor_style()`; never copy its rules into editor.css
 - Use theme.json as single source of truth for design tokens
 - Provide `prefers-reduced-motion` fallbacks for animations
 - Use Interactivity API for simple interactive patterns (modals, tabs, toggles)
@@ -435,7 +446,7 @@ through a full conversion end to end.
 10. **Don't forget font preloading** — critical fonts need `<link rel="preload">` or the `wp_preload_resources` filter
 11. **Don't use physical CSS properties** — use logical properties (`margin-inline-start` not `margin-left`) for RTL compatibility
 12. **Don't put block style variations only in CSS** — define them in theme.json `styles.blocks.{block}.variations` for full editor integration (Section Styles, WP 6.6+)
-13. **Don't skip editor.css parity** — every visual CSS rule in frontend must be mirrored in `editor.css`. Per-block CSS files loaded via `wp_enqueue_block_style()` auto-apply to both.
+13. **Don't copy CSS into `editor.css`** — pass the front-end stylesheet to `add_editor_style()`; `editor.css` holds only what the editor alone needs. Per-block CSS files loaded via `wp_enqueue_block_style()` auto-apply to both. Then run `editor-parity.mjs`: loaded CSS can still miss, because the editor's HTML differs
 14. **Don't hardcode WP version in "Tested Up To"** — always verify the current stable WordPress release before setting this value
 15. **Don't add speculative features** — no "just in case" patterns, no dark mode unless asked, no WooCommerce support unless asked (Principle 2)
 16. **Don't silently pick an interpretation** — if the source HTML is ambiguous, ask; don't guess and generate 50 files based on an assumption (Principle 1)

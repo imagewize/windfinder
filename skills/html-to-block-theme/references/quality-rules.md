@@ -12,7 +12,7 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 
 - **NEVER** include `<style>` tags
   - FAIL `<style>.hero { color: red; }</style>`
-  - PASS Put CSS in `assets/css/style.css` AND `assets/css/editor.css`
+  - PASS Put CSS in `assets/css/style.css` and pass that file to `add_editor_style()`
 
 - **NEVER** include `<script>` tags
   - FAIL `<script>document.querySelector(...)</script>`
@@ -121,7 +121,7 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 
 ### In CSS
 
-- **ALWAYS** mirror frontend styles in `assets/css/editor.css` so the editor matches the frontend
+- **ALWAYS** pass the front-end stylesheet to `add_editor_style()` so the editor matches the frontend; never copy its rules into `editor.css`
 
 - **ALWAYS** prefix custom classes with theme slug
   - `.{{theme-slug}}-card`

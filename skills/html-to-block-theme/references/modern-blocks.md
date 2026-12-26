@@ -313,7 +313,7 @@ add_action( 'init', '{{theme_slug_underscored}}_enqueue_block_styles' );
 ```
 assets/css/
 ├── style.css          # Global styles (layout, typography, utilities)
-├── editor.css         # Editor parity styles
+├── editor.css         # Editor-only styles
 ├── critical.css       # Above-fold critical CSS (optional)
 └── blocks/            # Per-block styles (NEW)
     ├── quote.css
@@ -332,7 +332,7 @@ assets/css/
 | Global utilities, layout helpers | `assets/css/style.css` | Always loaded |
 | Block-specific customizations | `assets/css/blocks/{block}.css` | Only when block is used |
 | Custom block styles (`.is-style-*`) | `assets/css/blocks/{block}.css` | Only when block is used |
-| Editor parity | `assets/css/editor.css` | Editor only |
+| Editor-only fixes (placeholders) | `assets/css/editor.css` | Editor only |
 
 ### Which Blocks to Split
 

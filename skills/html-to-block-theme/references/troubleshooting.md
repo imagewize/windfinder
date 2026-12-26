@@ -43,7 +43,7 @@ Comprehensive symptom → cause → fix reference for WordPress block theme deve
 | PHP notices on front end, no editor error | Block render callback accesses undefined attribute key | Add `?? ''` null-coalescing fallback to all `$attributes['key']` accesses |
 | 404 on CSS/JS assets after deploy | Asset not deployed, or hardcoded path in `wp_enqueue_*` call | Deploy asset files; replace hardcoded paths with `get_template_directory_uri()` |
 | Styles missing after caching plugin enabled | CDN or page cache serving stale asset URLs | Purge cache; use `filemtime()` version parameter in enqueue calls |
-| Looks right on front end, wrong in editor | `editor.css` missing or not registered with `add_editor_style()` | Register `editor.css` in `after_setup_theme`; mirror visual styles from `style.css` |
+| Looks right on front end, wrong in editor | Front-end stylesheet not passed to `add_editor_style()`, or it is loaded but its selectors miss: `<InnerBlocks />` wrapper divs, or a body class such as `.home` | Run `html-page-review/editor-parity.mjs`, then follow [Editor Parity Gap](#editor-parity-gap) |
 | Looks right in editor, wrong on front end | CSS registered only via `add_editor_style()` and not `wp_enqueue_scripts` | Use `wp_enqueue_block_style()` to load styles in both contexts automatically |
 | Shortcodes show as literal text `[tag]` | Theme switched without verifying shortcode plugin is active, or `do_shortcode` filter removed | Confirm plugin is active; add `add_filter('the_content','do_shortcode',11)` if bypassed |
 | ACF field value not appearing in block | Meta key not registered with `show_in_rest: true`, or Block Bindings source not registered | Register meta with `register_post_meta()` and `show_in_rest: true` |
@@ -744,62 +744,63 @@ The block editor renders blocks inside a sandboxed `<iframe>` (introduced in Wor
 
 Styles enqueued only on `wp_enqueue_scripts` (front end) do **not** reach the editor iframe. This is the most common source of editor parity gaps.
 
+The other source is the HTML. The stylesheet is loaded, but the editor's markup is not the front end's, so its selectors miss. Block validation does not see this: the blocks are valid.
+
 #### Step-by-Step Diagnosis
 
-1. Verify `editor.css` registration:
+1. List what differs, per section. This needs a local or test site and a login in `WP_USER` and `WP_PASS`:
+
+   ```bash
+   node <html-page-review skill folder>/editor-parity.mjs https://example.test/ --template my-theme//front-page
+   ```
+
+2. Check that the front-end stylesheet is loaded in the editor:
 
    ```bash
    grep -n "add_editor_style" wp-content/themes/my-theme/functions.php
    ```
 
-   Must be inside an `after_setup_theme` callback:
+   If it is missing, or names only a separate `editor.css`, fix that first (step 1 below).
 
-   ```php
-   add_action( 'after_setup_theme', function(): void {
-       add_editor_style( 'assets/css/editor.css' );
-   } );
-   ```
+3. If it is loaded, find the selector that misses. In DevTools, select the element inside the `editor-canvas` iframe and compare its parents with the front end:
 
-2. Verify the file exists:
-
-   ```bash
-   ls -la wp-content/themes/my-theme/assets/css/editor.css
-   ```
-
-3. In browser DevTools inside the editor (inspect the iframe):
-   - Chrome: DevTools → Elements → find the editor `<iframe>` → right-click → "Reveal in Elements panel" → inside that iframe, check `<head>` for your `editor.css`
-   - Firefox: DevTools → Inspector → look for "Switch to" iframe option in the frame selector
-
-4. Compare the CSS selectors between `style.css` and `editor.css`. The editor DOM structure may use additional wrapper classes. For example, `core/group` renders as:
-   - Front end: `.wp-block-group`
-   - Editor: `.wp-block-group.wp-block-group__inner-container` (older WP) or `.wp-block-group` (WP 6.6+)
-
-5. Check if the gap is caused by a theme.json `customCss` property that only applies to the front end context (rare — these should apply to both, but verify).
+   | What you see in the editor | Cause | Fix |
+   |---|---|---|
+   | A grid or flex row is stacked in its first column | `<InnerBlocks />` puts `.block-editor-inner-blocks > .block-editor-block-list__layout` between the container and the blocks, so the container has one child | In the block |
+   | An absolutely positioned image is small, or in the wrong place | The inner wrapper is `position: relative`, so it is what the image fills | In the block |
+   | A `.parent > .child` rule does nothing | The same two wrappers | In the block |
+   | An image ignores `height: 100%` | The editor writes `height: auto` on the `<img>` | `!important`, in the block's editor stylesheet |
+   | A page-specific rule does nothing | `.home`, `.single`, `.page-id-*` and other `body_class()` classes are not on the canvas body | In the theme |
+   | A gap appears above a section | A one-class rule such as `.my-home > *` ties with core's block-gap rule, and the editor loads core's rule last | In the theme: add one class |
 
 #### Step-by-Step Fix
 
-1. Register `editor.css`:
+1. Pass the front-end stylesheet itself to the editor. Do not copy its rules into a second file: the copy goes stale, and it meets the same markup, so a selector that misses keeps missing.
 
    ```php
    add_action( 'after_setup_theme', function(): void {
        add_editor_style( array(
-           'assets/css/editor.css',
-           // Add Google Fonts or other external stylesheets here if needed
+           'assets/css/style.css',  // The same file the front end loads.
+           'assets/css/editor.css', // Optional: only what the editor alone needs.
        ) );
    } );
    ```
 
-2. Structure `editor.css` to mirror `style.css` visual rules. Omit:
-   - `header`, `footer`, `nav` positioning styles (no site chrome in the editor)
-   - `@media print` styles
-   - `@keyframes` animations (fine to include, but not needed)
-   - JavaScript-dependent class toggling
+2. Fix markup differences where they start.
 
-   Include:
-   - Typography (font families, sizes, weights, line heights)
-   - Color values and background colors
-   - Spacing and layout for block containers
-   - Component/block styles
+   - **In the block:** use `useInnerBlocksProps` instead of `<InnerBlocks />` when the container is a grid, a flex row or holds an absolutely positioned child. It puts the blocks directly in your element. That element then gets core's `position: relative`; set `position: static` in the block's editor stylesheet when a child has to fill an outer element. The saved markup does not change.
+
+     ```js
+     const innerBlocksProps = useInnerBlocksProps(
+         { className: 'my-block__grid' },
+         { template: TEMPLATE, templateLock: false }
+     );
+     // …
+     <div { ...innerBlocksProps } />
+     ```
+
+     For a block you cannot change, `display: contents` on both wrappers has the same effect. A block from a plugin is fixed in the plugin, not worked around in every theme.
+   - **In the theme:** key page-specific rules to something in the template, not to a body class. With `<main class="my-home">` in `front-page.html`, `.wp-site-blocks:has(> .my-home) .site-header` matches in both places, where `.home .site-header` matches only on the front end.
 
 3. For per-block styles, prefer `wp_enqueue_block_style()` over separate front-end and editor enqueue calls — it handles both automatically:
 

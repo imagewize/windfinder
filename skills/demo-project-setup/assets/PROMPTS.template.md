@@ -230,6 +230,7 @@ Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for
 - README.md and readme.txt in the theme state which plugins must be installed; add the dismissible admin notice from ~/code/winespring/inc/plugin-recommendations.php.
 - AGENTS.md and CHANGELOG.md for the fork are written on creation (the docs-trio conventions in elayne-pattern-generator/references/child-theme-docs.md): the fork is an independent theme, not a child theme, so it needs its own contract and changelog, not Aviendha's. Patterns keep this repo's section rhythm budget, measured against the spacing scale the fork's theme.json defines.
 - Parity gate before the first sentinel run: measure index.html (file://) and the live site with html-page-review/measure.mjs at 1440 and 390 — content width, section padding sums, side margins, element boxes — list the differences as numbered notes, fix every note in one pass, and only then start the sentinel. Sentinel never runs while known differences are unfixed.
+- Editor gate, after sentinel passes: html-page-review/editor-parity.mjs {{SITE_URL}}/ --template {{THEME_SLUG}}//front-page, with WP_USER and WP_PASS set. Every section has the front end's layout in the Site Editor; only form shortcodes and placeholders may differ. A fault inside an Aludra block is reported for Aludra, not worked around in the theme.
 - Checks, one command per call: php -l every PHP file; composer install and vendor/bin/phpcs --standard=phpcs.xml . in theme-{{THEME_SLUG}}/; sentinel with --url {{SITE_URL}} --user admin --pass admin as one background run over patterns/ parts/ per batch of changes, never after every single edit — collect all findings (sentinel, phpcs, review notes) first, fix them in one pass, run once, and read the whole result before the next run (forking-a-starter-theme.md step 5); the aviendha grep; the aludra block-name check; the rendered front page containing a wp-block-aludra-* wrapper for every block used; screenshots of index.html and the site at 1440px and 390px, compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px). Confirm git -C ~/code/aviendha status shows nothing new.
 - Report: the section-to-block table (block or core blocks, source pattern copied, style variation, reason), the gaps and exceptions, block options that are missing, the palette mapping, the design-layer line count in total and per section, and per section what still differs from index.html.
 ```
@@ -252,6 +253,8 @@ Why it is written this way:
 - **Parity gate before the first sentinel run:** differences that pass sentinel still cost a fix
   round each when they surface after the theme is live; measuring both sides first batches them
   into one pass.
+- **Editor gate:** on one demo every pattern passed sentinel and the site matched the prototype, but in
+  the Site Editor the hero photo was a thumbnail behind the text and two sections were stacked.
 
 Result: _not run yet._
 <!-- MODE B END -->

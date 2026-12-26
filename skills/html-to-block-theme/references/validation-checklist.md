@@ -50,6 +50,8 @@ After Claude generates the theme, run through these checks. Provide this checkli
 - [ ] All images have `alt` attribute (or `alt=""` for decorative)
 - [ ] Heading hierarchy is logical (no skipped levels)
 - [ ] Templates open in Site Editor without errors
+- [ ] `html-page-review/editor-parity.mjs` run on every template built: each section has the front end's layout in the editor, apart from placeholders and form shortcodes
+- [ ] No layout rule depends on a body class (`.home`, `.single`, `.page-id-*`): the editor canvas does not have them
 - [ ] All `<!-- wp:pattern -->` references have matching pattern files
 
 ## Pattern Validation (wp-pattern-sentinel)
@@ -89,7 +91,7 @@ Only for a theme built on Aludra blocks (see `composing-with-aludra.md`).
 - [ ] No hardcoded spacing (use `var(--wp--preset--spacing--*)`)
 - [ ] All custom classes prefixed with theme slug
 - [ ] No `!important` declarations (or only as last resort)
-- [ ] `editor.css` mirrors all visual CSS from `style.css` — excluding site-level layout (header/footer positioning), print styles, and animation keyframes. Per-block CSS loaded via `wp_enqueue_block_style()` auto-applies to both.
+- [ ] The front-end stylesheet is passed to `add_editor_style()`; `editor.css`, if there is one, holds only editor-only rules
 - [ ] Stylelint passes:
 
   ```bash
@@ -246,7 +248,7 @@ Run **Theme Check** plugin (https://wordpress.org/plugins/theme-check/):
 
 ### Issue: Editor doesn't match frontend
 
-**Fix:** Add styles to `assets/css/editor.css` AND ensure `add_editor_style()` is called.
+**Fix:** Pass the front-end stylesheet to `add_editor_style()`. If it is already loaded, the selectors miss the editor's markup: see "Editor Parity Gap" in `troubleshooting.md`.
 
 ### Issue: WooCommerce blocks have no styling
 
