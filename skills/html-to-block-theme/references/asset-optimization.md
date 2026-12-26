@@ -648,7 +648,7 @@ Target scores:
 - [ ] All directional properties use logical CSS (`inline`, `block`, `inline-start`)
 - [ ] No ID selectors
 - [ ] No `!important` (except WordPress core override)
-- [ ] Editor.css mirrors all visual frontend CSS rules
+- [ ] The front-end stylesheet is passed to `add_editor_style()`, not copied into `editor.css`
 
 ### JavaScript
 

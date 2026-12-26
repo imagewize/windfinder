@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.9.1"
+  version: "1.10.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -104,6 +104,23 @@ source `index.html` and on the site, and compare the numbers: that is the eviden
 or "differs". Use it, never a DevTools script of your own, `node -e` or `python3`. The user
 allowlists the scripts by their path, so they run without a prompt. (`chrome.mjs` is their shared
 helper; it is not run directly.)
+
+### The WordPress editor against the front end: `editor-parity.mjs`
+
+A block can pass validation and still look broken in the editor. `editor-parity.mjs` opens a template
+in the Site Editor (or a page with `--post ID`), sets the canvas to each width, and compares every
+section with the front end: the gap above it, its size, and the elements inside it.
+
+```bash
+node /ABS/SKILL/DIR/editor-parity.mjs https://site.test/ --template my-theme//front-page
+node /ABS/SKILL/DIR/editor-parity.mjs https://site.test/about/ --post 42 --widths 1280 --screenshot /tmp/html-page-review/about
+```
+
+It logs in with `WP_USER` and `WP_PASS`, from the environment or a `.env` in the current folder. Use it
+on a local or test site only. It never saves. Many lines in one section usually have one cause, so start with the
+first. Two differences are normal: a form shortcode shows as a text field, and empty fields show
+placeholders. Causes and fixes are in `html-to-block-theme/references/troubleshooting.md`,
+"Editor Parity Gap".
 
 ### Design tokens: `design-tokens.mjs`
 

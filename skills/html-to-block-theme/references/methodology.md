@@ -240,7 +240,7 @@ Matching CSS in `assets/css/style.css`:
 }
 ```
 
-ALSO mirror in `assets/css/editor.css` so the editor matches the frontend.
+The editor gets the same file through `add_editor_style()` (Phase 8); do not copy the rules.
 
 **Block Variations** (JS-defined block presets):
 
@@ -416,7 +416,7 @@ add_theme_support( 'custom-logo', array(
     'flex-height' => true,
     'flex-width'  => true,
 ) );
-add_editor_style( 'assets/css/editor.css' );
+add_editor_style( array( 'assets/css/style.css', 'assets/css/editor.css' ) );
 load_theme_textdomain( '{{text-domain}}', get_template_directory() . '/languages' );
 ```
 
@@ -531,11 +531,11 @@ add_action( 'wp_enqueue_scripts', '{{theme_slug_underscored}}_inline_critical_cs
 
 To ensure the editor matches the frontend, follow this process:
 
-1. Every CSS rule in `assets/css/style.css` that affects block appearance MUST be duplicated in `assets/css/editor.css`
+1. Pass `assets/css/style.css` itself to `add_editor_style()`. Do not duplicate its rules in `editor.css`: a copy goes stale
 2. Per-block CSS files in `assets/css/blocks/` are automatically loaded in both frontend and editor by `wp_enqueue_block_style()`
-3. Custom block style CSS (`.is-style-*`) MUST appear in both files
-4. After generating all CSS, do a line-by-line audit: for every selector in `style.css`, confirm it exists in `editor.css`
-5. Exclude from `editor.css`: layout-only rules (site header/footer positioning), print styles, and animation keyframes
+3. Keep `assets/css/editor.css` for what only the editor needs, such as placeholder visibility
+4. Do not key layout to body classes (`.home`, `.single`): the editor canvas does not have them. Use a class in the template
+5. Compare the result with `html-page-review/editor-parity.mjs`. Loaded CSS can still miss, because the editor's HTML differs; causes and fixes are in `troubleshooting.md`, "Editor Parity Gap"
 
 ---
 
