@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-26
+
+### Changed
+
+- `html-to-block-theme` 1.14.0: Mode B keeps Aludra blocks first, with one exception. When the design overrides a block's frame, heading style and grid all three, the section is built from core blocks. `composing-with-aludra.md` explains the test with measured numbers, treats a long design layer as a reason to look per section, and has a command that counts the CSS lines per section (#192).
+- `html-to-block-theme` 1.14.0: names the `hero-photo` options of Aludra 2.48 (no overlay, text below the photo, Middle left).
+- `demo-project-setup` 1.16.0: the stage 4 prompt asks for a table with the choice and reason per section before building, and for CSS lines per section in the report.
+
 ## [1.36.0] - 2026-12-26
 
 ### Added

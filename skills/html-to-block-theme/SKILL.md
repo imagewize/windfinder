@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.13.1"
+  version: "1.14.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -40,7 +40,7 @@ Before generating ANY file:
 - **No "flexibility" that wasn't requested.** Don't add theme options panels, customizer settings, or extra block variations the user didn't ask for.
 - **No companion block plugin by default.** Compose with core blocks, patterns, and block styles/variations registered in theme.json. A custom block goes into a plugin only when nothing else fits — and is never registered by the theme itself (WordPress.org theme review forbids theme-registered blocks; on the Imagewize stack new blocks live in the shared Aludra plugin, `~/code/aludra`).
 - **If 200 lines could be 50, rewrite it.** Every line must earn its place.
-- **Prefer core blocks over custom patterns** — in **Mode A** (standalone conversion, see Step 1). A `core/media-text` block is better than a custom media+text pattern that reimplements the same thing. In **Mode B** (Aviendha + Aludra) the order flips: an `aludra/*` block comes first, core blocks fill the gaps.
+- **Prefer core blocks over custom patterns** — in **Mode A** (standalone conversion, see Step 1). A `core/media-text` block is better than a custom media+text pattern that reimplements the same thing. In **Mode B** (Aviendha + Aludra) the order flips: an `aludra/*` block comes first. Core blocks fill the gaps, and replace a block whose frame, heading style and grid would all be overridden.
 - **Prefer theme.json over CSS.** If a style can be expressed in theme.json, it MUST be. Don't write CSS for what theme.json handles natively.
 
 **The test:** Would a senior WordPress theme reviewer say this is overcomplicated? If yes, simplify.
@@ -145,7 +145,7 @@ Gather these inputs (ask only if not provided):
 | | Mode A — standalone conversion | Mode B — Aviendha fork + Aludra blocks |
 |---|---|---|
 | Use when | The prompt asks to convert the HTML into a self-contained theme, or names no starter theme or block plugin | The prompt names Aviendha, Aludra or `aludra/*` blocks, or the base theme is an Aviendha fork |
-| Content built from | Core blocks, patterns, block styles in theme.json | `aludra/*` blocks first; core blocks only for what no Aludra block covers |
+| Content built from | Core blocks, patterns, block styles in theme.json | `aludra/*` blocks first; core blocks for what no Aludra block covers, or where nothing of the block's look would be left |
 | Section styling | theme.json first, then small per-section CSS | The source's design rules ported onto the blocks: variations, then theme.json (`styles.elements`, `styles.blocks["aludra/…"]`), then one design-layer CSS block. The palette alone leaves the starter's look |
 | Theme folder | The folder the prompt names | The folder the prompt names (not a generic `theme/`) |
 | Read | `references/methodology.md`, `references/block-conversion-map.md` | `references/forking-a-starter-theme.md`, then `references/composing-with-aludra.md` |
@@ -153,8 +153,10 @@ Gather these inputs (ask only if not provided):
 In both modes, read `references/mobile-navigation.md` for any page with a header nav.
 
 In Mode B, hand-building a section from `core/group` + class names + CSS when an Aludra block
-fits is a failure, even when every check passes. If no Aludra block fits a section, build it from
-core blocks and list it in the report as a gap. Don't hide it.
+fits is a failure, even when every check passes. There are two reasons to use core blocks: no Aludra block
+fits (a gap), or the design overrides the block's frame, heading style **and** grid, so that only an empty
+wrapper is left (the exception, see "Aludra block or core blocks?" in
+`references/composing-with-aludra.md`). List both in the report with the reason. Don't hide them.
 
 So is a Mode B page that has the client's colours but the starter's look (pill buttons, shadows,
 dark default sections, the starter's header). Port the design layer
@@ -316,7 +318,7 @@ PASS Visit front page → Confirm visual match with source
 PASS Open Site Editor → Confirm all templates listed
 PASS Insert block → Confirm all patterns appear under correct categories
 PASS Run `npm run validate` (wp-pattern-sentinel) on themes with a `patterns/` dir → Confirm zero pattern validation errors
-PASS Mode B only: every `aludra/*` block name in the patterns exists in `~/code/aludra/blocks/` → Report the section-to-block map and the gaps
+PASS Mode B only: every `aludra/*` block name in the patterns exists in `~/code/aludra/blocks/` → Report the section-to-block map with the reason per section, the gaps, the exceptions and the CSS lines per section
 PASS Run `npx phpcs --standard=WordPress-Extra .` → Confirm zero errors
 PASS Check browser console → Confirm zero JS errors
 PASS Run Lighthouse → Confirm accessibility score ≥ 90

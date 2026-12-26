@@ -215,13 +215,13 @@ Then paste this prompt:
 ```
 Load html-to-block-theme and work in Mode B (Aviendha fork + Aludra blocks). Read references/forking-a-starter-theme.md, references/composing-with-aludra.md and references/mobile-navigation.md before writing any file.
 
-Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for {{NAME}} and build the homepage from aludra/* blocks, one pattern per section:
+Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for {{NAME}} and build the homepage from aludra/* blocks, one pattern per section. Before you write a pattern, give a table with one row per section: Aludra block or core blocks, the pattern you copy, and a one-line reason:
 - Fork: run html-to-block-theme/scripts/fork-theme.mjs with --name="{{NAME}}" and --slug={{THEME_SLUG}}, as the reference describes; it copies, renames and checks. Lineage docs keep naming Aviendha; version 1.0.0. Add sentinel-*.log.json to .gitignore. Run npm and sentinel only inside theme-{{THEME_SLUG}}/, never inside ~/code/aviendha.
 - Palette: give theme.json only the colour slugs the Aludra blocks read (list them with the grep in composing-with-aludra.md), each with a value taken from index.html's :root (node <html-page-review folder>/design-tokens.mjs file://{{PROJECT_DIR}}/index.html prints them as presets). Report the mapping, and check it on the live site with design-tokens.mjs <prototype> <live> and one --map per deliberate rename.
 - Fonts: bundle the fonts from index.html as woff2 in theme-{{THEME_SLUG}}/assets/fonts/ and register them with theme.json fontFace.
 - patterns/section-<name>.php: one pattern per <section> of index.html, copy verbatim, so that stage 6 can reuse them. patterns/homepage.php holds only the wp:pattern references, in order. Scope design-layer rules to .{{THEME_SLUG}}-sections on the sections' parent, never to a front-page class. For every section, check the block in ~/code/aludra/docs/catalog.md, copy its markup from the named pattern in ~/code/aludra/patterns/ or patterns-dev/ and change only the content:
 {{SECTION_BLOCK_MAP}}
-  Do not hand-build a section with core/group + CSS when an aludra block fits. If none fits, build it from core blocks and list it as a gap.
+  Do not hand-build a section with core/group + CSS when an aludra block fits. Use core blocks only when none fits (a gap), or when the design overrides the block's frame, heading style and grid all three (the exception in composing-with-aludra.md). When one missing option causes most of a section's CSS, keep the block and name the option in the report; do not change Aludra.
   Inline SVG drawings go in aludra/svg with "file" pointing at theme-{{THEME_SLUG}}/assets/svg/<name>.svg and a "label" when the drawing carries meaning, never in a core/html block (it loses its content in the editor since WordPress 7.1).
 - Copy the images from images/ into theme-{{THEME_SLUG}}/assets/img/ and reference them with get_theme_file_uri().
 - Point the front page template at the pattern.
@@ -231,12 +231,14 @@ Create theme-{{THEME_SLUG}}/ in this repository as a fork of ~/code/aviendha for
 - AGENTS.md and CHANGELOG.md for the fork are written on creation (the docs-trio conventions in elayne-pattern-generator/references/child-theme-docs.md): the fork is an independent theme, not a child theme, so it needs its own contract and changelog, not Aviendha's. Patterns keep this repo's section rhythm budget, measured against the spacing scale the fork's theme.json defines.
 - Parity gate before the first sentinel run: measure index.html (file://) and the live site with html-page-review/measure.mjs at 1440 and 390 — content width, section padding sums, side margins, element boxes — list the differences as numbered notes, fix every note in one pass, and only then start the sentinel. Sentinel never runs while known differences are unfixed.
 - Checks, one command per call: php -l every PHP file; composer install and vendor/bin/phpcs --standard=phpcs.xml . in theme-{{THEME_SLUG}}/; sentinel with --url {{SITE_URL}} --user admin --pass admin as one background run over patterns/ parts/ per batch of changes, never after every single edit — collect all findings (sentinel, phpcs, review notes) first, fix them in one pass, run once, and read the whole result before the next run (forking-a-starter-theme.md step 5); the aviendha grep; the aludra block-name check; the rendered front page containing a wp-block-aludra-* wrapper for every block used; screenshots of index.html and the site at 1440px and 390px, compared section by section (390px through html-page-review/frame.html, which shows the page in an iframe at the exact width; never --window-size=390, headless Chrome on macOS stops at 500px). Confirm git -C ~/code/aviendha status shows nothing new.
-- Report: the section-to-block table (block, source pattern copied, style variation), the gaps, the palette mapping, the design-layer line count, and per section what still differs from index.html.
+- Report: the section-to-block table (block or core blocks, source pattern copied, style variation, reason), the gaps and exceptions, block options that are missing, the palette mapping, the design-layer line count in total and per section, and per section what still differs from index.html.
 ```
 
 Why it is written this way:
 - **Mode B named up front:** without it the agent slides into a core-block conversion
   (architect-demo run 11).
+- **A table before building:** the choice between a block and core blocks is cheap to correct in a table and
+  expensive in a finished theme.
 - **Copy markup from Aludra's own patterns:** the blocks are static, so their wrapper must match
   `save()` exactly. Copying a working pattern is the fastest way to pass sentinel.
 - **SVG in `aludra/svg` with a file:** in the boekhandel demo all ten `core/html` blocks with inline
