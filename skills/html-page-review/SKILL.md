@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -119,8 +119,23 @@ node /ABS/SKILL/DIR/editor-parity.mjs https://site.test/about/ --post 42 --width
 It logs in with `WP_USER` and `WP_PASS`, from the environment or a `.env` in the current folder. Use it
 on a local or test site only. It never saves. Many lines in one section usually have one cause, so start with the
 first. Two differences are normal: a form shortcode shows as a text field, and empty fields show
-placeholders. Causes and fixes are in `html-to-block-theme/references/troubleshooting.md`,
+placeholders. By default it lists differences over 16px and over 8% of the element's size, and says per
+section how many smaller ones it left out. Add `--exact` to list everything over 1px. Causes and fixes are in `html-to-block-theme/references/troubleshooting.md`,
 "Editor Parity Gap".
+
+### CSS that never reaches the editor: `editor-css.mjs`
+
+A rule that needs `.entry-content`, or a class from `body_class()` such as `.home` or `.single`, does
+nothing in the editor, even when the stylesheet is loaded there. `editor-css.mjs` lists those rules. It
+reads the theme's files, so it needs no site, login or browser:
+
+```bash
+node /ABS/SKILL/DIR/editor-css.mjs /ABS/THEME
+```
+
+It leaves out a rule when the same element has a selector that does match in the editor. Judge each
+line that is left: a reading-progress bar or a sticky footer is for the front end only and can stay.
+Run it before `editor-parity.mjs`, which only sees the templates and pages you point it at.
 
 ### Design tokens: `design-tokens.mjs`
 

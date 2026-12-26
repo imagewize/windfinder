@@ -13,7 +13,7 @@
 // Usage:
 //   node editor-parity.mjs <front-end-url> (--template theme//slug | --post ID)
 //                          [--widths 390,820,1280] [--sections SEL] [--tolerance 8] [--max 6]
-//                          [--screenshot PREFIX]
+//                          [--exact] [--screenshot PREFIX]
 //
 // Example:
 //   node editor-parity.mjs https://example.test/ --template my-theme//front-page
@@ -25,7 +25,10 @@
 // --sections    Selector for the sections, valid on both sides. Default: the children of <main>
 //               (or of the post content), past wrappers that hold a single element.
 // --tolerance   Percent of the section's width (or of an element's height) that is reported
-//               (default 8). Differences under 16px are never reported.
+//               (default 8). Differences under 16px are not listed either. Every section says how
+//               many smaller differences were left out, and how large they are.
+// --exact       List every difference of more than 1px. Use it for a last check, or when a section
+//               has smaller differences you cannot explain. Replaces --tolerance.
 // --max         Elements listed per section (default 6). Outer elements come first.
 // --screenshot  Also save PREFIX-<width>-front.png and PREFIX-<width>-editor.png (first screen).
 //
@@ -35,7 +38,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { sleep, withPage } from './chrome.mjs';
 
-const USAGE = 'node editor-parity.mjs <front-end-url> (--template theme//slug | --post ID) [--widths 390,820,1280] [--sections SEL] [--tolerance 8] [--max 6] [--screenshot PREFIX]';
+const USAGE = 'node editor-parity.mjs <front-end-url> (--template theme//slug | --post ID) [--widths 390,820,1280] [--sections SEL] [--tolerance 8] [--max 6] [--exact] [--screenshot PREFIX]';
 const MIN_PX = 16;
 
 function fail(msg) {
@@ -44,12 +47,13 @@ function fail(msg) {
 }
 
 function parseArgs(argv) {
-  const o = { url: null, template: null, post: null, widths: '390,820,1280', sections: null, tol: 8, max: 6, screenshot: null };
+  const o = { url: null, template: null, post: null, widths: '390,820,1280', sections: null, tol: 8, max: 6, exact: false, screenshot: null };
   const names = { '--template': 'template', '--post': 'post', '--widths': 'widths', '--sections': 'sections', '--tolerance': 'tol', '--max': 'max', '--screenshot': 'screenshot' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0); }
-    if (names[a]) {
+    if (a === '--exact') o.exact = true;
+    else if (names[a]) {
       const v = argv[++i];
       if (v === undefined) fail(`${a} needs a value`);
       o[names[a]] = v;
@@ -127,18 +131,30 @@ function compare(front, editor, o) {
   if (front.sections.length !== editor.sections.length) {
     out.push(`- section count: front ${front.sections.length}, editor ${editor.sections.length}; compared in order, so check --sections first`);
   }
-  let total = out.length;
+  let total = out.length, small = 0;
   const n = Math.min(front.sections.length, editor.sections.length);
   for (let i = 0; i < n; i++) {
     const f = front.sections[i], e = editor.sections[i];
     const lines = [];
-    const off = (a, b, base) => Math.abs(a - b) > Math.max(MIN_PX, base * o.tol / 100);
+    let hidden = 0, largest = 0;
+    const limit = (base) => (o.exact ? 1 : Math.max(MIN_PX, base * o.tol / 100));
+    const off = (a, b, base) => Math.abs(a - b) > limit(base);
+    // Left out, but counted: a difference within the tolerance can still be a rule that is missing.
+    const note = (...diffs) => {
+      const d = Math.max(...diffs.map(Math.abs));
+      if (d > 1) { hidden++; largest = Math.max(largest, d); }
+    };
     // The gap above, not the page position: one tall section would mark every section below it.
     const gap = (side) => side.sections[i].box.y - (i ? side.sections[i - 1].box.y + side.sections[i - 1].box.h : 0);
     // The post editor shows no header, so the top of the page cannot match there.
-    if ((i || !o.post) && off(gap(front), gap(editor), 0)) lines.push(`${i ? 'gap above' : 'top of the first section'}: front ${px(gap(front))}, editor ${px(gap(editor))}`);
-    if (off(f.box.w, e.box.w, f.box.w)) lines.push(`width: front ${px(f.box.w)}, editor ${px(e.box.w)}`);
-    if (off(f.box.h, e.box.h, f.box.h)) lines.push(`height: front ${px(f.box.h)}, editor ${px(e.box.h)}`);
+    if (i || !o.post) {
+      if (off(gap(front), gap(editor), 0)) lines.push(`${i ? 'gap above' : 'top of the first section'}: front ${px(gap(front))}, editor ${px(gap(editor))}`);
+      else note(gap(front) - gap(editor));
+    }
+    for (const [name, k] of [['width', 'w'], ['height', 'h']]) {
+      if (off(f.box[k], e.box[k], f.box[k])) lines.push(`${name}: front ${px(f.box[k])}, editor ${px(e.box[k])}`);
+      else note(f.box[k] - e.box[k]);
+    }
     const found = [];
     for (const [cls, boxes] of Object.entries(f.byClass)) {
       const others = e.byClass[cls] || [];
@@ -153,7 +169,10 @@ function compare(front, editor, o) {
         const a = boxes[k], b = others[k];
         if (!(a.w > 0 && a.h > 0)) continue;
         const ax = a.x - f.box.x, ay = a.y - f.box.y, bx = b.x - e.box.x, by = b.y - e.box.y;
-        if (b.w > 0 && b.h > 0 && !off(ax, bx, f.box.w) && !off(ay, by, f.box.h) && !off(a.w, b.w, f.box.w) && !off(a.h, b.h, a.h)) continue;
+        if (b.w > 0 && b.h > 0 && !off(ax, bx, f.box.w) && !off(ay, by, f.box.h) && !off(a.w, b.w, f.box.w) && !off(a.h, b.h, a.h)) {
+          note(ax - bx, ay - by, a.w - b.w, a.h - b.h);
+          continue;
+        }
         const show = (x, y, r) => `${Math.round(r.w)}x${Math.round(r.h)} at ${Math.round(x)},${Math.round(y)}`;
         found.push({ area: a.w * a.h, text: `${name}${boxes.length > 1 ? ` #${k + 1}` : ''}: front ${show(ax, ay, a)}, editor ${b.w > 0 && b.h > 0 ? show(bx, by, b) : 'not visible'}` });
       }
@@ -162,9 +181,11 @@ function compare(front, editor, o) {
     lines.push(...found.slice(0, o.max).map((x) => x.text));
     if (found.length > o.max) lines.push(`… and ${found.length - o.max} more elements`);
     total += lines.length;
-    out.push(`\n## ${i + 1}. ${f.name}`, ...(lines.length ? lines.map((l) => `- ${l}`) : ['No differences beyond the tolerance.']));
+    small += hidden;
+    out.push(`\n## ${i + 1}. ${f.name}`, ...(lines.length ? lines.map((l) => `- ${l}`) : [o.exact ? 'No differences over 1px.' : 'No differences beyond the tolerance.']));
+    if (hidden) out.push(`(${hidden} smaller difference${hidden === 1 ? '' : 's'} not listed, up to ${px(largest)})`);
   }
-  return { text: out.join('\n'), total };
+  return { text: out.join('\n'), total, small };
 }
 
 async function main() {
@@ -282,15 +303,17 @@ async function main() {
   });
 
   console.log(`# Editor parity: ${o.url}\n# Editor: ${o.template || `post ${o.post}`}`);
-  let sum = 0;
+  let sum = 0, left = 0;
   for (const { width, front, editor } of results) {
     if (!front.sections.length || !editor.sections.length) throw new Error(`no sections found at ${width}px (front ${front.sections.length}, editor ${editor.sections.length}); use --sections`);
-    const { text, total } = compare(front, editor, o);
+    const { text, total, small } = compare(front, editor, o);
     sum += total;
+    left += small;
     console.log(`\n# ${width}px${editor.width === width ? '' : ` (the editor canvas came out at ${editor.width}px; both sides measured there)`}`);
     console.log(text.trimStart());
   }
   console.log(`\n${sum} line${sum === 1 ? '' : 's'} in total. Judge each: form shortcodes and placeholders look different in the editor by design.`);
+  if (left) console.log(`${left} smaller difference${left === 1 ? '' : 's'} not listed: run again with --exact to see them.`);
 }
 
 main().catch((e) => { console.error(`editor-parity.mjs: ${e.message}`); process.exit(1); });
