@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `design-system-library` 1.1.0: `references/site-types.md` lists four systems for each of eight types of site, with their structure and what they need, and `references/font-matches.md` gives open-licence matches for the commercial fonts they use.
+- `demo-project-setup` 1.15.0: a step to choose the design. After the photos are in, the agent makes three mock-ups with the project's own photos, from systems that suit the type of site, and the user picks one (`references/design-choice.md`).
+- `demo-project-setup` 1.15.0: set-up reads the designs, fonts and heroes of recent projects from their `PROMPTS.md` and avoids them, and stage 1 records its own as `Design: …; Fonts: …; Hero: …`.
+
 ### Changed
 
 - `README.md`: mentions `project-preflight` in "Start a new site" and in the set-up step.
