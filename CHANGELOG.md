@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-26
+
 ### Added
 
 - `design-system-library` 1.1.0: `references/site-types.md` lists four systems for each of eight types of site, with their structure and what they need, and `references/font-matches.md` gives open-licence matches for the commercial fonts they use.
