@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-26
+
+### Added
+
+- `html-page-review` 1.10.0: `editor-parity.mjs` compares a page on the front end with the same template or page in the WordPress editor, per section and at the same canvas widths. Sentinel checks that blocks are valid and `parity.mjs` checks the front end, so a block that is valid but looks broken in the editor passed both.
+- `html-to-block-theme` 1.15.0: an editor gate after sentinel, and a table of causes in `troubleshooting.md`: `<InnerBlocks />` wrapper divs, body classes the canvas does not have, the inline image height and ties with core's block gap.
+- `demo-project-setup` 1.17.0: the Mode B conversion prompt runs the editor gate.
+
+### Changed
+
+- `html-to-block-theme` 1.15.0: pass the front-end stylesheet to `add_editor_style()` instead of copying its rules into `editor.css`. A copy goes stale and does not help when the selectors miss the editor's markup.
+
 ## [1.37.0] - 2026-12-26
 
 ### Changed
