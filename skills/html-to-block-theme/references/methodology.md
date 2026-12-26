@@ -534,7 +534,7 @@ To ensure the editor matches the frontend, follow this process:
 1. Pass `assets/css/style.css` itself to `add_editor_style()`. Do not duplicate its rules in `editor.css`: a copy goes stale
 2. Per-block CSS files in `assets/css/blocks/` are automatically loaded in both frontend and editor by `wp_enqueue_block_style()`
 3. Keep `assets/css/editor.css` for what only the editor needs, such as placeholder visibility
-4. Do not key layout to body classes (`.home`, `.single`): the editor canvas does not have them. Use a class in the template
+4. Do not key styles to `.entry-content` or to body classes (`.home`, `.single`): the editor does not have them. Style blocks in `theme.json`, or use a class in the template. `html-page-review/editor-css.mjs` lists the rules that miss
 5. Compare the result with `html-page-review/editor-parity.mjs`. Loaded CSS can still miss, because the editor's HTML differs; causes and fixes are in `troubleshooting.md`, "Editor Parity Gap"
 
 ---

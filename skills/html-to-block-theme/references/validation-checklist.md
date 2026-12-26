@@ -51,7 +51,7 @@ After Claude generates the theme, run through these checks. Provide this checkli
 - [ ] Heading hierarchy is logical (no skipped levels)
 - [ ] Templates open in Site Editor without errors
 - [ ] `html-page-review/editor-parity.mjs` run on every template built: each section has the front end's layout in the editor, apart from placeholders and form shortcodes
-- [ ] No layout rule depends on a body class (`.home`, `.single`, `.page-id-*`): the editor canvas does not have them
+- [ ] `html-page-review/editor-css.mjs` run on the theme: every rule it still lists is meant for the front end only. The editor has no `.entry-content` and no body classes such as `.home`, `.single` and `.page-id-*`
 - [ ] All `<!-- wp:pattern -->` references have matching pattern files
 
 ## Pattern Validation (wp-pattern-sentinel)
