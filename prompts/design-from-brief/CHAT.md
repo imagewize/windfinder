@@ -46,6 +46,8 @@ RESPONSIVE AND ACCESSIBLE
 - Mobile first. It must work at 390px, 800px and 1440px without sideways scrolling.
 - Under 1024px the navigation collapses into <details class="nav-toggle"><summary aria-label="Menu">…</summary><nav>…</nav></details>, with a tap target of at least 44px. From 1024px up, hide the summary and show the links in one row, and add this script:
   const mq = matchMedia('(min-width: 64rem)'), d = document.querySelector('.nav-toggle'); const sync = () => { d.open = mq.matches; }; sync(); mq.addEventListener('change', sync);
+- The menu button (two lines, three lines or the word Menu), its place and the open menu follow the
+  page's own design, not a standard hamburger.
 - The header stays one row high at every width.
 - Where two sections meet, their paddings together are at most 112px on desktop and 64px on a phone.
 - Text contrast at least 4.5:1. Visible :focus-visible styles. A visible label above every form field. Respect prefers-reduced-motion.

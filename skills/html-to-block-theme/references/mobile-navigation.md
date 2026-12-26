@@ -54,8 +54,10 @@ Options, in the order to try them. Choose one for the prototype and name it in a
 | Always a hamburger | Short, curated sites where the menu is secondary | `"overlayMenu":"always"` |
 | Never collapse | 3 or fewer links that fit at 320px | `"overlayMenu":"never"` |
 
-Icon: three lines (`"icon":"menu"`) or two lines (`"icon":"handle"`). Match the prototype's icon to the one
-the theme will use.
+Button: three lines (`"icon":"menu"`), two lines (`"icon":"handle"`) or the word "Menu" (`"hasIcon":false`,
+which also turns the close button into the word "Close"). Pick the one that fits the design; the shape
+around it, its place and the look of the open menu are CSS. The same icon on every site is a default, not a
+choice. Match the prototype's button to the one the theme will use.
 
 Breakpoint: 1024px, not core's 600px. A masthead with wordmark, links and CTA does not fit between
 600 and 1024px. Aviendha's `style.css` §2.7 restores the collapse across that band; keep it when forking.
@@ -74,7 +76,7 @@ Check the same three widths again on the converted theme. `html-page-review` car
 
 ## 3. Converting to blocks
 
-- Header navigation: `"overlayMenu":"mobile","icon":"menu"` (or the option chosen above). Footer
+- Header navigation: `"overlayMenu":"mobile"` with the button chosen above. Footer
   navigation: `"never"`.
 - Source order in the header's actions group: CTA first, navigation last, so the hamburger is the
   rightmost item on phones. A starter that reorders it for desktop (Aviendha: `.kadewerk-header__actions`

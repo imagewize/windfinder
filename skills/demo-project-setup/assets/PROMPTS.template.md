@@ -110,7 +110,7 @@ Brief:
 
 Minimal questions: state your assumptions at the top of your reply, then build.
 
-Design: load design-system-library and check the {{DESIGN_CATEGORIES}} categories for a fitting system; adapt it, never copy a brand. If none fits, load frontend-design and pick one anchor. {{FONT_AND_COLOUR_RULE}} {{AVOID_RULE}} Lock the tokens as --wp--preset--* custom properties. One <section> per future block pattern, marked with HTML comments. Mobile-first, accessible, a hamburger menu under 1024px. Run the no-ai-design-slop gate before you hand off.
+Design: load design-system-library and check the {{DESIGN_CATEGORIES}} categories for a fitting system; adapt it, never copy a brand. If none fits, load frontend-design and pick one anchor. {{FONT_AND_COLOUR_RULE}} {{AVOID_RULE}} Lock the tokens as --wp--preset--* custom properties. One <section> per future block pattern, marked with HTML comments. Mobile-first, accessible. Under 1024px the links collapse behind a menu button; the button (two lines, three lines or the word Menu), its place and the open menu follow this design, not a standard hamburger. Run the no-ai-design-slop gate before you hand off.
 
 Checks before you report done: measure the page with html-page-review/measure.mjs at 1440 and 390 — every section boundary stays inside the rhythm budget in AGENTS.md (the two adjoining paddings together ≤ 112px at 1440, ≤ 64px at 390), one padding layer per section. A spacing value you did not measure is "expected", not a fact: report the numbers.
 

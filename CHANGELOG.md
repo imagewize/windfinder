@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `html-to-block-theme` 1.13.1: the phone menu button and the open menu follow the design. The reference now also names the word "Menu" (`"hasIcon":false`) next to the two icons.
+- `demo-project-setup` 1.15.0: prompt 1 no longer asks for a standard hamburger, and each mock-up has its own phone menu.
+- `prompts/design-from-brief`: both prompts ask for a phone menu in the page's own design.
 - `README.md`: mentions `project-preflight` in "Start a new site" and in the set-up step.
 
 ## [1.35.0] - 2026-12-25

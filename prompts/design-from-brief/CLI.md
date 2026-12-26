@@ -24,7 +24,7 @@ If the brief says homepage, it is a homepage, not a landing page. Images: use on
 
 Minimal questions: state your assumptions at the top of your reply, then build.
 
-Design: load design-system-library and check for a system that fits this business; adapt it, never copy a brand. If none fits, load frontend-design and pick one anchor. Fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them. Lock the tokens as --wp--preset--* custom properties. One <section> per future block pattern, marked with HTML comments. Mobile-first, accessible, a hamburger menu under 1024px. Run the no-ai-design-slop gate before you hand off.
+Design: load design-system-library and check for a system that fits this business; adapt it, never copy a brand. If none fits, load frontend-design and pick one anchor. Fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them. Lock the tokens as --wp--preset--* custom properties. One <section> per future block pattern, marked with HTML comments. Mobile-first, accessible. Under 1024px the links collapse behind a menu button; the button (two lines, three lines or the word Menu), its place and the open menu follow this design, not a standard hamburger. Run the no-ai-design-slop gate before you hand off.
 
 Checks before you report done: measure the page with html-page-review/measure.mjs at 1440 and 390. Where two sections meet, their paddings together stay within 112px at 1440 and 64px at 390. A value you did not measure is "expected", not a fact: report the numbers.
 ```
