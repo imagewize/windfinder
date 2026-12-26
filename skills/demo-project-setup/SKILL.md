@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -269,7 +269,7 @@ usual trap:
 | The brief asks for | Use | Not |
 |--------------------|-----|-----|
 | Heading and text beside a photo or drawing | `aludra/hero-split` (`section-hero-split.php`) | |
-| A full-bleed photo with text over it | `aludra/hero-photo` (`section-hero-photo.php`, Aludra 2.45+); for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
+| A full-bleed photo with text over it | `aludra/hero-photo` (`section-hero-photo.php`, Aludra 2.45+; with overlay None and the text below the photo on phones for a light photo, 2.48+); for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
 | Text only, no image | `aludra/hero-banner` (`section-hero-banner.php`) | |
 
 When the brief leaves the hero open, stage 1 chooses it. Write the hero line in the section-to-block

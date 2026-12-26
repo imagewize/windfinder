@@ -7,8 +7,13 @@ header and footer, and Aludra provides the sections. WordPress.org theme review 
 theme-registered blocks, which is why the blocks live in a plugin.
 
 **The rule:** every section of the source design starts as an `aludra/*` block. Build a section
-from `core/group` + class names + theme CSS only when no Aludra block fits it, and report that
-section as a gap. A Mode B theme whose patterns are mostly `core/group` with a large `style.css`
+from core blocks in two cases only, and name it in the report:
+
+- **Gap:** no Aludra block fits the section.
+- **Exception:** a block fits, but nothing of its look would be left. See "Aludra block or core blocks?" in
+  step 1.
+
+A Mode B theme whose patterns are mostly `core/group` with a large `style.css`
 is a Mode A conversion in the wrong place, even when every check passes.
 
 ## 1. Know what the plugin offers. Read it, don't guess.
@@ -50,7 +55,7 @@ the plugin changes:
 | Source section | First choice | Alternatives |
 |---|---|---|
 | Hero with text and an image or drawing | `aludra/hero-split` | `aludra/hero-banner` (text only, dark) |
-| Hero with a full-bleed photo and the text over it | `aludra/hero-photo` (Bottom left or Centered style, light/medium/strong overlay) | `aludra/carousel` + `aludra/slide` + `core/cover` for several rotating photos |
+| Hero with a full-bleed photo and the text over it | `aludra/hero-photo` (Bottom left, Middle left or Centered style; light, medium or strong overlay). For dark text on a light photo: overlay None together with "Text below the photo", so the text does not land on the subject on phones (Aludra 2.48+) | `aludra/carousel` + `aludra/slide` + `core/cover` for several rotating photos |
 | Inline SVG drawing (hero art, a media slot, card art) | `aludra/svg` with `file` (see below) | `core/image` with the `.svg` file, which loses the page's fonts and `currentColor` |
 | Key figures under the hero | `aludra/stat-rail` + `aludra/stat-item` | — |
 | Project, portfolio or case cards in a **grid** (image + title + meta) | `aludra/feature-cards` | `aludra/carousel` with `slidesToShow` set to the source's column count, no `variableWidth` |
@@ -87,6 +92,39 @@ needs their `light` variation. List the variations per block:
 ```bash
 python3 -c "import json,glob; [print(json.load(open(f))['name'], [s['name'] for s in json.load(open(f)).get('styles',[])]) for f in sorted(glob.glob('$HOME/code/aludra/blocks/*/src/block.json'))]"
 ```
+
+### Aludra block or core blocks?
+
+Decide per section, before writing markup. Compare the block (its pattern and `style.scss`) with the source
+section on three points:
+
+1. **Frame:** background, border, shadow, bars, hover lift, padding
+2. **Heading style:** size, alignment, labels above the heading
+3. **Grid:** number and width of columns, image shape
+
+| What the design overrides | Build it as |
+|---------------------------|-------------|
+| None, one or two of the three | The Aludra block, with a style variation or a little CSS |
+| All three | A core-block pattern: the block would be an empty wrapper that you first undo |
+| Little, but one missing option causes most of the CSS | The Aludra block now. When other sites would want the option too, propose it to the user as an Aludra pull request |
+
+A block that brings **behaviour** (carousel, tabs, menu, form card) stays an Aludra block, also when all three
+change. Never register a custom block in the theme. A layout that comes back on a second or third site is a
+candidate for Aludra.
+
+**What it saves, measured once.** On a fashion page with little decoration, three sections were built both
+ways with the same pixels as result. The model cards (`feature-cards`, all three points overridden) went from
+145 to 98 lines of CSS. The boards (`split-section`) did not get shorter and the contact section
+(`spine-section`) went from 50 to 41. So the exception is worth it for a section like the first, and not as a
+way to shrink the stylesheet: most of the CSS was the page's own layout. The hero was the third case:
+`hero-photo` lacked two options, which became part of Aludra 2.48.
+
+Write the outcome in a table before you build, and put it in the report:
+
+| Section | Block or core | Pattern copied | Why |
+|---------|---------------|----------------|-----|
+| Hero | `aludra/hero-photo` | `section-hero-photo.php` | fits, Middle left style |
+| Models | core blocks | – | frame, heading and grid all differ |
 
 ## 2. Copy the wrapper markup. Don't write it from scratch.
 
@@ -267,8 +305,16 @@ rules have to be moved into the theme as well, in this order:
     (copy it, change the namespace, slugs and wording, and `require_once` it in `functions.php`
     inside `is_admin()`).
 
-**Size as a signal, both ways.** If the design layer block grows to hundreds of lines, a block
-or variation was probably skipped (step 1). If it is empty while the source has a clear design of
+**Size as a signal, both ways.** A design layer of hundreds of lines is a reason to look per
+section, not proof of a mistake: a page with its own layout needs CSS with any block. Give every section one
+comment that starts with its name (`/* Models: … */`) and count the lines per section:
+
+```bash
+awk '/design layer/{f=1} f&&/^\/\* /{s=$0; sub(/^\/\* /,"",s); sub(/[:,.*(].*/,"",s)} f{n[s]++} END{for(k in n) print n[k], k}' style.css
+```
+
+For the longest ones, check whether a block or variation was skipped, whether the block should have been core
+blocks, or whether one missing option causes it (step 1). Put the counts in the report. If the layer is empty while the source has a clear design of
 its own, the design layer was skipped, and the page will look like the starter. A `style.css` the
 same size as the starter's is not a success by itself.
 
