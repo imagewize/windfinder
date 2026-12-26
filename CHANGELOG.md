@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `demo-project-setup` 1.15.0: new projects no longer repeat the design of recent ones. Set-up reads which design systems, fonts and heroes the last four neighbouring projects used and names them in prompt 1 as choices to avoid; the brief's own wishes win, and a repeat needs a reason. Stage 1 now records `Design; Fonts; Hero` in its Outcome cell ([#190](https://github.com/imagewize/windfinder/issues/190)).
 - `README.md`: mentions `project-preflight` in "Start a new site" and in the set-up step.
 
 ## [1.35.0] - 2026-12-25

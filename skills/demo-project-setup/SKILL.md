@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.14.0"
+  version: "1.15.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -203,10 +203,41 @@ cp SKILL_DIR/scripts/fetch-photos.mjs <project-dir>/scripts/fetch-photos.mjs
 | `{{BRIEF_BULLETS}}` | the brief as `- Label: text` lines, references with what to take from each and "do not copy its name, logo, layout or copy" |
 | `{{SECTIONS}}` | the sections in order, forms with their fields |
 | `{{VISUALS_RULE}}` | photos: "Images: use only the files in images/ (credits in images/CREDITS.md), as <img> with width, height, alt text and loading=\"lazy\" except the hero. No url() backgrounds, no external image URLs." Drawings: "Use inline SVG line drawings or CSS compositions, so the file needs no images." |
-| `{{DESIGN_CATEGORIES}}` | one to three category names from `design-system-library`'s `design-systems/catalog.md` (`## Fashion & Apparel` and so on) |
-| `{{FONT_AND_COLOUR_RULE}}` | the user's wishes, plus "fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them" |
+| `{{DESIGN_CATEGORIES}}` | one to three category names from `design-system-library`'s `design-systems/catalog.md` (`## Fashion & Apparel` and so on). A category that a recent project used is fine: `{{AVOID_RULE}}` keeps the agent from taking the same system from it |
+| `{{FONT_AND_COLOUR_RULE}}` | the user's wishes, plus "fonts open-licence and available as woff2 (Fontsource or Google Fonts), so the block theme can bundle them". Name a font only when the user did: a font you suggest here is the font every run picks |
+| `{{AVOID_RULE}}` | the designs of recent projects, see "Recent designs" below. Nothing to avoid: remove the placeholder |
 | `{{IMAGE_NEEDS}}`, `{{IMAGE_INSTRUCTIONS}}` | how many photos, which orientations, for which sections |
 | `{{SECTION_BLOCK_MAP}}` | Mode B only, see below |
+
+**Recent designs.** Left alone, an agent picks the same fonts and the same hero for every project.
+Look at what the neighbouring projects used, before you write the new `PROMPTS.md`.
+`<projects-dir>` is the folder that `<project-dir>` is in:
+
+```bash
+grep -n "^| 1 |" <projects-dir>/*/PROMPTS.md
+```
+
+"No such file" or "no matches found" means there are no earlier projects: remove the placeholder.
+
+- Use only rows of a stage 1 that has run and picked a design. Skip "Not run yet" and projects
+  without a prototype, such as an Elayne child theme.
+- With more than four left, use the four whose `index.html` was committed last:
+  `git -C <projects-dir>/<project> log -1 --format=%as -- index.html`.
+- The Outcome cell holds `Design: …; Fonts: …; Hero: …`. In an older project a part can be missing:
+  look for it in the text under stage 1 of that file, then in the font tokens and the first section
+  of its `index.html`. Leave out what you cannot find; do not guess.
+
+Fill `{{AVOID_RULE}}` with the names you found, each font on its own and not as a pair (two projects
+can share a heading font and differ in the body font):
+
+> Variety: recent projects already used the following, so choose something else. Design systems or
+> anchors: Savor, Muuto. Fonts: Fraunces, Hanken Grotesk, Literata. Hero: full-bleed photo with the
+> text at the bottom. What the brief asks for always wins, and a repeat is allowed when it clearly
+> fits best: then add "Repeat: <reason>" to the Outcome cell.
+
+Leave out anything the user asked for in this brief. Write design names only, never the names of the
+other projects or clients. The starter theme and Aludra are shared by every Mode B project on
+purpose: they are not something to vary.
 
 **Shop (`winespring-mode-b`).** The Mode B texts in the template name Aviendha. Write Winespring and
 `~/code/winespring` there instead, and in prompt 4 replace "no WooCommerce mini-cart or account
@@ -240,6 +271,9 @@ usual trap:
 | Heading and text beside a photo or drawing | `aludra/hero-split` (`section-hero-split.php`) | |
 | A full-bleed photo with text over it | `aludra/hero-photo` (`section-hero-photo.php`, Aludra 2.45+); for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
 | Text only, no image | `aludra/hero-banner` (`section-hero-banner.php`) | |
+
+When the brief leaves the hero open, stage 1 chooses it. Write the hero line in the section-to-block
+list with the candidates and "whichever matches the hero in index.html".
 
 Check a block's own description before relying on it for an image:
 
