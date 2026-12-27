@@ -307,6 +307,20 @@ rules have to be moved into the theme as well, in this order:
     `readme.txt`, and the dismissible admin notice from `~/code/winespring/inc/plugin-recommendations.php`
     (copy it, change the namespace, slugs and wording, and `require_once` it in `functions.php`
     inside `is_admin()`).
+12. **Three recurring layout faults, and their fixes.** These survive a size-only parity check
+    (equal box, wrong place or paint), so check them by name in the design layer and confirm with
+    `parity.mjs`, which reports position, order, colour and containment per named pair:
+    - **Contact Form 7 inputs:** set `box-sizing: border-box` on them. With the default
+      `content-box`, a date input set to `width: 100%` is its padding and border wider than its
+      grid cell and overlaps the next field, without any horizontal page scroll.
+    - **Core navigation toggle as a text button:** when restyling the hamburger as a word, set
+      `align-items: center` on it, or the word sits at the top of its 44px tap target.
+    - **`max-width` inside a constrained group:** a child of a `layout: constrained` group gets
+      `margin-inline: auto` from core; adding `max-width` on top keeps those auto side margins
+      and indents the text instead of capping the measure. Core sets those margins with
+      `!important`, so a plain `margin-inline: 0` does nothing: set the group's layout to
+      `"justifyContent":"left"` (all its children align left), or for one element write
+      `margin-inline: 0 !important`.
 
 **Size as a signal, both ways.** A design layer of hundreds of lines is a reason to look per
 section, not proof of a mistake: a page with its own layout needs CSS with any block. Give every section one

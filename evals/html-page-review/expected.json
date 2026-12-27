@@ -1,0 +1,25 @@
+{
+  "description": "Answer key for the parity-gate eval: each fault planted in fixture/build.html that parity.mjs must report when it compares fixture/build.html (B) against fixture/source.html (A). Patterns are regular expressions matched against the report section of the given width (\"any\" matches every width).",
+  "widths": [390, 1280],
+  "pairs": [
+    ".nav-toggle|.nav-toggle",
+    ".story p|.story p",
+    ".story a|.story a",
+    ".contact .media|.contact .media",
+    ".contact .fields input[type=date]|.contact .fields input[type=date]",
+    "footer .inner p|footer .inner p",
+    ".fields .full|.fields .full",
+    ".fields .spans|.fields .spans",
+    ".fields .first|.fields .first",
+    ".fields .second|.fields .second"
+  ],
+  "expected": [
+    { "id": "toggle-text-at-top-of-box", "width": "any", "pattern": "pair \\.nav-toggle \\| \\.nav-toggle #1: text sits A \\(13, 13\\)px, B \\(13, [0-9]+\\)px from the box edge" },
+    { "id": "story-paragraphs-indented", "width": "any", "pattern": "pair \\.story p \\| \\.story p #1: x offset A 24px, B [0-9]+px \\([0-9]+px apart\\)" },
+    { "id": "image-below-form", "width": "any", "pattern": "pair \\.contact \\.media \\| \\.contact \\.media #1: y within its section A [0-9]+px, B [0-9]+px" },
+    { "id": "date-input-overflows-grid-cell", "width": "any", "pattern": "input\\[type=date\\] \\| \\.contact \\.fields input\\[type=date\\] #1: right edge passes its container — A no, B 30px past its grid cell" },
+    { "id": "footer-padded-twice", "width": "any", "pattern": "pair footer \\.inner p \\| footer \\.inner p #1: x offset A 24px, B 48px" },
+    { "id": "links-dark-instead-of-muted", "width": "any", "pattern": "pair \\.story a \\| \\.story a #1: text colour A rgb\\(102, ?112, ?133\\), B rgb\\(17, ?24, ?39\\)" },
+    { "id": "footer-text-faded-by-alpha", "width": "any", "pattern": "pair footer \\.inner p \\| footer \\.inner p #1: text colour A rgb\\(34, ?34, ?34\\), B rgba\\(34, ?34, ?34, ?0\\.4\\)" }
+  ]
+}
