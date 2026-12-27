@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `html-to-block-theme` 1.16.1: step 7 of `composing-with-aludra.md` no longer has forks copy `!important` where Aludra releases after 2.48.3 drop it (imagewize/aludra#104).
+
 ## [1.39.0] - 2026-12-26
 
 ### Added
