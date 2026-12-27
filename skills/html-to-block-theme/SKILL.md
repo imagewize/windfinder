@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.16.0"
+  version: "1.17.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -190,7 +190,12 @@ steps 3 and 5). End the conversion with the report in `conversion-report.md`.
 
 **Parity gate, before the first sentinel run.** Run `html-page-review/parity.mjs` on the prototype
 and the live site. It prints the differences in horizontal scroll, headings (count, text, size,
-weight, line height) and the boxes of the selector pairs you name, per width:
+weight, line height) and, for the selector pairs you name, per width: box size, x offset, y offset
+inside its section (a reordered block), markup order, text and background colour, the offset of
+the text inside its box (a label at the top of its tap target) and containment (a right edge
+passing its parent's content edge or its grid cell, e.g. a content-box date input overlapping
+the next field). A pair with equal boxes in a different place, order or colour is still a
+difference.
 
 ```bash
 node <html-page-review skill folder>/parity.mjs file://<project>/index.html https://<site>.test/ --widths 390,820,1280 --pair '.card|.wp-block-group.card'
@@ -214,10 +219,17 @@ fixes are in `references/troubleshooting.md`, "Editor Parity Gap".
 **After the conversion: the design pass.** Run it in two kinds of rounds, never mixed:
 
 1. **Compare, no edits.** Screenshots of the source and the site at 1440px and 390px (open mobile
-   menu included), then a numbered list of differences per section: width, what the source shows,
-   what the site shows, and the file it likely comes from. Sorted by how visible, unsure ones
-   marked. The user picks the numbers to fix.
-2. **Apply the chosen numbers**, edits first, then the checks. Nothing else.
+   menu included), then a numbered list of differences per section: position (x, y within the
+   section), size, colour, order and containment — `parity.mjs` reports all of these for the
+   selector pairs you name — plus what the source shows, what the site shows, and the file it
+   likely comes from. Sorted by how visible, unsure ones marked. The user picks the numbers to
+   fix. A compare round is done only after the last edit of the round, when every screenshot
+   slice of both pages has been opened side by side at each width — the closed and the open menu
+   included. Section heights are not evidence of a match. An "accepted difference" needs both x
+   and width measured, not just a height.
+2. **Apply the chosen numbers**, edits first, then the checks. Nothing else. End every apply
+   round with a fresh `parity.mjs` compare run on both pages — not a re-check of only the
+   numbers that were applied.
 
 Measure with `html-page-review/measure.mjs` (boxes and computed styles on the live site at an
 exact width, after a click or a hover), on both the source and the site, before and after each

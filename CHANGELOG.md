@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `html-page-review` 1.12.0: `parity.mjs` compares position and paint for the named pairs, not only box size — x offset, y offset inside the section (a reordered block), markup order, text and background colour, the offset of the text inside its box (a label at the top of its tap target) and containment (a right edge passing the parent's content edge or the grid cell, e.g. a content-box date input overlapping the next field). `measure.mjs` reports the fields behind them per item: the section's box, parent/grid-cell containment, text offset and sibling index. `evals/html-page-review/` runs the gate on a fixture with the six faults from issue #199 and fails when one is not reported (6 of 6 on the last run).
+- `html-to-block-theme` 1.17.0: a stricter done rule for the design-pass rounds — a compare round is done only after its last edit, with every screenshot slice of both pages opened side by side at each width (closed and open menu included); an accepted difference needs both x and width measured; every apply round ends with a fresh `parity.mjs` compare, not a re-check of only the applied numbers. Mode B reference notes for the three recurring causes (border-box on Contact Form 7 inputs, `align-items: center` on a text nav toggle, resetting auto side margins under `max-width`) in `references/composing-with-aludra.md`, step 4 item 12.
+
+### Changed
+
+- `wp-frontend-builder` agent: the Mode B paragraph carries the parity done rule (fresh compare after apply rounds, side-by-side screenshot slices, x and width for an accepted difference).
+
 ## [1.39.0] - 2026-12-26
 
 ### Added

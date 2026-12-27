@@ -2,8 +2,11 @@
 // html-page-review measure script.
 //
 // Measures elements on a live page (https:// or file://) at an exact viewport width, in
-// headless Chrome, and prints JSON: per selector the box (x, y, w, h), a few computed styles
-// and the text, plus the page's scroll width. Optionally clicks or hovers an element first,
+// headless Chrome, and prints JSON: per selector the box (x, y, w, h, right, bottom), a few
+// computed styles and the text, plus the page's scroll width. Each item also reports its
+// section's box, containment (does its right edge pass its parent's content edge or its grid
+// cell's), the offset of its text inside its box and its index among its siblings — what
+// parity.mjs compares beyond size. Optionally clicks or hovers an element first,
 // so an open mobile menu or a hover colour can be measured.
 //
 // No npm packages: Node 22+ (built-in fetch and WebSocket) and Google Chrome or Chromium.
@@ -22,7 +25,10 @@
 //     --select '.is-menu-open .wp-block-navigation-item__content' --all
 //
 // --select   CSS selector to measure; repeat it. Reports the first match, or every match
-//            with --all.
+//            with --all. Each item also carries what the parity checks need: the box of its
+//            section, its parent's content-box right edge and grid cell right edge (with
+//            overflowsParent / overflowsCell flags for containment), the offset of its text
+//            inside its box (textOffset), and its index among its parent's children (domIndex).
 // --click    Click this element (centre) after load, then wait --wait ms.
 // --hover    Move the mouse onto this element after load (and after --click), then wait.
 // --props    Computed styles to report (default: display, box-sizing, color,
@@ -82,6 +88,31 @@ function fail(msg) {
 // Runs in the page. Returns plain data only.
 function measureInPage(selectors, props, all) {
   const r = (n) => Math.round(n * 10) / 10;
+  // Right edge of the element's grid cell, from the parent's resolved track sizes, or null
+  // when the parent is not a row-flow grid or the placement does not resolve. Auto-placed
+  // items (computed gridColumnStart "auto") get the column their DOM index implies.
+  function gridCellRight(el) {
+    const p = el.parentElement;
+    if (!p) return null;
+    const pcs = getComputedStyle(p);
+    if (!/grid/.test(pcs.display) || !/^row/.test(pcs.gridAutoFlow || 'row')) return null;
+    const tracks = pcs.gridTemplateColumns.split(/\s+/).map(parseFloat);
+    if (!tracks.length || tracks.some((t) => !Number.isFinite(t))) return null;
+    const ecs = getComputedStyle(el);
+    let start = parseInt(ecs.gridColumnStart, 10);
+    let end = parseInt(ecs.gridColumnEnd, 10);
+    const endSpan = String(ecs.gridColumnEnd).match(/span\s+(\d+)/i);
+    const span = endSpan ? parseInt(endSpan[1], 10) : 1;
+    if (!Number.isFinite(start)) start = (Array.prototype.indexOf.call(p.children, el) % tracks.length) + 1;
+    if (!Number.isFinite(end)) end = start + span;
+    if (end <= start) end = start + 1;
+    const gap = parseFloat(pcs.gridColumnGap) || 0;
+    const pb = p.getBoundingClientRect();
+    const pl = pb.left + (parseFloat(pcs.paddingLeft) || 0) + (parseFloat(pcs.borderLeftWidth) || 0);
+    let right = pl;
+    for (let i = start - 1; i < Math.min(end - 1, tracks.length); i++) right += tracks[i] + gap;
+    return r(right - gap);
+  }
   const out = {
     url: location.href,
     viewport: { width: innerWidth, height: innerHeight },
@@ -100,9 +131,30 @@ function measureInPage(selectors, props, all) {
         const cs = getComputedStyle(el);
         const styles = {};
         for (const p of props) styles[p] = cs.getPropertyValue(p);
+        const section = el.closest('section, header, footer, main > *');
+        const sb = section ? section.getBoundingClientRect() : null;
+        const parent = el.parentElement;
+        const pb = parent ? parent.getBoundingClientRect() : null;
+        const pcs = parent ? getComputedStyle(parent) : null;
+        const parentContentRight = pb ? r(pb.right - (parseFloat(pcs.paddingRight) || 0) - (parseFloat(pcs.borderRightWidth) || 0)) : null;
+        const cellRight = gridCellRight(el);
+        let textOffset = null;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const tr = range.getBoundingClientRect();
+        if (tr.width > 0 || tr.height > 0) textOffset = { x: r(tr.left - b.left), y: r(tr.top - b.top) };
         return {
           text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60),
           box: { x: r(b.left), y: r(b.top), w: r(b.width), h: r(b.height), right: r(b.right), bottom: r(b.bottom) },
+          section: sb ? { x: r(sb.left), y: r(sb.top), w: r(sb.width), h: r(sb.height) } : null,
+          containment: {
+            parentContentRight,
+            cellRight,
+            overflowsParent: parentContentRight !== null && b.right > parentContentRight + 0.5,
+            overflowsCell: cellRight !== null && b.right > cellRight + 0.5,
+          },
+          textOffset,
+          domIndex: parent ? Array.prototype.indexOf.call(parent.children, el) : null,
           visible: b.width > 0 && b.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none',
           hovered: el.matches(':hover'),
           classes: typeof el.className === 'string' ? el.className.slice(0, 160) : '',

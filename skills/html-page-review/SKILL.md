@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.11.0"
+  version: "1.12.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -30,7 +30,14 @@ You review. You do not fix. Never edit the page under review.
   before the first sentinel run in the demo flow (`demo-project-setup`, stage 4).
   `parity.mjs` does the diff for you: `node /ABS/SKILL/DIR/parity.mjs <prototype> <live>
   --widths 390,820,1280 --pair '.card|.card'` lists horizontal scroll, heading count, text and
-  font-size, weight and line-height differences and the box size of any selector pairs you name, per width.
+  font-size, weight and line-height differences, per width, and for every selector pair you
+  name also position and paint: x offset, y offset inside its section (a reordered block), markup
+  order, text colour, background colour, the offset of the text inside its box (a label at the
+  top of its tap target) and containment (a right edge passing its parent's content edge or its
+  grid cell, e.g. a content-box input overlapping the next field). Section heights are not
+  evidence of a match: a pair with equal boxes can still sit in another place, in another order
+  or in another colour. `evals/html-page-review/` in the toolbox runs the gate on a fixture with
+  six such faults and fails when one is not reported.
   It starts Chrome once per page and width, so name all pairs in one run. Read each
   line as a question, not a fault: a container that is a little wider, an accordion left open or
   a heading class added on purpose will show up. Write the ones that are wanted into REVIEW.md
@@ -103,7 +110,9 @@ default style list; `--wait` sets the pause after a click (600ms). Run the same 
 source `index.html` and on the site, and compare the numbers: that is the evidence for "matches"
 or "differs". Use it, never a DevTools script of your own, `node -e` or `python3`. The user
 allowlists the scripts by their path, so they run without a prompt. (`chrome.mjs` is their shared
-helper; it is not run directly.)
+helper; it is not run directly.) Each item also reports its section's box, containment (whether
+its right edge passes its parent's content edge or its grid cell), the offset of its text inside
+its box and its index among its siblings — the fields `parity.mjs` compares beyond size.
 
 ### The WordPress editor against the front end: `editor-parity.mjs`
 

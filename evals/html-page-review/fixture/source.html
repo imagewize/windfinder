@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity fixture — source (reference)</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #222; }
+  header.site { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; border-bottom: 1px solid #eee; }
+  .nav-toggle { display: flex; align-items: center; width: 132px; height: 44px; padding: 0 12px; border: 1px solid #ccc; box-sizing: border-box; font-size: 16px; }
+  section { padding: 24px; }
+  .story p { max-width: 60ch; margin: 0 0 12px; }
+  .story a { color: #667085; }
+  .contact .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fields input { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #ccc; font-size: 16px; }
+  footer.site { padding: 24px; border-top: 1px solid #eee; }
+  footer .inner { max-width: 60ch; }
+</style>
+</head>
+<body>
+<header class="site">
+  <span class="brand">Fixture</span>
+  <button class="nav-toggle">Menu</button>
+</header>
+<main>
+  <section class="story">
+    <h1>Story</h1>
+    <p>First paragraph with a <a href="#">muted link</a> inside it.</p>
+    <p>Second paragraph of the story section.</p>
+  </section>
+  <section class="contact">
+    <h2>Contact</h2>
+    <div class="wrap">
+      <img class="media" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="" width="320" height="180">
+      <form>
+        <div class="fields">
+          <input type="date" name="date">
+          <input type="text" name="name" placeholder="Name">
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="inner"><p>Footer content</p></div>
+</footer>
+</body>
+</html>
