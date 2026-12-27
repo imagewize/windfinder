@@ -91,7 +91,11 @@ No shell access? [`CHAT.md`](prompts/design-from-brief/CHAT.md) turns a brief in
 
 Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
 
-![Terminal recording of vibe --agent wp-reviewer reviewing the latest commit in windfinder: the agent loads the code-review skill, runs git checks and reports an OVERALL ASSESSMENT](docs/assets/vibe-agent-demo.gif)
+![Terminal recording of Mistral Vibe's wp-frontend-builder setting up a demo for an invented café-restaurant: brief, local Valet site, Unsplash photos and three design mock-ups](docs/assets/europa-demo.gif)
+
+<sub>`demo-project-setup` from one brief, sped up, with some log lines removed. It ends with three design options to choose from:</sub>
+
+![Three homepage mock-ups for the café Europa: a warm off-white layout, an editorial layout with a large condensed headline, and a dark layout with the headline in a white box over the photo](docs/assets/europa-designs.jpg)
 
 ## From design to live site
 
