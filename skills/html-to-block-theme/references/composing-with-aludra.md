@@ -273,11 +273,10 @@ rules have to be moved into the theme as well, in this order:
    at 0,3,0). A rule with fewer classes loses silently: the quote card stayed white with a 12px
    radius, the CTA button kept `border-radius: 10px` and the hero button its drop shadow. Copy the
    block's own selector and add a class (or repeat it). Use `!important` only where the installed
-   Aludra rule has it, with a comment saying so. Aludra releases after 2.48.3 drop it from
-   `feature-cards`, `hero-banner`, `icon-grid`, `photo-grid` and `cta-banner` (imagewize/aludra#104),
-   except `border-radius` and `padding` on the stacked search of the canvas hero on phones, so don't
-   carry it over from an older fork. Other blocks still use it. Check the installed version's
-   `style.scss`, then the computed style in the browser.
+   Aludra rule has it, with a comment saying so. Aludra releases after 2.48.3 drop most of them
+   (imagewize/aludra#104), so don't carry them over from an older fork. `carousel` and `mega-menu`
+   still use it, as do a few rules that beat inline styles (`cta-columns` and the canvas hero search
+   on phones). Check the installed version's `style.scss`, then the computed style in the browser.
 8. **Layout classes on grid containers.** A `core/group` with `"layout":{"type":"constrained"}`
    gets `has-global-padding` (56px of side padding inside a full-width block), and its children
    get `margin-inline: auto` and `max-width`, which staircases headings and pulls grid items off
