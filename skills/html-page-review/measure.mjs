@@ -29,6 +29,9 @@
 //            section, its parent's content-box right edge and grid cell right edge (with
 //            overflowsParent / overflowsCell flags for containment), the offset of its text
 //            inside its box (textOffset), and its index among its parent's children (domIndex).
+// --section  Selector (a list is fine) for what counts as a section; each item reports the
+//            box of its nearest match (default: section, header, footer, main .alignfull,
+//            main > *).
 // --click    Click this element (centre) after load, then wait --wait ms.
 // --hover    Move the mouse onto this element after load (and after --click), then wait.
 // --props    Computed styles to report (default: display, box-sizing, color,
@@ -49,8 +52,11 @@ const DEFAULT_PROPS = [
   'padding', 'margin', 'border-radius', 'justify-content', 'align-items', 'transition',
 ];
 
+// What counts as a section. .alignfull catches block themes whose full-width bands are divs.
+const DEFAULT_SECTION = 'section, header, footer, main .alignfull, main > *';
+
 function parseArgs(argv) {
-  const o = { url: null, width: 1440, height: 900, click: null, hover: null, wait: 600, props: DEFAULT_PROPS, all: false, select: [], screenshot: null, full: false };
+  const o = { url: null, width: 1440, height: 900, click: null, hover: null, wait: 600, props: DEFAULT_PROPS, all: false, select: [], screenshot: null, full: false, section: DEFAULT_SECTION };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => { const v = argv[++i]; if (v === undefined) fail(`${a} needs a value`); return v; };
@@ -62,6 +68,7 @@ function parseArgs(argv) {
     else if (a === '--props') o.props = next().split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--select') o.select.push(next());
     else if (a === '--all') o.all = true;
+    else if (a === '--section') o.section = next();
     else if (a === '--screenshot') o.screenshot = next();
     else if (a === '--full') o.full = true;
     else if (a === '-h' || a === '--help') { usage(); process.exit(0); }
@@ -76,7 +83,7 @@ function parseArgs(argv) {
 }
 
 function usage() {
-  console.log('node measure.mjs <url> [--width N] [--height N] [--click SEL] [--hover SEL] [--wait MS] [--props a,b] [--all] [--select SEL ...] [--screenshot FILE.png [--full]]');
+  console.log('node measure.mjs <url> [--width N] [--height N] [--click SEL] [--hover SEL] [--wait MS] [--props a,b] [--all] [--section SEL] [--select SEL ...] [--screenshot FILE.png [--full]]');
 }
 
 function fail(msg) {
@@ -86,32 +93,48 @@ function fail(msg) {
 }
 
 // Runs in the page. Returns plain data only.
-function measureInPage(selectors, props, all) {
+function measureInPage(selectors, props, all, sectionSel) {
   const r = (n) => Math.round(n * 10) / 10;
   // Right edge of the element's grid cell, from the parent's resolved track sizes, or null
-  // when the parent is not a row-flow grid or the placement does not resolve. Auto-placed
-  // items (computed gridColumnStart "auto") get the column their DOM index implies.
+  // when the parent is not a left-packed row-flow grid or the placement does not resolve. A
+  // numbered line (negative ones count from the end) gives the start column; an auto-placed
+  // item gets the column its own left margin edge is in, so spanning siblings do not shift it.
   function gridCellRight(el) {
     const p = el.parentElement;
     if (!p) return null;
     const pcs = getComputedStyle(p);
+    const ecs = getComputedStyle(el);
     if (!/grid/.test(pcs.display) || !/^row/.test(pcs.gridAutoFlow || 'row')) return null;
+    if (!/^(normal|start|flex-start|left|stretch)$/.test(pcs.justifyContent)) return null;
+    if (/absolute|fixed/.test(ecs.position)) return null;
     const tracks = pcs.gridTemplateColumns.split(/\s+/).map(parseFloat);
     if (!tracks.length || tracks.some((t) => !Number.isFinite(t))) return null;
-    const ecs = getComputedStyle(el);
-    let start = parseInt(ecs.gridColumnStart, 10);
-    let end = parseInt(ecs.gridColumnEnd, 10);
-    const endSpan = String(ecs.gridColumnEnd).match(/span\s+(\d+)/i);
-    const span = endSpan ? parseInt(endSpan[1], 10) : 1;
-    if (!Number.isFinite(start)) start = (Array.prototype.indexOf.call(p.children, el) % tracks.length) + 1;
-    if (!Number.isFinite(end)) end = start + span;
-    if (end <= start) end = start + 1;
-    const gap = parseFloat(pcs.gridColumnGap) || 0;
-    const pb = p.getBoundingClientRect();
-    const pl = pb.left + (parseFloat(pcs.paddingLeft) || 0) + (parseFloat(pcs.borderLeftWidth) || 0);
-    let right = pl;
-    for (let i = start - 1; i < Math.min(end - 1, tracks.length); i++) right += tracks[i] + gap;
-    return r(right - gap);
+    const gap = parseFloat(pcs.columnGap) || 0;
+    const lefts = [];
+    let x = p.getBoundingClientRect().left + (parseFloat(pcs.paddingLeft) || 0) + (parseFloat(pcs.borderLeftWidth) || 0);
+    for (const t of tracks) { lefts.push(x); x += t + gap; }
+    const parse = (v) => {
+      const span = String(v).match(/^span\s+(\d+)$/);
+      if (span) return { span: parseInt(span[1], 10) };
+      if (v === 'auto') return {};
+      if (!/^-?\d+$/.test(v)) return null; // named line or area
+      const n = parseInt(v, 10);
+      return { line: n < 0 ? tracks.length + 2 + n : n };
+    };
+    const s = parse(ecs.gridColumnStart), e = parse(ecs.gridColumnEnd);
+    if (!s || !e) return null;
+    const span = s.line && e.line ? Math.abs(e.line - s.line) || 1 : s.span || e.span || 1;
+    let start;
+    if (s.line && e.line) start = Math.min(s.line, e.line) - 1;
+    else if (s.line) start = s.line - 1;
+    else if (e.line) start = e.line - 1 - span;
+    else {
+      const left = el.getBoundingClientRect().left - (parseFloat(ecs.marginLeft) || 0);
+      start = lefts.filter((l) => l <= left + 1).length - 1;
+    }
+    start = Math.min(Math.max(start, 0), tracks.length - 1);
+    const end = Math.min(start + span, tracks.length) - 1;
+    return r(lefts[end] + tracks[end]);
   }
   const out = {
     url: location.href,
@@ -131,7 +154,7 @@ function measureInPage(selectors, props, all) {
         const cs = getComputedStyle(el);
         const styles = {};
         for (const p of props) styles[p] = cs.getPropertyValue(p);
-        const section = el.closest('section, header, footer, main > *');
+        const section = el.closest(sectionSel);
         const sb = section ? section.getBoundingClientRect() : null;
         const parent = el.parentElement;
         const pb = parent ? parent.getBoundingClientRect() : null;
@@ -210,7 +233,7 @@ async function main() {
       await sleep(Math.max(o.wait, 400)); // let a hover transition finish
     }
     const res = await client.send('Runtime.evaluate', {
-      expression: `(${measureInPage.toString()})(${JSON.stringify(o.select)}, ${JSON.stringify(o.props)}, ${o.all})`,
+      expression: `(${measureInPage.toString()})(${JSON.stringify(o.select)}, ${JSON.stringify(o.props)}, ${o.all}, ${JSON.stringify(o.section)})`,
       returnByValue: true,
     });
     if (res.exceptionDetails) throw new Error(res.exceptionDetails.text);

@@ -2,8 +2,8 @@
 // Parity-gate eval for the html-page-review skill (issue #199).
 //
 // Runs skills/html-page-review/parity.mjs on the fixture pair — fixture/source.html (A, the
-// reference) against fixture/build.html (B, six planted faults) — and checks that the report
-// names every fault in expected.json. Deterministic; needs Node 22+ and Chrome, nothing else.
+// reference) against fixture/build.html (B, seven planted faults) — and checks that the report
+// names every fault in expected.json, and that source.html against itself reports nothing. Deterministic; needs Node 22+ and Chrome, nothing else.
 //
 // Usage: node evals/html-page-review/run.mjs
 // Exits 0 when every expected fault is reported, 1 otherwise. The full parity report is
@@ -21,18 +21,20 @@ const fixture = (name) => 'file://' + join(here, 'fixture', name);
 
 const key = JSON.parse(readFileSync(join(here, 'expected.json'), 'utf8'));
 
-const args = [
-  join(skillDir, 'parity.mjs'), fixture('source.html'), fixture('build.html'),
+const parity = (b) => [
+  join(skillDir, 'parity.mjs'), fixture('source.html'), fixture(b),
   '--widths', key.widths.join(','),
   ...key.pairs.flatMap((p) => ['--pair', p]),
 ];
-let report;
-try {
-  report = execFileSync('node', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
-} catch (e) {
-  console.error('parity.mjs failed:', e.stderr || e.message);
-  process.exit(1);
+function compare(b) {
+  try {
+    return execFileSync('node', parity(b), { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (e) {
+    console.error('parity.mjs failed:', e.stderr || e.message);
+    process.exit(1);
+  }
 }
+const report = compare('build.html');
 writeFileSync(join(here, 'last-report.md'), report);
 
 // Split the report into its per-width sections: "## 390px" …
@@ -53,5 +55,8 @@ for (const exp of key.expected) {
   if (hit) console.log(`PASS ${exp.id}\n     ${hit.trim()}`);
   else { failed++; console.log(`FAIL ${exp.id} (width ${exp.width})\n     expected /${exp.pattern}/`); }
 }
+const control = compare('source.html');
+const clean = /^0 differences in total\./m.test(control);
+console.log(clean ? 'PASS control: source against itself shows no difference' : `FAIL control: source against itself\n${control}`);
 console.log(`\n${key.expected.length - failed} of ${key.expected.length} faults reported. Full report: evals/html-page-review/last-report.md`);
-process.exit(failed ? 1 : 0);
+process.exit(failed || !clean ? 1 : 0);

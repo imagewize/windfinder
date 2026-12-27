@@ -272,8 +272,11 @@ rules have to be moved into the theme as well, in this order:
    `.wp-block-group.<class>` (e.g. `.wp-block-aludra-testimonial-grid .wp-block-group.testimonial-grid__card`
    at 0,3,0). A rule with fewer classes loses silently: the quote card stayed white with a 12px
    radius, the CTA button kept `border-radius: 10px` and the hero button its drop shadow. Copy the
-   block's own selector and add a class (or repeat it), and use `!important` only where Aludra
-   itself does, with a comment saying so. Check the computed style in the browser, not the CSS.
+   block's own selector and add a class (or repeat it). Use `!important` only where the installed
+   Aludra rule has it, with a comment saying so. Aludra releases after 2.48.3 drop most of them
+   (imagewize/aludra#104), so don't carry them over from an older fork. `carousel` and `mega-menu`
+   still use it, as do a few rules that beat inline styles (`cta-columns` and the canvas hero search
+   on phones). Check the installed version's `style.scss`, then the computed style in the browser.
 8. **Layout classes on grid containers.** A `core/group` with `"layout":{"type":"constrained"}`
    gets `has-global-padding` (56px of side padding inside a full-width block), and its children
    get `margin-inline: auto` and `max-width`, which staircases headings and pulls grid items off
@@ -314,8 +317,10 @@ rules have to be moved into the theme as well, in this order:
       `align-items: center` on it, or the word sits at the top of its 44px tap target.
     - **`max-width` inside a constrained group:** a child of a `layout: constrained` group gets
       `margin-inline: auto` from core; adding `max-width` on top keeps those auto side margins
-      and indents the text instead of capping the measure. Reset them (`margin-inline: 0`) when
-      the `max-width` is the constraint.
+      and indents the text instead of capping the measure. Core sets those margins with
+      `!important`, so a plain `margin-inline: 0` does nothing: set the group's layout to
+      `"justifyContent":"left"` (all its children align left), or for one element write
+      `margin-inline: 0 !important`.
 
 **Size as a signal, both ways.** A design layer of hundreds of lines is a reason to look per
 section, not proof of a mistake: a page with its own layout needs CSS with any block. Give every section one

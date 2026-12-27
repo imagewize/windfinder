@@ -36,8 +36,11 @@ You review. You do not fix. Never edit the page under review.
   top of its tap target) and containment (a right edge passing its parent's content edge or its
   grid cell, e.g. a content-box input overlapping the next field). Section heights are not
   evidence of a match: a pair with equal boxes can still sit in another place, in another order
-  or in another colour. `evals/html-page-review/` in the toolbox runs the gate on a fixture with
-  six such faults and fails when one is not reported.
+  or in another colour. A section is a `section`, `header`, `footer`, `.alignfull` inside `main`
+  or a child of `main`; when one page wraps its bands in plain divs, name them on both pages
+  with `--section 'section, .band'`. `evals/html-page-review/` in the toolbox runs the gate on a
+  fixture with seven planted faults and fails when one is not reported, or when the reference
+  page compared with itself shows a difference.
   It starts Chrome once per page and width, so name all pairs in one run. Read each
   line as a question, not a fault: a container that is a little wider, an accordion left open or
   a heading class added on purpose will show up. Write the ones that are wanted into REVIEW.md

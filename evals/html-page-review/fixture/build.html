@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parity fixture — build (six planted faults)</title>
+<title>Parity fixture — build (seven planted faults)</title>
 <style>
   body { margin: 0; font-family: system-ui, sans-serif; color: #222; }
   header.site { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; border-bottom: 1px solid #eee; }
@@ -21,9 +21,13 @@
   /* FAULT 4: content-box date input is 30px wider than its grid cell and overlaps the next field. */
   .fields input { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #ccc; font-size: 16px; }
   .fields input[type="date"] { box-sizing: content-box; padding: 14px; }
+  .fields .full { grid-column: 1 / -1; }
+  .fields .spans { grid-column: span 2; }
   footer.site { padding: 24px; border-top: 1px solid #eee; }
   /* FAULT 5: the footer is padded twice (content at x 48, source x 24). */
   footer .inner { max-width: 60ch; padding: 0 24px; }
+  /* FAULT 7: the footer text is faded by alpha only. */
+  footer .inner p { color: rgba(34, 34, 34, 0.4); }
 </style>
 </head>
 <body>
@@ -45,6 +49,10 @@
         <div class="fields">
           <input type="date" name="date">
           <input type="text" name="name" placeholder="Name">
+          <input type="text" class="full" placeholder="Full row">
+          <input type="text" class="spans" placeholder="Span two">
+          <input type="text" class="first" placeholder="After the spans">
+          <input type="text" class="second" placeholder="Second column">
         </div>
       </form>
     </div>

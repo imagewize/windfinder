@@ -15,7 +15,7 @@
 //
 // Usage:
 //   node parity.mjs <urlA> <urlB> [--widths 390,820,1280] [--headings 'h1,h2,h3']
-//                   [--pair 'selA|selB' …] [--tolerance 8] [--pos-tolerance 4]
+//                   [--pair 'selA|selB' …] [--tolerance 8] [--pos-tolerance 4] [--section SEL]
 //
 // <urlA> is the reference (the prototype or mockup), <urlB> the page being checked.
 // --widths     Viewport widths in CSS pixels (default 390,820,1280).
@@ -26,6 +26,9 @@
 //              reported at twice that, because the two pages rarely have the same container.
 // --pos-tolerance  Pixel difference in x, y-within-section that is reported (default 4). Text
 //              offset inside the box is reported at 3px.
+// --section    Selector list for what counts as a section on both pages, passed to measure.mjs.
+//              Name the band wrappers when y within a section differs only because one page
+//              wraps them in plain divs.
 //
 // Reading the result: a heading with different text or a different font size is a real
 // difference, and so is a pair that moved, changed colour or overflows its container — a box
@@ -41,18 +44,19 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const urls = [];
-const o = { widths: [390, 820, 1280], headings: ':is(h1, h2, h3):not(:is(header, footer, nav) *)', pairs: [], tol: 8, posTol: 4 };
+const o = { widths: [390, 820, 1280], headings: ':is(h1, h2, h3):not(:is(header, footer, nav) *)', pairs: [], tol: 8, posTol: 4, section: null };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--widths') o.widths = args[++i].split(',').map((n) => parseInt(n, 10));
   else if (a === '--headings') o.headings = args[++i];
   else if (a === '--pair') o.pairs.push(args[++i].split('|').map((s) => s.trim()));
   else if (a === '--tolerance') o.tol = parseFloat(args[++i]);
+  else if (a === '--section') o.section = args[++i];
   else if (a === '--pos-tolerance') o.posTol = parseFloat(args[++i]);
   else if (a === '-h' || a === '--help') { console.log(readUsage()); process.exit(0); }
   else urls.push(a);
 }
-function readUsage() { return 'node parity.mjs <urlA> <urlB> [--widths 390,820,1280] [--headings SEL] [--pair "selA|selB" ...] [--tolerance 8] [--pos-tolerance 4]'; }
+function readUsage() { return 'node parity.mjs <urlA> <urlB> [--widths 390,820,1280] [--headings SEL] [--pair "selA|selB" ...] [--tolerance 8] [--pos-tolerance 4] [--section SEL]'; }
 if (urls.length !== 2) { console.error(readUsage()); process.exit(2); }
 
 for (const p of o.pairs) if (p.length !== 2 || !p[0] || !p[1]) { console.error(`parity.mjs: --pair needs "selA|selB", got "${p.join('|')}"`); process.exit(2); }
@@ -63,7 +67,7 @@ function measure(name, url, width, selectors) {
   const started = Date.now();
   process.stderr.write(`[${++run}/${runs}] ${name} at ${width}px … `);
   const select = [...new Set(selectors)].flatMap((sel) => ['--select', sel]);
-  const out = execFileSync('node', [join(here, 'measure.mjs'), url, '--width', String(width), ...select, '--all', '--props', 'font-size,font-weight,line-height,color,background-color'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const out = execFileSync('node', [join(here, 'measure.mjs'), url, '--width', String(width), ...select, '--all', ...(o.section ? ['--section', o.section] : []), '--props', 'font-size,font-weight,line-height,color,background-color'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   process.stderr.write(`${((Date.now() - started) / 1000).toFixed(1)}s\n`);
   const data = JSON.parse(out);
   for (const [sel, e] of Object.entries(data.elements)) if (e.error) { console.error(`parity.mjs: invalid selector "${sel}"`); process.exit(2); }
@@ -78,7 +82,8 @@ const normColor = (c) => {
   if (!m) return String(c).trim().toLowerCase();
   const parts = m[1].split(',').map((s) => parseFloat(s));
   if (parts.length === 4 && parts[3] === 0) return 'transparent';
-  return 'rgb(' + parts.slice(0, 3).map((n) => Math.round(n)).join(',') + ')';
+  const rgb = parts.slice(0, 3).map((n) => Math.round(n)).join(',');
+  return parts.length === 4 && parts[3] < 1 ? `rgba(${rgb},${parts[3]})` : `rgb(${rgb})`;
 };
 const pct = (a, b) => (a === 0 ? (b === 0 ? 0 : 100) : Math.round(Math.abs(b - a) / a * 1000) / 10);
 const lines = [];
