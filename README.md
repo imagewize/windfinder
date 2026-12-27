@@ -129,7 +129,7 @@ Why they behave the way they do: [design principles](docs/principles.md).
 
 **Using Windfinder? Please [star the repo](https://github.com/imagewize/windfinder/stargazers).** Plugin installs and updates show up on GitHub only as anonymous clones, which can't be told apart from bots, so stars are the one signal of how many people actually use it — and what keeps it maintained.
 
-Want this set up for your agency, tuned to your stack and repo? [Imagewize does it at a fixed price](https://imagewize.com/contact/).
+Want this set up for your agency, tuned to your stack and repo? [Imagewize does it at a fixed price](https://imagewize.com/ai-agent-setup-wordpress-agencies/).
 
 ## License
 
