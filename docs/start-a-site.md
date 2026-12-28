@@ -41,34 +41,32 @@ the project's `.claude/settings.json` (or with `/permissions`):
 
 Only want one designed page, or working in a chat app? Use [`prompts/design-from-brief/`](../prompts/design-from-brief/) instead.
 
-Pick one of three. In Claude Code the skill is `windfinder:demo-project-setup`; "Load
-demo-project-setup" works too, or start the prompt with `/windfinder:demo-project-setup`.
+The recommended way is the slash command in Option 0 — one line, nothing to look up. Paste a
+prompt (Options A and B) when you want the text itself. In Claude Code the skill is
+`windfinder:demo-project-setup`; "Load demo-project-setup" works too, or start the prompt with
+`/windfinder:demo-project-setup`.
 
-### Option 0: slash command — nothing to write
+### Option 0: slash command — the recommended start
 
-The skill is user-invocable, so start the agent session, then type the slash command with the
-brief as its arguments (same in both tools):
+Start the agent session, then type one line (same in both tools):
+
+```
+/demo-project-setup a bakery in ~/code/bakery-demo
+```
+
+```
+/windfinder:demo-project-setup a bakery in ~/code/bakery-demo   # Claude Code
+```
+
+More arguments can follow — environment, base theme, `pages …`, `blog …`, language, visuals
+(`photos` or `drawings`), `repo owner/name`:
 
 ```
 /demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
 ```
 
-```
-/windfinder:demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
-```
-
-Order: type of site, `in <folder>`, environment, base theme, `pages …`, `blog …`, language, visuals
-(`photos` or `drawings`), `repo owner/name`. Leave out what you do not care about — the rest gets
-the defaults of Option A below, stated as assumptions. The full grammar is in the skill under
-"Slash-command arguments".
-
-To see the prompt text instead — a plain session, a chat app, or to save it as the project's
-`INITIAL-PROMPT.md` — run the generator script, which asks the same questions and prints the
-Option A prompt:
-
-```bash
-node ~/code/windfinder/skills/demo-project-setup/scripts/new-demo-prompt.mjs
-```
+Leave out what you do not care about — the rest gets the defaults of Option A below, stated as
+assumptions. The full grammar is in the skill under "Slash-command arguments".
 
 ### Option A: paste a short prompt, the agent fills the gaps
 

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `demo-project-setup` 1.20.0: slash-command arguments — `/demo-project-setup a garden design company in ~/code/garden-demo valet …` (Mistral Vibe) and `/windfinder:demo-project-setup …` (Claude Code) start the setup directly, with no prompt to write. The grammar lives in the skill under "Slash-command arguments", and `scripts/new-demo-prompt.mjs` prints the same prompt as text for plain sessions, optionally saved as the project's `INITIAL-PROMPT.md`. `docs/start-a-site.md` gains Option 0.
+- `demo-project-setup` 1.20.0: slash-command arguments — `/demo-project-setup a bakery in ~/code/bakery-demo` (Mistral Vibe) and `/windfinder:demo-project-setup …` (Claude Code) start the setup directly, with no prompt to write. `docs/start-a-site.md` makes the slash command the recommended start (Option 0). The grammar lives in the skill under "Slash-command arguments".
 
 ### Changed
 

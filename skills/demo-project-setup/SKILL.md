@@ -38,8 +38,8 @@ the brief — no prompt to write or read:
 
 - Mistral Vibe: `/demo-project-setup <arguments>`. The first user message is the literal
   `/demo-project-setup <arguments>` text; parse the arguments from it.
-- Claude Code: `/windfinder:demo-project-setup <arguments>`. The arguments are substituted for
-  `$ARGUMENTS` in the skill text and remain visible in the first user message.
+- Claude Code: `/windfinder:demo-project-setup <arguments>` (the arguments reach the skill and
+  stay visible in the first user message).
 
 Arguments are plain words in this order; every later one may be left out and gets its default:
 
@@ -58,13 +58,14 @@ Arguments are plain words in this order; every later one may be left out and get
 
 Example: `/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos`
 
-Fill the step 1 table from the arguments and state each default you applied as an assumption in
-the one message, then go on — with arguments given, do not ask questions. With no arguments, ask
-once as in step 1.
+Fill the step 1 table from the arguments. With arguments given, ask only when a required value
+is missing — the project folder, or the site path and URL for `existing`; otherwise state each
+default you applied as an assumption in the one message and go on. With no arguments, ask once
+as in step 1. A `repo owner/name` argument counts as the approval step 5 would ask for: create the
+private repository and push without asking again.
 
-To see the prompt text instead of running the setup (a plain session, a chat app, or to save it),
-run `scripts/new-demo-prompt.mjs`: it asks the same questions and prints the Option A prompt of
-`docs/start-a-site.md`, and `--out <project-dir>/INITIAL-PROMPT.md` saves it there.
+To see the prompt as text instead of running the setup (a plain session, a chat app), use
+Option A or B in `docs/start-a-site.md`.
 
 ## Rules
 
@@ -325,10 +326,11 @@ grep -n "description" ~/code/aludra/blocks/<block>/src/block.json
 Then check that no placeholder or template comment is left:
 
 ```bash
-grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/INITIAL-PROMPT.md <project-dir>/images/CREDITS.md <project-dir>/setup.yml
+grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/images/CREDITS.md <project-dir>/setup.yml
 ```
 
-It must print nothing.
+It must print nothing. (`INITIAL-PROMPT.md` is not in the list: it holds the verbatim starter
+prompt, which may itself contain those sequences.)
 
 **Photos already in `images/`, or a site with drawings?** Handle the photos as in step 7 and choose the
 design (step 7, point 6) before the first commit. Otherwise
@@ -724,7 +726,6 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 | `references/design-choice.md` | How to choose the design from three mock-ups (step 7, point 6) |
 | `scripts/resize-images.sh` | Resizes `images/` to at most 1600px wide (macOS `sips`) |
 | `scripts/fetch-photos.mjs` | Optional: searches Unsplash (with an `UNSPLASH_ACCESS_KEY` in the project's `.env`) and Openverse (no key), makes a numbered contact sheet, and downloads only the chosen photos into `images/` (step 7) |
-| `scripts/new-demo-prompt.mjs` | Prints the Option A initial prompt of `docs/start-a-site.md`, from flags or asked interactively; `--out` saves it as the project's `INITIAL-PROMPT.md` |
 
 A filled-in example of this setup, with every run recorded, is the
 [Architect Demo `PROMPTS.md`](https://github.com/imagewize/architect-demo/blob/main/PROMPTS.md).
