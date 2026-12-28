@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.19.0"
+  version: "1.20.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -30,6 +30,41 @@ command and which prompt start stage 1.
 
 Not for changing an existing theme or for running the build stages: those are separate runs with
 `wp-frontend-builder`, using the prompts this skill writes.
+
+## Slash-command arguments
+
+The skill is `user-invocable`, so both tools start it as a slash command whose trailing words are
+the brief — no prompt to write or read:
+
+- Mistral Vibe: `/demo-project-setup <arguments>`. The first user message is the literal
+  `/demo-project-setup <arguments>` text; parse the arguments from it.
+- Claude Code: `/windfinder:demo-project-setup <arguments>`. The arguments are substituted for
+  `$ARGUMENTS` in the skill text and remain visible in the first user message.
+
+Arguments are plain words in this order; every later one may be left out and gets its default:
+
+1. Type of site (required), e.g. `a garden design company`. For a landing page say
+   `landing page for <offer>` instead.
+2. `in <project folder>`, e.g. `in ~/code/garden-demo` (required).
+3. Environment: `valet`, `ddev`, `trellis` or `existing` (default: detect and propose, as in step 1).
+4. Base theme: `aviendha-mode-b`, `winespring-mode-b`, `core-blocks-mode-a` or `elayne-child`
+   (default: propose, as in step 1).
+5. `pages <comma list>` or `pages none`, e.g. `pages Over ons, Diensten, Contact`
+   (default: propose about, services and contact).
+6. `blog <title>` or `no blog` (default: no blog).
+7. Language, e.g. `Dutch` (default: English).
+8. Visuals: `photos` or `drawings` (default: `photos`, added after setup).
+9. `repo owner/name` for a private GitHub repository (default: none; step 5 asks).
+
+Example: `/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos`
+
+Fill the step 1 table from the arguments and state each default you applied as an assumption in
+the one message, then go on — with arguments given, do not ask questions. With no arguments, ask
+once as in step 1.
+
+To see the prompt text instead of running the setup (a plain session, a chat app, or to save it),
+run `scripts/new-demo-prompt.mjs`: it asks the same questions and prints the Option A prompt of
+`docs/start-a-site.md`, and `--out <project-dir>/INITIAL-PROMPT.md` saves it there.
 
 ## Rules
 
@@ -689,6 +724,7 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 | `references/design-choice.md` | How to choose the design from three mock-ups (step 7, point 6) |
 | `scripts/resize-images.sh` | Resizes `images/` to at most 1600px wide (macOS `sips`) |
 | `scripts/fetch-photos.mjs` | Optional: searches Unsplash (with an `UNSPLASH_ACCESS_KEY` in the project's `.env`) and Openverse (no key), makes a numbered contact sheet, and downloads only the chosen photos into `images/` (step 7) |
+| `scripts/new-demo-prompt.mjs` | Prints the Option A initial prompt of `docs/start-a-site.md`, from flags or asked interactively; `--out` saves it as the project's `INITIAL-PROMPT.md` |
 
 A filled-in example of this setup, with every run recorded, is the
 [Architect Demo `PROMPTS.md`](https://github.com/imagewize/architect-demo/blob/main/PROMPTS.md).

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `demo-project-setup` 1.20.0: slash-command arguments — `/demo-project-setup a garden design company in ~/code/garden-demo valet …` (Mistral Vibe) and `/windfinder:demo-project-setup …` (Claude Code) start the setup directly, with no prompt to write. The grammar lives in the skill under "Slash-command arguments", and `scripts/new-demo-prompt.mjs` prints the same prompt as text for plain sessions, optionally saved as the project's `INITIAL-PROMPT.md`. `docs/start-a-site.md` gains Option 0.
+
 ### Changed
 
 - `README.md` is shorter: the quick start keeps only the install commands, the design-to-live-site table is now a one-line pointer to `docs/workflow.md`, and the demo screenshots, the "which skills to start with" note and the "about the name" note moved to `docs/start-a-site.md`, `docs/skills.md` and `docs/principles.md`.

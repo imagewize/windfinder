@@ -37,14 +37,40 @@ the project's `.claude/settings.json` (or with `/permissions`):
 }
 ```
 
-## 2. Paste a starter prompt
+## 2. Start the setup
 
 Only want one designed page, or working in a chat app? Use [`prompts/design-from-brief/`](../prompts/design-from-brief/) instead.
 
-Pick one of two. In Claude Code the skill is `windfinder:demo-project-setup`; "Load
+Pick one of three. In Claude Code the skill is `windfinder:demo-project-setup`; "Load
 demo-project-setup" works too, or start the prompt with `/windfinder:demo-project-setup`.
 
-### Option A: short, the agent fills the gaps
+### Option 0: slash command — nothing to write
+
+The skill is user-invocable, so start the agent session, then type the slash command with the
+brief as its arguments (same in both tools):
+
+```
+/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
+```
+
+```
+/windfinder:demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
+```
+
+Order: type of site, `in <folder>`, environment, base theme, `pages …`, `blog …`, language, visuals
+(`photos` or `drawings`), `repo owner/name`. Leave out what you do not care about — the rest gets
+the defaults of Option A below, stated as assumptions. The full grammar is in the skill under
+"Slash-command arguments".
+
+To see the prompt text instead — a plain session, a chat app, or to save it as the project's
+`INITIAL-PROMPT.md` — run the generator script, which asks the same questions and prints the
+Option A prompt:
+
+```bash
+node ~/code/windfinder/skills/demo-project-setup/scripts/new-demo-prompt.mjs
+```
+
+### Option A: paste a short prompt, the agent fills the gaps
 
 Name the type of site and the choices you care about, and let the agent invent the rest. The type
 steers the design direction, so always give it. The agent drafts the business, audience, sections
