@@ -5,6 +5,12 @@ All notable changes to the windfinder repository (formerly wp-vibe-toolbox, prev
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `demo-project-setup` 1.21.0: checks the project folder before writing anything. A folder that already holds a project stops the run, also in a run without questions, and existing files are never overwritten; a missing or empty folder, or one with only `images/`, `.env` or `INITIAL-PROMPT.md`, goes on as before. `docs/start-a-site.md` says which folder to use.
+
 ## [1.41.0] - 2026-12-28
 
 ### Added

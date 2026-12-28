@@ -70,6 +70,9 @@ More arguments can follow — environment, base theme, `pages …`, `blog …`, 
 Leave out what you do not care about — the rest gets the defaults of Option A below, stated as
 assumptions. The full grammar is in the skill under "Slash-command arguments".
 
+Use a folder that does not exist yet, or one with only your photos in `images/`. When the folder
+already holds a project, the agent stops and asks before it writes anything.
+
 ### Option A: paste a short prompt, the agent fills the gaps
 
 Name the type of site and the choices you care about, and let the agent invent the rest. The type
