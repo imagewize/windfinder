@@ -112,6 +112,11 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 - Base theme: <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>   (optional, default aviendha-mode-b)
 ```
 
+Whichever prompt you paste, the setup run saves it verbatim as `INITIAL-PROMPT.md` in the project
+folder and keeps it in the first commit, so the project records exactly how it was started. (Before
+this was automatic, you asked for the file in the prompt itself — europa-demo's initial prompt ends
+with "Keep this file (INITIAL-PROMPT.md) in the first commit.")
+
 ## 3. Confirm the choices
 
 The agent checks the machine (`valet`, `ddev`) and proposes the environment and base theme. It then
@@ -133,8 +138,11 @@ under "setup.yml". Edit the file and say so in the next session to change a choi
 ## 4. What you get
 
 A project folder with `README.md` (the brief), `AGENTS.md` (session rules), `PROMPTS.md` (one
-ready-to-paste prompt per stage), `images/CREDITS.md`, `setup.yml`, a local site with the plugins
-for the chosen environment, and a first commit. The agent ends by naming the next command.
+ready-to-paste prompt per stage), `INITIAL-PROMPT.md` (the verbatim prompt you pasted, so the
+project records how it was started — see
+[europa-demo](https://github.com/imagewize/europa-demo/blob/main/INITIAL-PROMPT.md)),
+`images/CREDITS.md`, `setup.yml`, a local site with the plugins
+for the chosen environment, and a first commit that includes `INITIAL-PROMPT.md`. The agent ends by naming the next command.
 
 A setup run ends with three design mock-ups to choose from — `demo-project-setup` from one brief,
 sped up, with some log lines removed:

@@ -37,7 +37,8 @@ vibe --agent <agent>                  # Mistral Vibe
 
 ## 0. Setup
 
-Done with the `demo-project-setup` skill. To repeat it by hand:
+Done with the `demo-project-setup` skill. The verbatim prompt that started this project is in
+[INITIAL-PROMPT.md](INITIAL-PROMPT.md), kept from the first commit. To repeat the setup by hand:
 
 **Images.** {{IMAGE_INSTRUCTIONS}}
 Use only downloaded files, never made-up stock URLs: the agent invents photo IDs, which give broken

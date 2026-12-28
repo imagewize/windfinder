@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `README.md` is shorter: the quick start keeps only the install commands, the design-to-live-site table is now a one-line pointer to `docs/workflow.md`, and the demo screenshots, the "which skills to start with" note and the "about the name" note moved to `docs/start-a-site.md`, `docs/skills.md` and `docs/principles.md`.
+- `demo-project-setup` 1.19.0: the setup run writes the verbatim starter prompt to `INITIAL-PROMPT.md` at the project root and keeps it in the first commit, so a new project records how it was started. (europa-demo has such a file because its initial prompt asked for it: "Keep this file (INITIAL-PROMPT.md) in the first commit.") The generated `PROMPTS.md` links to it from stage 0, and `docs/start-a-site.md` tells the user the prompt is saved and lists the file.
 
 ## [1.40.0] - 2026-12-27
 

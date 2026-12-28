@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.18.0"
+  version: "1.19.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -56,6 +56,11 @@ Not for changing an existing theme or for running the build stages: those are se
 - **PROMPTS.md is the record of what ran.** In the same session that completes a stage, update that
   stage's Outcome and Commit cells in the status table and its `Result:` line in the project's
   `PROMPTS.md`. A row left at "Not run yet" after the work landed misleads the next reader.
+- **Keep the initial prompt.** Write the verbatim prompt that started this run to
+  `INITIAL-PROMPT.md` at the project root and keep it in the first commit, so the project records
+  how it was started — including choices the templates cannot reconstruct, such as `--unsecure` or
+  a private repository. (europa-demo kept its starter prompt this way by asking for the file in
+  the initial prompt: [INITIAL-PROMPT.md](https://github.com/imagewize/europa-demo/blob/main/INITIAL-PROMPT.md).)
 - **Tool hygiene.** Use the edit tool, not `sed`, for values containing `|`, quotes or `$`; pass
   long values via files, not inline quoting; copy process IDs from the tool output, never retype
   them; check a tool's signature before its first call in a session (the
@@ -163,6 +168,7 @@ Then write these files with `write_file`, filled from the brief:
 | `images/CREDITS.md` | `assets/CREDITS.template.md` | header only; one row per photo |
 | `PROMPTS.md` | `assets/PROMPTS.template.md` | see below |
 | `setup.yml` | `assets/setup.template.yml` | the confirmed environment and base theme; project root, next to `README.md` |
+| `INITIAL-PROMPT.md` | written from this session's first prompt | the verbatim starter prompt; committed with the first commit |
 
 When the project uses photos, also copy the resize script:
 
@@ -284,7 +290,7 @@ grep -n "description" ~/code/aludra/blocks/<block>/src/block.json
 Then check that no placeholder or template comment is left:
 
 ```bash
-grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/images/CREDITS.md <project-dir>/setup.yml
+grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/INITIAL-PROMPT.md <project-dir>/images/CREDITS.md <project-dir>/setup.yml
 ```
 
 It must print nothing.
