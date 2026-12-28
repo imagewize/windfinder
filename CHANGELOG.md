@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `demo-project-setup` 1.22.1: the set-up report and the guided mode's brief say that the three design mock-ups come in the follow-up run, and the guided mode no longer asks for an Unsplash key before the project folder exists.
+
 ### Changed
 
 - `docs/start-a-site.md`: step 2 treats Mistral Vibe and Claude Code equally. A table gives the slash command for each tool, and every slash-command example, the guided mode included, is shown for both.

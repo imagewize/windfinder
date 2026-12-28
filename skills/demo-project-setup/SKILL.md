@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.22.0"
+  version: "1.22.1"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -94,6 +94,10 @@ Then show the finished brief in one message: every field of the step 1 table, wi
 chose yourself marked "(assumed)". Ask for an OK or corrections, and write no file before the OK. A
 repository the user named counts as the approval step 5 would ask for; on "you decide" the answer is
 no repository.
+
+With photos, say in the brief that they come after the set-up, in a second run (step 7) that also
+offers three design mock-ups to choose from. Do not ask for an Unsplash key yet: its place, the
+project's `.env`, does not exist before step 2.
 
 ## Rules
 
@@ -574,7 +578,8 @@ their credit in either case.
 - the local URL and the plugin list
 - the photos found and what is still missing (orientations, credits)
 - the preflight verdict from step 1, and each gap with the stage that needs it
-- what comes next:
+- what comes next. Say that the user has not seen a design yet: the step 7 run shows three mock-ups
+  to choose from before stage 1. When `references/design-choice.md` says to skip them, say why.
   - **Photos come later:** the list of photos to download (how many, orientation, section, about
     1600px wide, Unsplash's own download names kept), then the step 7 run in a fresh session:
 
