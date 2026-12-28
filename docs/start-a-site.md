@@ -73,6 +73,12 @@ assumptions. The full grammar is in the skill under "Slash-command arguments".
 Use a folder that does not exist yet, or one with only your photos in `images/`. When the folder
 already holds a project, the agent stops and asks before it writes anything.
 
+**Rather be asked?** Type the command with nothing after it: `/demo-project-setup`, or
+`/windfinder:demo-project-setup` in Claude Code. The agent asks for the details in three short rounds
+(what and where, the business, the site), and "you decide" is fine for everything but the type of
+site. It then shows the whole brief and writes nothing until you agree. Use this when the business is
+real or you care about the name, audience and tone; the one-line form invents what you leave out.
+
 ### Option A: paste a short prompt, the agent fills the gaps
 
 Name the type of site and the choices you care about, and let the agent invent the rest. The type
@@ -144,7 +150,8 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 Whichever prompt you paste, the setup run saves it verbatim as `INITIAL-PROMPT.md` in the project
 folder and keeps it in the first commit, so the project records exactly how it was started. (Before
 this was automatic, you asked for the file in the prompt itself — europa-demo's initial prompt ends
-with "Keep this file (INITIAL-PROMPT.md) in the first commit.")
+with "Keep this file (INITIAL-PROMPT.md) in the first commit.") When you let the agent ask, the brief
+you agreed to is saved below the command.
 
 ## 3. Confirm the choices
 

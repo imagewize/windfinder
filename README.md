@@ -82,7 +82,7 @@ In Claude Code:
 /windfinder:demo-project-setup a bakery in ~/code/my-bakery
 ```
 
-It sets up the project folder, a local site and three design options to choose from: [docs/start-a-site.md](docs/start-a-site.md).
+Leave out everything after the command and the agent asks for the details instead. It sets up the project folder, a local site and three design options to choose from: [docs/start-a-site.md](docs/start-a-site.md).
 
 **No shell access?** [`CHAT.md`](prompts/design-from-brief/CHAT.md) turns a brief into an HTML design in any chat app. Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
 
