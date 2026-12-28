@@ -5,6 +5,12 @@ All notable changes to the windfinder repository (formerly wp-vibe-toolbox, prev
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `demo-project-setup` 1.22.0: guided mode. `/demo-project-setup` (Claude Code: `/windfinder:demo-project-setup`) with nothing after it asks for the details in three short rounds, accepts "you decide", shows the finished brief and writes no file before the user agrees. The confirmed brief is saved in `INITIAL-PROMPT.md` below the command. The one-line form with arguments works as before. `README.md` and `docs/start-a-site.md` describe it.
+
 ## [1.42.0] - 2026-12-28
 
 ### Changed

@@ -6,8 +6,9 @@ allowed-tools:
   - read_file
   - write_file
   - bash
+  - ask_user_question
 metadata:
-  version: "1.21.0"
+  version: "1.22.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -61,12 +62,38 @@ Example: `/demo-project-setup a garden design company in ~/code/garden-demo vale
 Fill the step 1 table from the arguments. With arguments given, ask only when a required value
 is missing — the type of site, the project folder, or the site path and URL for `existing`;
 otherwise state each default you applied as an assumption in the one message and go on. The folder
-check in step 1 still applies: a folder that already holds a project stops the run. With no
-arguments, ask once as in step 1. A `repo owner/name` argument counts as the approval step 5 would ask for: create the
-private repository and push without asking again.
+check in step 1 still applies: a folder that already holds a project stops the run. A
+`repo owner/name` argument counts as the approval step 5 would ask for: create the private
+repository and push without asking again.
+
+With no arguments, use the guided mode below.
 
 To see the prompt as text instead of running the setup (a plain session, a chat app), use
 Option A or B in `docs/start-a-site.md`.
+
+## Guided mode
+
+For a user who wants to give the details but not write a prompt. Use it when the skill is started
+with no arguments, or when the user asks to be guided or asked. Never use it when the user asked for
+no or minimal questions, and not for the step 7 follow-up run.
+
+Ask in three short rounds and wait for the answer to each. Use the tool's own question dialog when
+there is one, and offer choices where the options are fixed; otherwise ask in plain text, numbered.
+Skip what the user already told you. Say once, at the start, that "you decide" is a valid answer to
+every question except the type of site: then choose a value and mark it as an assumption.
+
+1. **What and where:** the type of site (for a landing page: the one offer), and the project folder
+   (suggest one that does not exist yet). Then run the folder check of step 1 before the next round.
+2. **The business:** name and place, what it does, audience, the one or two main actions, tone, and
+   reference sites with what to take from each.
+3. **The site:** other pages, blog, language, photos or drawings, and a private GitHub repository or
+   not. Detect the environment and base theme first (step 1) and offer the detected value as the
+   recommended choice.
+
+Then show the finished brief in one message: every field of the step 1 table, with the values you
+chose yourself marked "(assumed)". Ask for an OK or corrections, and write no file before the OK. A
+repository the user named counts as the approval step 5 would ask for; on "you decide" the answer is
+no repository.
 
 ## Rules
 
@@ -98,6 +125,8 @@ Option A or B in `docs/start-a-site.md`.
   how it was started — including choices the templates cannot reconstruct, such as `--unsecure` or
   a private repository. (europa-demo kept its starter prompt this way by asking for the file in
   the initial prompt: [INITIAL-PROMPT.md](https://github.com/imagewize/europa-demo/blob/main/INITIAL-PROMPT.md).)
+  After the guided mode the prompt alone says almost nothing: add the confirmed brief below it, under
+  the heading `## Confirmed brief`, with the "(assumed)" marks.
 - **Tool hygiene.** Use the edit tool, not `sed`, for values containing `|`, quotes or `$`; pass
   long values via files, not inline quoting; copy process IDs from the tool output, never retype
   them; check a tool's signature before its first call in a session (the
@@ -126,8 +155,9 @@ only when the user says so.
 
 ## Step 1 — Collect the brief
 
-Ask once, in one message, for what is missing. If the user asked for minimal questions, fill the
-gaps with stated assumptions and go on.
+Started with no arguments: collect these fields with the guided mode above. Started from a pasted
+prompt: ask once, in one message, for what is missing. If the user asked for minimal questions, fill
+the gaps with stated assumptions and go on.
 
 | Field | Example | Used in |
 |-------|---------|---------|
@@ -223,7 +253,7 @@ Then write these files with `write_file`, filled from the brief:
 | `images/CREDITS.md` | `assets/CREDITS.template.md` | header only; one row per photo |
 | `PROMPTS.md` | `assets/PROMPTS.template.md` | see below |
 | `setup.yml` | `assets/setup.template.yml` | the confirmed environment and base theme; project root, next to `README.md` |
-| `INITIAL-PROMPT.md` | written from this session's first prompt | the verbatim starter prompt; committed with the first commit |
+| `INITIAL-PROMPT.md` | written from this session's first prompt | the verbatim starter prompt, after the guided mode with the confirmed brief below it; committed with the first commit |
 
 When the project uses photos, also copy the resize script:
 
