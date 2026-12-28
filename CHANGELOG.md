@@ -5,11 +5,16 @@ All notable changes to the windfinder repository (formerly wp-vibe-toolbox, prev
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.41.0] - 2026-12-28
+
+### Added
+
+- `demo-project-setup` 1.20.0: slash-command arguments — `/demo-project-setup a bakery in ~/code/bakery-demo` (Mistral Vibe) and `/windfinder:demo-project-setup …` (Claude Code) start the setup directly, with no prompt to write. `docs/start-a-site.md` makes the slash command the recommended start (Option 0). The grammar lives in the skill under "Slash-command arguments".
 
 ### Changed
 
 - `README.md` is shorter: the quick start keeps only the install commands, the design-to-live-site table is now a one-line pointer to `docs/workflow.md`, and the demo screenshots, the "which skills to start with" note and the "about the name" note moved to `docs/start-a-site.md`, `docs/skills.md` and `docs/principles.md`.
+- `demo-project-setup` 1.19.0: the setup run writes the verbatim starter prompt to `INITIAL-PROMPT.md` at the project root and keeps it in the first commit, so a new project records how it was started. (europa-demo has such a file because its initial prompt asked for it: "Keep this file (INITIAL-PROMPT.md) in the first commit.") The generated `PROMPTS.md` links to it from stage 0, and `docs/start-a-site.md` tells the user the prompt is saved and lists the file.
 
 ## [1.40.0] - 2026-12-27
 

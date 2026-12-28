@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.18.0"
+  version: "1.20.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -30,6 +30,42 @@ command and which prompt start stage 1.
 
 Not for changing an existing theme or for running the build stages: those are separate runs with
 `wp-frontend-builder`, using the prompts this skill writes.
+
+## Slash-command arguments
+
+The skill is `user-invocable`, so both tools start it as a slash command whose trailing words are
+the brief — no prompt to write or read:
+
+- Mistral Vibe: `/demo-project-setup <arguments>`. The first user message is the literal
+  `/demo-project-setup <arguments>` text; parse the arguments from it.
+- Claude Code: `/windfinder:demo-project-setup <arguments>` (the arguments reach the skill and
+  stay visible in the first user message).
+
+Arguments are plain words in this order; every later one may be left out and gets its default:
+
+1. Type of site (required), e.g. `a garden design company`. For a landing page say
+   `landing page for <offer>` instead.
+2. `in <project folder>`, e.g. `in ~/code/garden-demo` (required).
+3. Environment: `valet`, `ddev`, `trellis` or `existing` (default: detect and propose, as in step 1).
+4. Base theme: `aviendha-mode-b`, `winespring-mode-b`, `core-blocks-mode-a` or `elayne-child`
+   (default: propose, as in step 1).
+5. `pages <comma list>` or `pages none`, e.g. `pages Over ons, Diensten, Contact`
+   (default: propose about, services and contact; none for a landing page).
+6. `blog <title>` or `no blog` (default: no blog).
+7. Language, e.g. `Dutch` (default: English).
+8. Visuals: `photos` or `drawings` (default: `photos`, added after setup).
+9. `repo owner/name` for a private GitHub repository (default: none; step 5 asks).
+
+Example: `/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos`
+
+Fill the step 1 table from the arguments. With arguments given, ask only when a required value
+is missing — the type of site, the project folder, or the site path and URL for `existing`;
+otherwise state each default you applied as an assumption in the one message and go on. With no arguments, ask once
+as in step 1. A `repo owner/name` argument counts as the approval step 5 would ask for: create the
+private repository and push without asking again.
+
+To see the prompt as text instead of running the setup (a plain session, a chat app), use
+Option A or B in `docs/start-a-site.md`.
 
 ## Rules
 
@@ -56,6 +92,11 @@ Not for changing an existing theme or for running the build stages: those are se
 - **PROMPTS.md is the record of what ran.** In the same session that completes a stage, update that
   stage's Outcome and Commit cells in the status table and its `Result:` line in the project's
   `PROMPTS.md`. A row left at "Not run yet" after the work landed misleads the next reader.
+- **Keep the initial prompt.** Write the verbatim prompt that started this run to
+  `INITIAL-PROMPT.md` at the project root and keep it in the first commit, so the project records
+  how it was started — including choices the templates cannot reconstruct, such as `--unsecure` or
+  a private repository. (europa-demo kept its starter prompt this way by asking for the file in
+  the initial prompt: [INITIAL-PROMPT.md](https://github.com/imagewize/europa-demo/blob/main/INITIAL-PROMPT.md).)
 - **Tool hygiene.** Use the edit tool, not `sed`, for values containing `|`, quotes or `$`; pass
   long values via files, not inline quoting; copy process IDs from the tool output, never retype
   them; check a tool's signature before its first call in a session (the
@@ -163,6 +204,7 @@ Then write these files with `write_file`, filled from the brief:
 | `images/CREDITS.md` | `assets/CREDITS.template.md` | header only; one row per photo |
 | `PROMPTS.md` | `assets/PROMPTS.template.md` | see below |
 | `setup.yml` | `assets/setup.template.yml` | the confirmed environment and base theme; project root, next to `README.md` |
+| `INITIAL-PROMPT.md` | written from this session's first prompt | the verbatim starter prompt; committed with the first commit |
 
 When the project uses photos, also copy the resize script:
 
@@ -287,7 +329,8 @@ Then check that no placeholder or template comment is left:
 grep -n -e "{{" -e "<!--" <project-dir>/AGENTS.md <project-dir>/PROMPTS.md <project-dir>/README.md <project-dir>/images/CREDITS.md <project-dir>/setup.yml
 ```
 
-It must print nothing.
+It must print nothing. (`INITIAL-PROMPT.md` is not in the list: it holds the verbatim starter
+prompt, which may itself contain those sequences.)
 
 **Photos already in `images/`, or a site with drawings?** Handle the photos as in step 7 and choose the
 design (step 7, point 6) before the first commit. Otherwise

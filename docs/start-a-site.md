@@ -37,14 +37,40 @@ the project's `.claude/settings.json` (or with `/permissions`):
 }
 ```
 
-## 2. Paste a starter prompt
+## 2. Start the setup
 
 Only want one designed page, or working in a chat app? Use [`prompts/design-from-brief/`](../prompts/design-from-brief/) instead.
 
-Pick one of two. In Claude Code the skill is `windfinder:demo-project-setup`; "Load
-demo-project-setup" works too, or start the prompt with `/windfinder:demo-project-setup`.
+The recommended way is the slash command in Option 0 — one line, nothing to look up. Paste a
+prompt (Options A and B) when you want the text itself. In Claude Code the skill is
+`windfinder:demo-project-setup`; "Load demo-project-setup" works too, or start the prompt with
+`/windfinder:demo-project-setup`.
 
-### Option A: short, the agent fills the gaps
+### Option 0: slash command — the recommended start
+
+Start the agent session, then type one line. In Mistral Vibe:
+
+```
+/demo-project-setup a bakery in ~/code/bakery-demo
+```
+
+In Claude Code:
+
+```
+/windfinder:demo-project-setup a bakery in ~/code/bakery-demo
+```
+
+More arguments can follow — environment, base theme, `pages …`, `blog …`, language, visuals
+(`photos` or `drawings`), `repo owner/name`:
+
+```
+/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
+```
+
+Leave out what you do not care about — the rest gets the defaults of Option A below, stated as
+assumptions. The full grammar is in the skill under "Slash-command arguments".
+
+### Option A: paste a short prompt, the agent fills the gaps
 
 Name the type of site and the choices you care about, and let the agent invent the rest. The type
 steers the design direction, so always give it. The agent drafts the business, audience, sections
@@ -112,6 +138,11 @@ Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening e
 - Base theme: <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>   (optional, default aviendha-mode-b)
 ```
 
+Whichever prompt you paste, the setup run saves it verbatim as `INITIAL-PROMPT.md` in the project
+folder and keeps it in the first commit, so the project records exactly how it was started. (Before
+this was automatic, you asked for the file in the prompt itself — europa-demo's initial prompt ends
+with "Keep this file (INITIAL-PROMPT.md) in the first commit.")
+
 ## 3. Confirm the choices
 
 The agent checks the machine (`valet`, `ddev`) and proposes the environment and base theme. It then
@@ -133,8 +164,11 @@ under "setup.yml". Edit the file and say so in the next session to change a choi
 ## 4. What you get
 
 A project folder with `README.md` (the brief), `AGENTS.md` (session rules), `PROMPTS.md` (one
-ready-to-paste prompt per stage), `images/CREDITS.md`, `setup.yml`, a local site with the plugins
-for the chosen environment, and a first commit. The agent ends by naming the next command.
+ready-to-paste prompt per stage), `INITIAL-PROMPT.md` (the verbatim prompt you pasted, so the
+project records how it was started — see
+[europa-demo](https://github.com/imagewize/europa-demo/blob/main/INITIAL-PROMPT.md)),
+`images/CREDITS.md`, `setup.yml`, a local site with the plugins
+for the chosen environment, and a first commit that includes `INITIAL-PROMPT.md`. The agent ends by naming the next command.
 
 A setup run ends with three design mock-ups to choose from — `demo-project-setup` from one brief,
 sped up, with some log lines removed:
