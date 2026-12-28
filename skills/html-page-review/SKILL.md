@@ -27,7 +27,7 @@ You review. You do not fix. Never edit the page under review.
 - **A second page for a parity check:** when the same page exists twice — a `file://` prototype
   and a live theme URL — pass both. `measure.mjs` takes either form; measure each at the same
   widths and diff the numbers box by box (the probe is `file://`-only). This is the parity gate
-  before the first sentinel run in the demo flow (`demo-project-setup`, stage 4).
+  before the first sentinel run in the demo flow (`wp-project-setup`, stage 4).
   `parity.mjs` does the diff for you: `node /ABS/SKILL/DIR/parity.mjs <prototype> <live>
   --widths 390,820,1280 --pair '.card|.card'` lists horizontal scroll, heading count, text and
   font-size, weight and line-height differences, per width, and for every selector pair you

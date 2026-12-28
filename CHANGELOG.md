@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Renamed:** the `demo-project-setup` skill is now `wp-project-setup` (1.23.0), because it also sets up client themes and block-theme conversions. Use `/wp-project-setup` (Claude Code: `/windfinder:wp-project-setup`). Projects set up earlier name the old skill in their `PROMPTS.md`; change it there. Mistral Vibe users: sync `agents/` to `~/.vibe/agents` again after pulling.
+
 ### Fixed
 
 - `demo-project-setup` 1.22.1: the set-up report and the guided mode's brief say that the three design mock-ups come in the follow-up run, and the guided mode no longer asks for an Unsplash key before the project folder exists.

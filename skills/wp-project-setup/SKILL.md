@@ -1,5 +1,5 @@
 ---
-name: demo-project-setup
+name: wp-project-setup
 description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass, secondary pages, blog templates), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames, lets the user choose the design from three mock-ups and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
 user-invocable: true
 allowed-tools:
@@ -8,11 +8,11 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.22.1"
-  source: "github.com/imagewize/windfinder skills/demo-project-setup"
+  version: "1.23.0"
+  source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 
-# Demo project setup
+# WP project setup
 
 Everything that has to exist before the first build run: a folder with the brief, the photos and
 their credits, a `PROMPTS.md` that holds the prompt for every stage, a working local WordPress site
@@ -20,7 +20,7 @@ and a first commit. The build itself is not part of this skill. It ends by telli
 command and which prompt start stage 1.
 
 `SKILL_DIR` below stands for the absolute path of this skill's folder (for example
-`~/code/windfinder/skills/demo-project-setup`). The templates are in `SKILL_DIR/assets/`.
+`~/code/windfinder/skills/wp-project-setup`). The templates are in `SKILL_DIR/assets/`.
 
 ## When to use
 
@@ -37,9 +37,9 @@ Not for changing an existing theme or for running the build stages: those are se
 The skill is `user-invocable`, so both tools start it as a slash command whose trailing words are
 the brief — no prompt to write or read:
 
-- Mistral Vibe: `/demo-project-setup <arguments>`. The first user message is the literal
-  `/demo-project-setup <arguments>` text; parse the arguments from it.
-- Claude Code: `/windfinder:demo-project-setup <arguments>` (the arguments reach the skill and
+- Mistral Vibe: `/wp-project-setup <arguments>`. The first user message is the literal
+  `/wp-project-setup <arguments>` text; parse the arguments from it.
+- Claude Code: `/windfinder:wp-project-setup <arguments>` (the arguments reach the skill and
   stay visible in the first user message).
 
 Arguments are plain words in this order; every later one may be left out and gets its default:
@@ -57,7 +57,7 @@ Arguments are plain words in this order; every later one may be left out and get
 8. Visuals: `photos` or `drawings` (default: `photos`, added after setup).
 9. `repo owner/name` for a private GitHub repository (default: none; step 5 asks).
 
-Example: `/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos`
+Example: `/wp-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos`
 
 Fill the step 1 table from the arguments. With arguments given, ask only when a required value
 is missing — the type of site, the project folder, or the site path and URL for `existing`;
@@ -590,10 +590,10 @@ their credit in either case.
     ```
 
     Give only the line for the tool this run is in (Claude Code when the skill was loaded as
-    `windfinder:demo-project-setup`), or both when unsure.
+    `windfinder:wp-project-setup`), or both when unsure.
 
     ```
-    Load demo-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt 1 to the photos and commit.
+    Load wp-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt 1 to the photos and commit.
     ```
 
     Also say that the agent can search for the photos instead, with the "Or let the agent search"

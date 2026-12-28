@@ -6,7 +6,7 @@ links to rather than repeats.
 
 ## 1. Open the agent
 
-Open it anywhere, for example in `~/code`. `demo-project-setup` creates the project folder
+Open it anywhere, for example in `~/code`. `wp-project-setup` creates the project folder
 itself, from the path you give it in the prompt.
 
 Both tools start the agent with `--agent`: the agent profile carries the instructions that say
@@ -47,36 +47,36 @@ only the slash command's name differs:
 
 | Tool | Slash command |
 |------|---------------|
-| Mistral Vibe | `/demo-project-setup` |
-| Claude Code (windfinder plugin) | `/windfinder:demo-project-setup` |
+| Mistral Vibe | `/wp-project-setup` |
+| Claude Code (windfinder plugin) | `/windfinder:wp-project-setup` |
 
-The prompts in Options A and B start with "Load demo-project-setup", which is the same in both.
+The prompts in Options A and B start with "Load wp-project-setup", which is the same in both.
 
 ### Option 0: slash command — the recommended start
 
 Start the agent session, then type one line. In Mistral Vibe:
 
 ```
-/demo-project-setup a bakery in ~/code/bakery-demo
+/wp-project-setup a bakery in ~/code/bakery-demo
 ```
 
 In Claude Code:
 
 ```
-/windfinder:demo-project-setup a bakery in ~/code/bakery-demo
+/windfinder:wp-project-setup a bakery in ~/code/bakery-demo
 ```
 
 More arguments can follow — environment, base theme, `pages …`, `blog …`, language, visuals
 (`photos` or `drawings`), `repo owner/name`. In Mistral Vibe:
 
 ```
-/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
+/wp-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
 ```
 
 In Claude Code:
 
 ```
-/windfinder:demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
+/windfinder:wp-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
 ```
 
 Leave out what you do not care about — the rest gets the defaults of Option A below, stated as
@@ -88,13 +88,13 @@ already holds a project, the agent stops and asks before it writes anything.
 **Rather be asked?** Type the command with nothing after it. In Mistral Vibe:
 
 ```
-/demo-project-setup
+/wp-project-setup
 ```
 
 In Claude Code:
 
 ```
-/windfinder:demo-project-setup
+/windfinder:wp-project-setup
 ```
 
 The agent asks for the details in three short rounds
@@ -109,7 +109,7 @@ steers the design direction, so always give it. The agent drafts the business, a
 and tone, and states every assumption instead of asking a string of questions:
 
 ```
-Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
+Load wp-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant> in ~/code/<project-name>.
 Use <valet | ddev | trellis | existing> and <aviendha-mode-b | winespring-mode-b | core-blocks-mode-a | elayne-child>.
 Other pages: <e.g. About, Services, Contact, or none>. Blog: <title, or no blog>. All copy in <language>.
 Visuals: <photos, added after setup | inline drawings>.
@@ -119,7 +119,7 @@ Ask no questions: invent the business, audience, sections and tone, list your as
 Filled in, for a Dutch garden designer on Laravel Valet:
 
 ```
-Load demo-project-setup. Set up a new demo for a garden design company in ~/code/garden-demo.
+Load wp-project-setup. Set up a new demo for a garden design company in ~/code/garden-demo.
 Use valet and aviendha-mode-b.
 Other pages: Over ons, Diensten, Contact. Blog: Nieuws. All copy in Dutch.
 Visuals: photos, added after setup.
@@ -156,7 +156,7 @@ direction, so it is the first thing to fill in. Fill in what you know; anything 
 agent proposes and asks you to confirm.
 
 ```
-Load demo-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant>:
+Load wp-project-setup. Set up a new demo for <type of site, e.g. a gardening equipment shop, a law firm, a restaurant>:
 - Project folder: ~/code/<project-name>
 - Business: <name, place, size, what they sell>
 - Audience: <who buys>
@@ -191,7 +191,7 @@ pages: [About, Services, Contact]
 blog: News
 ```
 
-The allowed values are listed in [`demo-project-setup`](../skills/demo-project-setup/SKILL.md)
+The allowed values are listed in [`wp-project-setup`](../skills/wp-project-setup/SKILL.md)
 under "setup.yml". Edit the file and say so in the next session to change a choice.
 
 ## 4. What you get
@@ -203,7 +203,7 @@ project records how it was started — see
 `images/CREDITS.md`, `setup.yml`, a local site with the plugins
 for the chosen environment, and a first commit that includes `INITIAL-PROMPT.md`. The agent ends by naming the next command.
 
-A setup run ends with three design mock-ups to choose from — `demo-project-setup` from one brief,
+A setup run ends with three design mock-ups to choose from — `wp-project-setup` from one brief,
 sped up, with some log lines removed:
 
 ![Terminal recording of Mistral Vibe's wp-frontend-builder setting up a demo for an invented café-restaurant: brief, local Valet site, Unsplash photos and three design mock-ups](assets/europa-demo.gif)
@@ -218,7 +218,7 @@ tools: `vibe --agent <agent>` and `claude --agent windfinder:<agent>`.
 
 | # | Stage | Agent | What | Rules live in |
 |---|-------|-------|------|---------------|
-| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load demo-project-setup. Photos added to images/…", or [let the agent search for them](#let-the-agent-search-for-photos). In that run you also pick the design from three mock-ups | `demo-project-setup` steps 1–7 |
+| 0 | Setup and photos | `wp-frontend-builder` | This page, steps 1–4. Then download the photos into `images/` and run "Load wp-project-setup. Photos added to images/…", or [let the agent search for them](#let-the-agent-search-for-photos). In that run you also pick the design from three mock-ups | `wp-project-setup` steps 1–7 |
 | 1 | Build from brief | `wp-frontend-builder` | Brief to one `index.html` prototype | `frontend-design`, `no-ai-design-slop` |
 | 2 | Review the built page | `ux-designer` | Numbered notes in `REVIEW.md`; the page is not edited | `html-page-review` |
 | 3 | Apply review notes | `wp-frontend-builder` | A few notes from `REVIEW.md` per run, fixed in `index.html` and checked in screenshots | `html-page-review` |

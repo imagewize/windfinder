@@ -108,7 +108,7 @@ committed.
 
 ### Demo-flow allowlist
 
-When the project is a demo or client theme set up with `demo-project-setup`, also recommend the
+When the project is a demo or client theme set up with `wp-project-setup`, also recommend the
 commands the flow repeats on every run: the sentinel run in the theme folder (`npm run validate`
 there), `wp rewrite flush`, `wp plugin install`, `wp plugin activate`, the seed script in the
 project's `scripts/`, and the read-only `wp post` / `wp term` / `wp option get` calls. Entries

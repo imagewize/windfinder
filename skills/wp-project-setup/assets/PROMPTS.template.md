@@ -26,7 +26,7 @@ vibe --agent <agent>                  # Mistral Vibe
 
 | # | Step | Agent | Outcome | Commit |
 |---|------|-------|---------|--------|
-| 0 | Setup: folder, images, local site, plugins | `wp-frontend-builder` with `demo-project-setup` | {{SETUP_OUTCOME}} | – |
+| 0 | Setup: folder, images, local site, plugins | `wp-frontend-builder` with `wp-project-setup` | {{SETUP_OUTCOME}} | – |
 | 1 | Build from brief | `wp-frontend-builder` | Not run yet | – |
 | 2 | Review the built page | `ux-designer` | Not run yet | – |
 | 3 | Apply review notes | `wp-frontend-builder` | Not run yet | – |
@@ -37,7 +37,7 @@ vibe --agent <agent>                  # Mistral Vibe
 
 ## 0. Setup
 
-Done with the `demo-project-setup` skill. The verbatim prompt that started this project is in
+Done with the `wp-project-setup` skill. The verbatim prompt that started this project is in
 [INITIAL-PROMPT.md](INITIAL-PROMPT.md), kept from the first commit. To repeat the setup by hand:
 
 **Images.** {{IMAGE_INSTRUCTIONS}}
@@ -47,7 +47,7 @@ run reads the photographer and photo ID from them. After adding the photos, star
 and paste:
 
 ```
-Load demo-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt 1 to the photos and commit.
+Load wp-project-setup. Photos added to images/: fill in CREDITS.md, fit prompt 1 to the photos and commit.
 ```
 
 It resizes the photos, writes one `images/CREDITS.md` row per photo and fits prompt 1 to them.
@@ -60,7 +60,7 @@ the chosen photos. Openverse needs no key. For Unsplash, put the Access Key of a
 fresh session and paste this instead:
 
 ```
-Load demo-project-setup and run step 7. No photos yet. Yes, search for the photos listed in images/CREDITS.md with scripts/fetch-photos.mjs, choose from the contact sheet by eye, download only those, fill in the credits, fit prompt 1 to the photos and commit.
+Load wp-project-setup and run step 7. No photos yet. Yes, search for the photos listed in images/CREDITS.md with scripts/fetch-photos.mjs, choose from the contact sheet by eye, download only those, fill in the credits, fit prompt 1 to the photos and commit.
 ```
 
 To choose yourself, add "show me the contact sheet and wait for my numbers". Look at the result before
