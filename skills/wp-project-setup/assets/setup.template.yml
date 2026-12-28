@@ -1,5 +1,5 @@
 # Setup choices for this project. The skills read this file; edit a value and say so
-# in the next session. Allowed values are listed in demo-project-setup (SKILL.md).
+# in the next session. Allowed values are listed in wp-project-setup (SKILL.md).
 
 # Where the local site runs: valet | ddev | trellis | existing
 environment: {{ENVIRONMENT}}

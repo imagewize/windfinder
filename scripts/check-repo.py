@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 # Vendored brand specs, and templates whose links point into the project they are copied to.
-SKIP_LINKS = ("skills/design-system-library/design-systems/", "skills/demo-project-setup/assets/")
+SKIP_LINKS = ("skills/design-system-library/design-systems/", "skills/wp-project-setup/assets/")
 SUBAGENT_HEADER = (
     "# Spawnable copy of {n}.toml — generated; do not edit by hand. "
     "Regenerate after changing {n}.toml (see README.md in this directory).\n"

@@ -73,13 +73,13 @@ More on the agents, including live tests on real tasks: [docs/agents.md](docs/ag
 **New site?** Start `wp-frontend-builder` and type one line in the session, with a folder that does not exist yet. In Mistral Vibe:
 
 ```
-/demo-project-setup a bakery in ~/code/my-bakery
+/wp-project-setup a bakery in ~/code/my-bakery
 ```
 
 In Claude Code:
 
 ```
-/windfinder:demo-project-setup a bakery in ~/code/my-bakery
+/windfinder:wp-project-setup a bakery in ~/code/my-bakery
 ```
 
 Leave out everything after the command and the agent asks for the details instead. It sets up the project folder, a local site and three design options to choose from: [docs/start-a-site.md](docs/start-a-site.md).

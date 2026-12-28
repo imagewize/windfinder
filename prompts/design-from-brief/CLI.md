@@ -4,7 +4,7 @@ For an agent that runs in your project, with the Windfinder skills installed. It
 the page in a browser and measure it. No shell? Use [`CHAT.md`](CHAT.md).
 
 This builds one page. To set up a whole demo project (folder, photos, local site and the prompts for
-every later stage), use the [`demo-project-setup`](../../skills/demo-project-setup/SKILL.md) skill
+every later stage), use the [`wp-project-setup`](../../skills/wp-project-setup/SKILL.md) skill
 instead. Its stage 1 is this prompt.
 
 ```bash
