@@ -57,16 +57,34 @@ Install the plugin — skills and agents in one step:
 /plugin install windfinder --marketplace imagewize/windfinder
 ```
 
-Then, in any WordPress project:
+Working from a clone instead? `claude --plugin-dir ~/code/windfinder/claude-code`.
+
+### Start working (both tools)
+
+In any WordPress project:
 
 ```bash
 vibe --agent wp-frontend-builder               # Vibe: design to block theme
 claude --agent windfinder:wp-frontend-builder  # Claude Code: same agent, namespaced
 ```
 
-Working from a clone instead? `claude --plugin-dir ~/code/windfinder/claude-code`. More on the agents, including live tests on real tasks: [docs/agents.md](docs/agents.md).
+More on the agents, including live tests on real tasks: [docs/agents.md](docs/agents.md).
 
-**New site?** Start `wp-frontend-builder` and paste a starter prompt — it sets up the project folder, a local site and three design options to choose from: [docs/start-a-site.md](docs/start-a-site.md). **No shell access?** [`CHAT.md`](prompts/design-from-brief/CHAT.md) turns a brief into an HTML design in any chat app. Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
+**New site?** Start `wp-frontend-builder` and type one line in the session, with a folder that does not exist yet. In Mistral Vibe:
+
+```
+/demo-project-setup a bakery in ~/code/my-bakery
+```
+
+In Claude Code:
+
+```
+/windfinder:demo-project-setup a bakery in ~/code/my-bakery
+```
+
+It sets up the project folder, a local site and three design options to choose from: [docs/start-a-site.md](docs/start-a-site.md).
+
+**No shell access?** [`CHAT.md`](prompts/design-from-brief/CHAT.md) turns a brief into an HTML design in any chat app. Per-project installs, approval allowlists and model tips: [docs/install.md](docs/install.md).
 
 ## From design to live site
 
