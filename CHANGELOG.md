@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `demo-project-setup` 1.21.0: checks the project folder before writing anything. A folder that already holds a project stops the run, also in a run without questions, and existing files are never overwritten; a missing or empty folder, or one with only `images/`, `.env` or `INITIAL-PROMPT.md`, goes on as before. `docs/start-a-site.md` says which folder to use.
+- `README.md`: the quick start for a new site shows the `/demo-project-setup` slash command instead of pointing to a starter prompt.
 
 ## [1.41.0] - 2026-12-28
 
