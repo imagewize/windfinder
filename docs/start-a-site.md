@@ -42,9 +42,15 @@ the project's `.claude/settings.json` (or with `/permissions`):
 Only want one designed page, or working in a chat app? Use [`prompts/design-from-brief/`](../prompts/design-from-brief/) instead.
 
 The recommended way is the slash command in Option 0 — one line, nothing to look up. Paste a
-prompt (Options A and B) when you want the text itself. In Claude Code the skill is
-`windfinder:demo-project-setup`; "Load demo-project-setup" works too, or start the prompt with
-`/windfinder:demo-project-setup`.
+prompt (Options A and B) when you want the text itself. Everything on this page works in both tools;
+only the slash command's name differs:
+
+| Tool | Slash command |
+|------|---------------|
+| Mistral Vibe | `/demo-project-setup` |
+| Claude Code (windfinder plugin) | `/windfinder:demo-project-setup` |
+
+The prompts in Options A and B start with "Load demo-project-setup", which is the same in both.
 
 ### Option 0: slash command — the recommended start
 
@@ -61,10 +67,16 @@ In Claude Code:
 ```
 
 More arguments can follow — environment, base theme, `pages …`, `blog …`, language, visuals
-(`photos` or `drawings`), `repo owner/name`:
+(`photos` or `drawings`), `repo owner/name`. In Mistral Vibe:
 
 ```
 /demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
+```
+
+In Claude Code:
+
+```
+/windfinder:demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos
 ```
 
 Leave out what you do not care about — the rest gets the defaults of Option A below, stated as
@@ -73,8 +85,19 @@ assumptions. The full grammar is in the skill under "Slash-command arguments".
 Use a folder that does not exist yet, or one with only your photos in `images/`. When the folder
 already holds a project, the agent stops and asks before it writes anything.
 
-**Rather be asked?** Type the command with nothing after it: `/demo-project-setup`, or
-`/windfinder:demo-project-setup` in Claude Code. The agent asks for the details in three short rounds
+**Rather be asked?** Type the command with nothing after it. In Mistral Vibe:
+
+```
+/demo-project-setup
+```
+
+In Claude Code:
+
+```
+/windfinder:demo-project-setup
+```
+
+The agent asks for the details in three short rounds
 (what and where, the business, the site), and "you decide" is fine for everything but the type of
 site. It then shows the whole brief and writes nothing until you agree. Use this when the business is
 real or you care about the name, audience and tone; the one-line form invents what you leave out.

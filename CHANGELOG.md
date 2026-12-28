@@ -5,6 +5,12 @@ All notable changes to the windfinder repository (formerly wp-vibe-toolbox, prev
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `docs/start-a-site.md`: step 2 treats Mistral Vibe and Claude Code equally. A table gives the slash command for each tool, and every slash-command example, the guided mode included, is shown for both.
+
 ## [1.43.0] - 2026-12-28
 
 ### Added
