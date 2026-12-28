@@ -50,7 +50,7 @@ Arguments are plain words in this order; every later one may be left out and get
 4. Base theme: `aviendha-mode-b`, `winespring-mode-b`, `core-blocks-mode-a` or `elayne-child`
    (default: propose, as in step 1).
 5. `pages <comma list>` or `pages none`, e.g. `pages Over ons, Diensten, Contact`
-   (default: propose about, services and contact).
+   (default: propose about, services and contact; none for a landing page).
 6. `blog <title>` or `no blog` (default: no blog).
 7. Language, e.g. `Dutch` (default: English).
 8. Visuals: `photos` or `drawings` (default: `photos`, added after setup).
@@ -59,8 +59,8 @@ Arguments are plain words in this order; every later one may be left out and get
 Example: `/demo-project-setup a garden design company in ~/code/garden-demo valet aviendha-mode-b pages Over ons, Diensten, Contact blog Nieuws Dutch photos`
 
 Fill the step 1 table from the arguments. With arguments given, ask only when a required value
-is missing — the project folder, or the site path and URL for `existing`; otherwise state each
-default you applied as an assumption in the one message and go on. With no arguments, ask once
+is missing — the type of site, the project folder, or the site path and URL for `existing`;
+otherwise state each default you applied as an assumption in the one message and go on. With no arguments, ask once
 as in step 1. A `repo owner/name` argument counts as the approval step 5 would ask for: create the
 private repository and push without asking again.
 

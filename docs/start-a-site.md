@@ -48,14 +48,16 @@ prompt (Options A and B) when you want the text itself. In Claude Code the skill
 
 ### Option 0: slash command — the recommended start
 
-Start the agent session, then type one line (same in both tools):
+Start the agent session, then type one line. In Mistral Vibe:
 
 ```
 /demo-project-setup a bakery in ~/code/bakery-demo
 ```
 
+In Claude Code:
+
 ```
-/windfinder:demo-project-setup a bakery in ~/code/bakery-demo   # Claude Code
+/windfinder:demo-project-setup a bakery in ~/code/bakery-demo
 ```
 
 More arguments can follow — environment, base theme, `pages …`, `blog …`, language, visuals
