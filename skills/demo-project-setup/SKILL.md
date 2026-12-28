@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.20.0"
+  version: "1.21.0"
   source: "github.com/imagewize/windfinder skills/demo-project-setup"
 ---
 
@@ -60,8 +60,9 @@ Example: `/demo-project-setup a garden design company in ~/code/garden-demo vale
 
 Fill the step 1 table from the arguments. With arguments given, ask only when a required value
 is missing — the type of site, the project folder, or the site path and URL for `existing`;
-otherwise state each default you applied as an assumption in the one message and go on. With no arguments, ask once
-as in step 1. A `repo owner/name` argument counts as the approval step 5 would ask for: create the
+otherwise state each default you applied as an assumption in the one message and go on. The folder
+check in step 1 still applies: a folder that already holds a project stops the run. With no
+arguments, ask once as in step 1. A `repo owner/name` argument counts as the approval step 5 would ask for: create the
 private repository and push without asking again.
 
 To see the prompt as text instead of running the setup (a plain session, a chat app), use
@@ -147,6 +148,22 @@ gaps with stated assumptions and go on.
 | Local site name and theme slug | `lindeboom-demo`, `lindeboom` | setup, prompt 4 |
 | GitHub repository (optional) | `<owner>/bakery-demo`, private | step 5 |
 
+**Folder check.** As soon as the project folder is known, and before any file is written, look at
+what is in it:
+
+```bash
+ls -A <project-dir>
+```
+
+- **"No such file", or empty:** go on.
+- **Only `images/`, `.env`, `INITIAL-PROMPT.md` or `.DS_Store`:** the user prepared the folder. Go
+  on and keep what is there.
+- **Anything else** (`.git`, `README.md`, `PROMPTS.md`, `index.html`, a theme folder): it already
+  holds a project, and step 2 would overwrite its files. Stop, also in a run without questions: say
+  what you found and ask for another folder, or whether to go on in this one. If the user chooses
+  this folder, keep every existing file and write only the ones that are missing. When the photos
+  were just added to a project this skill set up, run step 7 instead.
+
 **Environment and base theme: detect, then confirm.** Do not ask these cold. Check what the
 machine has, propose a value for each, and let the user change it:
 
@@ -188,6 +205,8 @@ ls <project-dir>/images
   compositions), and there is no step 7.
 
 ## Step 2 — Create the folder and files
+
+Only after the folder check in step 1: `mkdir -p` gives no error when the folder already exists.
 
 ```bash
 mkdir -p <project-dir>/images
