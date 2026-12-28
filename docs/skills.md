@@ -2,6 +2,10 @@
 
 Skills run inside your project with Vibe's tools and are invoked as slash commands. **Source** shows where a skill came from — imported skills keep their upstream `LICENSE` and record the pinned commit in `metadata.source`.
 
+## Where to start
+
+Not everything here is for WordPress work. For an agency or freelancer, start with the WordPress development skills plus `wp-update-round`, `html-to-block-theme`, `security-review` and the code-review set; the SEO, marketing and outreach skills (`cold-email`, `upwork-proposal`, `cro`, `linkedin-*`) are optional and come from running a one-person agency.
+
 ## WordPress development
 
 | Skill | What it does | Source |

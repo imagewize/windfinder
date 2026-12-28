@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md` is shorter: the quick start keeps only the install commands, the design-to-live-site table is now a one-line pointer to `docs/workflow.md`, and the demo screenshots, the "which skills to start with" note and the "about the name" note moved to `docs/start-a-site.md`, `docs/skills.md` and `docs/principles.md`.
+
 ## [1.40.0] - 2026-12-27
 
 ### Added

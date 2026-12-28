@@ -9,3 +9,7 @@ What makes these different from a pile of prompts:
 - **Honest provenance.** 52 of the 70 skills are adapted from permissively licensed open-source collections. Each keeps its upstream `LICENSE`, records the pinned commit in `metadata.source`, and is logged in [`NOTICE.md`](../NOTICE.md) and [sources.md](sources.md). The upstream collections are listed in [credits.md](credits.md).
 - **Public-safe.** No client hostnames, credentials or per-client lists; real values live in private per-site files.
 - **Prompts are tested.** Each prompt ships with recorded runs (input, raw output, review feedback), including failures, so you can see how it behaves before pasting it ([le-chat-prompts.md](le-chat-prompts.md)).
+
+## About the name
+
+In Robert Jordan's *The Wheel of Time*, the Windfinders are the Sea Folk channelers who read the winds and steer a ship where it needs to go. This toolbox does the same for a coding agent. The agents and skills carry other names from the books too: Elayne, Nynaeve, Aviendha, Aludra.

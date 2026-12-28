@@ -136,6 +136,13 @@ A project folder with `README.md` (the brief), `AGENTS.md` (session rules), `PRO
 ready-to-paste prompt per stage), `images/CREDITS.md`, `setup.yml`, a local site with the plugins
 for the chosen environment, and a first commit. The agent ends by naming the next command.
 
+A setup run ends with three design mock-ups to choose from — `demo-project-setup` from one brief,
+sped up, with some log lines removed:
+
+![Terminal recording of Mistral Vibe's wp-frontend-builder setting up a demo for an invented café-restaurant: brief, local Valet site, Unsplash photos and three design mock-ups](assets/europa-demo.gif)
+
+![Three homepage mock-ups for the café Europa: a warm off-white layout, an editorial layout with a large condensed headline, and a dark layout with the headline in a white box over the photo](assets/europa-designs.jpg)
+
 ## 5. Then run the stages from `PROMPTS.md`
 
 Open a fresh session in the project folder for each stage, with the stage's agent, and paste its
