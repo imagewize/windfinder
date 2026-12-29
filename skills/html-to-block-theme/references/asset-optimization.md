@@ -203,9 +203,19 @@ add_filter( 'image_size_names_choose', '{{theme_slug_underscored}}_image_size_na
 **Images shipped in the theme folder get none of this.** An `<img>` or cover block pointing at
 `assets/img/photo.jpg` has no `srcset`, often no `width` and `height`, and no automatic
 `fetchpriority`, so a phone downloads the full 1600px file. On a real site, import the photos into
-the media library and use those in the content. Images that must stay in the theme (demo
-patterns) are WebP and no wider than about twice the widest slot they fill on a phone; give them
-`width` and `height`, and check the `image-size` finding of the speed check.
+the media library and use those in the content. For photos that must stay in the theme (demo
+patterns, a starting set), use the toolbox's helper:
+
+1. Copy this skill's `assets/theme-images/images.php` to the theme's `inc/images.php`, require it
+   from `functions.php` and set its `@package`.
+2. Run this skill's `scripts/theme-image-sizes.sh <theme>/assets/img`. It writes 800px and 1200px
+   copies to `assets/img/800/` and `assets/img/1200/`; commit them. Run it again after adding photos.
+
+At render time the helper gives every theme photo a `srcset`, `width` and `height`, the first one
+`fetchpriority="high"` and the fourth onwards `loading="lazy"`. Photos sit directly in
+`assets/img/`, not in subfolders. CSS background images (a cover with a fixed or repeated
+background) get nothing. Because the images now carry `width` and `height`, theme CSS that sets an
+image's width also needs `height: auto`; compare the layout before and after.
 
 ### 2. WebP with Fallback
 
