@@ -38,7 +38,7 @@ windfinder/
 ├── claude-code/       # Claude Code plugin: plugin.json, generated agents/*.md, skills -> ../skills
 ├── .claude-plugin/    # Claude Code marketplace manifest (points at claude-code/)
 ├── .github/workflows/ # checks.yml: runs the checks below on every pull request and on main
-├── scripts/           # check-repo.py (links, frontmatter, counts, generated copies), build-claude-agents.py (TOML profiles -> Claude Code subagents)
+├── scripts/           # check-repo.py (links, frontmatter, counts, skill versions, generated copies), build-claude-agents.py (TOML profiles -> Claude Code subagents)
 ├── prompts/           # Le Chat prompts + runs, one dir per prompt: prompts/<name>/ROLE.md + <run>/
 ├── evals/             # Repeatable tests of a skill, one dir per skill: test project, answer key, script (outside skills/, so they do not ship with the plugin)
 ├── skills/            # Vibe skills: skills/<name>/SKILL.md
@@ -171,7 +171,8 @@ windfinder/
 
 - Run `python3 scripts/check-repo.py` before you open a PR (Python 3.11+ and PyYAML). It checks
   relative links and their headings, skill frontmatter, names of skills that are not here, `enabled_skills`, the `-subagent.toml`
-  copies, the README counts and the plugin version against the CHANGELOG.
+  copies, the README counts and the plugin version against the CHANGELOG. It also fails when a skill's
+  files differ from `origin/main` without a higher `metadata.version`; run `git fetch` first.
 - `.github/workflows/checks.yml` runs it on every pull request, with
   `python3 scripts/build-claude-agents.py --check` and a syntax check of every script.
 
