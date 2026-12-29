@@ -4,7 +4,7 @@ description: "Investigate a production incident, strictly read-only. Use when a 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/NotHarshhaa/devops-skills incident @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -112,8 +112,7 @@ Once stable, state the causal chain, distinguishing the **trigger** from the
 **root cause** (the latent condition). Then translate prevention into durable
 work: each follow-up names its owner and is specific enough to
 become a plan: the current state, steps that each end in a check, and a rollback. For example a late
-alert → `/observability-review`, an unsafe deploy path → `/pipeline-review`, a missing resource
-limit → `/kubernetes-ops`.
+alert → `/observability-review`, an unsafe deploy path → `/pipeline-review`.
 
 ## Invocation variants
 
@@ -141,8 +140,8 @@ canonical columns before they are routed:
 ## Related skills
 
 - `/observability-review` — a late or missing alert found here becomes a detection plan there.
-- `/kubernetes-ops` — durable fixes at the workload layer. Infrastructure code, database, backup and
-  failover fixes have no skill here: describe them in the follow-up itself.
+- Workload, infrastructure code, database, backup and failover fixes have no skill here: describe
+  them in the follow-up itself.
 - `/runbook` — if no runbook existed for this failure mode, writing one is a follow-up.
 
 ## Before you finish

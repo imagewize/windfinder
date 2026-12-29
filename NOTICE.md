@@ -52,9 +52,9 @@ Rules:
   `skills/security-review/`, `skills/pipeline-review/` and `skills/release-readiness/` —
   from `github.com/NotHarshhaa/devops-skills`, MIT (© 2026 devops-skills contributors, see
   the copied `LICENSE` in each), pinned `3605f9452e331d984a2a119e5a00763ecdff23e5`
-- `skills/git-workflow/`, `skills/alerting-oncall/` and `skills/kubernetes-ops/` — from
+- `skills/git-workflow/` — from
   `github.com/BagelHole/DevOps-Security-Agent-Skills`, MIT (© 2026 Toby Miller, see the
-  copied `LICENSE` in each), pinned `0365f57a079b1332f95cf26e31dd5d2332a8399f`
+  copied `LICENSE`), pinned `0365f57a079b1332f95cf26e31dd5d2332a8399f`
 - `skills/no-ai-design-slop/`,
   `skills/design-first-ui-prompting/` and `skills/illustration-isometric-mono/` — from `github.com/MengTo/Skills`, MIT (© 2026
   Meng To, see the copied `LICENSE` in each), pinned

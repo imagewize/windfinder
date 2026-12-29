@@ -66,12 +66,10 @@ Not everything here is for WordPress work. For an agency or freelancer, start wi
 |-------|--------------|--------|
 | [`/incident`](../skills/incident/SKILL.md) | Read-only, evidence-logged incident investigation and blameless postmortem. | NotHarshhaa |
 | [`/runbook`](../skills/runbook/SKILL.md) | Operational runbooks: symptom → diagnostic → mitigation → escalation. | NotHarshhaa |
-| [`/alerting-oncall`](../skills/alerting-oncall/SKILL.md) | Alerting rules, on-call rotations and escalation. | BagelHole |
 | [`/observability-review`](../skills/observability-review/SKILL.md) | Reviews metrics, logs, traces, dashboards, alerting and SLO coverage. | NotHarshhaa |
 | [`/observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Structured logging, metrics, tracing and alerting so production is diagnosable. | addyosmani |
 | [`/security-review`](../skills/security-review/SKILL.md) | Infra/app security posture review: IAM, secrets, network, dependencies. | NotHarshhaa |
 | [`/pipeline-review`](../skills/pipeline-review/SKILL.md) | CI/CD review: security, caching, flakiness, speed. | NotHarshhaa |
-| [`/kubernetes-ops`](../skills/kubernetes-ops/SKILL.md) | Deploy, scale, manage and troubleshoot Kubernetes workloads. | BagelHole |
 | [`/release-readiness`](../skills/release-readiness/SKILL.md) | Release gate: changelog, versioning, rollback, migrations, monitoring. | NotHarshhaa |
 | [`/git-workflow`](../skills/git-workflow/SKILL.md) | Branching strategies, PR workflows and release management. | BagelHole |
 | [`/create-pull-request`](../skills/create-pull-request/SKILL.md) | Opens/edits PRs with `gh` safely — body via `--body-file`, single-quoted titles, verified with `gh pr view`. | Imagewize |
