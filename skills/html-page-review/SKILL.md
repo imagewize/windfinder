@@ -1,13 +1,13 @@
 ---
 name: html-page-review
-description: "Review a rendered static HTML/CSS page the way a designer would (also the parity check of a prototype or mockup against the live theme or CMS build of the same page): render it in headless Chrome at phone, tablet and desktop widths, measure layout faults (overflow, overlapping text, labels crossing drawings, unbalanced columns, empty sides, alignment outliers, tall sticky headers, section padding sums against the project's rhythm budget, small text and tap targets, form labels beside or misaligned with their fields), then judge it against the brief and its own design system. Writes numbered, fixable review notes to REVIEW.md and never edits the page. Use after a page is built or changed, before the next round of change requests."
+description: "Review a rendered static HTML/CSS page the way a designer would (also the parity check of a prototype or mockup against the live theme or CMS build of the same page): render it in headless Chrome at phone, tablet and desktop widths, measure layout faults (overflow, overlapping text, labels crossing drawings, unbalanced columns, empty sides, alignment outliers, tall sticky headers, section padding sums against the project's rhythm budget, small text and tap targets, form labels beside or misaligned with their fields), then judge it against the brief and its own design system. Writes numbered, fixable review notes to REVIEW.md and never edits the page. Also the speed check of a built site (perf.mjs: LCP, layout shift, page weight, fonts, jQuery, image sizes). Use after a page is built or changed, before the next round of change requests."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -358,3 +358,34 @@ In the reply, give the number of notes, the top three in one line each, and the 
 ```
 Read index.html and REVIEW.md. Apply review notes 1–3 to index.html. Don't edit REVIEW.md. When done, list per note what you changed.
 ```
+
+## Speed check of the built site
+
+A separate run, on the finished block theme on its WordPress site. Not on an HTML prototype: it
+has no WordPress CSS, plugin scripts or media handling, so its numbers do not carry over, and
+`perf.mjs` refuses `file://`.
+
+```
+node /ABS/SKILL/DIR/perf.mjs https://example.test/
+```
+
+It loads the page as a phone on a slow connection (390px, 1.6 Mbps, 150 ms per request, CPU 4x
+slower, cache off) and prints JSON: `findings` first, `fail` before `warn`, then the metrics, the
+LCP element, what shifted, bytes by type, render-blocking files, scripts, and the fonts of the
+first screen. Run one page per call: the homepage, one other page and, with a blog, one post.
+Each template loads different CSS and images.
+
+Reading it:
+
+- LCP and TTFB on a local site are for before and after on the same machine. They are not a
+  PageSpeed score; run PageSpeed on the deployed URL too.
+- Layout shift varies between runs, because it depends on what arrives first. A 0 from one run is
+  weak evidence: run a page three times before calling a shift fixed.
+- `image-size` on theme-file images: they have no `srcset`, so a phone gets the desktop file. See
+  `html-to-block-theme/references/asset-optimization.md`, "Image Optimization".
+- A budget that is wrong for a project (a shop, a photo portfolio) is changed with
+  `--budget totalKb=1500`, and the report says which limit was changed and why.
+
+A speed fix can break the layout: loading a stylesheet late, for example, makes the page paint
+unstyled and then jump. After any fix, run `perf.mjs` again and compare the layout with
+`parity.mjs` or full-page screenshots.

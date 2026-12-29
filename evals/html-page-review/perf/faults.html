@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed fixture with planted faults</title>
+<style>
+@font-face { font-family: "Fixture Display"; src: url("/display.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+body { margin: 0; font-family: sans-serif; }
+h1 { font-family: "Fixture Display", serif; font-weight: 700; margin: 12px; }
+.hero { display: block; width: 360px; }
+.banner { height: 160px; background: #ddd; }
+</style>
+<script src="/heavy.js"></script>
+<script>window.jQuery = { fn: { jquery: '3.7.1', slick() {} } };</script>
+</head>
+<body>
+<h1>Planted faults</h1>
+<img class="hero" src="/big.bmp" alt="" loading="lazy">
+<p>Text that moves when the banner arrives late.</p>
+<img src="/missing.png" alt="" width="10" height="10">
+<script>
+setTimeout(() => {
+  const banner = document.createElement('div');
+  banner.className = 'banner';
+  document.body.prepend(banner);
+}, 600);
+</script>
+</body>
+</html>
