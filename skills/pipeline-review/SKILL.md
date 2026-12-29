@@ -4,7 +4,7 @@ description: "Review a CI/CD pipeline. Use for GitHub Actions and other CI confi
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/NotHarshhaa/devops-skills pipeline-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -116,7 +116,7 @@ narrow or widen that. A focus word narrows the run to one lens.
 ## Related skills
 
 - `/security-review` — depth on supply chain, OIDC, and secret scoping.
-- `/release-readiness` — whether the flow actually gates production.
+- Whether the flow actually gates production — release rules live in the project's AGENTS.md/CLAUDE.md.
 - `/observability-review` — deploy annotations and post-deploy verification signals.
 
 ## Before you finish

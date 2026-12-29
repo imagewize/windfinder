@@ -89,4 +89,4 @@ Before a feature ships to production, all of the following are true:
 - [ ] A request can be traced across every service it touches
 - [ ] On-call knows where the runbooks are
 
-For launch-day monitoring sequence and rollback triggers, see the `release-readiness` skill.
+For the launch-day monitoring sequence and rollback triggers, follow the project's own release rules in its AGENTS.md/CLAUDE.md.

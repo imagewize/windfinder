@@ -4,7 +4,7 @@ description: "Review existing monitoring for gaps: metrics, logs, traces, dashbo
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/NotHarshhaa/devops-skills observability @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside; renamed observability -> observability-review)"
 ---
 
@@ -123,7 +123,7 @@ narrow or widen that. A focus word narrows the run to one lens.
 - `/incident` — real incidents are the best evidence of a detection gap.
 - `/runbook` — every page needs a runbook; alerts without one are a `DOC` finding.
 - `/observability-and-instrumentation` — adding the missing signals to the code.
-- `/release-readiness` — whether *this* release would be caught going wrong.
+- Whether *this* release would be caught going wrong — the project's own release rules (AGENTS.md/CLAUDE.md).
 - Log retention and metric cardinality are also spend decisions: name the cost.
 
 ## Before you finish

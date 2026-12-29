@@ -14,11 +14,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # check-repo.py compares skill versions with origin/main
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install PyYAML==6.0.3
-      - name: Links, frontmatter, counts and generated copies
+      - name: Links, frontmatter, counts, skill versions and generated copies
         run: python3 scripts/check-repo.py
       - name: Claude Code agents are up to date
         if: ${{ !cancelled() }}

@@ -18,7 +18,7 @@ After the audit report, route each finding category to the correct skill for fix
 | i18n violation (missing `__()`, wrong domain, no translator comment) | 🟡 | `wordpress-i18n-workflow` | POT regeneration + PO/MO recompile after fix |
 | Naming / prefix inconsistency | 🟡 | — | Mechanical rename; verify via `wordpress-coding-standards` PHPCS run after |
 | PHPStan type error / missing types | 🟡 | — | Fix directly; third-party plugins need a stubs package |
-| Docs ↔ code mismatch | 🟡 | `create-pull-request` | Scope into a scoped conventional commit; open PR |
+| Docs ↔ code mismatch | 🟡 | — | Scope into a scoped conventional commit; open the PR with `gh pr create` (body via `--body-file`) |
 | DB convention violation | 🟡 | `wordpress-database` | `dbDelta` patterns, migration versioning |
 | Missing or failing tests | 🟡 | `wordpress-plugin-testing` | PHPUnit / BrainMonkey scaffolding |
 | Multisite compat gap | 🟡 | — | `switch_to_blog()`, network option patterns |
@@ -33,7 +33,7 @@ After the audit report, route each finding category to the correct skill for fix
 
 1. Fix 🔴 (functional) before anything else — broken plugin ships no value.
 2. Fix 🟠 (security/i18n) before release — these are public commitments.
-3. Batch 🟡 (stale/naming) into a single scoped commit and open it with `create-pull-request`.
+3. Batch 🟡 (stale/naming) into a single scoped commit and open it with `gh pr create` (body via `--body-file`).
 4. ⚪ (cosmetic) — fix only if `phpcbf` can do it automatically; skip manual cosmetics.
 5. For each 🟠 security finding, check `references/security.md` first. Then invoke the linked skill, if there is one.
 6. After all fixes: re-run the audit (Step 1–2) to confirm no regressions introduced.

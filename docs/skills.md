@@ -70,9 +70,6 @@ Not everything here is for WordPress work. For an agency or freelancer, start wi
 | [`/observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Structured logging, metrics, tracing and alerting so production is diagnosable. | addyosmani |
 | [`/security-review`](../skills/security-review/SKILL.md) | Infra/app security posture review: IAM, secrets, network, dependencies. | NotHarshhaa |
 | [`/pipeline-review`](../skills/pipeline-review/SKILL.md) | CI/CD review: security, caching, flakiness, speed. | NotHarshhaa |
-| [`/release-readiness`](../skills/release-readiness/SKILL.md) | Release gate: changelog, versioning, rollback, migrations, monitoring. | NotHarshhaa |
-| [`/git-workflow`](../skills/git-workflow/SKILL.md) | Branching strategies, PR workflows and release management. | BagelHole |
-| [`/create-pull-request`](../skills/create-pull-request/SKILL.md) | Opens/edits PRs with `gh` safely — body via `--body-file`, single-quoted titles, verified with `gh pr view`. | Imagewize |
 | [`/project-preflight`](../skills/project-preflight/SKILL.md) | Checks that the machine has the tools a project needs (Node, Chrome, WP-CLI, Valet or DDEV, database, starter themes) and shows every check, the install commands and a verdict: Ready, Ready with gaps or Not ready. Installs nothing. | Imagewize |
 | [`/vibe-project-prep`](../skills/vibe-project-prep/SKILL.md) | Clean-tree branch prep, then audits user and project Vibe `config.toml`: broad allowlist entries, denylist gaps, stale `skill_paths`, project allowlist replacing the user one. | Imagewize |
 

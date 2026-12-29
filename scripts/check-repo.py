@@ -6,12 +6,14 @@
 - skills do not send the reader to a skill, slash command or shared doc that is not here
 - `enabled_skills` names exist, and each agents/<name>-subagent.toml matches its base profile
 - the README counts, docs/skills.md and the plugin version agree with the repository
+- a skill whose files differ from origin/main has a higher metadata.version (run `git fetch` first)
 
 Usage: python3 scripts/check-repo.py   (needs Python 3.11+ and PyYAML)
 Exits 1 and prints one line per fault.
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -127,6 +129,45 @@ def check_skills():
     return names
 
 
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+
+
+def skill_version(text):
+    """metadata.version as a tuple of numbers, or None when it is missing or not like 1.2.3."""
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    try:
+        version = yaml.safe_load(m[1])["metadata"]["version"]
+    except (yaml.YAMLError, TypeError, KeyError):
+        return None
+    if not re.fullmatch(r"\d+(\.\d+)*", str(version)):
+        return None
+    return tuple(map(int, str(version).split(".")))
+
+
+def check_skill_versions(skills):
+    """Projects compare their copy of a skill by version, so every change needs a higher one."""
+    base = git("merge-base", "HEAD", "origin/main").stdout.strip()
+    if not base:
+        message = "no common commit with origin/main, so skill versions were not compared"
+        if os.environ.get("CI"):
+            errors.append(message)
+        else:
+            print(f"note: {message}", file=sys.stderr)
+        return
+    changed = git("diff", "--name-only", "--no-renames", "-z", base, "--", "skills").stdout
+    changed += git("ls-files", "-z", "--others", "--exclude-standard", "--", "skills").stdout
+    folders = {name.split("/")[1] for name in changed.split("\0") if name}
+    for name in sorted(folders & set(skills)):
+        path = ROOT / "skills" / name / "SKILL.md"
+        old = git("show", f"{base}:skills/{name}/SKILL.md")
+        if old.returncode or not path.is_file():
+            continue  # a new skill, or a fault check_skills already reports
+        before, after = skill_version(old.stdout), skill_version(read(path))
+        if before and (not after or after <= before):
+            fail(path, f"skill changed since main; raise metadata.version above {'.'.join(map(str, before))}")
+
+
 def check_references(skills):
     """An imported skill often names siblings from its source repository that were never imported."""
     agents = {p.stem for p in (ROOT / "agents").glob("*.toml")}
@@ -209,6 +250,7 @@ def check_version():
 def main():
     check_links()
     skills = check_skills()
+    check_skill_versions(skills)
     check_references(skills)
     bases = check_agents(skills)
     check_counts(skills, bases)

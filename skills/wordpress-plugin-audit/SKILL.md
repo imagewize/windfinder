@@ -4,7 +4,7 @@ description: "Read-only audit of a whole WordPress plugin. Use before a release 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-audit @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -97,7 +97,7 @@ Verify *claims* the same way you verify *findings*: a changelog or readme entry 
 
 After the user confirms what to fix, consult `references/skill-routing.md` and route each finding category to its owner. Where no skill is named, fix it directly with the reference given. Do not attempt to fix all categories inline:
 
-- Version drift → fix directly; `release-readiness` before a release
+- Version drift → fix directly; the project's own release rules (AGENTS.md/CLAUDE.md) before a release
 - Escaping / PHPCS violations → `wordpress-coding-standards`
 - Nonce / capability gaps → `references/capability-nonce.md`
 - Advanced security gaps (file upload, unserialize, secrets, REST auth, redirect, path traversal) → `references/security.md` patterns
@@ -108,7 +108,7 @@ After the user confirms what to fix, consult `references/skill-routing.md` and r
 - Missing tests → `wordpress-plugin-testing`
 - Multisite gaps → fix directly; test with `wordpress-plugin-testing`
 - Background job issues → fix directly
-- Docs ↔ code mismatch → a scoped PR with `create-pull-request`
+- Docs ↔ code mismatch → a scoped PR opened with `gh` (body via `--body-file`)
 - Performance issues → `performance-optimization`
 - Build / asset drift → fix directly
 
