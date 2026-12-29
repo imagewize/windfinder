@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `html-page-review` 1.14.0: the editor comparison, design-token check and speed check moved to `references/`, read only when needed. `SKILL.md` goes from about 25,000 to 21,000 characters. The scripts are unchanged.
 - `html-to-block-theme` 1.20.0: the parity gate, editor gate and design pass moved from step 1 to step 5, where they run, with the details in `references/matching-the-source.md`. The design-token rule moved to step 3. The rules themselves are unchanged. The skill now says that `conversion-report.md` is a file you write, not one to read.
 - `wp-project-setup` 1.26.0: `SKILL.md` cut from about 48,000 to 35,000 characters. Step 7 (photos), the WooCommerce set-up, and the HTTPS, Playwright and preview notes moved unchanged to `references/photos.md`, `shop.md` and `local-site.md`, read only when needed. Step numbers are the same, so existing `PROMPTS.md` files keep working.
 - `wp-frontend-builder`: instructions cut from about 18,000 to 10,000 characters. They load in every session, and much of them repeated `html-to-block-theme` and `html-page-review`. Mode B details, hover checks and mobile-nav options are now pointers to those skills; the spacing budget, skill routing, handoff rules, parity rule, and the screenshot and measuring commands stay in the profile.
