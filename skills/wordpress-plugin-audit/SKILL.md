@@ -1,10 +1,10 @@
 ---
 name: wordpress-plugin-audit
-description: Read-only audit of a WordPress plugin for security issues, inconsistencies and quality gaps — fans out parallel checks across four dimensions (version/metadata, naming/prefix/i18n, docs vs code, conventions/security), verifies every finding with file:line references before reporting, and only reports. Covers XSS, SQL injection, CSRF, capability checks, file uploads, unserialize, open redirect, path traversal, REST auth. Use before a release or to answer "audit this plugin".
+description: "Read-only audit of a whole WordPress plugin. Use before a release or for \"audit this plugin\". Checks security (XSS, SQL injection, CSRF, capabilities, uploads, REST auth), version and metadata, naming and i18n, and docs against code; every finding is verified with file:line."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-audit @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 

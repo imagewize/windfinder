@@ -1,10 +1,10 @@
 ---
 name: verification-before-completion
-description: Evidence before claims, always — before claiming any work is complete, fixed or passing (and before committing or creating PRs), identify the command that proves the claim, run it fresh, read the full output and exit code, and only then state the claim with evidence. No completion claims without fresh verification evidence.
+description: "Prove a claim before making it. Use before saying work is complete, fixed or passing, and before committing or creating a PR: run the command that proves it, read the full output and exit code, then report."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/obra/superpowers skills/verification-before-completion @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside)"
 ---
 

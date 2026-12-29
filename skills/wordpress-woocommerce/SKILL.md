@@ -1,10 +1,10 @@
 ---
 name: wordpress-woocommerce
-description: "Use when building, extending, or debugging a WooCommerce extension — custom product types, payment gateways (WC_Payment_Gateway, process_payment/process_refund), shipping methods, CRUD via WC_Product/WC_Order/wc_get_orders, HPOS compatibility (FeaturesUtil::declare_compatibility), REST API and Store API extensions, cart/checkout blocks, coupons, webhooks and key WC hooks. Not for Freemius monetisation or plain WordPress post/taxonomy work."
+description: "Use when building, extending or debugging a WooCommerce extension: product types, payment gateways, shipping methods, orders and HPOS compatibility, REST and Store API, cart/checkout blocks, coupons, webhooks. Not for Freemius or plain WordPress posts and taxonomies."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-woocommerce @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 

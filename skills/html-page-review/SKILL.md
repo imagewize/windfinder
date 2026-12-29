@@ -1,13 +1,13 @@
 ---
 name: html-page-review
-description: "Review a rendered static HTML/CSS page the way a designer would (also the parity check of a prototype or mockup against the live theme or CMS build of the same page): render it in headless Chrome at phone, tablet and desktop widths, measure layout faults (overflow, overlapping text, labels crossing drawings, unbalanced columns, empty sides, alignment outliers, tall sticky headers, section padding sums against the project's rhythm budget, small text and tap targets, form labels beside or misaligned with their fields), then judge it against the brief and its own design system. Writes numbered, fixable review notes to REVIEW.md and never edits the page. Also the speed check of a built site (perf.mjs: LCP, layout shift, page weight, fonts, jQuery, image sizes). Use after a page is built or changed, before the next round of change requests."
+description: "Review a rendered HTML/CSS page like a designer, compare a prototype with its live theme (parity), or measure a built site's speed (LCP, page weight). Use after a page is built or changed. Measures layout faults in headless Chrome at phone, tablet and desktop widths (overflow, overlap, unbalanced columns, section spacing, small text, tap targets, forms), judges the page against its brief and writes numbered notes to REVIEW.md; never edits the page. The speed check (perf.mjs) also covers layout shift, fonts and image sizes."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.14.0"
+  version: "1.14.1"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 

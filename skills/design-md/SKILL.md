@@ -1,10 +1,10 @@
 ---
 name: design-md
-description: "Author a DESIGN.md — a self-contained visual-identity spec (YAML design tokens plus rationale prose) — for a site or vertical from reference material, and validate it with the upstream linter (npx @google/design.md lint DESIGN.md). The spec and examples are Apache-2.0 from google-labs-code/design.md; use it to pin a design direction before building HTML/CSS."
+description: "Write or validate a DESIGN.md, a visual-identity spec with design tokens and rationale. Use to pin a design direction from reference material before building HTML/CSS. Validates with the @google/design.md linter."
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/google-labs-code/design.md docs/spec.md + examples/ @ 6e5da5382f41edbba9d73b2c62f33f32e9971f15 (Apache-2.0, LICENSE copied alongside; SKILL.md is authored for this repository around the upstream spec — the @google/design.md CLI itself is not vendored, run it via npx)"
 ---
 

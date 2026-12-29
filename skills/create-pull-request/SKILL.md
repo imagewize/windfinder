@@ -1,12 +1,12 @@
 ---
 name: create-pull-request
-description: Create or edit a GitHub pull request with the gh CLI without shell-quoting accidents — never pass a markdown body inline (backticks and $() execute, backslashes get eaten); write the body to a file with write_file and use --body-file, then verify the rendered result with gh pr view.
+description: "Create or edit a GitHub pull request with the gh CLI. Use whenever a PR is opened or its body changes: the body goes in a file (--body-file), so the shell cannot mangle backticks, and the result is read back."
 user-invocable: true
 allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/imagewize/windfinder skills/create-pull-request"
 ---
 

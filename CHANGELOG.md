@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- 47 skill descriptions rewritten: what the skill does and when to use it come first, and licence and origin are left to `license` and `metadata.source`. All 52 together go from about 18,300 to 12,100 characters, which an agent reads in every session. Each changed skill has a new patch version. `AGENTS.md` has the rule for new skills.
 - `html-page-review` 1.14.0: the editor comparison, design-token check and speed check moved to `references/`, read only when needed. `SKILL.md` goes from about 25,000 to 21,000 characters. The scripts are unchanged.
 - `html-to-block-theme` 1.20.0: the parity gate, editor gate and design pass moved from step 1 to step 5, where they run, with the details in `references/matching-the-source.md`. The design-token rule moved to step 3. The rules themselves are unchanged. The skill now says that `conversion-report.md` is a file you write, not one to read.
 - `wp-project-setup` 1.26.0: `SKILL.md` cut from about 48,000 to 35,000 characters. Step 7 (photos), the WooCommerce set-up, and the HTTPS, Playwright and preview notes moved unchanged to `references/photos.md`, `shop.md` and `local-site.md`, read only when needed. Step numbers are the same, so existing `PROMPTS.md` files keep working.

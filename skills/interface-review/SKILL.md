@@ -1,10 +1,10 @@
 ---
 name: interface-review
-description: Review a branch, PR or uncommitted change for the interface problems it introduces, scoped to what actually changed. MIT, adapted from jakubkrehel/skills.
+description: "Review a branch, PR or uncommitted change for the interface problems it introduces. Use when a diff touches UI; looks only at what changed."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   source: "github.com/jakubkrehel/skills skills/interface-review @ 60bf140e43c98b248e6594487384ec967e89d98a (MIT, LICENSE copied alongside; review-format.md condensed from skills/better-interface)"
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: wordpress-i18n-workflow
-description: "Use when managing the translation workflow for a WordPress plugin — load_plugin_textdomain, __()/_n()/_x()/esc_*__() wrapping, POT generation with wp i18n make-pot, PO/MO/JSON compilation, JS translations via wp_set_script_translations and @wordpress/i18n, translator comments, GlotPress submission and CI automation. Not for theme translations or PHPCS i18n sniffs (see wordpress-coding-standards)."
+description: "Use when translating a WordPress plugin: wrapping strings in __() and _n(), text domains, POT files with wp i18n make-pot, PO/MO/JSON, JavaScript translations, translator comments, GlotPress and CI. Not for themes or PHPCS i18n sniffs (see wordpress-coding-standards)."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-i18n-workflow @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: pipeline-review
-description: "Review CI/CD pipelines: correctness, security (secrets, untrusted PRs), caching, flakiness, speed. MIT, adapted from NotHarshhaa/devops-skills."
+description: "Review a CI/CD pipeline. Use for GitHub Actions and other CI config: correctness, secrets, untrusted PRs, caching, flaky jobs and speed."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/NotHarshhaa/devops-skills pipeline-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 

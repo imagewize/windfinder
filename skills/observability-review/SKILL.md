@@ -1,10 +1,10 @@
 ---
 name: observability-review
-description: "Review observability coverage: metrics, logs, traces, dashboards, alerting quality and SLOs. MIT, adapted from NotHarshhaa/devops-skills (upstream name: observability)."
+description: "Review existing monitoring for gaps: metrics, logs, traces, dashboards, alert quality and SLOs. Use to judge coverage, not to add instrumentation."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/NotHarshhaa/devops-skills observability @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside; renamed observability -> observability-review)"
 ---
 

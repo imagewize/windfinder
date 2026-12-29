@@ -1,13 +1,13 @@
 ---
 name: architectural-drawing
-description: "Draw buildings as architectural elevations and sections in SVG with a bundled kit (scripts/arch.mjs) that works in metres, not hand-written coordinates: one scale per drawing, a fixed line-weight hierarchy (cut, profile, edge, detail, faint), poche, brick coursing, windows, doors, gable, stepped, sawtooth and flat roofs, quays and water, barges, trees, people for scale, dimensions and level marks, plus an opt-in refinement layer (tint faces, flat shadows, reveals, glazing grids, string courses, plinths, downpipes, railings) for dense, refined drawings. The kit checks proportions, overlaps and bounds; check.mjs validates the finished file. Use for project drawings, hero illustrations and figures on architecture, construction, real-estate or housing sites, in a restrained line style that matches the page's palette."
+description: "Draw buildings as architectural elevations and sections in SVG. Use for project drawings, hero illustrations and figures on architecture, construction or real-estate sites. A bundled kit (scripts/arch.mjs) works in metres at one scale, with fixed line weights, brick, windows, roofs, water, trees, people and dimensions, and checks proportions, overlaps and bounds."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   source: "github.com/imagewize/windfinder skills/architectural-drawing"
 ---
 

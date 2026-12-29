@@ -121,6 +121,9 @@ windfinder/
 - Quote a `description` that contains `: ` (`description: "Audit: …"`). Unquoted, it is invalid
   YAML and Vibe skips the skill with `Invalid YAML frontmatter: mapping values are not allowed
   here`. Check a new or changed skill by parsing its frontmatter with a YAML parser, not by eye.
+- Start a `description` with what the skill does and when to use it, within the first 150 characters:
+  Claude Code can cut the rest off in its skill list. Leave out licence and origin; they belong in
+  `license` and `metadata.source`.
 - `allowed-tools` documents intent only. Approvals come from the `[tools.bash] allowlist` in a
   project's `.vibe/config.toml`, and a project allowlist replaces the user-level one.
 - Keep skills generic. Project-specific rules belong in the project — for `code-review`, in the

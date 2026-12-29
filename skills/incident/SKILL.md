@@ -1,10 +1,10 @@
 ---
 name: incident
-description: "Investigate a production incident as a senior SRE: hypothesis-driven, evidence-logged, strictly read-only (diagnostic commands only, never applies mitigations); blameless post-incident analysis. MIT, adapted from NotHarshhaa/devops-skills."
+description: "Investigate a production incident, strictly read-only. Use when a site or service is down, slow or failing: hypotheses, evidence log, proposed mitigations, and a blameless post-incident analysis afterwards."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/NotHarshhaa/devops-skills incident @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 

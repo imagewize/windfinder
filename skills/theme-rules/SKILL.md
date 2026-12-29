@@ -1,13 +1,13 @@
 ---
 name: theme-rules
-description: "Turn a block theme's theme.json (and its CSS) into house rules an AI agent follows: the exact color, font, size, spacing and layout presets with their reference syntax, plus a count of the existing !important and hex debt. A bundled script (scripts/theme_rules.py, Python 3 standard library) writes the rules into AGENTS.md between markers so hand-written overrides are never touched, flags a stale block when theme.json changes, and lints a theme for hex codes that already exist as presets, new !important and unknown preset slugs. Use when setting up an agent on a client's block theme, when a theme.json palette or scale changes, when an agent keeps writing hex colors or !important, or when the user asks to derive agent rules from theme.json or style.css."
+description: "Turn a block theme's theme.json into house rules for AI agents, and lint the theme against them. Use when setting up an agent on a client's block theme, when a palette or scale changes, or when an agent keeps writing hex colors or !important. A bundled Python script writes the exact presets into AGENTS.md between markers, flags a stale block, and finds hex codes that exist as presets, new !important and unknown preset slugs."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   source: "github.com/imagewize/windfinder skills/theme-rules"
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: better-ui
-description: Polish UI surfaces, icons and motion with exact values for border radius, optical alignment, enter/exit transitions and icon usage. References included per topic. WordPress block-pattern handoff section included. MIT, adapted from jakubkrehel/skills.
+description: "Polish the details of an existing UI. Use for border radius, optical alignment, icons, shadows, and enter, exit and hover transitions, with exact values."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/jakubkrehel/skills skills/better-ui @ 60bf140e43c98b248e6594487384ec967e89d98a (MIT, LICENSE copied alongside)"
 ---
 

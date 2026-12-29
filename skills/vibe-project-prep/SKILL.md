@@ -1,9 +1,9 @@
 ---
 name: vibe-project-prep
-description: "Prepare a repository for an agent session: clean-tree and branch prep, then audit the user and project Vibe config.toml and recommend a minimal permission baseline by project type (theme, plugin, Trellis, shared host). Flags over-broad allowlist entries, missing denylist items, stale skill_paths and a project allowlist that silently replaces the user one. Use when starting a branch, onboarding a new project to Vibe, or after changing ~/.vibe/config.toml."
+description: "Prepare a repository and its Vibe config for an agent session. Use when starting a branch, onboarding a project to Vibe, or after changing ~/.vibe/config.toml. Checks for a clean tree, then audits permissions: over-broad allowlist entries, missing denylist items, stale skill_paths, and a project allowlist that replaces the user one."
 user-invocable: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   source: "github.com/imagewize/windfinder skills/vibe-project-prep"
 ---
 

@@ -1,13 +1,13 @@
 ---
 name: theme-style-options
-description: "Make option sheets a client can pick from for a WordPress block theme: a color-options PNG with one mini page per style variation (header, hero, buttons, dark band, tinted section, footer, palette strip, measured contrast), built from theme.json and styles/*.json, and a heading-fonts PNG comparing Fontsource candidates with the theme's current heading font, with licence shown. A bundled script (scripts/options.mjs, Node + Chrome headless, no npm install) generates the HTML and the screenshot. Use when a client has to choose colors, button colors, section or footer backgrounds or a heading font, or when the user asks for color options, palette options, font previews or a style variation comparison."
+description: "Make option sheets (PNG) so a client can choose colors or a heading font for a WordPress block theme. Use for color options, palette options, button or section colors, font previews or a style variation comparison. Shows one mini page per style variation with measured contrast, or Fontsource fonts next to the current one with their licence. Bundled script, no npm install."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/imagewize/windfinder skills/theme-style-options"
 ---
 

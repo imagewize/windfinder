@@ -1,10 +1,10 @@
 ---
 name: no-ai-design-slop
-description: Passive quality gate against generic AI-design defaults — catches reflex choices, incoherent visuals and UI defects while creating or reviewing websites and design code, preserving the chosen art direction. Compact quality gates, a removal test, and a full slop catalog in ARTICLE.md. Includes a WordPress block-pattern handoff section.
+description: "Keep a design from looking AI-generated. Use while creating or reviewing websites and design code: catches reflex choices, incoherent visuals and UI defects, and keeps the chosen art direction. Full catalog in ARTICLE.md."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/MengTo/Skills agent-skills/ui/no-ai-design-slop @ ef5f85130d083d33e08cb19f6ee23cdde2d406ab (MIT, LICENSE copied alongside)"
 ---
 

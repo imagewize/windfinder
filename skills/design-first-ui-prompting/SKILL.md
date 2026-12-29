@@ -1,10 +1,10 @@
 ---
 name: design-first-ui-prompting
-description: Turn fuzzy ideas into a tight, design-first spec for consistent UI generation — a copy/paste prompt skeleton (goal, format, layout, type system, color, copy, constraints, negative prompt) plus rules for locking one system, iterating with single-variable variants, and keeping a local reference pack. Includes a WordPress block-pattern handoff section.
+description: "Turn a fuzzy idea into a tight design spec or prompt for generating UI. Use when writing a prompt for a design tool or model: goal, layout, type, color, copy, constraints and negative prompt, then one change per variant."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/MengTo/Skills agent-skills/ui/design-first-ui-prompting @ ef5f85130d083d33e08cb19f6ee23cdde2d406ab (MIT, LICENSE copied alongside)"
 ---
 

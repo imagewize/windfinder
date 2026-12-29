@@ -1,10 +1,10 @@
 ---
 name: wordpress-coding-standards
-description: "Use when setting up PHPCS with the WordPress Coding Standards (WPCS), configuring phpcs.xml.dist, running phpcs/phpcbf, fixing sniff violations, adding PHPCS to CI (GitHub Actions) or a pre-commit hook, or checking a plugin meets WP.org style requirements. Covers the WordPress-Core/Extra/Docs rulesets, WooCommerce-Core, inline suppressions and common sniff fixes. Not for PHPStan type analysis or security auditing beyond style — see wordpress-plugin-audit."
+description: "Use when setting up or running PHPCS with the WordPress Coding Standards (WPCS): phpcs.xml.dist, phpcbf, fixing sniff violations, CI or a pre-commit hook, WP.org style requirements. Not for PHPStan or a security audit; see wordpress-plugin-audit."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-coding-standards @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
