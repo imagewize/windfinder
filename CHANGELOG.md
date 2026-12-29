@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-29
+
+Major version: `kubernetes-ops` and `alerting-oncall` are removed, which breaks any config that names them. The rest makes the skills lighter to load: shorter descriptions, and details read only when needed.
+
 ### Added
 
 - `check-repo.py` reports a skill that names a skill, slash command or shared document that is not in the repository. It found 113 such references, all fixed below.
@@ -18,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `html-to-block-theme` 1.20.0: the parity gate, editor gate and design pass moved from step 1 to step 5, where they run, with the details in `references/matching-the-source.md`. The design-token rule moved to step 3. The rules themselves are unchanged. The skill now says that `conversion-report.md` is a file you write, not one to read.
 - `wp-project-setup` 1.26.0: `SKILL.md` cut from about 48,000 to 35,000 characters. Step 7 (photos), the WooCommerce set-up, and the HTTPS, Playwright and preview notes moved unchanged to `references/photos.md`, `shop.md` and `local-site.md`, read only when needed. Step numbers are the same, so existing `PROMPTS.md` files keep working.
 - `wp-frontend-builder`: instructions cut from about 18,000 to 10,000 characters. They load in every session, and much of them repeated `html-to-block-theme` and `html-page-review`. Mode B details, hover checks and mobile-nav options are now pointers to those skills; the spacing budget, skill routing, handoff rules, parity rule, and the screenshot and measuring commands stay in the profile.
+- `wp-frontend-builder` can load `elayne-pattern-generator` for patterns in the Elayne theme and its child themes.
 - `ux-designer` can load `better-colors` and `better-ui`, which `interface-review` uses for its color and UI findings.
 
 ### Removed
@@ -29,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `interface-review` 1.1.0 could not finish a review: it handed severity, coverage and the verdict to `better-interface`, which was never imported, and told the agent to stop without it. These now ship in its own `review-format.md`, condensed from the same upstream commit. Copy goes to `ux-writing`; layout and typography are judged from the diff.
 - `incident`, `runbook`, `security-review`, `pipeline-review`, `observability-review` and `release-readiness` told the agent to read a shared contract, finding format and plan template that were not imported. Each skill now has a short "Shared rules" section with what it needs, condensed from the same upstream commit, and `incident` lists the sections of its investigation document.
 - `wordpress-plugin-audit` routed findings to upstream skill names. It now uses the names in this repository (`wordpress-coding-standards`, `wordpress-database`, …) or says to fix the finding directly.
-- Pointers to missing skills removed or replaced in `better-ui`, `better-accessibility`, `better-colors`, `alerting-oncall`, `git-workflow`, `kubernetes-ops`, `code-review-and-quality`, `observability-and-instrumentation`, `security-and-hardening`, `writing-plans`, `test-driven-development`, `wordpress-coding-standards`, `wordpress-database`, `wordpress-plugin-testing` and `wordpress-woocommerce`.
+- Pointers to missing skills removed or replaced in `better-ui`, `better-accessibility`, `better-colors`, `git-workflow`, `code-review-and-quality`, `observability-and-instrumentation`, `security-and-hardening`, `writing-plans`, `test-driven-development`, `wordpress-coding-standards`, `wordpress-database`, `wordpress-plugin-testing` and `wordpress-woocommerce`.
 
 ## [2.0.0] - 2026-12-29
 
