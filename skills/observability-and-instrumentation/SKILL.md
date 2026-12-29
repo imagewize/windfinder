@@ -4,7 +4,7 @@ description: "Add logging, metrics, tracing and alerts to code. Use when buildin
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/addyosmani/agent-skills skills/observability-and-instrumentation @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
 ---
 

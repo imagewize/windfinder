@@ -4,7 +4,7 @@ description: "Read-only audit of a whole WordPress plugin. Use before a release 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-audit @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 

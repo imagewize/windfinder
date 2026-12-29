@@ -17,6 +17,12 @@ Major version: the `release-manager` agent and the `release-readiness`, `git-wor
 - `release-readiness`, `git-workflow` and `create-pull-request`: only the `release-manager` agent loaded them. 47 skills remain. Open PRs with `gh` directly — body via `--body-file`, never inline backticks in a double-quoted `--body`.
 - Mentions of the removed names in `observability-and-instrumentation`, `observability-review`, `pipeline-review`, `wordpress-plugin-audit`, `AGENTS.md` and the docs now point at the project's own release rules. README counts, `docs/skills.md`, `docs/agents.md`, `agents/README.md`, `docs/principles.md`, `docs/sources.md`, `docs/credits.md` and `NOTICE.md` updated; the `with \`write_file\` and pass` swap left `scripts/build-claude-agents.py` together with the agent.
 
+**Upgrading a local clone:** the `agents/` sync (`rsync -a`) does not delete files, so remove the old profiles yourself: `rm ~/.vibe/agents/release-manager.toml ~/.vibe/agents/release-manager-subagent.toml`, then `/reload`. A symlinked `~/.vibe/agents` needs only the `git pull` and `/reload`.
+
+### Fixed
+
+- `docs/sources.md`: the three `BagelHole/DevOps-Security-Agent-Skills` import rows pin the commit that exists upstream; two digits were swapped.
+
 ## [3.0.0] - 2026-12-29
 
 Major version: `kubernetes-ops` and `alerting-oncall` are removed, which breaks any config that names them. The rest makes the skills lighter to load: shorter descriptions, and details read only when needed.

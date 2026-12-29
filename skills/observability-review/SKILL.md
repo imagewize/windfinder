@@ -4,7 +4,7 @@ description: "Review existing monitoring for gaps: metrics, logs, traces, dashbo
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/NotHarshhaa/devops-skills observability @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside; renamed observability -> observability-review)"
 ---
 
