@@ -4,7 +4,7 @@ description: "Judge whether a release can ship. Use before releasing: changelog,
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/NotHarshhaa/devops-skills release-readiness @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -108,8 +108,8 @@ etc.) — an unverifiable critical gate is a conditional, not a pass.
 ### Phase 4 — Write the plans
 
 For each hard blocker (and optionally follow-ups), write one plan into `plans/`,
-in the shape given under "Shared rules". Use the domain skill where one exists (a probe gap →
-`/kubernetes-ops`, an alert gap → `/observability-review`). The index orders blockers before follow-ups.
+in the shape given under "Shared rules". Use the domain skill where one exists (an alert gap →
+`/observability-review`, an unsafe pipeline → `/pipeline-review`). The index orders blockers before follow-ups.
 
 ## Invocation variants
 
@@ -125,7 +125,7 @@ narrow or widen that. A focus word narrows the run to one lens.
 
 ## Related skills
 
-- `/pipeline-review`, `/security-review`, `/kubernetes-ops` — the domain depth behind a failed gate.
+- `/pipeline-review`, `/security-review` — the domain depth behind a failed gate.
 - `/observability-review` — alert and dashboard gaps for this release.
 - `/runbook` — the new failure modes this release introduces need one.
 - `/incident` — if it is already broken, this is the wrong skill.

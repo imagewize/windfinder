@@ -4,7 +4,7 @@ description: "Review the security posture of infrastructure and an app: IAM, sec
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/NotHarshhaa/devops-skills security-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -128,7 +128,6 @@ narrow or widen that. A focus word narrows the run to one lens.
 
 ## Related skills
 
-- `/kubernetes-ops` — workload settings behind a cluster finding.
 - `/security-and-hardening` — application code.
 - `/pipeline-review` — CI/CD supply chain and secret scoping.
 - `/incident` — when a finding turns out to be an active compromise.

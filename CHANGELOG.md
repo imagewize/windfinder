@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `wp-frontend-builder`: instructions cut from about 18,000 to 10,000 characters. They load in every session, and much of them repeated `html-to-block-theme` and `html-page-review`. Mode B details, hover checks and mobile-nav options are now pointers to those skills; the spacing budget, skill routing, handoff rules, parity rule, and the screenshot and measuring commands stay in the profile.
 - `ux-designer` can load `better-colors` and `better-ui`, which `interface-review` uses for its color and UI findings.
 
+### Removed
+
+- `kubernetes-ops` and `alerting-oncall`: not used in the WordPress work this toolbox is for. `devops-oncall`, `incident`, `release-readiness` and `security-review` no longer refer to them; alert quality is covered by `observability-review`. 50 skills remain.
+
 ### Fixed
 
 - `interface-review` 1.1.0 could not finish a review: it handed severity, coverage and the verdict to `better-interface`, which was never imported, and told the agent to stop without it. These now ship in its own `review-format.md`, condensed from the same upstream commit. Copy goes to `ux-writing`; layout and typography are judged from the diff.
