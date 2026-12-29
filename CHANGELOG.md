@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `wp-frontend-builder`: instructions cut from about 18,000 to 10,000 characters. They load in every session, and much of them repeated `html-to-block-theme` and `html-page-review`. Mode B details, hover checks and mobile-nav options are now pointers to those skills; the spacing budget, skill routing, handoff rules, parity rule, and the screenshot and measuring commands stay in the profile.
 - `ux-designer` can load `better-colors` and `better-ui`, which `interface-review` uses for its color and UI findings.
 
 ### Fixed
