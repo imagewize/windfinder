@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.45.0] - 2026-12-29
+
 ### Added
 
 - `html-to-block-theme` 1.19.0: phone-sized theme photos. `assets/theme-images/images.php` gives photos in `assets/img/` a `srcset`, `width`, `height` and loading attributes, and `scripts/theme-image-sizes.sh` writes the 800px and 1200px copies. `wp-project-setup` 1.25.0 puts both into the stage 4 prompts (Mode A and B). Tried on two built demos: homepage weight from 3.8 and 3.9 MB to 0.4 MB, throttled LCP from 11 and 18.5 s to about 2 s, no image box moved.
