@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-29
+
+Major version: the `release-manager` agent and the `release-readiness`, `git-workflow` and `create-pull-request` skills are removed, which breaks any config that names them (`vibe --agent release-manager`, `windfinder:release-manager`, spawning `release-manager-subagent`, and the `/release-readiness`, `/git-workflow`, `/create-pull-request` slash commands). Release details already live in each theme's or plugin's own `AGENTS.md`/`CLAUDE.md`, which outrank any skill or agent profile, so the toolbox no longer ships its own release flow.
+
+### Removed
+
+- `release-manager` (base profile, generated `-subagent.toml` copy and generated Claude Code subagent `claude-code/agents/release-manager.md`): releases run from the repository's own `AGENTS.md`/`CLAUDE.md` rules. 5 agents remain.
+- `release-readiness`, `git-workflow` and `create-pull-request`: only the `release-manager` agent loaded them. 47 skills remain. Open PRs with `gh` directly — body via `--body-file`, never inline backticks in a double-quoted `--body`.
+- Mentions of the removed names in `observability-and-instrumentation`, `observability-review`, `pipeline-review`, `wordpress-plugin-audit`, `AGENTS.md` and the docs now point at the project's own release rules. README counts, `docs/skills.md`, `docs/agents.md`, `agents/README.md`, `docs/principles.md`, `docs/sources.md`, `docs/credits.md` and `NOTICE.md` updated; the `with \`write_file\` and pass` swap left `scripts/build-claude-agents.py` together with the agent.
+
 ## [3.0.0] - 2026-12-29
 
 Major version: `kubernetes-ops` and `alerting-oncall` are removed, which breaks any config that names them. The rest makes the skills lighter to load: shorter descriptions, and details read only when needed.

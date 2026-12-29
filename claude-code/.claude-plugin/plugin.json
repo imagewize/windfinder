@@ -1,6 +1,6 @@
 {
   "name": "windfinder",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "WordPress block-theme skills and agents for Claude Code and Mistral Vibe: steer your AI agent from an HTML design to a reviewed FSE theme and run safe update rounds. Content and marketing skills live in the gleeman plugin (imagewize/gleeman).",
   "author": {
     "name": "Imagewize",
