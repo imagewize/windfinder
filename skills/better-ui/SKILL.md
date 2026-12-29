@@ -4,7 +4,7 @@ description: Polish UI surfaces, icons and motion with exact values for border r
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/jakubkrehel/skills skills/better-ui @ 60bf140e43c98b248e6594487384ec967e89d98a (MIT, LICENSE copied alongside)"
 ---
 
@@ -18,7 +18,7 @@ The values below are exact, not ranges to approximate. `cubic-bezier(0.2, 0, 0, 
 
 Keep the project's component library, tokens and density, and match its motion language wherever no rule here gives a value. A deliberate and consistent project convention, such as a style with no shadows, is a preference and not a finding. The same detail done two ways within the project is a finding.
 
-Text wrapping, font rendering, tabular numbers and text spacing belong to `better-typography`. Hit areas, keyboard support, ARIA and the reduced-motion requirement belong to `better-accessibility`. Grouping, section spacing, breakpoints and spatial RTL belong to `better-layout`, except directional icon mirroring. Color tokens and contrast measurement belong to `better-colors`.
+Text wrapping, font rendering and text spacing are out of scope here. Hit areas, keyboard support, ARIA and the reduced-motion requirement belong to `better-accessibility`. Grouping, section spacing, breakpoints and spatial RTL are out of scope too, except directional icon mirroring. Color tokens and contrast measurement belong to `better-colors`.
 
 ## Outer radius equals inner radius plus padding
 
@@ -124,7 +124,7 @@ Icons use `currentColor` and take hover, selected and disabled states from CSS c
 
 ## Reporting
 
-**Severity.** `HIGH` breaks an interaction, as a keyframe toggle that cannot reverse or a hover state stuck on touch does. Two of `better-interface`'s escalation triggers land here and are `HIGH` on sight. One is motion that ignores `prefers-reduced-motion`, and the other is a state change carried by motion alone. `MEDIUM` is a visible inconsistency in surfaces, icons or motion. `LOW` is isolated polish.
+**Severity.** `HIGH` breaks an interaction, as a keyframe toggle that cannot reverse or a hover state stuck on touch does. Two of the escalation triggers in `interface-review` land here and are `HIGH` on sight. One is motion that ignores `prefers-reduced-motion`, and the other is a state change carried by motion alone. `MEDIUM` is a visible inconsistency in surfaces, icons or motion. `LOW` is isolated polish.
 
 **Verification.** Without a browser, read every state the component defines from the code, such as hover, pressed, selected, loading and empty, with its durations and easings. With one, walk each state and replay motion at 10% speed in the browser's Animations panel. Report every check you could not run as `Not verified`.
 

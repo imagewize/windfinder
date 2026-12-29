@@ -3,6 +3,7 @@
 
 - relative Markdown links and their #anchors resolve
 - skill frontmatter parses and stays within the limits in AGENTS.md
+- skills do not send the reader to a skill, slash command or shared doc that is not here
 - `enabled_skills` names exist, and each agents/<name>-subagent.toml matches its base profile
 - the README counts, docs/skills.md and the plugin version agree with the repository
 
@@ -26,6 +27,9 @@ SKIP_LINKS = ("skills/design-system-library/design-systems/", "skills/wp-project
 # Skills a profile may enable although they ship in the companion repository imagewize/gleeman.
 # Vibe ignores an enabled_skills name that is not installed.
 COMPANION_SKILLS = {"landing-page"}
+# Backticked names that look like one of our skills or slash commands but are something else.
+NOT_SKILLS = {"wp-block-library", "wp-env", "wordpress-tests-lib"}
+NOT_COMMANDS = {"model", "reload", "tmp"}
 SUBAGENT_HEADER = (
     "# Spawnable copy of {n}.toml — generated; do not edit by hand. "
     "Regenerate after changing {n}.toml (see README.md in this directory).\n"
@@ -123,6 +127,30 @@ def check_skills():
     return names
 
 
+def check_references(skills):
+    """An imported skill often names siblings from its source repository that were never imported."""
+    agents = {p.stem for p in (ROOT / "agents").glob("*.toml")}
+    known = set(skills) | agents | NOT_SKILLS
+    for path in sorted((ROOT / "skills").rglob("*.md")):
+        if str(path.relative_to(ROOT)).startswith(SKIP_LINKS[0]):
+            continue
+        text = without_fences(read(path))
+        names = set(re.findall(r"`((?:better|wp|wordpress)-[a-z0-9-]+|[a-z0-9-]+-(?:review|driven-development))`", text))
+        names |= set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)` skill\b", text))
+        # A companion skill may be named when the text says where it comes from.
+        if "imagewize/gleeman" in text:
+            names -= COMPANION_SKILLS | {"real-browser-control"}
+        for name in sorted(names - known):
+            fail(path, f"names a missing skill: {name}")
+        for name in sorted(set(re.findall(r"`/([a-z][a-z0-9-]*)`", text)) - known - NOT_COMMANDS):
+            fail(path, f"names a missing slash command: /{name}")
+        if "upstream sibling skill" in text:
+            fail(path, "points to an upstream sibling skill that is not here")
+        for target in sorted(set(re.findall(r"(?<![\w./])(?:\.\./)+[\w./-]+\.md", text))):
+            if not (path.parent / target).exists():
+                fail(path, f"points to a missing file: {target}")
+
+
 def check_agents(skills):
     agents = ROOT / "agents"
     bases = sorted(p for p in agents.glob("*.toml") if not p.stem.endswith("-subagent"))
@@ -181,6 +209,7 @@ def check_version():
 def main():
     check_links()
     skills = check_skills()
+    check_references(skills)
     bases = check_agents(skills)
     check_counts(skills, bases)
     check_version()

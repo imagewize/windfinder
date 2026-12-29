@@ -4,7 +4,7 @@ description: "Red-green-refactor discipline for any feature or bugfix: write a f
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/obra/superpowers skills/test-driven-development @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside)"
 ---
 

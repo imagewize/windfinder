@@ -4,7 +4,7 @@ description: "Review CI/CD pipelines: correctness, security (secrets, untrusted 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/NotHarshhaa/devops-skills pipeline-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -16,10 +16,23 @@ highest-value reliability, speed, security, and correctness issues, and write
 remediation plans a *different, less capable agent with zero context* can
 execute.
 
-Shared contract: ../docs/skill-contract.md (upstream sibling skill, not imported) — hard
-rules, environment preflight, effort levels, output paths, the findings table,
-and the finishing quality bar. Read it first; the rules below are the ones
-specific to CI/CD.
+## Shared rules
+
+- **Preflight.** Before citing live evidence, report what you are looking at: `kubectl config
+  current-context`, the cloud account, `git rev-parse --short HEAD`. When a tool or login is missing,
+  say so and lower the confidence; never simulate output.
+- **Findings.** Evidence is a `file:line`, or a command plus the relevant line of its output. In the
+  table, Effort is the fix including validation: S (hours), M (about a day), L (days). Risk is what
+  the fix could break: LOW, MED or HIGH. Conf is HIGH (seen), MED (strong signal, not verified live)
+  or LOW (needs investigation). Category is `COR`, `SEC`, `REL`, `PERF`, `COST`, `OBS`, `OPS` or `DOC`.
+  Order by impact against effort, lowered by weak confidence and risky fixes.
+- **Plans** go in `plans/NNN-short-slug.md`, with an index in `plans/README.md` (use `devops-plans/`
+  when `plans/` already has another purpose). One plan per finding, executable without this session:
+  why it matters, the current state with excerpts, preconditions, what is in and out of scope, steps
+  that each end in a command and its expected result, rollback, done criteria, and when to stop and
+  report instead of improvising.
+- **Report.** End with what was examined and what was not, the findings table, and the question which
+  findings should become plans.
 
 ## Hard Rules
 
@@ -27,7 +40,7 @@ specific to CI/CD.
    (`gh run list/view`, `glab ci`, etc.). Never trigger, re-run, cancel, or edit
    a pipeline, and never rotate/modify CI secrets.
 2. **Every finding needs evidence** — `.github/workflows/ci.yml:line` or a run
-   log reference. Format: ../docs/finding-format.md (upstream sibling skill, not imported).
+   log reference. See "Shared rules".
 3. **Never reproduce secret values** — reference secret *names* and where they
    are injected only; recommend scoping and rotation.
 4. **Never modify pipeline config.** Only `plans/` files are written.
@@ -83,7 +96,7 @@ permissions review).
 
 ### Phase 4 — Write the plans
 
-One plan per finding per ../docs/plan-template.md (upstream sibling skill, not imported).
+One plan per finding, in the shape given under "Shared rules".
 Because CI changes are validated *by running CI*, each plan's validation step is
 "open a PR / branch and confirm the workflow passes and produces the expected
 runtime/behavior", and rollback is "revert the workflow change". Inline the
@@ -91,9 +104,8 @@ current YAML excerpt and target shape.
 
 ## Invocation variants
 
-Effort keywords (`quick` / `standard` / `deep`) and the shared `<focus>` and
-`plan <description>` modifiers behave as defined in the
-skill contract (upstream sibling skill, not imported).
+The default effort is `standard`: the key systems, all categories. `quick` and `deep`, where listed,
+narrow or widen that. A focus word narrows the run to one lens.
 
 - Bare → full review of the pipelines in scope.
 - `quick` → top HIGH-confidence findings, security and broken gates first.
@@ -103,10 +115,9 @@ skill contract (upstream sibling skill, not imported).
 
 ## Related skills
 
-- `/docker-review` — the image build the pipeline invokes.
 - `/security-review` — depth on supply chain, OIDC, and secret scoping.
 - `/release-readiness` — whether the flow actually gates production.
-- `/observability` — deploy annotations and post-deploy verification signals.
+- `/observability-review` — deploy annotations and post-deploy verification signals.
 
 ## Before you finish
 

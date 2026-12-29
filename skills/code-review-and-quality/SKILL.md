@@ -4,7 +4,7 @@ description: "Multi-axis code review before merging any change: correctness, rea
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/addyosmani/agent-skills skills/code-review-and-quality @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
 ---
 
@@ -166,7 +166,7 @@ Tests reveal intent and coverage:
 - Would the tests catch a regression if the code changed?
 ```
 
-Answer the last question by experiment, not by reading. Invert one condition the change adds (drop a negation, swap `&&` for `||`), run the suite, then restore the file from a copy. A mutation that stays green is a finding: name the test case that is missing. For a project-wide mutation score, see `constraint-driven-development`.
+Answer the last question by experiment, not by reading. Invert one condition the change adds (drop a negation, swap `&&` for `||`), run the suite, then restore the file from a copy. A mutation that stays green is a finding: name the test case that is missing.
 
 ### Step 3: Review the Implementation
 

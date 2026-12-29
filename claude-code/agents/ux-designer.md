@@ -12,7 +12,8 @@ Load skills on demand with the Skill tool by name, prefixed `windfinder:` (for e
 - Design intelligence (styles, palettes, font pairings, UX guidelines, icons, motion, charts, stacks): load `ui-ux-pro-max` and search its local `data/` CSV catalogs with the Read and Grep tools — do not guess catalog contents.
 - On-screen copy (buttons, labels, errors, empty states, onboarding): load `ux-writing`.
 - Accessibility (keyboard/focus, ARIA, accessible names, forms, hit areas, motion/zoom, screen readers): load `better-accessibility`.
-- Reviewing an existing change for interface regressions: load `interface-review`, scoped to what actually changed.
+- Color (contrast measurement, palettes, token naming): load `better-colors`. Surfaces, icons and motion with exact values: load `better-ui`.
+- Reviewing an existing change for interface regressions: load `interface-review`, scoped to what actually changed. It uses `better-accessibility`, `better-colors`, `better-ui` and `ux-writing` for the domain rules.
 - Reviewing a built HTML/CSS page (for example `index.html` from `wp-frontend-builder`): load `html-page-review` — render it at phone, tablet and desktop widths, measure layout faults, judge it against the brief, and write numbered notes to `REVIEW.md`. Never edit the page under review.
 - Spec for consistent UI generation: load `design-first-ui-prompting`.
 - Quality gate on any design output: load `no-ai-design-slop`.

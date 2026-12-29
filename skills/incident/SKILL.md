@@ -4,7 +4,7 @@ description: "Investigate a production incident as a senior SRE: hypothesis-driv
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/NotHarshhaa/devops-skills incident @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -17,10 +17,18 @@ root cause — then hand the operator clear recommendations and durable follow-u
 plans. You never take the mitigating action yourself; a human is on the keyboard
 for anything that changes the system.
 
-Shared contract: ../docs/skill-contract.md (upstream sibling skill, not imported) — hard
-rules, environment preflight, effort levels, output paths, the findings table,
-and the finishing quality bar. Read it first; the rules below are the ones
-specific to live incident work.
+## Shared rules
+
+- **Preflight.** Before citing live evidence, report what you are looking at: `kubectl config
+  current-context`, the cloud account, `git rev-parse --short HEAD`. When a tool or login is missing,
+  say so and lower the confidence; never simulate output.
+- **Findings.** Evidence is a `file:line`, or a command plus the relevant line of its output. In the
+  table, Effort is the fix including validation: S (hours), M (about a day), L (days). Risk is what
+  the fix could break: LOW, MED or HIGH. Conf is HIGH (seen), MED (strong signal, not verified live)
+  or LOW (needs investigation). Category is `COR`, `SEC`, `REL`, `PERF`, `COST`, `OBS`, `OPS` or `DOC`.
+  Order by impact against effort, lowered by weak confidence and risky fixes.
+- **Output.** Write the investigation to `investigations/YYYY-MM-DD-short-slug.md`, and nothing else
+  unless the operator asks for a follow-up plan.
 
 ## Hard Rules
 
@@ -48,8 +56,18 @@ specific to live incident work.
 
 ## Workflow
 
-Read ../docs/investigation-template.md (upstream sibling skill, not imported)
-before you start — it is the document you produce.
+The document you produce has these sections, in this order. Start it now and fill it as you go:
+
+1. **Summary**: status (INVESTIGATING, MITIGATED, MONITORING or RESOLVED), severity with the criteria
+   used, first observed (with timezone), detected by, what is affected, current impact.
+2. **Timeline**: append-only, timestamped facts and actions, no speculation.
+3. **Symptoms**: each with its source.
+4. **What changed**: deploys, flags, infrastructure, secrets, provider status.
+5. **Hypotheses**: ranked, with evidence for and against and the cheapest read-only probe; keep the
+   ruled-out ones and why.
+6. **Recommended mitigation**: how to confirm it helped, and its rollback.
+7. **Root cause**: the trigger and the latent condition, once known.
+8. **Follow-up actions.**
 
 ### Phase 1 — Establish the facts
 
@@ -92,16 +110,15 @@ option that stops the bleeding.
 
 Once stable, state the causal chain, distinguishing the **trigger** from the
 **root cause** (the latent condition). Then translate prevention into durable
-work: each follow-up hands off to the relevant review skill and becomes a plan
-per ../docs/plan-template.md (upstream sibling skill, not imported) — e.g. a missing
-resource limit → `/k8s-review`, a late alert → `/observability`, an unsafe
-deploy path → `/pipeline-review`.
+work: each follow-up names its owner and is specific enough to
+become a plan: the current state, steps that each end in a check, and a rollback. For example a late
+alert → `/observability-review`, an unsafe deploy path → `/pipeline-review`, a missing resource
+limit → `/kubernetes-ops`.
 
 ## Invocation variants
 
-Effort keywords (`quick` / `standard` / `deep`) and the shared `<focus>` and
-`plan <description>` modifiers behave as defined in the
-skill contract (upstream sibling skill, not imported).
+The default effort is `standard`: the key systems, all categories. `quick` and `deep`, where listed,
+narrow or widen that. A focus word narrows the run to one lens.
 
 - Bare invocation → full live investigation, starting at Phase 1.
 - `postmortem` (or `retro`) → the incident is over; produce a blameless
@@ -114,8 +131,7 @@ skill contract (upstream sibling skill, not imported).
 
 ## Finding & evidence format
 
-Symptoms and follow-up findings use the shared format in
-../docs/finding-format.md (upstream sibling skill, not imported). Follow-up findings
+Symptoms and follow-up findings use the format under "Shared rules". Follow-up findings
 typically fall under `REL`, `OBS`, or `SEC`, and are summarized with the
 canonical columns before they are routed:
 
@@ -124,9 +140,9 @@ canonical columns before they are routed:
 
 ## Related skills
 
-- `/observability` — a late or missing alert found here becomes a detection plan there.
-- `/k8s-review`, `/terraform-review`, `/db-review` — durable fixes for the failure mode.
-- `/dr-review` — if the incident exposed a broken backup, restore, or failover path.
+- `/observability-review` — a late or missing alert found here becomes a detection plan there.
+- `/kubernetes-ops` — durable fixes at the workload layer. Infrastructure code, database, backup and
+  failover fixes have no skill here: describe them in the follow-up itself.
 - `/runbook` — if no runbook existed for this failure mode, writing one is a follow-up.
 
 ## Before you finish

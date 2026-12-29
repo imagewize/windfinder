@@ -4,7 +4,7 @@ description: "Deploy, scale and manage Kubernetes workloads: deployments, servic
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/BagelHole/DevOps-Security-Agent-Skills devops/orchestration/kubernetes-ops @ 0365f57a079b1332f95cf26e31dd5d2332a8399f (MIT, LICENSE copied alongside; scripts/ not imported)"
 ---
 
@@ -512,6 +512,5 @@ kubectl create secret docker-registry regcred \
 
 ## Related Skills
 
-- helm-charts (upstream sibling skill, not imported) - Package management
-- argocd-gitops (upstream sibling skill, not imported) - GitOps deployments
-- kubernetes-hardening (upstream sibling skill, not imported) - Security
+- `security-review` - Cluster and workload hardening
+- `incident` - Read-only investigation of a live failure

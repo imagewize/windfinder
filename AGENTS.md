@@ -167,7 +167,7 @@ windfinder/
 ## Checks
 
 - Run `python3 scripts/check-repo.py` before you open a PR (Python 3.11+ and PyYAML). It checks
-  relative links and their headings, skill frontmatter, `enabled_skills`, the `-subagent.toml`
+  relative links and their headings, skill frontmatter, names of skills that are not here, `enabled_skills`, the `-subagent.toml`
   copies, the README counts and the plugin version against the CHANGELOG.
 - `.github/workflows/checks.yml` runs it on every pull request, with
   `python3 scripts/build-claude-agents.py --check` and a syntax check of every script.

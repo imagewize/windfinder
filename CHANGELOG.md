@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `check-repo.py` reports a skill that names a skill, slash command or shared document that is not in the repository. It found 113 such references, all fixed below.
+
+### Changed
+
+- `ux-designer` can load `better-colors` and `better-ui`, which `interface-review` uses for its color and UI findings.
+
+### Fixed
+
+- `interface-review` 1.1.0 could not finish a review: it handed severity, coverage and the verdict to `better-interface`, which was never imported, and told the agent to stop without it. These now ship in its own `review-format.md`, condensed from the same upstream commit. Copy goes to `ux-writing`; layout and typography are judged from the diff.
+- `incident`, `runbook`, `security-review`, `pipeline-review`, `observability-review` and `release-readiness` told the agent to read a shared contract, finding format and plan template that were not imported. Each skill now has a short "Shared rules" section with what it needs, condensed from the same upstream commit, and `incident` lists the sections of its investigation document.
+- `wordpress-plugin-audit` routed findings to upstream skill names. It now uses the names in this repository (`wordpress-coding-standards`, `wordpress-database`, …) or says to fix the finding directly.
+- Pointers to missing skills removed or replaced in `better-ui`, `better-accessibility`, `better-colors`, `alerting-oncall`, `git-workflow`, `kubernetes-ops`, `code-review-and-quality`, `observability-and-instrumentation`, `security-and-hardening`, `writing-plans`, `test-driven-development`, `wordpress-coding-standards`, `wordpress-database`, `wordpress-plugin-testing` and `wordpress-woocommerce`.
+
 ## [2.0.0] - 2026-12-29
 
 Major version: the plugin loses 18 skills and 3 agents to gleeman — breaking for any config that references `windfinder:<moved-name>`; those become `gleeman:<name>`.

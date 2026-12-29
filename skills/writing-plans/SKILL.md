@@ -4,7 +4,7 @@ description: Write a detailed, step-by-step implementation plan from a spec befo
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/obra/superpowers skills/writing-plans @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside)"
 ---
 
@@ -61,7 +61,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven execution (not imported as a skill; use Vibe subagents) (recommended) or plan execution (not imported as a skill; run the plan task-by-task) to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Implement this plan task by task, with a fresh subagent per task (recommended) or in one session. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -203,7 +203,7 @@ them to review the plan and choose an execution method before implementation.
 **"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
 
 **If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use subagent-driven execution (not imported as a skill; use Vibe subagents)
+- Start a fresh subagent for each task, and a fresh reviewer before the next one starts.
 
 **If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use plan execution (not imported as a skill; run the plan task-by-task)
+- Run the plan task by task in this session, then have one fresh reviewer check the whole branch.

@@ -4,7 +4,7 @@ description: "Set up alerting rules, on-call rotations and incident-response wir
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/BagelHole/DevOps-Security-Agent-Skills devops/observability/alerting-oncall @ 0365f57a079b1332f95cf26e31dd5d2332a8399f (MIT, LICENSE copied alongside)"
 ---
 
@@ -494,6 +494,6 @@ fatigue_reduction:
 
 ## Related Skills
 
-- prometheus-grafana (upstream sibling skill, not imported) - Monitoring setup
-- incident-response (upstream sibling skill, not imported) - Incident handling
-- runbook-creation (upstream sibling skill, not imported) - Runbook creation
+- `observability-review` - Monitoring coverage and alert quality
+- `incident` - Incident handling
+- `runbook` - Runbook creation

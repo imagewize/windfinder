@@ -4,7 +4,7 @@ description: "Review infrastructure and app security posture: IAM, secrets, netw
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/NotHarshhaa/devops-skills security-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -16,10 +16,23 @@ configuration security risks from code and config evidence, explain the
 production impact and the remediation, and write plans a *different, less
 capable agent with zero context* can execute to harden the system.
 
-Shared contract: ../docs/skill-contract.md (upstream sibling skill, not imported) — hard
-rules, environment preflight, effort levels, output paths, the findings table,
-and the finishing quality bar. Read it first; the rules below are the ones
-specific to a defensive security review.
+## Shared rules
+
+- **Preflight.** Before citing live evidence, report what you are looking at: `kubectl config
+  current-context`, the cloud account, `git rev-parse --short HEAD`. When a tool or login is missing,
+  say so and lower the confidence; never simulate output.
+- **Findings.** Evidence is a `file:line`, or a command plus the relevant line of its output. In the
+  table, Effort is the fix including validation: S (hours), M (about a day), L (days). Risk is what
+  the fix could break: LOW, MED or HIGH. Conf is HIGH (seen), MED (strong signal, not verified live)
+  or LOW (needs investigation). Category is `COR`, `SEC`, `REL`, `PERF`, `COST`, `OBS`, `OPS` or `DOC`.
+  Order by impact against effort, lowered by weak confidence and risky fixes.
+- **Plans** go in `plans/NNN-short-slug.md`, with an index in `plans/README.md` (use `devops-plans/`
+  when `plans/` already has another purpose). One plan per finding, executable without this session:
+  why it matters, the current state with excerpts, preconditions, what is in and out of scope, steps
+  that each end in a command and its expected result, rollback, done criteria, and when to stop and
+  report instead of improvising.
+- **Report.** End with what was examined and what was not, the findings table, and the question which
+  findings should become plans.
 
 ## Hard Rules
 
@@ -92,7 +105,7 @@ plan.
 
 ### Phase 4 — Write the plans
 
-One plan per finding per ../docs/plan-template.md (upstream sibling skill, not imported).
+One plan per finding, in the shape given under "Shared rules".
 Inline the current config, the hardened target (least-privilege policy, scoped
 security group, encryption block), the validation (re-run the scanner → finding
 gone; confirm access still works for legitimate callers), and rollback. For
@@ -101,9 +114,8 @@ history** and treats the old value as compromised.
 
 ## Invocation variants
 
-Effort keywords (`quick` / `standard` / `deep`) and the shared `<focus>` and
-`plan <description>` modifiers behave as defined in the
-skill contract (upstream sibling skill, not imported).
+The default effort is `standard`: the key systems, all categories. `quick` and `deep`, where listed,
+narrow or widen that. A focus word narrows the run to one lens.
 
 - Bare → full defensive review across all layers in scope.
 - `quick` → top HIGH-confidence exposures only (public surface, secrets, IAM).
@@ -116,11 +128,10 @@ skill contract (upstream sibling skill, not imported).
 
 ## Related skills
 
-- `/terraform-review`, `/k8s-review`, `/docker-review` — the layer-specific
-  review and the plans that land the hardening.
+- `/kubernetes-ops` — workload settings behind a cluster finding.
+- `/security-and-hardening` — application code.
 - `/pipeline-review` — CI/CD supply chain and secret scoping.
-- `/db-review` — data access paths, encryption, and audit logging.
-- `/dr-review` — ransomware/deletion resilience of backups.
+- `/incident` — when a finding turns out to be an active compromise.
 
 ## Before you finish
 

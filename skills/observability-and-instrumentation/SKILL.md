@@ -4,7 +4,7 @@ description: "Instrument code so production behavior is visible and diagnosable:
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/addyosmani/agent-skills skills/observability-and-instrumentation @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
 ---
 
@@ -23,9 +23,9 @@ Code you can't observe is code you can't operate. Observability is the ability t
 - Reviewing a PR that adds I/O, retries, queues, or cross-service calls
 
 **NOT for:**
-- Diagnosing a failure happening right now — use the `debugging-and-error-recovery` skill (observability is what makes that skill fast next time)
+- Diagnosing a failure happening right now — use the `systematic-debugging` skill (observability is what makes that skill fast next time)
 - Profiling and optimizing measured slowness — use the `performance-optimization` skill
-- Launch-day monitoring checklists and rollback triggers — see the `shipping-and-launch` skill; this skill covers the instrumentation that feeds them
+- Launch-day monitoring checklists and rollback triggers — see the `release-readiness` skill; this skill covers the instrumentation that feeds them
 
 ## Process
 

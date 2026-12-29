@@ -1,6 +1,6 @@
 # Removed signals
 
-What to look for on the `-` side of a hunk and which skill owns the judgement.
+What to look for on the `-` side of a hunk and which skill owns the judgement. Where no skill does, apply the check in the last column yourself.
 
 | Removed from the `-` side | Owner | What to check |
 | --- | --- | --- |
@@ -10,11 +10,11 @@ What to look for on the `-` side of a hunk and which skill owns the judgement.
 | `:focus-visible`, `:focus`, `outline`, `tabindex` | `better-accessibility` | Keyboard users lost the focus indicator or the element left the tab order |
 | `prefers-reduced-motion` | `better-accessibility` | Motion now ignores the user's system preference |
 | `prefers-contrast` | `better-colors` | Colors now ignore the user's contrast preference |
-| Logical properties swapped for `left` / `right` | `better-layout` | Direction-aware layout was dropped |
-| `lang=`, `dir=` | `better-typography` | Language metadata or text direction was dropped |
-| `text-wrap`, `line-clamp`, `overflow-wrap`, `tabular-nums`, `font-feature-settings` | `better-typography` | Text rendering, wrapping or numeral alignment silently changed |
+| Logical properties swapped for `left` / `right` | Layout (no skill) | Direction-aware layout was dropped |
+| `lang=`, `dir=` | Typography (no skill) | Language metadata or text direction was dropped |
+| `text-wrap`, `line-clamp`, `overflow-wrap`, `tabular-nums`, `font-feature-settings` | Typography (no skill) | Text rendering, wrapping or numeral alignment silently changed |
 | A color token swapped for a literal, or a token swapped for a lighter one | `better-colors` | The rendered contrast pair may now fail; measure it |
-| A user-facing string deleted or shortened | `better-writing` | A label, error or empty state lost the information it carried |
+| A user-facing string deleted or shortened | `ux-writing` | A label, error or empty state lost the information it carried |
 
 ## Equivalent replacements
 
