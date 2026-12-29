@@ -32,3 +32,12 @@ expression matched against the report line, `width` the report section (`390`, `
 the expected report line is not.
 
 Last recorded run: 7 of 7 faults reported, control clean.
+
+## Speed check
+
+`perf/run.mjs` serves a page with planted faults and a clean one and runs `perf.mjs` on both.
+It exits 1 when a fault is missed or the clean page has a finding.
+
+```
+node evals/html-page-review/perf/run.mjs
+```

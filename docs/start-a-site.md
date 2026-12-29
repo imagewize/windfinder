@@ -226,6 +226,7 @@ tools: `vibe --agent <agent>` and `claude --agent windfinder:<agent>`.
 | 5 | Design pass against `index.html` | `wp-frontend-builder` | The live site compared with the prototype in a report-only round, then apply rounds | `html-to-block-theme`, `html-page-review` |
 | 6 | Secondary pages | `wp-frontend-builder` | About, services, contact and so on, composed from the homepage's sections without a prototype per page | `html-to-block-theme` ([secondary pages](../skills/html-to-block-theme/references/secondary-pages.md)) |
 | 7 | Blog and other templates | `wp-frontend-builder` | Blog index, category, single post, search and 404, tested with demo posts | same reference, section 4 |
+| 8 | Speed check | `wp-frontend-builder` | The built theme loaded as a phone on a slow connection: a report-only round, then apply rounds. Not the HTML prototype | `html-page-review` (speed check), `html-to-block-theme` ([assets](../skills/html-to-block-theme/references/asset-optimization.md)) |
 
 The `PROMPTS.md` of each project is its playbook. It is generated per project, so a stage rule
 changes in the skill and reaches new projects without a second document to keep in sync.

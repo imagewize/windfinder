@@ -34,6 +34,7 @@ vibe --agent <agent>                  # Mistral Vibe
 | 5 | Design pass against `index.html` | `wp-frontend-builder` | Not run yet | – |
 | 6 | Secondary pages: {{PAGES}} | `wp-frontend-builder` | Not run yet | – |
 | 7 | Blog and other templates | `wp-frontend-builder` | Not run yet | – |
+| 8 | Speed check | `wp-frontend-builder` | Not run yet | – |
 
 ## 0. Setup
 
@@ -379,5 +380,43 @@ Load html-to-block-theme and follow section 4 of references/secondary-pages.md f
 
 Check every template that visitors can reach at 1440 and 390, look at the screenshots, and look for leftover starter text. Fix everything in one pass and check once more. List the demo posts you added, so they can be deleted before launch.
 ```
+
+Result: _not run yet._
+
+## 8. Speed check
+
+Agent: `wp-frontend-builder`, after the pages and templates exist, on the built block theme (not on
+`index.html`). First a round that only reports, then an apply round with the numbers you pick, each
+in a fresh session.
+
+```bash
+cd {{PROJECT_DIR}}
+git switch -c perf/speed-check
+vibe --agent wp-frontend-builder                  # Mistral Vibe
+# claude --agent windfinder:wp-frontend-builder   # Claude Code: run this line instead
+```
+
+Report round, paste this prompt:
+
+```
+Load html-page-review and read its "Speed check of the built site" section. Do not edit any file in this run.
+
+Run perf.mjs on {{SITE_URL}}/, on one other page and on one blog post if the site has a blog, one page per call. Read html-to-block-theme/references/asset-optimization.md for the causes.
+
+Report one numbered line per finding: page, the number, the file or setting that causes it, the fix and what it could break. Put findings that share a cause in one line. Separate what the theme can fix from what comes from WordPress, a plugin or the server. End with the list sorted by gain.
+```
+
+Apply round, paste this prompt with the numbers you picked:
+
+```
+Load html-page-review. Apply these findings of the speed check, one at a time, and mark each todo done once it is measured with perf.mjs before and after:
+
+1. <finding and the fix you want>
+2. ...
+
+No fix may change how a page looks. After the last one, take full-page screenshots at 1440 and 390 before and after and look at them, and run perf.mjs three times on each changed page. Report one table per page: LCP, layout shift, total KB, before and after. Say what could only be measured on the deployed site.
+```
+
+After the deploy, run PageSpeed Insights on the live URL: the local numbers leave out the server, the cache and the network.
 
 Result: _not run yet._

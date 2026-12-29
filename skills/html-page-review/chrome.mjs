@@ -1,4 +1,4 @@
-// html-page-review: shared headless Chrome helper for measure.mjs and design-tokens.mjs. Not run directly.
+// html-page-review: shared headless Chrome helper for measure.mjs, design-tokens.mjs and perf.mjs. Not run directly.
 //
 // No npm packages: Node 22+ (built-in fetch and WebSocket) and Google Chrome or Chromium.
 // It starts its own Chrome with a throwaway profile (deleted afterwards) and never touches yours.
@@ -43,6 +43,7 @@ function cdp(wsUrl) {
   let id = 0;
   const pending = new Map();
   const waiters = [];
+  const listeners = new Map();
   ws.addEventListener('message', (ev) => {
     const msg = JSON.parse(typeof ev.data === 'string' ? ev.data : ev.data.toString());
     if (msg.id && pending.has(msg.id)) {
@@ -51,6 +52,7 @@ function cdp(wsUrl) {
       if (msg.error) reject(new Error(`${msg.error.message} (${msg.error.code})`));
       else resolve(msg.result);
     } else if (msg.method) {
+      for (const fn of listeners.get(msg.method) || []) fn(msg.params);
       for (let i = waiters.length - 1; i >= 0; i--) {
         if (waiters[i].method === msg.method) { waiters[i].resolve(msg.params); waiters.splice(i, 1); }
       }
@@ -65,16 +67,20 @@ function cdp(wsUrl) {
       const w = { method, resolve: (v) => { clearTimeout(timer); resolve(v); } };
       waiters.push(w);
     }),
+    // Every event of a kind, unlike once().
+    on: (method, fn) => listeners.set(method, [...(listeners.get(method) || []), fn]),
     close: () => ws.close(),
   };
 }
 
 // Opens url at an exact CSS width, runs fn(client) once the page has loaded, then cleans up.
-export async function withPage(url, { width, height }, fn) {
+// Optional: before(client) runs ahead of navigation (throttling, event listeners); mobile and
+// scale set the emulated device; reducedMotion: false keeps animations as a visitor gets them.
+export async function withPage(url, { width, height, mobile = false, scale = 1, reducedMotion = true, loadTimeout = 30000, before }, fn) {
   const profile = mkdtempSync(join(tmpdir(), 'measure-'));
   const chrome = spawn(chromePath(), [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-    '--force-prefers-reduced-motion', '--allow-file-access-from-files', '--remote-debugging-port=0',
+    ...(reducedMotion ? ['--force-prefers-reduced-motion'] : []), '--allow-file-access-from-files', '--remote-debugging-port=0',
     `--user-data-dir=${profile}`, `--window-size=${Math.max(width, 500)},${height}`, 'about:blank',
   ], { stdio: 'ignore' });
   let client;
@@ -88,10 +94,11 @@ export async function withPage(url, { width, height }, fn) {
     await client.send('Page.enable');
     await client.send('Runtime.enable');
     // Exact CSS width, also below Chrome's 500px window floor.
-    await client.send('Emulation.setDeviceMetricsOverride', { width: width, height: height, deviceScaleFactor: 1, mobile: false });
+    await client.send('Emulation.setDeviceMetricsOverride', { width: width, height: height, deviceScaleFactor: scale, mobile });
     await client.send('Network.enable');
     await client.send('Network.setCacheDisabled', { cacheDisabled: true });
-    const loaded = client.once('Page.loadEventFired', 30000);
+    if (before) await before(client);
+    const loaded = client.once('Page.loadEventFired', loadTimeout);
     const nav = await client.send('Page.navigate', { url: url });
     if (nav.errorText) throw new Error(`navigation failed: ${nav.errorText}`);
     await loaded;
