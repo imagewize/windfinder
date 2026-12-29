@@ -4,7 +4,7 @@ description: "Review observability coverage: metrics, logs, traces, dashboards, 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/NotHarshhaa/devops-skills observability @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside; renamed observability -> observability-review)"
 ---
 
@@ -18,10 +18,23 @@ plans a *different, less capable agent with zero context* can execute.
 The guiding question: **if this system broke right now, would we know — and
 would the signal point to the cause?**
 
-Shared contract: ../docs/skill-contract.md (upstream sibling skill, not imported) — hard
-rules, environment preflight, effort levels, output paths, the findings table,
-and the finishing quality bar. Read it first; the rules below are the ones
-specific to observability tooling.
+## Shared rules
+
+- **Preflight.** Before citing live evidence, report what you are looking at: `kubectl config
+  current-context`, the cloud account, `git rev-parse --short HEAD`. When a tool or login is missing,
+  say so and lower the confidence; never simulate output.
+- **Findings.** Evidence is a `file:line`, or a command plus the relevant line of its output. In the
+  table, Effort is the fix including validation: S (hours), M (about a day), L (days). Risk is what
+  the fix could break: LOW, MED or HIGH. Conf is HIGH (seen), MED (strong signal, not verified live)
+  or LOW (needs investigation). Category is `COR`, `SEC`, `REL`, `PERF`, `COST`, `OBS`, `OPS` or `DOC`.
+  Order by impact against effort, lowered by weak confidence and risky fixes.
+- **Plans** go in `plans/NNN-short-slug.md`, with an index in `plans/README.md` (use `devops-plans/`
+  when `plans/` already has another purpose). One plan per finding, executable without this session:
+  why it matters, the current state with excerpts, preconditions, what is in and out of scope, steps
+  that each end in a command and its expected result, rollback, done criteria, and when to stop and
+  report instead of improvising.
+- **Report.** End with what was examined and what was not, the findings table, and the question which
+  findings should become plans.
 
 ## Hard Rules
 
@@ -30,7 +43,7 @@ specific to observability tooling.
    metrics/logs read-only. Never edit dashboards, silence/modify alerts, or
    change config.
 2. **Every finding needs evidence** — `rules.yml:line`, a dashboard/alert
-   definition, or a query result. Format: ../docs/finding-format.md (upstream sibling skill, not imported).
+   definition, or a query result. See "Shared rules".
 3. **Never reproduce secret values** (API keys in exporter/agent config →
    location and type only; recommend rotation).
 4. **Never modify config.** Only `plans/` files are written.
@@ -85,7 +98,7 @@ Ask which to plan.
 
 ### Phase 4 — Write the plans
 
-One plan per finding per ../docs/plan-template.md (upstream sibling skill, not imported).
+One plan per finding, in the shape given under "Shared rules".
 Inline the current config excerpt and the target rule/dashboard/SLO. Validation
 is "the metric now exists / the alert fires in a test / the noisy alert's firing
 rate dropped"; rollback is "revert the config". For new alerts, the plan must
@@ -94,9 +107,8 @@ a runbook link.
 
 ## Invocation variants
 
-Effort keywords (`quick` / `standard` / `deep`) and the shared `<focus>` and
-`plan <description>` modifiers behave as defined in the
-skill contract (upstream sibling skill, not imported).
+The default effort is `standard`: the key systems, all categories. `quick` and `deep`, where listed,
+narrow or widen that. A focus word narrows the run to one lens.
 
 - Bare → full observability review across the pillars.
 - `quick` → the "would we detect the top failure modes?" gap analysis only.
@@ -110,9 +122,9 @@ skill contract (upstream sibling skill, not imported).
 
 - `/incident` — real incidents are the best evidence of a detection gap.
 - `/runbook` — every page needs a runbook; alerts without one are a `DOC` finding.
-- `/k8s-review`, `/db-review` — instrumentation gaps at the workload/data layer.
+- `/observability-and-instrumentation` — adding the missing signals to the code.
 - `/release-readiness` — whether *this* release would be caught going wrong.
-- `/cost` — log retention and metric cardinality are also spend decisions.
+- Log retention and metric cardinality are also spend decisions: name the cost.
 
 ## Before you finish
 

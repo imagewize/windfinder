@@ -4,7 +4,7 @@ description: Review and fix keyboard/focus behavior, ARIA, accessible names, for
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/jakubkrehel/skills skills/better-accessibility @ 60bf140e43c98b248e6594487384ec967e89d98a (MIT, LICENSE copied alongside)"
 ---
 
@@ -14,7 +14,7 @@ This skill reviews and fixes semantics, keyboard and focus behavior, accessible 
 
 Reviewing means two walks. Keyboard-only, where every flow completes without a mouse. Then screen-reader, where every control announces a name, a role and its state. When unsure, take the platform default over a custom rebuild, and remove ARIA rather than add it.
 
-Contrast measurement and color fixes belong to `better-colors`. Text sizing, iOS input zoom and language metadata belong to `better-typography`. Spacing between targets and spatial RTL belong to `better-layout`. Label, error and alt-text wording belong to `better-writing`. Animation recipes, hover styling and scroll containment belong to `better-ui`.
+Contrast measurement and color fixes belong to `better-colors`. Text sizing and spatial RTL are out of scope here. Label, error and alt-text wording belong to `ux-writing`. Animation recipes, hover styling and scroll containment belong to `better-ui`.
 
 ## Criteria, not conventions
 
@@ -34,7 +34,7 @@ Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse u
 
 A custom ring needs a project focus token or another explicit color. It must reach 3:1 against every adjacent color it crosses, `currentColor` included, under 1.4.11. A `2px` solid perimeter with a 3:1 change of contrast is the 2.4.13 AAA target. Never use `outline: none` without a verified replacement, and preserve system colors in forced-colors mode.
 
-A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the sticky chrome's height, a fix `better-layout` owns. Recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
+A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the sticky chrome's height. Recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
 ## Full keyboard support
 
@@ -108,7 +108,7 @@ Use headings that describe their sections and form a coherent outline. Expose on
 
 ## Survive zoom and text resize
 
-Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). Text containers take `min-height`, not `height`, and `better-layout` owns the rest of that fix. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. iOS input zoom is fixed with `better-typography`'s `16px` rule instead.
+Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). Text containers take `min-height`, not `height`. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. Prevent iOS input zoom with an input font size of at least `16px` instead.
 
 ## Before you finish
 
@@ -130,7 +130,7 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 
 ## Reporting
 
-**Severity.** `HIGH` prevents a task, hides content from assistive technology or creates a systemic failure. `MEDIUM` makes an interaction meaningfully harder. `LOW` is isolated polish. This domain's share of `better-interface`'s escalation triggers is `HIGH` on sight. That is a missing accessible name, a missing focus indicator and a pointer path with no keyboard path. It is also motion ignoring reduced motion, loss at 320px or 200% and meaning carried by color alone.
+**Severity.** `HIGH` prevents a task, hides content from assistive technology or creates a systemic failure. `MEDIUM` makes an interaction meaningfully harder. `LOW` is isolated polish. This domain's share of the escalation triggers in `interface-review` is `HIGH` on sight. That is a missing accessible name, a missing focus indicator and a pointer path with no keyboard path. It is also motion ignoring reduced motion, loss at 320px or 200% and meaning carried by color alone.
 
 **Verification.** Without a browser: accessible names on every interactive element, keyboard handlers on non-native controls, focus styles, `prefers-reduced-motion` guards and form labels bound to their inputs. With one: tab the flow in order, read computed names and roles from the accessibility tree, confirm a visible focus indicator at every stop and run an automated audit. Report every check you could not run as `Not verified`.
 

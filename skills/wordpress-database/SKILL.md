@@ -4,7 +4,7 @@ description: "Use when a WordPress plugin needs a custom database table — dbDe
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-database @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -22,7 +22,7 @@ Create and manage custom database tables in WordPress plugins: `dbDelta()` for s
 - "Optimise a slow custom query", "add an index to a plugin table".
 - "Migrate data from post meta to a custom table".
 
-**Not for:** WooCommerce order table operations — use `wordpress-woocommerce`. General `$wpdb` query optimisation in core WP tables (`wp-performance` is not imported in this toolbox).
+**Not for:** WooCommerce order table operations — use `wordpress-woocommerce`. General `$wpdb` query optimisation in core WP tables — use `performance-optimization`.
 
 ## Method
 
@@ -233,7 +233,7 @@ function my_plugin_migrate_to_1_2_0() {
 }
 ```
 
-For large datasets, use batches (via `wp-background-processing`):
+For large datasets, use batches (for example one Action Scheduler action per batch):
 ```php
 function my_plugin_migrate_batch( $offset = 0 ) {
     global $wpdb;

@@ -4,7 +4,7 @@ description: Read-only audit of a WordPress plugin for security issues, inconsis
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-audit @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -76,7 +76,7 @@ Dispatch one read-only subagent per dimension (Vibe's built-in `explore` subagen
   - **Path traversal / LFI** — `include`/`require` or filesystem paths built from user input without `realpath()` + base-prefix check.
   - **REST auth gaps** — endpoints that write data with `permission_callback: '__return_true'` and no HMAC/nonce verification.
   - **Dependency CVEs** — note if `composer audit` has not been run or if `composer.lock` is missing from the repo.
-  - **Trialware / locked features (Guideline 5)** — a feature whose worker exists in the **free** code but has **no free-side trigger** (e.g. an Action Scheduler handler only scheduled by the pro add-on, or a bulk method with no free REST route) is a locked feature *even though it is unreachable in free*. Grep each hooked handler / bulk method for a free caller and flag those with none. The **rule** is owned by the official `wp-plugin-directory-guidelines` skill — this audit only surfaces the code pattern to route there.
+  - **Trialware / locked features (Guideline 5)** — a feature whose worker exists in the **free** code but has **no free-side trigger** (e.g. an Action Scheduler handler only scheduled by the pro add-on, or a bulk method with no free REST route) is a locked feature *even though it is unreachable in free*. Grep each hooked handler / bulk method for a free caller and flag those with none. The **rule** is on the official Plugin Directory guidelines page — this audit only surfaces the code pattern to check against it.
 
 Scale dimensions to the plugin; add domain-specific ones (e.g. WooCommerce hook security, multisite option isolation) when relevant.
 
@@ -95,22 +95,22 @@ Verify *claims* the same way you verify *findings*: a changelog or readme entry 
 
 ### 4. Route findings to fix skills
 
-After the user confirms what to fix, consult `references/skill-routing.md` and route each finding category to its owner. Note: that table names upstream sibling skills from the source repo that are not imported here — where a target skill is not installed, follow `references/security.md` and this repo's `code-review` skill instead. Do not attempt to fix all categories inline:
+After the user confirms what to fix, consult `references/skill-routing.md` and route each finding category to its owner. Where no skill is named, fix it directly with the reference given. Do not attempt to fix all categories inline:
 
-- Version drift → `wp-plugin-release`
-- Escaping / PHPCS violations → `wp-coding-standards`
-- Nonce / capability gaps → `wp-plugin-development` (official)
+- Version drift → fix directly; `release-readiness` before a release
+- Escaping / PHPCS violations → `wordpress-coding-standards`
+- Nonce / capability gaps → `references/capability-nonce.md`
 - Advanced security gaps (file upload, unserialize, secrets, REST auth, redirect, path traversal) → `references/security.md` patterns
-- i18n violations → `wp-i18n-workflow`
-- PHPStan / type errors → `wp-phpstan` (official); stubs scaffolding → `wp-phpstan-stubs`
-- WP.org compliance → `wp-org-submission` + `wp-plugin-directory-guidelines` (official)
-- DB convention → `wp-database`
-- Missing tests → `wp-plugin-testing`
-- Multisite gaps → `wp-multisite`
-- Background job issues → `wp-background-processing`
-- Docs ↔ code mismatch → `wp-github-flow` (scoped PR)
-- Performance issues → `wp-performance` (official)
-- Build / asset drift → `wp-build-tools`
+- i18n violations → `wordpress-i18n-workflow`
+- PHPStan / type errors → fix directly
+- WP.org compliance → the official Plugin Directory guidelines page
+- DB convention → `wordpress-database`
+- Missing tests → `wordpress-plugin-testing`
+- Multisite gaps → fix directly; test with `wordpress-plugin-testing`
+- Background job issues → fix directly
+- Docs ↔ code mismatch → a scoped PR with `create-pull-request`
+- Performance issues → `performance-optimization`
+- Build / asset drift → fix directly
 
 Full routing table with severity rules: `references/skill-routing.md`.
 

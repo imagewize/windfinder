@@ -4,7 +4,7 @@ description: "Use when building, extending, or debugging a WooCommerce extension
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-woocommerce @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 > **Model note:** Payment gateways, HPOS compatibility, and block cart/checkout need multi-file reasoning — use a stronger model for those; isolated CRUD or hook lookups work on a cheap configured model.
 
-Guide for building WooCommerce extensions: custom product types, payment gateways, hooks, CRUD, REST, and admin UI. Assumes the host plugin passes the `wordpress-plugin-audit` baseline (imported in this toolbox) and standard WP plugin security conventions (`wp-plugin-development` is not imported here).
+Guide for building WooCommerce extensions: custom product types, payment gateways, hooks, CRUD, REST, and admin UI. Assumes the host plugin passes the `wordpress-plugin-audit` baseline and standard WP plugin security conventions.
 
 ## When to use
 
@@ -22,7 +22,7 @@ Guide for building WooCommerce extensions: custom product types, payment gateway
 - "Hook into WC cart/checkout", "add a fee", "apply a discount programmatically".
 - "Debug WooCommerce order status flow", "fix a WC hook not firing".
 
-**Not for:** General WordPress plugin architecture — `wp-plugin-development` is not imported in this toolbox. PHPStan types for WC — `wp-phpstan-stubs` is not imported here either.
+**Not for:** General WordPress plugin architecture, or PHPStan types for WC.
 
 ## Method
 
@@ -186,8 +186,6 @@ add_action( 'woocommerce_subscription_renewal_payment_complete', function ( $sub
     $order->save();
 }, 10, 2 );
 ```
-
-Context table, detection steps and verification commands → `wp-background-processing` §7.
 
 ### 7. Blocks (cart/checkout) compatibility
 

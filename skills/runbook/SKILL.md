@@ -4,7 +4,7 @@ description: "Write and maintain operational runbooks: symptom -> diagnostic -> 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/NotHarshhaa/devops-skills runbook @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -19,9 +19,17 @@ The test of a runbook: **could a new team member, half-awake, follow this withou
 asking anyone a question?** Generic advice fails that test. Every command must be
 real for *this* system, with the expected output written down.
 
-Shared contract: ../docs/skill-contract.md (upstream sibling skill, not imported) — hard
-rules, environment preflight, effort levels, output paths, and the finishing
-quality bar. Read it first; the rules below are the ones specific to runbooks.
+## Shared rules
+
+- **Preflight.** Before citing live evidence, report what you are looking at: `kubectl config
+  current-context`, the cloud account, `git rev-parse --short HEAD`. When a tool or login is missing,
+  say so and lower the confidence; never simulate output.
+- **Findings.** Evidence is a `file:line`, or a command plus the relevant line of its output. In the
+  table, Effort is the fix including validation: S (hours), M (about a day), L (days). Risk is what
+  the fix could break: LOW, MED or HIGH. Conf is HIGH (seen), MED (strong signal, not verified live)
+  or LOW (needs investigation). Category is `COR`, `SEC`, `REL`, `PERF`, `COST`, `OBS`, `OPS` or `DOC`.
+  Order by impact against effort, lowered by weak confidence and risky fixes.
+- **Output.** Write to `runbooks/<service>-<failure-mode>.md`, with an index in `runbooks/README.md`.
 
 ## Hard Rules
 
@@ -129,7 +137,7 @@ Report a short table of what you verified and what remains `UNVERIFIED`:
 Maintain `runbooks/README.md`: one row per runbook with service, failure mode,
 severity, owner, and last-verified date. Runbooks decay — the index is what makes
 staleness visible. Then tell the user which alerts should be updated to link the
-new runbook (that edit is theirs, or a `/observability` plan).
+new runbook (that edit is theirs, or an `/observability-review` plan).
 
 ## Audit mode
 
@@ -148,8 +156,7 @@ valuable output.
 
 ## Invocation variants
 
-Effort keywords (`quick` / `standard` / `deep`) behave as defined in the
-skill contract (upstream sibling skill, not imported).
+The default effort is `standard`: a complete runbook for the one failure mode.
 
 - `<service> <failure mode>` → write that runbook (e.g. `/runbook api
   connection-pool-exhaustion`).
@@ -165,11 +172,11 @@ skill contract (upstream sibling skill, not imported).
 
 ## Related skills
 
-- `/observability` — alerts without runbooks are a finding there; new runbook
+- `/observability-review` — alerts without runbooks are a finding there; new runbook
   links belong in the alert definitions.
 - `/incident` — a completed investigation is the best raw material for a runbook.
-- `/dr-review` — restore and failover procedures deserve their own runbooks.
-- `/db-review`, `/k8s-review` — the durable fix that makes a runbook unnecessary.
+- Restore and failover procedures deserve their own runbooks. Where a durable fix would make a
+  runbook unnecessary, say so.
 
 ## Before you finish
 

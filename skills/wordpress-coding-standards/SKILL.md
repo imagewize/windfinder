@@ -4,7 +4,7 @@ description: "Use when setting up PHPCS with the WordPress Coding Standards (WPC
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-coding-standards @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -22,7 +22,7 @@ Configure and enforce the WordPress Coding Standards via PHP_CodeSniffer. WPCS i
 - "Why is PHPCS flagging X?", "suppress a false-positive sniff".
 - Pre-submission audit: "is my code style WP.org–compliant?"
 
-**Not for:** PHPStan static analysis or type checking — use `wp-phpstan-stubs`. Security auditing beyond style issues — use `wordpress-plugin-audit`.
+**Not for:** PHPStan static analysis or type checking. Security auditing beyond style issues — use `wordpress-plugin-audit`.
 
 ## Method
 

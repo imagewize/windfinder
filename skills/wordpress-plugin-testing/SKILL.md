@@ -4,7 +4,7 @@ description: "Use when writing or setting up tests for a WordPress plugin — PH
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-testing @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -22,7 +22,7 @@ Set up and write automated tests for WordPress plugins: PHPUnit integration test
 - "Test a hook callback", "assert a filter changes the output", "test AJAX handlers".
 - "Add tests to CI", "run tests on GitHub Actions".
 
-**Not for:** PHPStan static analysis (`wp-phpstan`, `wp-phpstan-stubs`, `wp-ci-qa` and `wp-admin-browser` are not imported in this toolbox).
+**Not for:** PHPStan static analysis .
 
 ## Method
 

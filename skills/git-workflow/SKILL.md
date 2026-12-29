@@ -4,7 +4,7 @@ description: Git branching strategies, PR workflows and release management patte
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/BagelHole/DevOps-Security-Agent-Skills devops/release/git-workflow @ 0365f57a079b1332f95cf26e31dd5d2332a8399f (MIT, LICENSE copied alongside)"
 ---
 
@@ -431,6 +431,6 @@ git rebase -i HEAD~3
 
 ## Related Skills
 
-- semantic-versioning (upstream sibling skill, not imported) - Version management
-- github-actions (upstream sibling skill, not imported) - CI/CD automation
-- feature-flags (upstream sibling skill, not imported) - Feature management
+- `create-pull-request` - Opening and editing pull requests with `gh`
+- `pipeline-review` - CI/CD configuration
+- `release-readiness` - Release gate and versioning
