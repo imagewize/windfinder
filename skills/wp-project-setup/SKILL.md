@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.24.0"
+  version: "1.25.0"
   source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 

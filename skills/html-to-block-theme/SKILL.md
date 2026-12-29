@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.18.0"
+  version: "1.19.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -463,8 +463,9 @@ through a full conversion end to end.
 13. **Don't copy CSS into `editor.css`** — pass the front-end stylesheet to `add_editor_style()`; `editor.css` holds only what the editor alone needs. Per-block CSS files loaded via `wp_enqueue_block_style()` auto-apply to both. Then run `editor-parity.mjs`: loaded CSS can still miss, because the editor's HTML differs
 14. **Don't hardcode WP version in "Tested Up To"** — always verify the current stable WordPress release before setting this value
 15. **Don't add speculative features** — no "just in case" patterns, no dark mode unless asked, no WooCommerce support unless asked (Principle 2)
-16. **Don't silently pick an interpretation** — if the source HTML is ambiguous, ask; don't guess and generate 50 files based on an assumption (Principle 1)
-17. **Don't use Section Styles without bumping `Requires at least` to 6.6** — `styles.blocks.*.variations` is silently ignored on WP < 6.6; Section Styles shipped in WP 6.6
+16. **Don't ship theme photos in one size** — photos in `assets/img/` get no `srcset` from WordPress; add `assets/theme-images/images.php` and run `scripts/theme-image-sizes.sh` (`references/asset-optimization.md`)
+17. **Don't silently pick an interpretation** — if the source HTML is ambiguous, ask; don't guess and generate 50 files based on an assumption (Principle 1)
+18. **Don't use Section Styles without bumping `Requires at least` to 6.6** — `styles.blocks.*.variations` is silently ignored on WP < 6.6; Section Styles shipped in WP 6.6
 
 ---
 

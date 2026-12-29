@@ -142,7 +142,8 @@ So for each section:
 3. Change only the inner content: headings, paragraphs, images, buttons. Keep the wrapper, the
    BEM class names and the inner group structure.
 4. Wrap translatable text in `esc_html_e()` / `esc_html__()`, and image URLs in
-   `esc_url( get_theme_file_uri( 'assets/img/…' ) )`.
+   `esc_url( get_theme_file_uri( 'assets/img/…' ) )`. Theme photos need smaller copies for phones:
+   `asset-optimization.md`, "Image Optimization".
 5. Run sentinel on the pattern (step 5) before going on to the next section.
 
 The few **dynamic** blocks (those with a `render.php` in `blocks/<name>/src/`, such as

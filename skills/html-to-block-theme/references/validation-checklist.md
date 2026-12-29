@@ -156,6 +156,7 @@ After installing the theme on a real WordPress site:
 - [ ] All images have explicit dimensions
 - [ ] LCP image has `fetchpriority="high"`
 - [ ] Below-fold images use `loading="lazy"`
+- [ ] Photos in `assets/img/` have a `srcset` on the rendered page (`inc/images.php` and the 800px and 1200px copies)
 - [ ] Fonts self-hosted (no external Google Fonts requests)
 
 ## WordPress Standards Validation

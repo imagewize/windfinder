@@ -9,13 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `html-to-block-theme` 1.19.0: phone-sized theme photos. `assets/theme-images/images.php` gives photos in `assets/img/` a `srcset`, `width`, `height` and loading attributes, and `scripts/theme-image-sizes.sh` writes the 800px and 1200px copies. `wp-project-setup` 1.25.0 puts both into the stage 4 prompts (Mode A and B). Tried on two built demos: homepage weight from 3.8 and 3.9 MB to 0.4 MB, throttled LCP from 11 and 18.5 s to about 2 s, no image box moved.
 - `html-page-review` 1.13.0: speed check of a built block theme. `perf.mjs` loads a page as a phone on a slow connection and reports LCP, layout shift and what moved, weight by type, render-blocking files, the fonts of the first screen and whether they are preloaded, jQuery and slider libraries, and oversized images, against limits set from four themes built with the toolbox. It refuses `file://`, because throttling does not apply there. `evals/html-page-review/perf/run.mjs` checks it on a page with planted faults and a clean one.
 - `wp-project-setup` 1.24.0: `PROMPTS.md` has a stage 8, speed check, with a report-only round and an apply round. `docs/start-a-site.md` lists it.
 
 ### Changed
 
 - `wp-frontend-builder` can load `html-page-review`, which its instructions and `PROMPTS.md` stages already asked for, and runs the speed check with it.
-- `html-to-block-theme` 1.19.0, `asset-optimization.md`: preload the H1's font file, keep layout CSS render-blocking, sliders without a library, and theme-folder images get no `srcset` or `fetchpriority`.
+- `html-to-block-theme` 1.18.0, `asset-optimization.md`: preload the H1's font file, keep layout CSS render-blocking, sliders without a library, and theme-folder images get no `srcset` or `fetchpriority`.
 
 ### Fixed
 

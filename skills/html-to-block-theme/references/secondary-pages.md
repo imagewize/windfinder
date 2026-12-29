@@ -64,6 +64,8 @@ Usual content, to cut down to what the brief can fill:
 
 - **A page has a page header, not a second homepage hero.** One H1, one or two lines, at most a small
   photo. Use one `section-page-header-<page>.php` per page, all with the same markup.
+- **New photos go straight into `assets/img/`**, then run `scripts/theme-image-sizes.sh` on that
+  folder again (`asset-optimization.md`, "Image Optimization").
 - **Do not repeat the homepage.** A page linked from a homepage section says more than that section.
 - **Never invent facts.** Team names, years, reviews, prices, addresses and certificates come from the
   brief. Show the brief's "to confirm" label where one is missing, and leave out a section that would
