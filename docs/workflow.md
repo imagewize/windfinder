@@ -10,7 +10,7 @@ The skills and agents are built to chain, from a design to a live, maintained si
 | 3. Complete the site | [`wp-frontend-builder`](../agents/wp-frontend-builder.toml) with [`/html-to-block-theme`](../skills/html-to-block-theme/SKILL.md) ([secondary pages](../skills/html-to-block-theme/references/secondary-pages.md)) | About, services, contact and other pages composed from the homepage's sections, and the blog index, archive, search and 404 templates |
 | 4. Review | [`wp-reviewer`](../agents/wp-reviewer.toml), [`/code-review`](../skills/code-review/SKILL.md) | The diff reviewed against WordPress coding standards, every finding labelled CONFIRMED or PLAUSIBLE with a failure scenario |
 | 5. Maintain | [`wp-maintainer`](../agents/wp-maintainer.toml), [`/wp-update-round`](../skills/wp-update-round/SKILL.md) | A full update round: before/after screenshots, pixel diff, human approval, production deploy |
-| 6. Publish | [`seo-content-writer`](../agents/seo-content-writer.toml) → [`seo-publish-reviewer`](../agents/seo-publish-reviewer.toml) | Content planned and drafted, then handed to an independent reviewer before it goes live |
+| 6. Publish | `seo-content-writer` → `seo-publish-reviewer` from [gleeman](https://github.com/imagewize/gleeman) | Content planned and drafted, then handed to an independent reviewer before it goes live |
 
 Also in the box: [`release-manager`](../agents/release-manager.toml) for release readiness and [`devops-oncall`](../agents/devops-oncall.toml) for incident triage that starts read-only and logs its evidence. All agents: [agents.md](agents.md). All skills: [skills.md](skills.md).
 

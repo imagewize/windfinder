@@ -41,13 +41,8 @@ MIT, Apache-2.0, CC0-1.0, BSD-2/3-Clause, Unlicense or public domain may be impo
 | `nextlevelbuilder/ui-ux-pro-max-skill` | MIT | LICENSE fetched | `3a13158ff1f32156cbe144108de48eda2ecaed9a` (main) | UI/UX design intelligence |
 | `plugin87/ux-ui-agent-skills` | MIT | LICENSE fetched; re-verified 2026-11-03 at the pinned commit | `def84a70fadc3490d80901295a4f1951fdb2cc69` (main) | DTCG tokens, WCAG 2.2, 2,144-system design library, hard quality gates |
 | `google-labs-code/design.md` | Apache-2.0 | LICENSE fetched at pinned commit + GitHub API, 2026-11-03 | `6e5da5382f41edbba9d73b2c62f33f32e9971f15` (main) | DESIGN.md visual-identity format spec, linter CLI, examples |
-| `coreyhaines31/marketingskills` | MIT | LICENSE fetched at pinned commit, 2026-11-05 | `88c79f6528a9347420e57ceb1fff9a60de651768` (main) | marketing, SEO, CRO, copywriting |
-| `guillaumemeyer/watermarks-remover` | MIT | LICENSE fetched at pinned commit, 2026-11-05 | `5a62be6338d2812372b1da440e55c82922f97d53` (main) | invisible Unicode / AI-mark handling |
-| `aaron-he-zhu/aaron-marketing-skills` | Apache-2.0 | LICENSE fetched at pinned commit, 2026-11-05 | `a285188d99663e2825dc79832ba898ca890f39a1` (main) | reference only: serp-analysis method |
 | `sergekostenchuk/ui-ux-agent-skill-system` | Apache-2.0 | LICENSE fetched | `ddaedd712a37d7523f0ce99f556abe68ded7a315` (main) | vendor-neutral UI/UX skill system |
 | `mustafakendiguzel/claude-code-ui-agents` | MIT | GitHub API | pin at import (main) | UI/UX agent prompts |
-| `ofershap/real-browser-mcp` | MIT | LICENSE fetched at pinned commit + GitHub API, 2026-11-09 | `173c964c3df3ea247a7b65ef519f664771709f12` (main) | real-browser agent-control skill (MCP server + Chrome extension) |
-| `sergebulaev/linkedin-skills` | MIT | LICENSE fetched at pinned commit + GitHub API, 2026-11-16 | `8f8bc4b40a2d5419b2dcf898772b85712cfbdf41` (main) | LinkedIn content planning, post writing, repurposing, hook formulas |
 
 ### Reference-only (never import)
 
@@ -73,6 +68,8 @@ MIT, Apache-2.0, CC0-1.0, BSD-2/3-Clause, Unlicense or public domain may be impo
 
 ## Import log
 
+(The content/marketing imports — `landing-page`, `ai-seo`, `cold-email`, `competitors`, `copywriting`, `cro`, `schema`, `product-marketing`, `publish-hygiene`, `serp-check`'s method reference, `real-browser-control`, `linkedin-content-planner`, `linkedin-post-writer` — moved to [gleeman](https://github.com/imagewize/gleeman)'s [sources.md](https://github.com/imagewize/gleeman/blob/main/docs/sources.md).)
+
 One row per imported artifact; the artifact's `metadata.source` must match the row.
 
 | Date | Artifact (destination) | Source repo + path | License | Pinned commit | metadata.version |
@@ -87,7 +84,6 @@ One row per imported artifact; the artifact's `metadata.source` must match the r
 | 2026-11-02 | `skills/wordpress-plugin-testing/` (SKILL.md + references/ + LICENSE) | `github.com/mralaminahamed/wp-dev-skills` skills/wp-plugin-testing | MIT | `762b7bc76443c7103623d11322a250910dfd8326` | 1.0.0 |
 | 2026-11-02 | `skills/wordpress-i18n-workflow/` (SKILL.md + references/ + LICENSE) | `github.com/mralaminahamed/wp-dev-skills` skills/wp-i18n-workflow | MIT | `762b7bc76443c7103623d11322a250910dfd8326` | 1.0.0 |
 | 2026-11-02 | `skills/wordpress-database/` (SKILL.md + references/ + LICENSE) | `github.com/mralaminahamed/wp-dev-skills` skills/wp-database | MIT | `762b7bc76443c7103623d11322a250910dfd8326` | 1.0.0 |
-| 2026-11-02 | `skills/landing-page/` (SKILL.md + REFERENCES.md + LICENSE) | `github.com/MengTo/Skills` agent-skills/web-design/landing-page | MIT | `ef5f85130d083d33e08cb19f6ee23cdde2d406ab` | 1.0.0 |
 | 2026-11-02 | `skills/no-ai-design-slop/` (SKILL.md + ARTICLE.md + REFERENCES.md + LICENSE) | `github.com/MengTo/Skills` agent-skills/ui/no-ai-design-slop | MIT | `ef5f85130d083d33e08cb19f6ee23cdde2d406ab` | 1.0.0 |
 | 2026-11-02 | `skills/design-first-ui-prompting/` (SKILL.md + REFERENCES.md + LICENSE) | `github.com/MengTo/Skills` agent-skills/ui/design-first-ui-prompting | MIT | `ef5f85130d083d33e08cb19f6ee23cdde2d406ab` | 1.0.0 |
 | 2026-11-02 | `skills/illustration-isometric-mono/` (SKILL.md + style.json + references/ + scripts/ + examples/ + LICENSE) | `github.com/MengTo/Skills` agent-skills/illustration/illustration-isometric-mono | MIT | `ef5f85130d083d33e08cb19f6ee23cdde2d406ab` | 1.0.0 |
@@ -113,10 +109,3 @@ One row per imported artifact; the artifact's `metadata.source` must match the r
 | 2026-11-02 | `skills/kubernetes-ops/` (SKILL.md + references/ + assets/ + LICENSE) | `github.com/BagelHole/DevOps-Security-Agent-Skills` devops/orchestration/kubernetes-ops | MIT | `0365f57a079b1332f95cf26e31dd5d2332a8399f` | 1.0.0 |
 | 2026-11-03 | `skills/design-system-library/` (SKILL.md + LICENSE + design-systems/catalog.md + 76 vendored library specs + references/aesthetic-systems.md) | `github.com/plugin87/ux-ui-agent-skills` design-systems/ + taste/aesthetic-systems.md | MIT | `def84a70fadc3490d80901295a4f1951fdb2cc69` | 1.0.0 |
 | 2026-11-03 | `skills/design-md/` (SKILL.md + LICENSE + references/spec.md + examples/) | `github.com/google-labs-code/design.md` docs/spec.md + examples/ | Apache-2.0 | `6e5da5382f41edbba9d73b2c62f33f32e9971f15` | 1.0.0 |
-| 2026-11-05 | `skills/ai-seo/`, `skills/cold-email/`, `skills/competitors/`, `skills/copywriting/`, `skills/cro/`, `skills/schema/`, `skills/product-marketing/` (SKILL.md + LICENSE each; adapted and condensed) | `github.com/coreyhaines31/marketingskills` skills/<same name> (first imported May 2026 from an earlier revision; commit is upstream HEAD at 2026-11-05) | MIT | `88c79f6528a9347420e57ceb1fff9a60de651768` | 1.0.0 (`schema`, `product-marketing` 1.0.1) |
-| 2026-12-01 | `skills/ai-seo/`, `skills/cold-email/`, `skills/competitors/`, `skills/copywriting/`, `skills/cro/` (SKILL.md + references/ + evals/ + LICENSE each; full upstream, frontmatter adapted, replaces the condensed copies) | `github.com/coreyhaines31/marketingskills` skills/<same name> | MIT | `88c79f6528a9347420e57ceb1fff9a60de651768` | `ai-seo` 2.12.0, `cold-email` 2.2.1, `competitors` 2.3.0, `copywriting` 2.3.2, `cro` 2.0.3 |
-| 2026-11-05 | `skills/publish-hygiene/` (SKILL.md + LICENSE; rewrite and scripts removed) | `github.com/guillaumemeyer/watermarks-remover` skills/clean-user-facing-text | MIT | `5a62be6338d2812372b1da440e55c82922f97d53` | 1.0.1 |
-| 2026-11-05 | `skills/serp-check/` (original; method reference only, nothing copied) | `github.com/aaron-he-zhu/aaron-marketing-skills` serp-analysis | Apache-2.0 | `a285188d99663e2825dc79832ba898ca890f39a1` | 1.0.0 |
-| 2026-11-09 | `skills/real-browser-control/` (SKILL.md adapted + LICENSE) | `github.com/ofershap/real-browser-mcp` skills/real-browser-control | MIT | `173c964c3df3ea247a7b65ef519f664771709f12` | 1.0.0 |
-| 2026-11-16 | `skills/linkedin-content-planner/` (SKILL.md + references/ + LICENSE) | `github.com/sergebulaev/linkedin-skills` skills/linkedin-content-planner (ported, condensed; Publora/Apify backends dropped — manual only) | MIT | `8f8bc4b40a2d5419b2dcf898772b85712cfbdf41` | 1.0.0 |
-| 2026-11-16 | `skills/linkedin-post-writer/` (SKILL.md + references/ + LICENSE) | `github.com/sergebulaev/linkedin-skills` skills/linkedin-post-writer + skills/linkedin-repurposer + references/hook-formulas.md, algorithm-heuristics.md, voice-rules.md (ported, condensed; manual only) | MIT | `8f8bc4b40a2d5419b2dcf898772b85712cfbdf41` | 1.0.0 |

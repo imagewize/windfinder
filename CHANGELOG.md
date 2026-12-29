@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-29
+
+Major version: the plugin loses 18 skills and 3 agents to gleeman — breaking for any config that references `windfinder:<moved-name>`; those become `gleeman:<name>`.
+
+### Changed
+
+- **Split:** the content, marketing and sales skills and agents moved to the new companion repository [imagewize/gleeman](https://github.com/imagewize/gleeman) ([#210](https://github.com/imagewize/windfinder/issues/210)). Moved skills: `ai-seo`, `cold-email`, `competitors`, `copywriting`, `cro`, `first-hand-proof`, `keyword-gap-analysis`, `landing-page`, `linkedin-comment-queue`, `linkedin-content-planner`, `linkedin-post-writer`, `product-marketing`, `publish-hygiene`, `real-browser-control` (with `scripts/real-browser-driver.mjs` + `examples/`), `schema`, `seo-audit`, `serp-check`, `upwork-proposal`. Moved agents: `outreach-marketer`, `seo-content-writer`, `seo-publish-reviewer`. **Prefix change:** in Claude Code the moved skills change from `windfinder:<name>` to `gleeman:<name>` once you install the gleeman plugin (`/plugin install gleeman --marketplace imagewize/gleeman`). In Mistral Vibe add gleeman's `skill_paths` entry (`"~/code/gleeman/skills"`) and re-sync `~/code/gleeman/agents/` into `~/.vibe/agents/`; projects that list both skill paths update once. Windfinder keeps 52 skills and 6 agents (theme building, review, DevOps, release); the moved folders' pre-split git history stays in this repository, gleeman starts fresh.
+- `wp-frontend-builder` keeps `landing-page` in `enabled_skills`, so Vibe can load it once gleeman is installed (Vibe ignores a listed name that is not). The Claude Code agent loads it as `gleeman:landing-page`. Without gleeman, both say so and build without it. `check-repo.py` allows this one name through `COMPANION_SKILLS`.
+- `wp-project-setup` 1.25.1: the landing-page prompt it writes names gleeman as the source of `landing-page` and continues without it when it is not installed.
+- `html-page-review` (1.13.1) and `wp-project-setup`'s `PROMPTS.template.md` point at gleeman for `real-browser-control` (logged-in/SSO page reviews).
+- `docs/skills.md`, `docs/agents.md`, `docs/workflow.md`, `docs/install.md`, `docs/sources.md`, `docs/credits.md`, `docs/principles.md`, `NOTICE.md`, `README.md` and `AGENTS.md` updated for the split. Related issue #162 moved to gleeman.
+
 ## [1.45.0] - 2026-12-29
 
 ### Added

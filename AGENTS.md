@@ -4,7 +4,7 @@ Instructions for coding agents (Mistral Vibe and others) working in this reposit
 
 ## What this repository is
 
-Reusable AI instructions for WordPress development, maintained by Imagewize, in three kinds:
+Reusable AI instructions for WordPress theme building, maintained by Imagewize, in three kinds:
 
 - **Le Chat prompts** — `prompts/<name>/ROLE.md` are system prompts pasted into a Mistral
   Le Chat agent. Le Chat has no shell or file access: these prompts work on what the user
@@ -16,6 +16,18 @@ Reusable AI instructions for WordPress development, maintained by Imagewize, in 
 
 `prompts/<name>/<run>/` holds example Le Chat runs: input, raw output and review feedback.
 
+The content, marketing and sales skills and agents (`ai-seo`, `cold-email`, `competitors`,
+`copywriting`, `cro`, `first-hand-proof`, `keyword-gap-analysis`, `landing-page`,
+`linkedin-comment-queue`, `linkedin-content-planner`, `linkedin-post-writer`,
+`product-marketing`, `publish-hygiene`, `real-browser-control`, `schema`, `seo-audit`,
+`serp-check`, `upwork-proposal`; the `outreach-marketer`, `seo-content-writer` and
+`seo-publish-reviewer` agents) live in the companion repository
+[gleeman](https://github.com/imagewize/gleeman) since the split in
+[#210](https://github.com/imagewize/windfinder/issues/210). When work here needs one of them
+(for example `landing-page` on a single-offer page, or `real-browser-control` for a logged-in
+review), say so and point at gleeman's `skill_paths` entry; do not copy them back. Pre-split
+git history of the moved folders stays in this repository's history.
+
 ## Layout
 
 ```
@@ -26,7 +38,7 @@ windfinder/
 ├── claude-code/       # Claude Code plugin: plugin.json, generated agents/*.md, skills -> ../skills
 ├── .claude-plugin/    # Claude Code marketplace manifest (points at claude-code/)
 ├── .github/workflows/ # checks.yml: runs the checks below on every pull request and on main
-├── scripts/           # check-repo.py (links, frontmatter, counts, generated copies), build-claude-agents.py (TOML profiles -> Claude Code subagents), real-browser-driver.mjs + examples/ (drive the logged-in Chrome via the Real Browser MCP extension)
+├── scripts/           # check-repo.py (links, frontmatter, counts, generated copies), build-claude-agents.py (TOML profiles -> Claude Code subagents)
 ├── prompts/           # Le Chat prompts + runs, one dir per prompt: prompts/<name>/ROLE.md + <run>/
 ├── evals/             # Repeatable tests of a skill, one dir per skill: test project, answer key, script (outside skills/, so they do not ship with the plugin)
 ├── skills/            # Vibe skills: skills/<name>/SKILL.md
