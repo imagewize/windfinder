@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.25.1"
+  version: "1.26.0"
   source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 
@@ -434,25 +434,8 @@ curl -s -o /dev/null -w "%{http_code}\n" https://<site>.test/
 wp option get home --path=<parent-dir>/<site>
 ```
 
-`000` means there is no certificate. Secure the site by name:
-
-```bash
-valet secure <site>
-```
-
-If that asks for a password (`sudo: a terminal is required`), ask the user to run `valet trust` once
-in their own terminal; Valet then runs without one. The rule covers only Homebrew's
-`bin/valet`. When the password is still asked for, `which -a valet` shows a Composer copy first: call
-the Homebrew path in full, `/opt/homebrew/bin/valet secure <site>` on Apple silicon.
-
-A certificate does not change the addresses in the database. If `home` still starts with `http://`,
-export the database first when the site has content worth keeping, then replace them. `guid` stays as
-it is: it is an identifier, not a link.
-
-```bash
-wp db export <backup-dir>/<site>-before-https.sql --path=<parent-dir>/<site>
-wp search-replace http://<site>.test https://<site>.test --all-tables --skip-columns=guid --path=<parent-dir>/<site>
-```
+`000` (no certificate), or a `home` that starts with `http://`: follow "HTTPS" in
+[`references/local-site.md`](references/local-site.md).
 
 **Pretty permalinks**, for every site and before any link is checked:
 
@@ -478,39 +461,9 @@ stale build breaks the site, so check that the blocks are built (`ls <aludra-dir
 shows a `build` folder). Prefer `wp plugin install aludra` when the user wants the released
 version instead.
 
-**WooCommerce**, when `base_theme` is `winespring-mode-b` or the brief sells products online.
-Winespring brings the store templates, not the plugin: without it there is no shop, category or cart.
-
-```bash
-wp plugin install woocommerce --activate --path=<parent-dir>/<site>
-wp option update woocommerce_currency EUR --path=<parent-dir>/<site>
-wp rewrite flush --path=<parent-dir>/<site>
-```
-
-Activation creates the shop, cart, checkout and account pages; do not create them by hand. Then add
-the categories and a few products from the brief. Each command prints the new ID, which goes into
-the next one:
-
-```bash
-wp wc product_cat create --name="Accessories" --slug=accessories --user=admin --porcelain --path=<parent-dir>/<site>
-wp media import <project-dir>/images/<file>.jpg --title="Leather belt" --alt="Chestnut leather belt" --porcelain --path=<parent-dir>/<site>
-wp wc product create --name="Leather Belt" --type=simple --status=publish --regular_price=89 --categories='[{"id":<category-id>}]' --images='[{"id":<image-id>}]' --user=admin --porcelain --path=<parent-dir>/<site>
-```
-
-Photos not there yet: create the products without `--images` and add them in step 7 with
-`wp wc product update <product-id> --images='[{"id":<image-id>}]' --user=admin`. Every category the
-menus link to needs at least one product. If `wp option get woocommerce_coming_soon` prints `yes`,
-visitors see a placeholder: set it to `no`. An "option does not exist" error is fine.
-
-Check a category by what the page is, not by its status:
-
-```bash
-curl -s -o /tmp/<site>-category.html https://<site>.test/product-category/accessories/
-grep -o "tax-product_cat term-[a-z0-9-]*" /tmp/<site>-category.html
-```
-
-It must print `tax-product_cat term-accessories`. Nothing printed means WooCommerce is inactive, the
-category is missing or permalinks are plain.
+**WooCommerce**, when `base_theme` is `winespring-mode-b` or the brief sells products online: follow
+[`references/shop.md`](references/shop.md) for the plugin, categories, products and their check. Winespring
+brings the store templates, not the plugin: without it there is no shop, category or cart.
 
 **Check:**
 
@@ -522,33 +475,8 @@ wp plugin list --path=<parent-dir>/<site> --fields=name,status,version
 The first must print `200`. Fix a `404` (missing link) before going on. Once the header and footer
 exist, request every internal path they link to as well: each needs a page, or the link goes.
 
-**Playwright for screenshots (render checks, `wp-ops update-snapshot`).** Check the theme's own
-`package.json` first: `grep -i playwright <theme-dir>/package.json`. An upstream theme usually
-has none, and it is not ours to edit. Add it to the project's own repo (the child theme or demo
-folder) as a dev dependency, never to the upstream theme:
-
-```bash
-npm install -D playwright --prefix <project-dir>
-npx --prefix <project-dir> playwright install chromium
-```
-
-Add `node_modules/` and `snapshots/` to the project `.gitignore`. `wp-ops update-snapshot` looks for
-Playwright next to its own script or in the current directory and fails with "Playwright not found"
-otherwise, so run it from `<project-dir>`. Valet's self-signed HTTPS certificate is fine for
-`update-snapshot` (tested Dec 1, 2026).
-
-**Preview the prototype over HTTP, not `file://`.** Some tools refuse `file://` (Playwright's
-browser tools block it), and a page opened from disk behaves differently from a served one. Serve
-the project folder on a local port while you work on `index.html`:
-
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1 --directory <project-dir>
-```
-
-Then open `http://127.0.0.1:8765/index.html`. Run it in the background and stop it when you are
-done; `--bind 127.0.0.1` keeps it off the network. Tell the user to allowlist that exact command
-(`"python3 -m http.server 8765 --bind 127.0.0.1"`), not `python3`. For screenshots and
-measurements `html-page-review/measure.mjs` takes `file://` directly and needs no server.
+**Only when needed**, in [`references/local-site.md`](references/local-site.md): Playwright for
+`wp-ops update-snapshot`, and previewing the prototype over HTTP for tools that refuse `file://`.
 
 ## Step 4 — First commit
 
@@ -607,166 +535,11 @@ their credit in either case.
 
 ## Step 7 — Photos added (follow-up run)
 
-Run when the user has downloaded the photos into `images/` after the set-up, or in step 2 when
-they were there already. Read `PROMPTS.md`, `README.md` and `images/CREDITS.md` first.
-
-**0. No photos yet?** Offer to search for them instead of waiting for manual downloads, and wait for
-a yes. There are two sources, chosen per need:
-
-| Source | Use it for | Needs | Licence |
-|--------|------------|-------|---------|
-| `unsplash` | mood photos: hero, people, materials, food | `UNSPLASH_ACCESS_KEY` in `<project-dir>/.env`; a demo key allows 50 requests per hour | Unsplash License, no credit required |
-| `openverse` | a real place, building or event | no key, but only 10 searches a day | CC0, public domain, CC BY or CC BY-SA; the last two need a visible credit on the site |
-
-`grep -c UNSPLASH_ACCESS_KEY <project-dir>/.env` prints a count and never the key. Without a key, say
-so in one line, offer Openverse for the needs it suits and give the manual list from step 6 for the rest.
-
-Write `<project-dir>/scripts/photo-needs.json` from the "photos still needed" list in
-`images/CREDITS.md`: a JSON array with one entry per slot (`use`; a concrete `query` taken from the
-brief; `orientation` landscape, portrait or squarish; `source`, default `unsplash`; optional
-`candidates`, default 8). Check that `photo-candidates/` is in the project's `.gitignore`. Then search:
-
-```bash
-node <project-dir>/scripts/fetch-photos.mjs search <project-dir>/scripts/photo-needs.json
-```
-
-This puts nothing in `images/`. It saves previews and a numbered contact sheet in
-`<project-dir>/photo-candidates/`, reads the key from `.env` itself (do not pass it) and refuses to run
-when `.env` is not in `.gitignore`. Take one screenshot of the sheet, with a window height of about
-300 × rows + 60 × needs (4 photos per row):
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1280,2400 --screenshot=<project-dir>/photo-candidates/sheet.png file://<project-dir>/photo-candidates/sheet.html
-```
-
-Open it and choose by tile number; open a pick's own preview (`photo-candidates/<number>.jpg`) when the
-tile is too small to judge. The first result is often not the right one, and Openverse also returns
-maps, scans and drawings. When this session cannot see images (point 4), ask the user to open
-`sheet.html` and name the numbers. Download only the chosen ones:
-
-```bash
-node <project-dir>/scripts/fetch-photos.mjs get 3 12 17
-```
-
-It saves them in `images/` and prints a `CREDITS.md` row for each, with the photographer, source page
-and licence: use those rows in point 3. A new search replaces the candidates and their numbers, so
-download first, then search again with a better query, with only the open needs in the file. A need that
-stays without a good photo goes to the user for manual download. When all needs are covered:
-
-```bash
-rm -r <project-dir>/photo-candidates
-```
-
-**A photo of a real place** may only be named as that place when its source page says so. **CC BY and
-CC BY-SA** photos need the maker, the licence and a link on the site itself, near the photo or in a
-credits line: add that to prompt 1. An edited CC BY-SA photo keeps that licence. Openverse does not
-check licences, so open the source page of every photo you use from it.
-
-**1. Resize**, if the project has the script:
-
-```bash
-<project-dir>/scripts/resize-images.sh
-```
-
-**2. List sizes** in one call per format (a glob is fine, it is not a loop):
-
-```bash
-file <project-dir>/images/*.jpg
-```
-
-Each JPEG line shows width x height; run it again with `*.png` or `*.webp` if those exist. Portrait
-is taller than wide, landscape wider than tall.
-
-**3. Credits from the filenames.** Unsplash names a download
-`<photographer-name>-<photo-id>-unsplash.jpg`. The photo ID is always the last 11 characters before
-`-unsplash` and may itself contain `-` or `_`: in `rafaella-mendes-diniz-AoL-mVxprmk-unsplash.jpg`
-the ID is `AoL-mVxprmk` and the photographer is Rafaella Mendes Diniz. Write one row per photo:
-
-| File | Orientation | Use | Photographer | Source page | Licence |
-|------|-------------|-----|--------------|-------------|---------|
-| `rafaella-mendes-diniz-AoL-mVxprmk-unsplash.jpg` | portrait | featured models | Rafaella Mendes Diniz | https://unsplash.com/photos/AoL-mVxprmk | [Unsplash License](https://unsplash.com/license) |
-
-Capitalise the name from the filename; it may lose accents or a surname particle, so tell the user
-to check names that look odd. For any other file without a row from `fetch-photos.mjs`, leave
-Photographer, Source page and Licence empty and list it in the report: never guess a name or an ID. Remove the
-"photos still needed" list once every need is covered, or shorten it to what is still missing.
-
-**4. Look at the photos.** Orientation alone is not enough: a landscape photo of a man with a phone
-is not a bakery hero. And looking is easy to get wrong: on the first real run the agent scrolled a
-contact sheet in four slices, reported that it had checked every photo, and still described most of
-them wrongly (it called a row of cupcakes "bread and butter on a work table" and made it the hero).
-The likeliest cause: that session ran a model without image support (in Vibe, no
-`supports_images = true` in its `[[models]]` entry), so no image ever reached it and it described
-photos it had not seen. Scrolling in slices may have added to it.
-
-**First, can this session see images?** If you do not know which model the session runs, ask the
-user. Read its `[[models]]` entry in `~/.vibe/config.toml`. Without `supports_images = true`, do
-not build the sheet: write "uses by orientation only, not checked by eye" above the credits table,
-assign by orientation, and tell the user to run this step again after switching with `/model` to a
-model that has it (for example Mistral Large 4 or Medium 3.5). A screenshot tool that returns an error or
-"too large to process" also means you did not see it.
-
-With image support, build the sheet so a photo cannot be mixed up with its neighbour:
-
-- Write `<project-dir>/contact-sheet.html` with `write_file`: a grid of 4 columns, one `<figure>`
-  per photo, `<img src="images/<file>">` 300px wide and 220px high with `object-fit: contain`, and
-  a large tile number (1, 2, 3 …) plus the filename as `<figcaption>` directly under each image.
-- Below the grid, a numbered list: tile number, filename.
-- Take **one** screenshot of the whole sheet, not slices. Each row of 4 is about 210px high, so set
-  the window height to about 210 × rows + 200 (2400 fits 32 photos). Absolute paths; on Linux the
-  binary is `google-chrome` or `chromium`:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1400,2400 --screenshot=<project-dir>/contact-sheet.png file://<project-dir>/contact-sheet.html
-```
-
-Open the PNG with `read_file`. Prefer it to browser tools: the headless screenshot needs no
-extension and shows the whole sheet at once, and a browser-tool screenshot reaches the model the same
-way, so it needs the same image support. Describe each tile by its number first, then
-look the filename up in the list; never describe a filename from memory. Before writing the
-credits, look again at every photo you are about to name as a primary (hero, first card, workshop,
-about, shop front) and confirm its description matches. Then delete both files:
-
-```bash
-rm <project-dir>/contact-sheet.html <project-dir>/contact-sheet.png
-```
-
-If neither way shows you the images, say so plainly: write "uses by orientation only, not checked
-by eye" above the credits table, and ask the user to look at the photos before stage 1. Never
-describe a photo you have not seen; an Unsplash URL slug is a hint, not a check.
-
-**5. Assign a use** to each photo from what it shows, its orientation and the sections in prompt 1
-(landscape for the hero and wide strips, portrait for cards). Put the subject in the Use column
-("cake card — layered cream cake"). Name one primary photo per section and the rest as alternates;
-mark a photo that fits no section as "spare — <why>" so the build skips it. If an orientation or a
-subject the sections need is missing, say which, and adjust prompt 1 instead of asking for photos
-that are not there (for example: build the campaign strip from portrait crops, or shorten it).
-
-**6. Choose the design.** Follow `references/design-choice.md`: three mock-ups from systems that suit this
-type of site, with the project's own photos and matching open-licence fonts; the user picks one. That file
-says when to skip it. Wait for the choice before you go on.
-
-**7. Fit prompt 1.** Write the chosen design into it. Name the hero file and the primary photo per section in it. Check the hero
-block in prompt 4 against the hero photo: a full-bleed photo needs `core/cover` or the hero
-carousel, not `aludra/hero-split` (see the table in step 2), so fix that line too. Check that no
-placeholder is left, as in step 2.
-
-**8. Commit:**
-
-Check `git -C <project-dir> status --short` first (the contact sheet and the mock-ups must not be in it), then stage only
-the photos, the credits and the prompts (a folder argument, not `-A`, so nothing else slips in):
-
-```bash
-git -C <project-dir> add images PROMPTS.md
-git -C <project-dir> commit -m "chore: add photos and credits"
-```
-
-Push only if the project has a remote and the user asked for it.
-
-**9. Report** the chosen design and fonts, the primary photo per section, the spares and why, whether the photos were checked by
-eye, the names to check, any missing orientation or subject, and how prompts 1 and 4 changed, then
-the command and prompt 1 for stage 1. Ask the user to open the primaries before stage 1: the build
-writes alt text and picks crops from these descriptions, so a wrong one ends up on the page.
+Run when the user has added photos to `images/`, asks you to search for them, or in step 2 when they were
+there already. Read [`references/photos.md`](references/photos.md) before you do anything and follow its
+points 0 to 9 in order: search for photos, resize, sizes, credits, looking at the photos, uses, choosing the
+design, prompt 1, commit, report. Never describe a photo you have not seen, and wait for the user's design
+choice before you go on.
 
 ## Files
 
@@ -777,6 +550,9 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 | `assets/README.template.md` | Project README holding the brief |
 | `assets/CREDITS.template.md` | Image credits table |
 | `assets/gitignore.txt` | `.gitignore` for a theme project (node_modules, vendor, sentinel logs, mock-ups) |
+| `references/photos.md` | Step 7: searching, crediting, viewing and assigning the photos, and fitting prompt 1 |
+| `references/local-site.md` | Step 3, only when needed: HTTPS repair, Playwright, preview over HTTP |
+| `references/shop.md` | Step 3 for a shop: WooCommerce, categories and products |
 | `references/design-choice.md` | How to choose the design from three mock-ups (step 7, point 6) |
 | `scripts/resize-images.sh` | Resizes `images/` to at most 1600px wide (macOS `sips`) |
 | `scripts/fetch-photos.mjs` | Optional: searches Unsplash (with an `UNSPLASH_ACCESS_KEY` in the project's `.env`) and Openverse (no key), makes a numbered contact sheet, and downloads only the chosen photos into `images/` (step 7) |
