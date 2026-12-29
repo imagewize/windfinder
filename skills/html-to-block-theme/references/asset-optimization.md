@@ -113,6 +113,10 @@ add_action( 'wp_head', '{{theme_slug_underscored}}_preload_fonts', 1 );
 
 **Preload at most 2–3 fonts.** Preloading too many fonts delays the critical rendering path.
 
+**Start with the file the H1 is set in**, at its weight and style, not only the body font. When
+it arrives late the heading re-wraps and everything under it moves. It will not show on a fast
+local load; measure with throttling.
+
 ### 4. Subsetting
 
 Subsetting reduces woff2 file sizes by 50–80% by removing unused character ranges.
@@ -195,6 +199,13 @@ function {{theme_slug_underscored}}_image_size_names( array $sizes ): array {
 }
 add_filter( 'image_size_names_choose', '{{theme_slug_underscored}}_image_size_names' );
 ```
+
+**Images shipped in the theme folder get none of this.** An `<img>` or cover block pointing at
+`assets/img/photo.jpg` has no `srcset`, often no `width` and `height`, and no automatic
+`fetchpriority`, so a phone downloads the full 1600px file. On a real site, import the photos into
+the media library and use those in the content. Images that must stay in the theme (demo
+patterns) are WebP and no wider than about twice the widest slot they fill on a phone; give them
+`width` and `height`, and check the `image-size` finding of the speed check.
 
 ### 2. WebP with Fallback
 
@@ -327,11 +338,20 @@ function {{theme_slug_underscored}}_enqueue_block_styles(): void {
 add_action( 'init', '{{theme_slug_underscored}}_enqueue_block_styles' );
 ```
 
-**The `path` key is required** — WordPress uses it to inline the CSS for blocks that appear above the fold (Critical CSS), further reducing render-blocking.
+**Set the `path` key.** It lets WordPress print the stylesheet inline instead of linking it.
+WordPress does not know what is above the fold: it inlines the stylesheets that have a `path`,
+smallest first, until the total reaches `styles_inline_size_limit` (40,000 bytes since WordPress
+6.9, 20,000 before). The rest stay render-blocking links.
 
 ### 2. Critical CSS Strategy
 
-WordPress 6.5+ inlines CSS for blocks in the LCP viewport when `path` is provided to `wp_enqueue_block_style()`. No manual critical CSS extraction is needed if per-block CSS is structured correctly.
+A block theme needs no manual critical CSS extraction: register per-block stylesheets with a
+`path`, keep them small, and WordPress inlines what fits (see above).
+
+**Do not load layout CSS late.** Loading `wp-block-library` with the `media="print"` swap made
+columns and buttons paint unstyled and then rearrange: a production theme measured a layout shift
+of up to 1.7. Keep the block library and the styles of blocks near the top render-blocking. Only
+stylesheets of blocks far below the first screen are candidates.
 
 For the global stylesheet (`assets/css/style.css`), keep it small (< 10 KB). It loads on every page. Move block-specific styles to per-block files.
 
@@ -394,6 +414,12 @@ All padding/margin/border must use logical properties for RTL compatibility:
 ---
 
 ## JavaScript Optimization
+
+### 0. A slider needs no library
+
+A carousel is CSS scroll-snap on a flex track plus a few lines of script for the arrows and dots.
+Slick and Owl Carousel also pull in jQuery. Replacing them keeps the saved block markup if only
+the view script and styles change.
 
 ### 1. Use Script Modules (ESM)
 
@@ -574,6 +600,7 @@ Vite's content-hashed filenames make `max-age=31536000, immutable` safe — the 
 
 | Tool | How to run | What it measures |
 |------|-----------|-----------------|
+| Speed check | `node <toolbox>/skills/html-page-review/perf.mjs https://site.test/` | Local, throttled phone: LCP, CLS, weight, blocking files, fonts, jQuery, image sizes |
 | Lighthouse CLI | `npx lighthouse https://url --view` | LCP, INP, CLS, FCP, TTFB, accessibility |
 | WebPageTest | webpagetest.org | Real browser, filmstrip, waterfall |
 | Chrome DevTools Coverage | DevTools → Coverage tab | Unused CSS/JS bytes |
