@@ -19,3 +19,8 @@ new = "Use `magick` for image work, not `convert` (the old ImageMagick 6 name), 
 [[swap]]
 old = "Looking needs a model with image support: in Vibe its `[[models]]` entry in `~/.vibe/config.toml` has `supports_images = true`. Without it (ask the user which model the session runs if you do not know), no image reaches you, even when a tool says it returned one (do not test this by taking a screenshot), so never describe a screenshot or photo: report the measurements, list the screenshot paths, and ask the user to switch with `/model` to a model that has image support (for example Mistral Large 4 or Medium 3.5) for the visual part."
 new = "Look at a screenshot by opening the PNG or JPG with the Read tool, which shows it to you as an image. Never describe a screenshot or photo you have not opened: report the measurements, list the screenshot paths, and say which ones you looked at."
+
+# landing-page lives in the gleeman plugin, so it has another prefix than the rest.
+[[swap]]
+old = "load `landing-page` for copy templates and SEO/AEO. It ships in the companion [gleeman](https://github.com/imagewize/gleeman) toolbox, not in this one. When it is not among your available skills, say so once, name gleeman's `skill_paths` entry (`~/code/gleeman/skills`), and build without it:"
+new = "load `gleeman:landing-page` for copy templates and SEO/AEO. It ships in the companion [gleeman](https://github.com/imagewize/gleeman) plugin, not in this one, so it takes the `gleeman:` prefix. When it is not among your available skills, say so once, give the install command (`/plugin install gleeman --marketplace imagewize/gleeman`), and build without it:"

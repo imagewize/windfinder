@@ -23,6 +23,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 # Vendored brand specs, and templates whose links point into the project they are copied to.
 SKIP_LINKS = ("skills/design-system-library/design-systems/", "skills/wp-project-setup/assets/")
+# Skills a profile may enable although they ship in the companion repository imagewize/gleeman.
+# Vibe ignores an enabled_skills name that is not installed.
+COMPANION_SKILLS = {"landing-page"}
 SUBAGENT_HEADER = (
     "# Spawnable copy of {n}.toml — generated; do not edit by hand. "
     "Regenerate after changing {n}.toml (see README.md in this directory).\n"
@@ -137,7 +140,7 @@ def check_agents(skills):
             if not profile.get(key):
                 fail(path, f"no {key}")
         for skill in profile.get("enabled_skills", []):
-            if re.fullmatch(r"[a-z0-9-]+", skill) and skill not in skills:
+            if re.fullmatch(r"[a-z0-9-]+", skill) and skill not in skills and skill not in COMPANION_SKILLS:
                 fail(path, f"enabled_skills names a missing skill: {skill}")
         # Same edits as the loop in agents/README.md, "Spawnable subagent copies".
         want = re.sub(r'^display_name = "(.*)"$', r'display_name = "\1 (subagent)"', text, flags=re.M)

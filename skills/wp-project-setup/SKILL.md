@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.25.0"
+  version: "1.25.1"
   source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 
@@ -293,7 +293,7 @@ cp SKILL_DIR/scripts/fetch-photos.mjs <project-dir>/scripts/fetch-photos.mjs
 | `{{SETUP_OUTCOME}}` | what step 3 to 5 produced, for example "Site returns 200, Aludra and CF7 active" |
 | `{{MODE_LABEL}}` | `Mode A, core blocks`, `Mode B, Aviendha + Aludra` or `Mode B, Winespring + Aludra + WooCommerce` |
 | `{{PAGE}}`, `{{WHAT_FOR}}` | `homepage` or `landing page`, `a family bakery` |
-| `{{PAGE_RULE}}` | homepage: "This is a homepage, not a landing page." Landing page: "This is a landing page: one offer (<offer>), one audience (<audience>), one primary action (<action>). Load landing-page for its structure and copy. Use only proof that the brief gives: no invented testimonials, logos, numbers or guarantees. Leave out a section that has no content without them. Repeat the primary action; no other links than anchors on the page and the legal pages." |
+| `{{PAGE_RULE}}` | homepage: "This is a homepage, not a landing page." Landing page: "This is a landing page: one offer (<offer>), one audience (<audience>), one primary action (<action>). Load landing-page (from the gleeman toolbox, https://github.com/imagewize/gleeman) for its structure and copy; if it is not installed, say so and continue with the rules here. Use only proof that the brief gives: no invented testimonials, logos, numbers or guarantees. Leave out a section that has no content without them. Repeat the primary action; no other links than anchors on the page and the legal pages." |
 | `{{SUMMARY}}` | one sentence: what is built, in which mode |
 | `{{BRIEF_BULLETS}}` | the brief as `- Label: text` lines, references with what to take from each and "do not copy its name, logo, layout or copy" |
 | `{{SECTIONS}}` | the sections in order, forms with their fields |

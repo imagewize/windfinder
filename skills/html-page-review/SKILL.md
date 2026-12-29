@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.13.0"
+  version: "1.13.1"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
