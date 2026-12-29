@@ -55,7 +55,7 @@ Rules:
 - `skills/git-workflow/`, `skills/alerting-oncall/` and `skills/kubernetes-ops/` — from
   `github.com/BagelHole/DevOps-Security-Agent-Skills`, MIT (© 2026 Toby Miller, see the
   copied `LICENSE` in each), pinned `0365f57a079b1332f95cf26e31dd5d2332a8399f`
-- `skills/landing-page/`, `skills/no-ai-design-slop/`,
+- `skills/no-ai-design-slop/`,
   `skills/design-first-ui-prompting/` and `skills/illustration-isometric-mono/` — from `github.com/MengTo/Skills`, MIT (© 2026
   Meng To, see the copied `LICENSE` in each), pinned
   `ef5f85130d083d33e08cb19f6ee23cdde2d406ab`
@@ -74,27 +74,6 @@ Rules:
   (© 2026 Google LLC, see the copied `LICENSE`), pinned
   `6e5da5382f41edbba9d73b2c62f33f32e9971f15`. The SKILL.md is authored for this
   repository around the upstream `docs/spec.md` and `examples/`
-- `skills/ai-seo/`, `skills/cold-email/`, `skills/competitors/`, `skills/copywriting/`
-  and `skills/cro/` — full upstream (SKILL.md, `references/`, `evals/`; only the frontmatter
-  adapted) from `github.com/coreyhaines31/marketingskills`, MIT; `skills/schema/` and
-  `skills/product-marketing/` — adapted and condensed from the same repository, MIT (© 2025 Corey Haines, see the copied
-  `LICENSE` in each), upstream commit `88c79f6528a9347420e57ceb1fff9a60de651768` recorded at 2026-11-05; the
-  skills were first imported from an earlier revision in May 2026
-- `skills/publish-hygiene/` — adapted from `skills/clean-user-facing-text` in
-  `github.com/guillaumemeyer/watermarks-remover`, MIT (© 2026 Guillaume Meyer and
-  contributors, see the copied `LICENSE`), upstream commit `5a62be6338d2812372b1da440e55c82922f97d53`; the
-  rewrite, stylometry and detector scripts were removed
-- `skills/serp-check/` is original; its method borrows from the `serp-analysis` skill in
-  `github.com/aaron-he-zhu/aaron-marketing-skills`, Apache-2.0, upstream commit `a285188d99663e2825dc79832ba898ca890f39a1`.
-  No text or code was copied
-- `skills/real-browser-control/` — from `github.com/ofershap/real-browser-mcp`
-  (skill adapted; server + extension are installed from upstream, not copied), MIT
-  (© 2026 Ofer Shapira, see the copied `LICENSE`), pinned
-  `173c964c3df3ea247a7b65ef519f664771709f12`
-- `skills/linkedin-content-planner/` and `skills/linkedin-post-writer/` — from
-  `github.com/sergebulaev/linkedin-skills`, MIT (© 2026 Sergey Bulaev, see the copied
-  `LICENSE` in each), pinned `8f8bc4b40a2d5419b2dcf898772b85712cfbdf41`; ported and
-  condensed, publishing/scraping backends removed (manual-only)
 - `assets/logos/windfinder-primary.svg` and `assets/logos/windfinder-dark.svg` — the
   `windmill-f` icon from Tabler Icons (`github.com/tabler/tabler-icons`, via
   `blade-ui-kit.com/blade-icons/tabler-windmill-f`), MIT (© 2024 Paweł Kuna, see
@@ -102,3 +81,10 @@ Rules:
 
 Full register with all approved sources: `docs/sources.md`. Entries are added here as
 imports land.
+
+The content, marketing and sales skills (`ai-seo`, `cold-email`, `competitors`,
+`copywriting`, `cro`, `landing-page`, `linkedin-content-planner`,
+`linkedin-post-writer`, `product-marketing`, `publish-hygiene`, `real-browser-control`,
+`schema`, `serp-check`, `upwork-proposal` and the originals among them) and their
+third-party material moved to [gleeman](https://github.com/imagewize/gleeman) — see its
+`NOTICE.md` ([imagewize/windfinder#210](https://github.com/imagewize/windfinder/issues/210)).

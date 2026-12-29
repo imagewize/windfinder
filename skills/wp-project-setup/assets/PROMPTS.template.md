@@ -161,8 +161,8 @@ Load html-page-review and review index.html against the brief in README.md.
 ```
 
 Reviewing a page that needs a login (wp-admin, a staging site behind SSO)? Load `real-browser-control`
-and run the review through the user's real Chrome instead — see the "Real-browser reviews" note in
-`html-page-review`.
+(from the [gleeman](https://github.com/imagewize/gleeman) toolbox) and run the review through the
+user's real Chrome instead — see the "Real-browser reviews" note in `html-page-review`.
 
 Result: _not run yet._
 

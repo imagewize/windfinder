@@ -155,9 +155,9 @@ Small tool mistakes each cost a retry mid-run:
 </details>
 
 <details>
-<summary><strong>Real-browser access (<code>/real-browser-control</code>)</strong></summary>
+<summary><strong>Real-browser access</strong></summary>
 
-The skill drives the user's real, logged-in Chrome through [real-browser-mcp](https://github.com/ofershap/real-browser-mcp) (MIT) — a local MCP server plus an MV3 extension over a localhost WebSocket. It needs two pieces beyond `skill_paths`: the extension loaded in Chrome (recommended: unpacked from the pinned clone at `chrome://extensions` → Developer mode → Load unpacked → `extension/`; the store listing exists but has a thin review base) and a `[[mcp_servers]]` stdio entry in `~/.vibe/config.toml` running the clone's built `mcp-server/dist/index.js`. Full steps: [skills/real-browser-control/SKILL.md](../skills/real-browser-control/SKILL.md).
+The `/real-browser-control` skill (driving the user's real, logged-in Chrome through [real-browser-mcp](https://github.com/ofershap/real-browser-mcp) — extension plus a `[[mcp_servers]]` stdio entry in `~/.vibe/config.toml`) moved to [gleeman](https://github.com/imagewize/gleeman) with the outreach agents that use it. Full setup steps: [gleeman's install doc](https://github.com/imagewize/gleeman/blob/main/docs/install.md).
 
 </details>
 

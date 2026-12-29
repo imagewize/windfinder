@@ -4,7 +4,7 @@ Skills run inside your project with Vibe's tools and are invoked as slash comman
 
 ## Where to start
 
-Not everything here is for WordPress work. For an agency or freelancer, start with the WordPress development skills plus `wp-update-round`, `html-to-block-theme`, `security-review` and the code-review set; the SEO, marketing and outreach skills (`cold-email`, `upwork-proposal`, `cro`, `linkedin-*`) are optional and come from running a one-person agency.
+Not everything here is for WordPress work. For an agency or freelancer, start with the WordPress development skills plus `wp-update-round`, `html-to-block-theme`, `security-review` and the code-review set. The SEO, marketing and outreach skills (`seo-audit`, `cold-email`, `upwork-proposal`, `cro`, `linkedin-*`, …) moved to [gleeman](https://github.com/imagewize/gleeman), the companion toolbox — install both `skill_paths` to use them together.
 
 ## WordPress development
 
@@ -28,7 +28,6 @@ Not everything here is for WordPress work. For an agency or freelancer, start wi
 | Skill | What it does | Source |
 |-------|--------------|--------|
 | [`/frontend-design`](../skills/frontend-design/SKILL.md) | One of eight aesthetic anchors locked to exact CSS tokens, real content instead of filler; output uses `var(--wp--preset--*)` so it converts to block patterns. | Ilm-Alan |
-| [`/landing-page`](../skills/landing-page/SKILL.md) | High-converting landing pages — structure, layouts, conversion strategy, copy templates, SEO/AEO — with a block-pattern handoff. | MengTo |
 | [`/design-first-ui-prompting`](../skills/design-first-ui-prompting/SKILL.md) | Turns fuzzy ideas into a design-first spec: prompt skeleton, constraints, single-variable variants, reference pack. | MengTo |
 | [`/no-ai-design-slop`](../skills/no-ai-design-slop/SKILL.md) | Quality gate against generic AI-design defaults: removal test and full slop catalog. | MengTo |
 | [`/architectural-drawing`](../skills/architectural-drawing/SKILL.md) | Architectural elevations and sections as SVG, built in metres with a bundled kit (`arch.mjs`): one scale, a fixed line-weight hierarchy, people and trees for scale, with proportion, overlap and file checks. | Imagewize |
@@ -60,7 +59,6 @@ Not everything here is for WordPress work. For an agency or freelancer, start wi
 | [`/code-review-and-quality`](../skills/code-review-and-quality/SKILL.md) | Multi-axis review — correctness, readability, maintainability, performance, security, tests. | addyosmani |
 | [`/security-and-hardening`](../skills/security-and-hardening/SKILL.md) | Hardening against vulnerabilities with attack-scenario verification. | addyosmani |
 | [`/performance-optimization`](../skills/performance-optimization/SKILL.md) | Profile-first performance work; re-measure after every fix. | addyosmani |
-| [`/real-browser-control`](../skills/real-browser-control/SKILL.md) | Drive the user's real logged-in Chrome via Real Browser MCP (extension + local MCP over localhost WebSocket, no CDP port): verify in the browser that is already past SSO, read open tabs, use existing sessions. Read-only first on authenticated dashboards. | ofershap |
 
 ## DevOps & release
 
@@ -82,37 +80,7 @@ Not everything here is for WordPress work. For an agency or freelancer, start wi
 
 ## SEO & content marketing
 
-| Skill | What it does | Source |
-|-------|--------------|--------|
-| [`/seo-audit`](../skills/seo-audit/SKILL.md) | On-page/technical SEO audit: keywords, title, meta, headings, internal links, images, crawlability — run before publishing. | Imagewize |
-| [`/ai-seo`](../skills/ai-seo/SKILL.md) | AEO/GEO/LLMO — optimize content for AI search engines (ChatGPT, Perplexity, Claude, Gemini) and zero-click answers. | coreyhaines31 |
-| [`/serp-check`](../skills/serp-check/SKILL.md) | Pre-draft SERP analysis: who ranks on page 1, search intent, winnable angle, content brief. | Imagewize |
-| [`/keyword-gap-analysis`](../skills/keyword-gap-analysis/SKILL.md) | Competitor keyword gaps scored by volume/difficulty/relevance, tied to your services. | Imagewize |
-| [`/schema`](../skills/schema/SKILL.md) | JSON-LD structured data for WordPress — FAQPage, Article, Service, Organization, BreadcrumbList — with validation rules. | coreyhaines31 |
-| [`/first-hand-proof`](../skills/first-hand-proof/SKILL.md) | Inject original tests, data, decisions and stories into content so competitors can't copy it. | Imagewize |
-| [`/copywriting`](../skills/copywriting/SKILL.md) | PAS+AIDA marketing copy for any page — headlines, heroes, CTAs, value propositions. | coreyhaines31 |
-| [`/competitors`](../skills/competitors/SKILL.md) | Competitor comparison pages: "X alternative", "X vs Y", battle cards — four formats. | coreyhaines31 |
-| [`/cro`](../skills/cro/SKILL.md) | Conversion rate audit: above-the-fold, CTAs, forms, trust signals, performance — prioritized fix list. | coreyhaines31 |
-| [`/publish-hygiene`](../skills/publish-hygiene/SKILL.md) | Pre-publish hygiene: strip invisible Unicode from drafts, check images for C2PA/AI/EXIF metadata. | guillaumemeyer |
-| [`/cold-email`](../skills/cold-email/SKILL.md) | B2B cold email sequences — subject lines, hooks, multi-touch follow-ups, personalization. | coreyhaines31 |
-| [`/upwork-proposal`](../skills/upwork-proposal/SKILL.md) | Qualify an Upwork job, research the client's site, draft a proposal whose first 200 characters survive the applicant list, decide the boost, submit and log it. | Imagewize |
-| [`/linkedin-comment-queue`](../skills/linkedin-comment-queue/SKILL.md) | Manual LinkedIn soft-funnel: find posts to comment on, draft comments, decide follow/connect. | Imagewize |
-| [`/linkedin-content-planner`](../skills/linkedin-content-planner/SKILL.md) | Weekly LinkedIn plan: 2-5 posts from pillar mix + hook formulas + posting windows, a recycling slot for proven posts, daily comment targets. Manual only. | sergebulaev |
-| [`/linkedin-post-writer`](../skills/linkedin-post-writer/SKILL.md) | Draft or repurpose one LinkedIn post: goal-picked hook formula, 2026 feed heuristics, AI-tell scrub, alt text, approval card. Manual only. | sergebulaev |
-| [`/product-marketing`](../skills/product-marketing/SKILL.md) | Product marketing context document (`.agents/product-marketing.md`) that other marketing skills reference. | coreyhaines31 |
-
-## Content workflow
-
-The SEO and content skills form a pipeline for blog posts, landing pages and outreach:
-
-```
-product-marketing → keyword-gap-analysis / serp-check → first-hand-proof → draft
-  → seo-audit + schema + ai-seo → publish-hygiene → publish
-  → cro (on the landing page) / cold-email + linkedin-comment-queue (outreach)
-  → linkedin-content-planner + linkedin-post-writer (LinkedIn content: weekly plan, drafts, recycling)
-```
-
-Three agents split the pipeline: [`seo-content-writer`](../agents/seo-content-writer.toml) (research and drafting), [`seo-publish-reviewer`](../agents/seo-publish-reviewer.toml) (pre-publish gate) and [`outreach-marketer`](../agents/outreach-marketer.toml) (cold email and LinkedIn).
+These skills and their three agents (`seo-content-writer`, `seo-publish-reviewer`, `outreach-marketer`) moved to [gleeman](https://github.com/imagewize/gleeman), the companion toolbox for content, marketing and sales — see [imagewize/windfinder#210](https://github.com/imagewize/windfinder/issues/210). Install both repositories (`skill_paths = ["~/code/windfinder/skills", "~/code/gleeman/skills"]`) to use them together; the moved skills load as `gleeman:<name>` in Claude Code.
 
 ## `/code-review` usage
 
@@ -134,20 +102,13 @@ Needs [wp-ops](https://github.com/imagewize/wp-ops) 5.42.0+ and a private `updat
 vibe --agent wp-maintainer               # same round, with debugging and verification skills enabled
 ```
 
-## `/real-browser-control` usage
-
-Drives the user's real, logged-in Chrome through [real-browser-mcp](https://github.com/ofershap/real-browser-mcp) (MIT): local MCP server + MV3 extension over a localhost WebSocket — useful for read-only Search Console reads, verifying a live page past SSO, reading LinkedIn under Vibe. Needs more than `skill_paths`: the extension loaded in Chrome and a `[[mcp_servers]]` stdio entry in `~/.vibe/config.toml`. Recommended install is from the pinned source (clone, `git checkout 173c964c3df3ea247a7b65ef519f664771709f12`, `npm install && npm run build`, load `extension/` unpacked at `chrome://extensions`), not the thin-reviewed store listing. Setup, tool table, guardrails: [skills/real-browser-control/SKILL.md](../skills/real-browser-control/SKILL.md).
-
-```
-/real-browser-control                    # load the skill, then drive the real browser via browser_* tools
-```
-
 ## Design → HTML/CSS → block patterns
 
 The design skills form a pipeline for FSE themes such as Elayne:
 
 ```
-brief → /landing-page + /design-first-ui-prompting         (structure, copy, spec)
+brief → /design-first-ui-prompting                           (structure, copy, spec)
+      (a single-offer landing page: /landing-page from gleeman first, for the conversion structure and copy)
       → /frontend-design                                   (anchored HTML/CSS, token-locked)
         or, for a vertical: /design-system-library         (a named system, adapted; /ui-ux-pro-max if none fits)
         + /design-md                                       (optional: pin the look in DESIGN.md and lint it)

@@ -86,12 +86,13 @@ or a hover colour, use `measure.mjs` below.
 ### Real-browser reviews (logged-in pages)
 
 Headless Chrome has no session. When the page under review needs a login — wp-admin views, a
-staging site behind SSO — load the `real-browser-control` skill and run the same measure and
-screenshot steps through the user's real Chrome (local MCP server + MV3 extension). Confirm the
-extension is installed and connected first: `chrome://extensions` → Developer mode → Load unpacked
-`~/code/real-browser-mcp/extension/`, green dot in the toolbar. The full install steps live in
-`skills/real-browser-control/SKILL.md`; do not duplicate them here. Prefer headless for plain
-public pages.
+staging site behind SSO — load the `real-browser-control` skill (now in the
+[gleeman](https://github.com/imagewize/gleeman) toolbox; add its `skill_paths` entry to use it)
+and run the same measure and screenshot steps through the user's real Chrome (local MCP server +
+MV3 extension). Confirm the extension is installed and connected first: `chrome://extensions` →
+Developer mode → Load unpacked `~/code/real-browser-mcp/extension/`, green dot in the toolbar.
+The full install steps live in gleeman's `skills/real-browser-control/SKILL.md`; do not duplicate
+them here. Prefer headless for plain public pages.
 
 ### Measuring a live site, a click or a hover: `measure.mjs`
 

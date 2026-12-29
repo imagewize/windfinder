@@ -43,10 +43,6 @@ SWAPS = [
         "Load skills on demand with the Skill tool by name, prefixed `windfinder:` "
         "(for example `windfinder:code-review`)",
     ),
-    (
-        "tell the user to run `vibe --agent seo-publish-reviewer` on it",
-        "tell the user to run the `windfinder:seo-publish-reviewer` agent on it",
-    ),
     ("with `write_file` and pass", "with the Write tool and pass"),
     ("with `read_file`/`grep`", "with the Read and Grep tools"),
 ]
