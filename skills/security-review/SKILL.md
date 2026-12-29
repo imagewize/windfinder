@@ -1,10 +1,10 @@
 ---
 name: security-review
-description: "Review infrastructure and app security posture: IAM, secrets, network exposure, dependencies, hardening. MIT, adapted from NotHarshhaa/devops-skills."
+description: "Review the security posture of infrastructure and an app: IAM, secrets, network exposure, dependencies and server hardening. Use for a security assessment that reports and does not fix."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/NotHarshhaa/devops-skills security-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 

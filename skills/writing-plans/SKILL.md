@@ -1,10 +1,10 @@
 ---
 name: writing-plans
-description: Write a detailed, step-by-step implementation plan from a spec before touching code - bite-sized tasks with checkboxes, exact file paths and verification steps; use when a multi-step task needs a plan first. MIT, adapted from obra/superpowers.
+description: "Write a step-by-step implementation plan before touching code. Use when a multi-step task or spec needs a plan: small tasks with checkboxes, exact file paths and verification steps."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/obra/superpowers skills/writing-plans @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside)"
 ---
 

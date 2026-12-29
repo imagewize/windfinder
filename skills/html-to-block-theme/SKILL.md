@@ -1,10 +1,10 @@
 ---
 name: html-to-block-theme
-description: "Convert HTML/CSS/JS designs into production-ready WordPress block themes (FSE): theme.json v3 generated from design tokens, FSE templates and parts, registered block patterns, Interactivity API and Block Bindings, optional WooCommerce support. Use when converting a static design, landing page or classic theme to blocks, scaffolding a block theme, or turning HTML sections into block patterns and templates."
+description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). Use when converting a static design, landing page or classic theme to blocks, scaffolding a block theme, or turning HTML sections into patterns and templates. Covers theme.json v3 from design tokens, patterns, Interactivity API, Block Bindings and WooCommerce."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.20.0"
+  version: "1.20.1"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 

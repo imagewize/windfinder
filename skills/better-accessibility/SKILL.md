@@ -1,10 +1,10 @@
 ---
 name: better-accessibility
-description: Review and fix keyboard/focus behavior, ARIA, accessible names, forms, hit areas, motion/zoom and screen-reader semantics against WCAG. References included per topic. MIT, adapted from jakubkrehel/skills.
+description: "Review and fix accessibility against WCAG. Use for keyboard and focus behavior, ARIA, accessible names, forms, hit areas, motion, zoom and screen readers."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/jakubkrehel/skills skills/better-accessibility @ 60bf140e43c98b248e6594487384ec967e89d98a (MIT, LICENSE copied alongside)"
 ---
 

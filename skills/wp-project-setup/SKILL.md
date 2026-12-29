@@ -1,6 +1,6 @@
 ---
 name: wp-project-setup
-description: "Start a new WordPress theme project or demo the way the toolbox runs them: a project folder with the brief in README.md, an image credits table, a PROMPTS.md with one ready-to-paste prompt per stage for Mistral Vibe or Claude Code (brief to HTML/CSS prototype, review, review notes, block-theme conversion in Mode A or Mode B with Aviendha + Aludra, design pass, secondary pages, blog templates), a local Laravel Valet site with the required plugins, a first commit and optionally a private GitHub repository. After the user downloads the photos, a follow-up run resizes them, checks them by eye on a contact sheet, fills the credits from the Unsplash filenames, lets the user choose the design from three mock-ups and fits the prototype prompt to them. Use when the user wants to start a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or asks to set up the folder, local site and repository before building, or says the photos have been added."
+description: "Start a new WordPress theme project or demo, or continue one once its photos have been added. Sets up the project folder, brief, PROMPTS.md with one prompt per stage, local Valet site, first commit and optionally a private GitHub repository. Use when the user wants a new demo, client theme or HTML-to-block-theme project, asks for a PROMPTS.md or prompt plan, or says the photos have been added (a follow-up run resizes and checks them, fills the credits, and lets the user choose from three design mock-ups)."
 user-invocable: true
 allowed-tools:
   - read_file
@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.26.0"
+  version: "1.26.1"
   source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: wordpress-block-layout
-description: "WordPress block layout and width rules for block themes: contentSize/wideSize, the per-block Wide/Full width setting (align), has-global-padding breakout mechanics, and how to verify rendered widths in the browser. Load when building or debugging page layouts, full-width sections, or when a block 'looks too narrow' in the editor or on the frontend."
+description: "Fix or build block widths in a WordPress block theme. Use for page layouts, full-width sections, or a block that looks too narrow in the editor or on the site. Covers contentSize and wideSize, Wide/Full alignment, has-global-padding, and measuring rendered widths."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   source: "imagewize/windfinder (authored 2026-11-22, from the Nynaeve/imagewize.com layout debugging session)"
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: requesting-code-review
-description: Dispatch a read-only code-reviewer subagent with precisely crafted context (never your session history) to catch issues before they cascade — after each task, after major features, and before merging. Fix Critical issues immediately, Important before proceeding, note Minor for later; push back on wrong feedback with evidence. Use when completing tasks or before merging.
+description: "Send your finished work to a separate read-only reviewer subagent. Use after a task or major feature and before merging. Gives the reviewer precise context, and sorts findings into Critical, Important and Minor."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/obra/superpowers skills/requesting-code-review @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside; code-reviewer.md template included)"
 ---
 

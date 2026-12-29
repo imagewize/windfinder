@@ -1,6 +1,6 @@
 ---
 name: illustration-isometric-mono
-description: "Draws true-isometric diorama illustrations of developer and design workspaces in one green ramp, generated as SVG with a bundled scene kit. Traits: one rounded off-white slab with a faceted bevelled edge; every face filled by the way it faces (top lightest, right darkest) from five greens; 0.9 deep-green outlines on every edge; dense fine repeated detail (rack units, ribs, vents, keys, code lines); soft green shadows and glows on the slab. Covers projection, shading, line weights, object vocabulary, layout and the iso.mjs kit (racks, databases, laptops, containers, cards, badges, books, plants, cables, status tower). Use when someone asks for isometric illustration, an iso scene, 2.5D tech art, monochrome or green isometric art, a server room, dev stack or cloud picture, or art for empty states, onboarding, 404 pages, blog headers, feature spots or marketing cards in this style."
+description: "Draw isometric (2.5D) tech illustrations in one green ramp as SVG. Use for an iso scene, server room, dev stack or cloud picture, or art for empty states, onboarding, 404 pages, blog headers and marketing cards. A bundled kit (iso.mjs) has racks, databases, laptops, containers, cards, badges, books, plants and cables."
 user-invocable: true
 allowed-tools:
   - read_file
@@ -8,7 +8,7 @@ allowed-tools:
   - bash
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/MengTo/Skills agent-skills/illustration/illustration-isometric-mono @ ef5f85130d083d33e08cb19f6ee23cdde2d406ab (MIT, LICENSE copied alongside; SKILL.md, style.json, references/, scripts/ and examples/ included, demo/ and agents/openai.yaml not imported)"
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: code-review-and-quality
-description: "Multi-axis code review before merging any change: correctness, readability, maintainability, performance, security and test coverage, with severity-ranked findings and verification steps. MIT, adapted from addyosmani/agent-skills."
+description: "General code review before merging, for any language: correctness, readability, architecture, performance, security and tests, with severity-ranked findings. For WordPress code use code-review."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   source: "github.com/addyosmani/agent-skills skills/code-review-and-quality @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
 ---
 

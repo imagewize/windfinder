@@ -1,12 +1,12 @@
 ---
 name: project-preflight
-description: "Check that this machine has the tools a WordPress project needs before work starts, and show the result: one table with every check (OK, WARN, MISSING, NOT CHECKED or SKIPPED), the install command for what is missing, and a verdict (Ready, Ready with gaps, Not ready). Checks only what the chosen environment (Valet, DDEV, Trellis, existing site) and base theme need: Node, Chrome, WP-CLI, PHP, Composer, a database server, starter theme checkouts. Read-only, installs nothing. Use before a new demo, theme or plugin project, on a new machine, when picking up an existing project, or when the user asks whether everything is installed. wp-project-setup runs it in step 1."
+description: "Check that this machine has the tools a WordPress project needs. Use before a new demo, theme or plugin project, on a new machine, when picking up an existing project, or when asked whether everything is installed. Checks Node, Chrome, WP-CLI, PHP, Composer, database and starter themes for the chosen environment, and gives install commands and a verdict. Read-only, installs nothing."
 user-invocable: true
 allowed-tools:
   - read_file
   - bash
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/imagewize/windfinder skills/project-preflight"
 ---
 

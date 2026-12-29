@@ -1,10 +1,10 @@
 ---
 name: brainstorming
-description: Turn a rough idea into a fully-formed design through structured questioning - one question at a time, with a builder check before implementation; use before any creative work (features, components, refactors). Includes the builder-check prompt and visual companion. MIT, adapted from obra/superpowers.
+description: "Turn a rough idea into a design by asking one question at a time. Use before creative work (features, components, refactors) while the requirements are still open."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/obra/superpowers skills/brainstorming @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside)"
 ---
 

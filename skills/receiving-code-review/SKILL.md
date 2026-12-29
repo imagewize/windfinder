@@ -1,10 +1,10 @@
 ---
 name: receiving-code-review
-description: Process code review feedback without getting defensive or blindly implementing - verify each suggestion against the code, classify (accept/adapt/push back with evidence), and implement; pairs with /requesting-code-review. MIT, adapted from obra/superpowers.
+description: "Handle code review feedback you received. Use before implementing review comments: verify each one against the code, then accept, adapt or push back with evidence."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   source: "github.com/obra/superpowers skills/receiving-code-review @ 2ce8aa15d05bd57213e6f746f953aafb7ded7a8b (MIT, LICENSE copied alongside)"
 ---
 

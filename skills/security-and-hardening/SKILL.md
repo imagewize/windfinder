@@ -1,10 +1,10 @@
 ---
 name: security-and-hardening
-description: "Harden code against vulnerabilities: audit input handlers, auth flows and data exposure; apply the hardening patterns reference; verify fixes with concrete attack scenarios. MIT, adapted from addyosmani/agent-skills."
+description: "Harden application code against vulnerabilities. Use when code handles user input, authentication, file uploads, sensitive data or third-party services; fixes are checked with concrete attack scenarios."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/addyosmani/agent-skills skills/security-and-hardening @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
 ---
 

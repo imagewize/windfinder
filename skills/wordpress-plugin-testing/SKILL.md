@@ -1,10 +1,10 @@
 ---
 name: wordpress-plugin-testing
-description: "Use when writing or setting up tests for a WordPress plugin — PHPUnit integration tests with WP_UnitTestCase and the WP test suite, unit tests with Brain Monkey or WP_Mock, test factories, HTTP mocking via pre_http_request, AJAX/redirect/multisite testing, Codeception + wp-browser acceptance tests, and PHP x WP CI matrices. Not for E2E browser tests or PHPStan analysis."
+description: "Use when writing or setting up tests for a WordPress plugin: PHPUnit with WP_UnitTestCase, Brain Monkey or WP_Mock, factories, HTTP mocking, AJAX and multisite tests, wp-browser acceptance tests, PHP x WP CI matrices. Not for E2E browser tests or PHPStan."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-testing @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
