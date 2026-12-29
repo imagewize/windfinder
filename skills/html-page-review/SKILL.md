@@ -7,7 +7,7 @@ allowed-tools:
   - write_file
   - bash
 metadata:
-  version: "1.13.1"
+  version: "1.14.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -118,62 +118,16 @@ helper; it is not run directly.) Each item also reports its section's box, conta
 its right edge passes its parent's content edge or its grid cell), the offset of its text inside
 its box and its index among its siblings — the fields `parity.mjs` compares beyond size.
 
-### The WordPress editor against the front end: `editor-parity.mjs`
+### Theme builds only: the editor and the design tokens
 
-A block can pass validation and still look broken in the editor. `editor-parity.mjs` opens a template
-in the Site Editor (or a page with `--post ID`), sets the canvas to each width, and compares every
-section with the front end: the gap above it, its size, and the elements inside it.
+Not part of a normal page review. Read the file before you run its script:
 
-```bash
-node /ABS/SKILL/DIR/editor-parity.mjs https://site.test/ --template my-theme//front-page
-node /ABS/SKILL/DIR/editor-parity.mjs https://site.test/about/ --post 42 --widths 1280 --screenshot /tmp/html-page-review/about
-```
+| Question | Script | Read |
+|----------|--------|------|
+| Does the WordPress editor look like the front end? | `editor-css.mjs`, then `editor-parity.mjs` | [`references/editor.md`](references/editor.md) |
+| Which `theme.json` settings follow from the prototype, and does the site serve the same values? | `design-tokens.mjs` | [`references/design-tokens.md`](references/design-tokens.md) |
 
-It logs in with `WP_USER` and `WP_PASS`, from the environment or a `.env` in the current folder. Use it
-on a local or test site only. It never saves. Many lines in one section usually have one cause, so start with the
-first. Two differences are normal: a form shortcode shows as a text field, and empty fields show
-placeholders. By default it lists differences over 16px and over 8% of the element's size, and says per
-section how many smaller ones it left out. Add `--exact` to list everything over 1px. Causes and fixes are in `html-to-block-theme/references/troubleshooting.md`,
-"Editor Parity Gap".
-
-### CSS that never reaches the editor: `editor-css.mjs`
-
-A rule that needs `.entry-content`, or a class from `body_class()` such as `.home` or `.single`, does
-nothing in the editor, even when the stylesheet is loaded there. `editor-css.mjs` lists those rules. It
-reads the theme's files, so it needs no site, login or browser:
-
-```bash
-node /ABS/SKILL/DIR/editor-css.mjs /ABS/THEME
-```
-
-It leaves out a rule when the same element has a selector that does match in the editor. Judge each
-line that is left: a reading-progress bar or a sticky footer is for the front end only and can stay.
-Run it before `editor-parity.mjs`, which only sees the templates and pages you point it at.
-
-### Design tokens: `design-tokens.mjs`
-
-`design-tokens.mjs` reads the custom properties a page defines on `:root`. With one URL it prints them as
-proposed `theme.json` settings. With two it checks the prototype's tokens against the values the live
-WordPress site serves:
-
-```
-node /ABS/SKILL/DIR/design-tokens.mjs file:///ABS/PROJECT/index.html
-node /ABS/SKILL/DIR/design-tokens.mjs file:///ABS/PROJECT/index.html https://site.test/ --map 'color/secondary=tertiary'
-```
-
-Values are resolved in Chrome at 390, 820 and 1440 (`--widths` changes that), so `1.0625rem` equals
-`17px`, and a fixed size that WordPress made fluid shows up. Font families compare by their first
-family only. The comparison sorts every token:
-
-- **Same name, different value:** CSS copied by name gets the wrong value. Fix `theme.json`, or, when
-  the rename is deliberate, use the slug it names and confirm it with `--map`.
-- **Missing:** neither the name nor the value is on the site. Add it, or leave it when the build does
-  not need it.
-- **Same value under another name:** fine; use the new name in the design layer.
-
-It exits 1 while something is left to judge and 0 when nothing is. It only sees tokens: a size written
-directly in a CSS rule is not checked, and neither is where a token is used. `parity.mjs` and
-`measure.mjs` cover the rendered result.
+### The probe's findings
 
 What the finding kinds mean, and how far to trust them:
 
@@ -362,31 +316,6 @@ Read index.html and REVIEW.md. Apply review notes 1–3 to index.html. Don't edi
 
 ## Speed check of the built site
 
-A separate run, on the finished block theme on its WordPress site. Not on an HTML prototype: it
-has no WordPress CSS, plugin scripts or media handling, so its numbers do not carry over, and
-`perf.mjs` refuses `file://`.
-
-```
-node /ABS/SKILL/DIR/perf.mjs https://example.test/
-```
-
-It loads the page as a phone on a slow connection (390px, 1.6 Mbps, 150 ms per request, CPU 4x
-slower, cache off) and prints JSON: `findings` first, `fail` before `warn`, then the metrics, the
-LCP element, what shifted, bytes by type, render-blocking files, scripts, and the fonts of the
-first screen. Run one page per call: the homepage, one other page and, with a blog, one post.
-Each template loads different CSS and images.
-
-Reading it:
-
-- LCP and TTFB on a local site are for before and after on the same machine. They are not a
-  PageSpeed score; run PageSpeed on the deployed URL too.
-- Layout shift varies between runs, because it depends on what arrives first. A 0 from one run is
-  weak evidence: run a page three times before calling a shift fixed.
-- `image-size` on theme-file images: they have no `srcset`, so a phone gets the desktop file. See
-  `html-to-block-theme/references/asset-optimization.md`, "Image Optimization".
-- A budget that is wrong for a project (a shop, a photo portfolio) is changed with
-  `--budget totalKb=1500`, and the report says which limit was changed and why.
-
-A speed fix can break the layout: loading a stylesheet late, for example, makes the page paint
-unstyled and then jump. After any fix, run `perf.mjs` again and compare the layout with
-`parity.mjs` or full-page screenshots.
+A separate run, on the finished block theme on its WordPress site, never on an HTML prototype. Read
+[`references/speed-check.md`](references/speed-check.md), then run
+`node /ABS/SKILL/DIR/perf.mjs https://example.test/`, one page per call.
