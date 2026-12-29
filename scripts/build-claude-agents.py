@@ -43,7 +43,6 @@ SWAPS = [
         "Load skills on demand with the Skill tool by name, prefixed `windfinder:` "
         "(for example `windfinder:code-review`)",
     ),
-    ("with `write_file` and pass", "with the Write tool and pass"),
     ("with `read_file`/`grep`", "with the Read and Grep tools"),
 ]
 

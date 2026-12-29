@@ -97,7 +97,7 @@ Verify *claims* the same way you verify *findings*: a changelog or readme entry 
 
 After the user confirms what to fix, consult `references/skill-routing.md` and route each finding category to its owner. Where no skill is named, fix it directly with the reference given. Do not attempt to fix all categories inline:
 
-- Version drift → fix directly; `release-readiness` before a release
+- Version drift → fix directly; the project's own release rules (AGENTS.md/CLAUDE.md) before a release
 - Escaping / PHPCS violations → `wordpress-coding-standards`
 - Nonce / capability gaps → `references/capability-nonce.md`
 - Advanced security gaps (file upload, unserialize, secrets, REST auth, redirect, path traversal) → `references/security.md` patterns
@@ -108,7 +108,7 @@ After the user confirms what to fix, consult `references/skill-routing.md` and r
 - Missing tests → `wordpress-plugin-testing`
 - Multisite gaps → fix directly; test with `wordpress-plugin-testing`
 - Background job issues → fix directly
-- Docs ↔ code mismatch → a scoped PR with `create-pull-request`
+- Docs ↔ code mismatch → a scoped PR opened with `gh` (body via `--body-file`)
 - Performance issues → `performance-optimization`
 - Build / asset drift → fix directly
 

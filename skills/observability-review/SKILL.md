@@ -123,7 +123,7 @@ narrow or widen that. A focus word narrows the run to one lens.
 - `/incident` — real incidents are the best evidence of a detection gap.
 - `/runbook` — every page needs a runbook; alerts without one are a `DOC` finding.
 - `/observability-and-instrumentation` — adding the missing signals to the code.
-- `/release-readiness` — whether *this* release would be caught going wrong.
+- Whether *this* release would be caught going wrong — the project's own release rules (AGENTS.md/CLAUDE.md).
 - Log retention and metric cardinality are also spend decisions: name the cost.
 
 ## Before you finish

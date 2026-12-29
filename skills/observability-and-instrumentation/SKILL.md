@@ -25,7 +25,7 @@ Code you can't observe is code you can't operate. Observability is the ability t
 **NOT for:**
 - Diagnosing a failure happening right now — use the `systematic-debugging` skill (observability is what makes that skill fast next time)
 - Profiling and optimizing measured slowness — use the `performance-optimization` skill
-- Launch-day monitoring checklists and rollback triggers — see the `release-readiness` skill; this skill covers the instrumentation that feeds them
+- Launch-day monitoring checklists and rollback triggers — the project's own release rules in its AGENTS.md/CLAUDE.md; this skill covers the instrumentation that feeds them
 
 ## Process
 

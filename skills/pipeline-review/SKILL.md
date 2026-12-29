@@ -116,7 +116,7 @@ narrow or widen that. A focus word narrows the run to one lens.
 ## Related skills
 
 - `/security-review` — depth on supply chain, OIDC, and secret scoping.
-- `/release-readiness` — whether the flow actually gates production.
+- Whether the flow actually gates production — release rules live in the project's AGENTS.md/CLAUDE.md.
 - `/observability-review` — deploy annotations and post-deploy verification signals.
 
 ## Before you finish
