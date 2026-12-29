@@ -4,7 +4,7 @@ description: "Convert HTML/CSS/JS designs into production-ready WordPress block 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.19.0"
+  version: "1.20.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -161,80 +161,7 @@ wrapper is left (the exception, see "Aludra block or core blocks?" in
 So is a Mode B page that has the client's colours but the starter's look (pill buttons, shadows,
 dark default sections, the starter's header). Port the design layer
 (`references/composing-with-aludra.md`, step 4) and compare screenshots of the source and the
-site before reporting. Take them with `html-page-review/measure.mjs --screenshot … --full` (fonts and
-lazy images loaded, exact width, `file://` and `https://` alike; `frame.html` is the fallback) and slice them into
-sections with one `magick … -crop` command each, as `html-page-review` step 2 shows; no
-`python3`, `convert` or shell loops for image work.
-
-A screenshot shows no hover or focus state, so compare those from the CSS. List the source's
-rules with `grep -n -e ':hover' -e ':focus' index.html`, the theme's with
-`curl -s https://<site>/ | grep -o ':hover[^}]*}'` (the inline styles WordPress generates from
-`theme.json` and block supports) and `grep -n -e ':hover' -e ':focus' <theme>/style.css` (the design
-layer), and match them element by element: buttons, navigation, links in cards, contact and
-footer, form submit, focus rings. A `theme.json` hover that is missing from the curl output did
-not apply. Do not write a DevTools-protocol script or install a websocket library to hover in a
-browser, and do not use `node -e`, your own script or `python3` for it. To confirm a hover in a real
-browser, run `html-page-review/measure.mjs --hover <selector>` and read the computed colour.
-
-Port every design token by value, never by name: colours, spacing and font sizes. In both modes, start
-from `html-page-review/design-tokens.mjs <prototype>`, which prints the prototype's `:root` tokens as proposed
-`theme.json` settings, and check the result with `design-tokens.mjs <prototype> <live>`, which lists every token
-whose name means another value on the site. A source that
-already uses `--wp--preset--*` names can mean another value by the same slug than the theme does,
-a numbered spacing slug the theme does not define gets WordPress's default value, and fluid type
-turns a fixed font size into a range. Write the colour mapping at the top of the design layer,
-define the source's spacing slugs with its values, turn fluid type and core's default font sizes off for fixed sizes (`fluid: false`,
-`defaultFontSizes: false`), remove the block gap between sections that touch in the source, and compare
-the values WordPress serves with the source's `:root` (`references/composing-with-aludra.md`,
-steps 3 and 5). End the conversion with the report in `conversion-report.md`.
-
-**Parity gate, before the first sentinel run.** Run `html-page-review/parity.mjs` on the prototype
-and the live site. It prints the differences in horizontal scroll, headings (count, text, size,
-weight, line height) and, for the selector pairs you name, per width: box size, x offset, y offset
-inside its section (a reordered block), markup order, text and background colour, the offset of
-the text inside its box (a label at the top of its tap target) and containment (a right edge
-passing its parent's content edge or its grid cell, e.g. a content-box date input overlapping
-the next field). A pair with equal boxes in a different place, order or colour is still a
-difference.
-
-```bash
-node <html-page-review skill folder>/parity.mjs file://<project>/index.html https://<site>.test/ --widths 390,820,1280 --pair '.card|.wp-block-group.card'
-```
-
-Fix what is wrong in one pass, then start sentinel. Not every line is a fault: `html-page-review`
-explains how to read the output.
-
-**Editor gate, after sentinel passes.** Sentinel proves that the blocks are valid, not that they look
-right in the editor. First list the theme CSS that cannot match there, then compare each template you
-built with the same template in the Site Editor:
-
-```bash
-node <html-page-review skill folder>/editor-css.mjs <theme folder>
-node <html-page-review skill folder>/editor-parity.mjs https://<site>.test/ --template <theme-slug>//front-page
-```
-
-`editor-parity.mjs` needs `WP_USER` and `WP_PASS` in the environment or in the `.env` that sentinel reads. Causes and
-fixes are in `references/troubleshooting.md`, "Editor Parity Gap".
-
-**After the conversion: the design pass.** Run it in two kinds of rounds, never mixed:
-
-1. **Compare, no edits.** Screenshots of the source and the site at 1440px and 390px (open mobile
-   menu included), then a numbered list of differences per section: position (x, y within the
-   section), size, colour, order and containment — `parity.mjs` reports all of these for the
-   selector pairs you name — plus what the source shows, what the site shows, and the file it
-   likely comes from. Sorted by how visible, unsure ones marked. The user picks the numbers to
-   fix. A compare round is done only after the last edit of the round, when every screenshot
-   slice of both pages has been opened side by side at each width — the closed and the open menu
-   included. Section heights are not evidence of a match. An "accepted difference" needs both x
-   and width measured, not just a height.
-2. **Apply the chosen numbers**, edits first, then the checks. Nothing else. End every apply
-   round with a fresh `parity.mjs` compare run on both pages — not a re-check of only the
-   numbers that were applied.
-
-Measure with `html-page-review/measure.mjs` (boxes and computed styles on the live site at an
-exact width, after a click or a hover), on both the source and the site, before and after each
-edit. In the report, a layout value you did not measure after the edit is a prediction: write
-"expected: 340px wide", not "is 340px wide".
+site before reporting (step 5).
 
 **Before proceeding, explicitly state:**
 
@@ -286,6 +213,19 @@ Follow the phases documented in `references/methodology.md`. **Apply Simplicity 
 9. **i18n** — translation-ready strings everywhere
 10. **README & Docs** — WordPress.org-format readme.txt
 
+Port every design token by value, never by name: colours, spacing and font sizes. In both modes, start
+from `html-page-review/design-tokens.mjs <prototype>`, which prints the prototype's `:root` tokens as proposed
+`theme.json` settings, and check the result with `design-tokens.mjs <prototype> <live>`, which lists every token
+whose name means another value on the site. A source that
+already uses `--wp--preset--*` names can mean another value by the same slug than the theme does,
+a numbered spacing slug the theme does not define gets WordPress's default value, and fluid type
+turns a fixed font size into a range. Write the colour mapping at the top of the design layer,
+define the source's spacing slugs with its values, turn fluid type and core's default font sizes off for fixed sizes (`fluid: false`,
+`defaultFontSizes: false`), remove the block gap between sections that touch in the source, and compare
+the values WordPress serves with the source's `:root` (`references/composing-with-aludra.md`,
+steps 3 and 5). End the conversion by writing your report to `conversion-report.md`
+in the project root, as well as in your reply.
+
 **Simplicity checks during execution:**
 
 - Am I generating a file that isn't needed for this specific project? → Remove it.
@@ -310,6 +250,18 @@ For large projects (10+ HTML pages or WooCommerce themes), split delivery across
 ### Step 5: Verify — Post-Generation (Principle 4)
 
 **If no local WordPress exists yet, set one up before verifying** — see `references/local-environment.md`. Default for client sites that will move to shared hosting on macOS: `wp valet new <site-name>` (Laravel Valet, served at `http://<site-name>.test`); on Windows, Linux or a machine without Valet use DDEV (Option C, run commands as `ddev wp …`). For pro/managed sites with a Trellis production deploy (like imagewize.com): a Trellis/Bedrock VM. Then copy the theme into the site's `wp-content/themes/` (Valet) or `site/web/app/themes/` (Trellis), run `wp theme activate <slug>`, and point the checks below at the local URL.
+
+**Match the source, in this order.** Read `references/matching-the-source.md` before the first check. It
+has the commands and says how to read the output.
+
+1. **Parity gate:** `html-page-review/parity.mjs` on the source and the live site, and fix what is wrong,
+   before the first sentinel run.
+2. **Sentinel**, as described below.
+3. **Editor gate**, after sentinel passes: `editor-css.mjs`, then `editor-parity.mjs` per template.
+4. **Design pass**, after the conversion is reported: a compare round without edits, the user picks the numbers, then an apply round that
+   ends with a fresh `parity.mjs` run on both pages.
+
+A layout value you did not measure after the last edit is "expected", not a fact.
 
 **Validate before reporting.** The upstream `scripts/doctor.mjs` is not imported; run plain single commands instead:
 
@@ -406,6 +358,7 @@ Read these on-demand based on the task:
 | `references/quality-rules.md` | Every task (do's and don'ts) | Always |
 | `references/multi-turn-strategy.md` | Large projects (10+ pages) | When needed |
 | `references/woocommerce.md` | WooCommerce themes | When needed |
+| `references/matching-the-source.md` | Comparing the built theme with its source: screenshots, hover states, the parity and editor gates, the design pass | Step 5, and every design pass on a finished theme |
 | `references/validation-checklist.md` | Post-generation verification | After all files |
 | `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme | Before Step 5 verification |
 | `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site | When a base/starter theme is given |
