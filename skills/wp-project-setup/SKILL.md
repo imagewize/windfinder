@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.23.0"
+  version: "1.24.0"
   source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 
@@ -772,7 +772,7 @@ writes alt text and picks crops from these descriptions, so a wrong one ends up 
 
 | File | What it is |
 |------|------------|
-| `assets/PROMPTS.template.md` | Stage plan with prompts 1–7, a status table and "why it is written this way" notes, Mode A and Mode B variants for stage 4 |
+| `assets/PROMPTS.template.md` | Stage plan with prompts 1–8, a status table and "why it is written this way" notes, Mode A and Mode B variants for stage 4 |
 | `assets/AGENTS.template.md` | Project `AGENTS.md`: paths, section rhythm budget, tooling guardrails, review and commit rules |
 | `assets/README.template.md` | Project README holding the brief |
 | `assets/CREDITS.template.md` | Image credits table |
