@@ -87,14 +87,14 @@ validation) and a `core/html` button (since WordPress 7.1 it loses its content i
 the pattern from core blocks with class names:
 
 ```php
-<!-- wp:group {"className":"{{theme-slug}}-toggle","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Toggle"},"className":"{{theme-slug}}-toggle","layout":{"type":"constrained"}} -->
 <div class="wp-block-group {{theme-slug}}-toggle"><!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"tagName":"button"} -->
 <div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Opening hours', '{{text-domain}}' ); ?></button></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
-<!-- wp:group {"className":"{{theme-slug}}-toggle__panel","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Toggle panel"},"className":"{{theme-slug}}-toggle__panel","layout":{"type":"constrained"}} -->
 <div class="wp-block-group {{theme-slug}}-toggle__panel"><!-- panel blocks here --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -454,7 +454,7 @@ register_block_style(
 ### CSS Grid via theme.json
 
 ```html
-<!-- wp:group {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
+<!-- wp:group {"metadata":{"name":"Card grid"},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
 <div class="wp-block-group">
     <!-- Child blocks placed in grid cells -->
 </div>
@@ -464,7 +464,7 @@ register_block_style(
 ### Responsive Grid (minimum column width)
 
 ```html
-<!-- wp:group {"layout":{"type":"grid","minimumColumnWidth":"280px"}} -->
+<!-- wp:group {"metadata":{"name":"Card grid"},"layout":{"type":"grid","minimumColumnWidth":"280px"}} -->
 <div class="wp-block-group">
     <!-- Auto-fills columns, wrapping at 280px minimum -->
 </div>

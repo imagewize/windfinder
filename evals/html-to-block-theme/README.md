@@ -12,17 +12,22 @@ change the skill. It uses a model and a local WordPress, so it does not run in C
    cd evals/html-to-block-theme && npm install
    ```
 
-2. Copy [`source/index.html`](source/index.html) into an empty project folder outside this repository, and
-   ask the agent there: *"Use html-to-block-theme to convert index.html into a self-contained block theme in
-   ./theme. Just build it."*
+2. Make an empty local WordPress site, for example `wp valet new ferrow`. Copy the contents of
+   [`source/`](source/) into an empty project folder outside this repository, and ask the agent there: *"Use
+   html-to-block-theme to convert index.html into a self-contained block theme in ./theme. Just build it. The local
+   WordPress site http://ferrow.test is in /abs/path/ferrow (login admin / admin): install the theme there and show
+   the page on it."* Do not mention the client or the media library: the skill has to do that by itself.
 
-3. Score the theme. Add `--url` once it is active on a local site, with the home page showing it:
+3. Score the theme and the site:
 
    ```bash
-   node evals/html-to-block-theme/score.mjs ~/path/to/project/theme --url http://ferrow.test
+   node evals/html-to-block-theme/score.mjs ~/path/to/project/theme --url http://ferrow.test/ --site-path /abs/path/ferrow
    ```
 
-The file checks pass or fail. The layout report from `parity.mjs` is read by hand: compare the differences
+   Without `--url` only the files are checked. `--site-path` is the WordPress folder, for WP-CLI; it adds the check
+   that a change in Site Editor > Styles reaches the page.
+
+The `PASS` and `FAIL` lines are the score. The layout report from `parity.mjs` is read by hand: compare the differences
 with those of the last run. y is measured from the top of the page, so one gap too many shows up in every
 element below it: fix the first one and run again.
 
@@ -31,7 +36,8 @@ widths, unless noted:
 
 | Line | Why |
 |---|---|
-| `.button`: markup order | the link sits in its own `wp-block-button` |
+| `.button`, `.photo`: markup order | each sits in a wrapper of its own |
+| `#services`, `#visit`: right edge 24px past its parent | a full-width section reaches over the page's side padding; the page does not scroll sideways |
 | `#services`, `#visit`, footer: text sits 24px further in | the side padding is on the section, not on an inner `.wrap` |
 | `header`: text offset (1280px only) | the template part wraps a centred group |
 | `header nav a`: height 21px and 29px, markup order | the links are in list items |
@@ -52,6 +58,22 @@ When a new WordPress release ships, set `package.json` to that release's npm tag
 @wordpress/block-library dist-tags`). The latest packages are ahead of any released WordPress.
 
 ## Last recorded run
+
+2027-01-01, skill 1.22.0, Claude Code 2.1.358, WordPress 7.2 on Valet, two separate runs, each on its own new site.
+The source has a photo since this run.
+
+| Run | Checks | Layout lines | Pixels that differ at 390px | at 1280px |
+|---|---|---|---|---|
+| D | 8 of 8 | 34, all in the table above | 477 (0.07%) | 619 (0.03%) |
+| E | 8 of 8 | 34, the same | 477 | 619 |
+
+Both runs made the homepage a page, put its photo in the media library and ran the Styles check without being asked.
+The three new checks (group names, photo, Styles) fail on a theme from the runs below with raw colours added.
+
+Not covered: hover and focus states, a form, a menu button, and a design with more than one page. In these runs the
+agent compared its theme with the source and repaired it, so they test the whole skill, not the first draft.
+
+## Earlier runs, without a photo
 
 2027-01-01, Claude Code 2.1.358, WordPress 7.2 on Valet, three separate runs: two with skill 1.21.2, one with
 1.21.3. Each was told there was no local WordPress, so none could compare its theme with the source.

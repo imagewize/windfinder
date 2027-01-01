@@ -78,8 +78,8 @@ Usual content, to cut down to what the brief can fill:
 
 1. Write the section files and one `patterns/page-<slug>.php` per page, holding references only.
 2. Create all WordPress pages in one command. Each page gets the blocks of its pattern
-   `<theme>/page-<slug>`, with the references expanded, so that the client can edit the text on the page
-   itself. A page whose slug exists is left alone; ask before you replace its content.
+   `<theme>/page-<slug>`, with the references expanded and the photos imported into the media library, so
+   that the client can edit both on the page itself (`client-editing.md`). A page whose slug exists is left alone; ask before you replace its content.
 
    ```bash
    wp --path="/abs/site" --user=admin eval-file <this skill's folder>/scripts/create-pages.php over-ons="Over ons" contact="Contact"
@@ -93,7 +93,7 @@ Usual content, to cut down to what the brief can fill:
    paragraph spacing:
 
    ```html
-   <!-- wp:group {"tagName":"main","style":{"spacing":{"blockGap":"0","margin":{"top":"0"}}},"layout":{"type":"default"}} -->
+   <!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","style":{"spacing":{"blockGap":"0","margin":{"top":"0"}}},"layout":{"type":"default"}} -->
    <main class="wp-block-group" style="margin-top:0"><!-- wp:post-content {"className":"acme-sections","layout":{"type":"default"}} /--></main>
    <!-- /wp:group -->
    ```

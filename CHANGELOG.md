@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `html-to-block-theme` 1.22.0: `references/client-editing.md`, for a site the client can edit. Every group gets a name for List View, the homepage becomes a page with its photos in the media library, and a change in Site Editor > Styles has to reach the page. The examples and the blog templates have group names.
+- `html-to-block-theme/scripts/create-pages.php`: imports the theme photos of image, cover and media-text blocks into the media library, and `front:home="Home"` makes a page the homepage. Tried on 59 Elayne patterns: 48 photos imported, no new validator problem in 1,436 blocks.
+- `html-page-review` 1.15.0: `styles-reach.php` and `styles-reach.mjs` list the colours, sizes and fonts that do not follow a change in Site Editor > Styles. Nothing is saved on the site. No false alarm on pages of Elayne and Aviendha patterns.
+- `evals/html-to-block-theme/`: the source has a photo, and the scorer checks group names, the media library and the Styles check. Two recorded runs with 1.22.0: 8 of 8 each.
 - `evals/wp-project-setup/`: a source command (`source/bakery.txt`, a `/wp-project-setup a bakery …` run), an answer key (`expected.json`) and a dependency-free scorer (`score.mjs`, Node 18+) that checks a produced project — required files, no leftover `{{…}}` placeholders or template comments, the `setup.yml` values, the nine `PROMPTS.md` status rows, the Mode B stage 4 prompt with its section-to-block list, the first commit on `main` — and with `--url`/`--site-path` the local site's status code and active plugins. First recorded run: 48 of 48 with Mistral Large 4 in Mistral Vibe.
 
 ### Changed

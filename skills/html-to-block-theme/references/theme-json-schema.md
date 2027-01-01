@@ -455,7 +455,7 @@ Enables the min-height and aspect ratio controls in the editor for supported blo
 Enables sticky positioning in the editor. Use for sticky headers or sidebars:
 
 ```html
-<!-- wp:group {"style":{"position":{"type":"sticky","top":"0px"}},"tagName":"header"} -->
+<!-- wp:group {"metadata":{"name":"Header"},"style":{"position":{"type":"sticky","top":"0px"}},"tagName":"header"} -->
 <header class="wp-block-group">
     <!-- header content -->
 </header>

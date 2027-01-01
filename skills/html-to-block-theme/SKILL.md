@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.21.3"
+  version: "1.22.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -147,7 +147,11 @@ has the commands and says how to read the output.
    before the first sentinel run.
 2. **Sentinel**, as described below.
 3. **Editor gate**, after sentinel passes: `editor-css.mjs`, then `editor-parity.mjs` per template.
-4. **Design pass**, after the conversion is reported: a compare round without edits, the user picks the numbers, then an apply round that
+4. **Styles check**: `html-page-review/styles-reach.php`, then `styles-reach.mjs`. A colour the client changes in
+   Site Editor > Styles must reach the page.
+5. **Handover**, the default when there is a local site: the homepage becomes a page and its photos go into the media
+   library. `references/client-editing.md` has the steps; run the parity gate again after it.
+6. **Design pass**, after the conversion is reported: a compare round without edits, the user picks the numbers, then an apply round that
    ends with a fresh `parity.mjs` run on both pages.
 
 A layout value you did not measure after the last edit is "expected", not a fact.
@@ -190,6 +194,8 @@ The full list is `references/quality-rules.md`; read it on every task. The ones 
   error: the editor can fall back to an old form of the block and drop a setting on the next save.
 - A section's `id` from the source goes in two places: `"anchor":"services"` in the block comment and
   `id="services"` on the element.
+- Every `core/group` has a name: `"metadata":{"name":"Opening hours"}`. It is what the client sees in List View.
+- Content photos end up in the media library and page text in pages, not in the theme: the handover in step 5.
 - No `<style>`, `<script>` or inline JavaScript in templates, parts or patterns.
 - Colours, spacing and font sizes come from theme.json presets. Set `useRootPaddingAwareAlignments: true`.
 - Translate every user-facing string and escape all output (`esc_html__()`, not `esc_html( __() )`).
@@ -224,6 +230,7 @@ Read these on-demand based on the task:
 | `references/multi-turn-strategy.md` | Large projects (10+ pages) |
 | `references/woocommerce.md` | WooCommerce themes |
 | `references/matching-the-source.md` | Comparing the built theme with its source: screenshots, hover states, the parity and editor gates, the design pass. Step 5, and every design pass on a finished theme |
+| `references/client-editing.md` | Group names, the handover (homepage as a page, photos in the media library) and the Styles check. While writing markup, and when the theme matches its source |
 | `references/validation-checklist.md` | Post-generation verification. After all files |
 | `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme. Before Step 5 verification |
 | `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site. When a base/starter theme is given |

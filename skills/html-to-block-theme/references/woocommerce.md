@@ -64,7 +64,7 @@ For a complete WooCommerce block theme:
 ```html
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
 <main class="wp-block-group">
 
     <!-- wp:woocommerce/breadcrumbs /-->
@@ -111,7 +111,7 @@ For a complete WooCommerce block theme:
 ```html
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
 <main class="wp-block-group">
 
     <!-- wp:woocommerce/breadcrumbs /-->
@@ -171,7 +171,7 @@ For a complete WooCommerce block theme:
 ```html
 <!-- wp:template-part {"slug":"header-minimal","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
 <main class="wp-block-group">
     <!-- wp:post-title {"level":1} /-->
     <!-- wp:woocommerce/cart /-->
@@ -186,7 +186,7 @@ For a complete WooCommerce block theme:
 ```html
 <!-- wp:template-part {"slug":"header-minimal","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
 <main class="wp-block-group">
     <!-- wp:post-title {"level":1} /-->
     <!-- wp:woocommerce/checkout /-->

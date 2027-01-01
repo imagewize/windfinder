@@ -18,6 +18,7 @@ h2 { font-size: 2rem; line-height: 1.2; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block-start: 2rem; }
 .card { background: var(--paper); border-radius: 0.5rem; padding: 1.5rem; }
 .button { display: inline-block; margin-block-start: 2rem; padding: 0.75rem 1.5rem; border-radius: 2rem; background: var(--rust); color: var(--paper); text-decoration: none; }
+.photo { display: block; width: 100%; height: auto; margin-block-start: 2rem; border-radius: 0.5rem; }
 footer { background: var(--ink); color: var(--paper); padding-block: 2rem; }
 @media (max-width: 781px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 2.25rem; } }
 </style>
@@ -41,6 +42,7 @@ footer { background: var(--ink); color: var(--paper); padding-block: 2rem; }
   <section class="visit" id="visit"><div class="wrap">
     <h2>Visit the workshop</h2>
     <p>Open Tuesday to Saturday. Walk in, or write to hello@example.com.</p>
+    <img class="photo" src="images/workshop.jpg" width="1600" height="800" alt="A bicycle on the workshop floor">
   </div></section>
 </main>
 <footer><div class="wrap">Ferrow Bicycle Repair</div></footer>

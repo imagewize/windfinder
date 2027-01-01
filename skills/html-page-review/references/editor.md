@@ -33,3 +33,19 @@ node /ABS/SKILL/DIR/editor-css.mjs /ABS/THEME
 It leaves out a rule when the same element has a selector that does match in the editor. Judge each
 line that is left: a reading-progress bar or a sticky footer is for the front end only and can stay.
 Run it before `editor-parity.mjs`, which only sees the templates and pages you point it at.
+
+## Changes in Styles that do not reach the page: `styles-reach.mjs`
+
+A client changes a colour in Site Editor > Styles and expects the page to follow. The check changes every palette
+colour, font size and font family, and the text, background, heading, link and button colours, and lists what stays as
+it was. The first command makes the changed stylesheets in memory and saves nothing on the site:
+
+```bash
+wp --path="/abs/site" eval-file /ABS/SKILL/DIR/styles-reach.php > /tmp/styles.json
+node /ABS/SKILL/DIR/styles-reach.mjs https://site.test/ /tmp/styles.json
+```
+
+With DDEV use `ddev wp eval-file` and a copy of the PHP file inside the project. Make the JSON again after each change
+to `theme.json`; a change to CSS or markup does not need it. `FAIL` lines are faults (exit status 1). A `note` is a value
+that follows no preset, or a colour that the theme's CSS takes from the palette: judge those. It does not check spacing,
+hover colours, or changes to a single block type. Fixes are in `html-to-block-theme/references/client-editing.md`.
