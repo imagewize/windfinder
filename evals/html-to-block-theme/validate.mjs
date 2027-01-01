@@ -22,7 +22,7 @@ const out = console.log;
 console.log = console.warn = console.error = console.info = () => {};
 // The CommonJS build: the ES module build imports JSON in a way Node refuses.
 const require = createRequire(import.meta.url);
-const { parse, serialize, getBlockType } = require('@wordpress/blocks');
+const { parse, serialize, getBlockType, validateBlock } = require('@wordpress/blocks');
 const { registerCoreBlocks } = require('@wordpress/block-library');
 registerCoreBlocks();
 
@@ -91,8 +91,11 @@ const walk = (list, at) => {
 			// Blocks of other plugins and dynamic blocks without a save function cannot be checked.
 		} else if (block.name !== 'core/freeform') {
 			blocks++;
-			if (!block.isValid) {
-				const issue = block.validationIssues?.[0]?.args ?? [];
+			// parse() alone is not enough: it marks a paragraph with a stray style or a wrong class as valid.
+			// core/html is left out: its content is not in its attributes, so validateBlock() always rejects it.
+			const [valid, issues] = block.name === 'core/html' ? [true] : validateBlock(block);
+			if (!block.isValid || !valid) {
+				const issue = (block.validationIssues?.[0] ?? issues?.[0])?.args ?? [];
 				let i = 1;
 				const why = String(issue[0] ?? '').replace(/%[so]/g, () => JSON.stringify(issue[i++]) ?? '');
 				bad.push(`${at}  ${block.name}  ${why.slice(0, 200)}`);

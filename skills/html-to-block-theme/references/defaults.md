@@ -82,11 +82,13 @@ If no design tokens provided:
   { "slug": "accent",     "color": "#3B82F6", "name": "Accent" },
   { "slug": "background", "color": "#FFFFFF", "name": "Background" },
   { "slug": "surface",    "color": "#F8FAFC", "name": "Surface" },
-  { "slug": "text",       "color": "#0F172A", "name": "Text" },
+  { "slug": "foreground", "color": "#0F172A", "name": "Foreground" },
   { "slug": "muted",      "color": "#64748B", "name": "Muted" },
-  { "slug": "border",     "color": "#E2E8F0", "name": "Border" }
+  { "slug": "border-light", "color": "#E2E8F0", "name": "Border Light" }
 ]
 ```
+
+Never name a colour `text`, `link` or `border`: see "In theme.json" in `quality-rules.md`.
 
 ## Typography Defaults
 

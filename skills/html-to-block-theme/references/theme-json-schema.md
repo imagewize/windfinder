@@ -53,7 +53,7 @@ Complete reference for generating valid `theme.json` files for WordPress 6.5+.
     { "slug": "accent",     "color": "#3B82F6", "name": "Accent" },
     { "slug": "background", "color": "#FFFFFF", "name": "Background" },
     { "slug": "surface",    "color": "#F8FAFC", "name": "Surface" },
-    { "slug": "text",       "color": "#0F172A", "name": "Text" }
+    { "slug": "foreground", "color": "#0F172A", "name": "Foreground" }
   ],
   "gradients": [
     {
@@ -76,7 +76,8 @@ Complete reference for generating valid `theme.json` files for WordPress 6.5+.
 
 - Set `defaultPalette: false` to remove WordPress's defaults (cleaner editor)
 - Use semantic slugs (`primary`, `accent`) NOT visual (`black`, `blue`)
-- Always include: `primary`, `secondary`, `accent`, `background`, `text`
+- Always include: `primary`, `secondary`, `accent`, `background`, `foreground`
+- Never use `text`, `link` or `border` as a colour slug: the generated class is one core puts on other blocks (`quality-rules.md`)
 - Generated CSS variables: `--wp--preset--color--{slug}`
 
 ### Typography Settings
@@ -230,7 +231,7 @@ Override defaults for individual blocks:
 "styles": {
   "color": {
     "background": "var(--wp--preset--color--background)",
-    "text": "var(--wp--preset--color--text)"
+    "text": "var(--wp--preset--color--foreground)"
   },
   "typography": {
     "fontFamily": "var(--wp--preset--font-family--body)",
@@ -327,7 +328,7 @@ Style HTML elements globally:
       ":active": {
         "color": {
           "text": "var(--wp--preset--color--background)",
-          "background": "var(--wp--preset--color--text)"
+          "background": "var(--wp--preset--color--foreground)"
         }
       }
     }
@@ -356,7 +357,7 @@ Style HTML elements globally:
       "typography": { "fontStyle": "italic", "fontSize": "var(--wp--preset--font-size--large)" }
     },
     "core/separator": {
-      "border": { "color": "var(--wp--preset--color--border)", "style": "solid", "width": "1px" }
+      "border": { "color": "var(--wp--preset--color--border-light)", "style": "solid", "width": "1px" }
     }
   }
 }
@@ -411,14 +412,14 @@ Place additional theme.json variants in `/styles/`:
       "palette": [
         { "slug": "primary",    "color": "#FFFFFF", "name": "Primary" },
         { "slug": "background", "color": "#0A0A0A", "name": "Background" },
-        { "slug": "text",       "color": "#FAFAF7", "name": "Text" }
+        { "slug": "foreground", "color": "#FAFAF7", "name": "Foreground" }
       ]
     }
   },
   "styles": {
     "color": {
       "background": "var(--wp--preset--color--background)",
-      "text": "var(--wp--preset--color--text)"
+      "text": "var(--wp--preset--color--foreground)"
     }
   }
 }

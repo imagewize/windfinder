@@ -19,6 +19,7 @@ After Claude generates the theme, run through these checks. Provide this checkli
 - [ ] `appearanceTools: true` set
 - [ ] `useRootPaddingAwareAlignments: true` set
 - [ ] All custom colors have semantic slugs (not "white", "black")
+- [ ] No colour slug is `text`, `link` or `border`, and no font size slug is `custom`
 - [ ] `defaultPalette: false` set if custom palette provided
 - [ ] All `fontFace` `src` paths point to actual files in `assets/fonts/`
 - [ ] All `templateParts` referenced in templates exist in `parts/`

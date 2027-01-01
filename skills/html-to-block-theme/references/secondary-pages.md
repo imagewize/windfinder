@@ -18,7 +18,7 @@ A page can only reuse what is a pattern of its own. Each homepage section is one
 ```
 
 Is the homepage still one large pattern? Split it first, as its own commit: move each top-level
-block with its markup unchanged into a section file, keep the anchors (`id`), and leave the
+block with its markup unchanged into a section file, keep the anchors (`anchor` and `id`), and leave the
 references in the page pattern. Measure the homepage before and after at 1440 and 390 with
 `html-page-review/measure.mjs`: section heights must be equal.
 

@@ -717,7 +717,7 @@ Or use `prefers-color-scheme` in CSS:
         --wp--preset--color--background: #0F172A;
         --wp--preset--color--foreground: #F8FAFC;
         --wp--preset--color--surface: #1E293B;
-        --wp--preset--color--border: #334155;
+        --wp--preset--color--border-light: #334155;
     }
 }
 ```

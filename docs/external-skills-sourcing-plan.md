@@ -72,7 +72,7 @@ Licenses marked **(LICENSE fetched)** were verified by reading the repo's LICENS
 ### Reference-only (never import)
 
 - `anubhav-vibe` (CC BY-NC-SA 4.0) — generalist 5,340-skill collection incl. 35 `acd-*-design` aesthetic-style skills and design modes; the *categories* inform our curation, the content is never copied
-- `WordPress/agent-skills` (official WP org, incl. `wp-patterns` / `wp-block-themes`) — GitHub API reports NOASSERTION (no LICENSE at `trunk`, pinned `eff3785f`); reference-only unless the WP org adds a CC0/MIT LICENSE (open action item)
+- `WordPress/agent-skills` (official WP org, incl. `wp-patterns` / `wp-block-themes`) — GPL-2.0-or-later (LICENSE read at `e6d9f2b`, 2027-01-01); reference-only
 - `Automattic/wp-skill`, `Automattic/agent-skills`, `Automattic/wordpress-agent-skills` — no repo-level license detected; reference-only
 - `dknauss/agent-skills` — NOASSERTION; reference-only
 - `wpacademy/wordpress-dev-skills` — GPL-2.0, outside the allowed license list; reference-only
@@ -113,7 +113,7 @@ Licenses marked **(LICENSE fetched)** were verified by reading the repo's LICENS
 
 ## 6. Gaps — what these sources do NOT have
 
-None of them carry Elayne/Nynaeve/Aludra-specific conventions, and most lack Bedrock/WP-CLI/Sage-specific depth (the official `WordPress/agent-skills` would cover core blocks/themes/plugins best practices, but it has no detectable license and is reference-only — we author that guidance ourselves). Those we author ourselves; our existing `code-review` skill and the `FRONTEND-DEV` / `REVIEWER` prompts already cover part of it. Ready-made design *styles* like anubhav-vibe's `acd-*-design` set exist only in CC BY-NC-SA sources, so we rebuild that capability from the MIT design skills above rather than copying styles. Treat external sources as a force multiplier for the generic layer (WordPress core, review, DevOps, UI/UX, design-to-code), not as a source of Imagewize-specific conventions.
+None of them carry Elayne/Nynaeve/Aludra-specific conventions, and most lack Bedrock/WP-CLI/Sage-specific depth (the official `WordPress/agent-skills` would cover core blocks/themes/plugins best practices, but it is GPL-2.0-or-later and so reference-only — we author that guidance ourselves). Those we author ourselves; our existing `code-review` skill and the `FRONTEND-DEV` / `REVIEWER` prompts already cover part of it. Ready-made design *styles* like anubhav-vibe's `acd-*-design` set exist only in CC BY-NC-SA sources, so we rebuild that capability from the MIT design skills above rather than copying styles. Treat external sources as a force multiplier for the generic layer (WordPress core, review, DevOps, UI/UX, design-to-code), not as a source of Imagewize-specific conventions.
 
 ## 7. Import standards (quality gates from AGENTS.md)
 
@@ -179,7 +179,7 @@ Suggested order within phases: WordPress skills first (`respira-press`, `mralami
 
 ## 12. Open questions
 
-1. ~~`WordPress/agent-skills` license~~ **Resolved 2026-11-02:** GitHub API reports NOASSERTION (no LICENSE at `trunk`, pinned `eff3785f`) → reference-only. Open action: ask the WordPress org to add a CC0/MIT LICENSE; re-evaluate at the next sync.
+1. ~~`WordPress/agent-skills` license~~ **Resolved 2027-01-01:** the repository now ships a GPL-2.0-or-later LICENSE (at `e6d9f2b`) → reference-only. No open action.
 2. Scope of DevOps and UI/UX imports: full sets, or a curated top-N per area?
 3. Plugins: native Agent Plugins 1.0 conversion for everything, or let Vibe auto-adapt Claude-format plugins (less work, less control)?
 4. MCP connectors (Figma-Context-MCP etc.): document as recommended project-level connectors in `docs/sources.md`, or leave entirely to consuming projects?

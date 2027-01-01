@@ -41,4 +41,8 @@ When a new WordPress release ships, set `package.json` to that release's npm tag
 
 ## Last recorded run
 
-None yet. The scorer has been tried only on hand-written good and broken themes.
+2027-01-01, skill 1.21.2, Claude Code 2.1.358, file checks only: 5 of 5. The run was told there was no local
+WordPress, so the layout has not been compared yet.
+
+The run before it, with 1.21.1, scored 4 of 5: two sections had an `id` in the HTML and no `anchor` in the block
+comment. 1.21.2 added the rule for that.

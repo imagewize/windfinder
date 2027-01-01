@@ -4,7 +4,7 @@ description: "Read-only audit of a whole WordPress plugin. Use before a release 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   source: "github.com/mralaminahamed/wp-dev-skills skills/wp-plugin-audit @ 762b7bc76443c7103623d11322a250910dfd8326 (MIT, LICENSE copied alongside; references/ included)"
 ---
 
@@ -118,7 +118,7 @@ Full routing table with severity rules: `references/skill-routing.md`.
 
 - Audit is read-only. Run on the current working tree (mention if it includes unmerged changes).
 - When fixing afterward: many files span multiple finding-categories — a single cohesive "fix audit findings" commit with an enumerated body is cleaner than fragile per-scope partial staging.
-- For authoritative WP.org Plugin Directory guideline compliance (GPL, naming, trialware, external services), check the official Plugin Directory guidelines page directly — the `WordPress/agent-skills` repo is reference-only for us (no declared license). This audit covers *code consistency and conventions*; directory submission rules live on that page.
+- For authoritative WP.org Plugin Directory guideline compliance (GPL, naming, trialware, external services), check the official Plugin Directory guidelines page directly — the `WordPress/agent-skills` repo is reference-only for us (GPL-2.0-or-later). This audit covers *code consistency and conventions*; directory submission rules live on that page.
 
 ## References
 

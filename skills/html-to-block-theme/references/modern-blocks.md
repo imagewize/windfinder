@@ -543,9 +543,9 @@ For themes that should respect the user's OS dark mode setting:
 @media (prefers-color-scheme: dark) {
     body {
         --wp--preset--color--background: #0A0A0A;
-        --wp--preset--color--text: #FAFAF7;
+        --wp--preset--color--foreground: #FAFAF7;
         --wp--preset--color--surface: #1A1A1A;
-        --wp--preset--color--border: #333333;
+        --wp--preset--color--border-light: #333333;
         --wp--preset--color--muted: #999999;
     }
 }

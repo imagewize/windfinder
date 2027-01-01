@@ -12,6 +12,11 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
   - PASS `<!-- wp:group {"style":{"spacing":{"padding":{"top":"2rem"}}}} --><div class="wp-block-group" style="padding-top:2rem">`
   - PASS For a palette colour use the slug, which saves classes and no style: `<!-- wp:group {"backgroundColor":"primary"} -->`
 
+- **NEVER** write an `id` on a block's element without the same `anchor` in its block comment, or the other way round
+  - FAIL `<!-- wp:group --><div class="wp-block-group" id="services">` (the editor rewrites the block on save)
+  - FAIL `<!-- wp:group {"anchor":"services"} --><div class="wp-block-group">` (invalid block)
+  - PASS `<!-- wp:group {"anchor":"services"} --><div class="wp-block-group" id="services">`
+
 - **NEVER** include `<style>` tags
   - FAIL `<style>.hero { color: red; }</style>`
   - PASS Put CSS in `assets/css/style.css` and pass that file to `add_editor_style()`
@@ -99,6 +104,11 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 
 - **NEVER** mix `version: 2` and `version: 3` syntax
 - **NEVER** use color names like "white", "black" as slugs — use semantic names
+- **NEVER** name a colour `text`, `link` or `border`, or a font size `custom`. WordPress turns each slug into a
+  class with `!important` (`.has-text-color { color: … !important }`), and core puts `has-text-color`,
+  `has-link-color`, `has-border-color` and `has-custom-font-size` on every block with such a setting, so the preset
+  overrides them all. Use `foreground` and `border-light`. When a source token is called `--text`, rename the slug
+  and keep its value
 - **NEVER** forget the `$schema` declaration
 - **NEVER** include trailing commas (invalid JSON)
 
