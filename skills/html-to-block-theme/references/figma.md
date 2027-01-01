@@ -19,6 +19,9 @@ Needs Node 22.15 or later, `unzip` and Chrome.
 - **Mistral Vibe:** clone the repository and add `<clone>/plugins/fig-to-html/skills` to `skill_paths`. The skill writes
   `${CLAUDE_PLUGIN_ROOT}` in its commands: read that as `<clone>/plugins/fig-to-html`.
 
+Is the a8cteam51 repository gone? Use the fork [`imagewize/claude-code-plugins`](https://github.com/imagewize/claude-code-plugins) in
+its place; the install command stays the same. It is a backup and can be behind, so use it only then.
+
 Install only `fig-to-html`. The same repository has another skill named `html-to-block-theme`, for WordPress Studio. If both are
 there, use the one this file belongs to (`windfinder:html-to-block-theme` in Claude Code).
 
