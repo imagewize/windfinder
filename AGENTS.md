@@ -180,6 +180,8 @@ windfinder/
   the score in the PR. It uses a model, so it does not run in CI.
 - When you change `skills/html-to-block-theme/`, run its eval ([`evals/html-to-block-theme/`](evals/html-to-block-theme/)) and
   validate the reference examples with its `validate.mjs --markdown`.
+- When you change `skills/wp-project-setup/`, run its eval ([`evals/wp-project-setup/`](evals/wp-project-setup/)) and give
+  the score in the PR. It uses a model and a local site, so it does not run in CI.
 
 ## Commits and releases
 

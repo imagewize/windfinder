@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `evals/wp-project-setup/`: a source command (`source/bakery.txt`, a `/wp-project-setup a bakery …` run), an answer key (`expected.json`) and a dependency-free scorer (`score.mjs`, Node 18+) that checks a produced project — required files, no leftover `{{…}}` placeholders or template comments, the `setup.yml` values, the nine `PROMPTS.md` status rows, the first commit on `main` — and with `--url`/`--site-path` the local site's status code and active plugins. No model run is recorded yet.
+
 ## [4.1.0] - 2027-01-01
 
 ### Added
