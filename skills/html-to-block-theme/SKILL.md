@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.21.1"
+  version: "1.21.2"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -188,6 +188,8 @@ The full list is `references/quality-rules.md`; read it on every task. The ones 
 - Saved block markup must match its block comment. Copy the `style=""` a block saves from its attributes; never
   add a declaration no attribute produces, and never delete one. A stripped style does not always raise an
   error: the editor can fall back to an old form of the block and drop a setting on the next save.
+- A section's `id` from the source goes in two places: `"anchor":"services"` in the block comment and
+  `id="services"` on the element.
 - No `<style>`, `<script>` or inline JavaScript in templates, parts or patterns.
 - Colours, spacing and font sizes come from theme.json presets. Set `useRootPaddingAwareAlignments: true`.
 - Translate every user-facing string and escape all output (`esc_html__()`, not `esc_html( __() )`).

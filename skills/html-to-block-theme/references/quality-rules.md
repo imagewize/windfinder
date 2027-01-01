@@ -12,6 +12,11 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
   - PASS `<!-- wp:group {"style":{"spacing":{"padding":{"top":"2rem"}}}} --><div class="wp-block-group" style="padding-top:2rem">`
   - PASS For a palette colour use the slug, which saves classes and no style: `<!-- wp:group {"backgroundColor":"primary"} -->`
 
+- **NEVER** write an `id` on a block's element without the same `anchor` in its block comment, or the other way round
+  - FAIL `<!-- wp:group --><div class="wp-block-group" id="services">` (the editor rewrites the block on save)
+  - FAIL `<!-- wp:group {"anchor":"services"} --><div class="wp-block-group">` (invalid block)
+  - PASS `<!-- wp:group {"anchor":"services"} --><div class="wp-block-group" id="services">`
+
 - **NEVER** include `<style>` tags
   - FAIL `<style>.hero { color: red; }</style>`
   - PASS Put CSS in `assets/css/style.css` and pass that file to `add_editor_style()`
