@@ -1,0 +1,13 @@
+{
+	"tokens": { "ink": "#1d2327", "paper": "#f7f4ee", "rust": "#a23e12", "sand": "#e9e1d3" },
+	"text": [
+		"Your bicycle, back on the road this week.",
+		"Book a repair",
+		"What we fix",
+		"Brakes and gears",
+		"Full service",
+		"Visit the workshop",
+		"hello@example.com"
+	],
+	"pairs": [".hero h1|main h1", ".services h2, .visit h2|main h2", ".card h3|main h3", ".button|main .wp-block-button__link"]
+}

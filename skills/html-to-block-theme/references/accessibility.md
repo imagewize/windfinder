@@ -445,7 +445,7 @@ CSS to show/hide the panel:
 ### aria-current for Navigation
 
 ```html
-<!-- wp:navigation-link {"current":true} /-->
+<!-- wp:navigation-link {"label":"About","url":"/about","kind":"custom"} /-->
 ```
 
 The `core/navigation` block adds `aria-current="page"` automatically. For custom navigation, add it manually:

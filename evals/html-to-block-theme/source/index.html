@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrow Bicycle Repair</title>
+<style>
+:root { --ink: #1d2327; --paper: #f7f4ee; --rust: #a23e12; --sand: #e9e1d3; --space: 4rem; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 1.125rem/1.6 system-ui, sans-serif; }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+header .wrap { display: flex; justify-content: space-between; padding-block: 1.5rem; }
+header a { color: var(--ink); margin-inline-start: 1.5rem; }
+h1 { font-size: 3rem; line-height: 1.1; }
+h2 { font-size: 2rem; line-height: 1.2; }
+.hero, .services, .visit { padding-block: var(--space); }
+.services { background: var(--sand); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block-start: 2rem; }
+.card { background: var(--paper); border-radius: 0.5rem; padding: 1.5rem; }
+.button { display: inline-block; margin-block-start: 2rem; padding: 0.75rem 1.5rem; border-radius: 2rem; background: var(--rust); color: var(--paper); text-decoration: none; }
+footer { background: var(--ink); color: var(--paper); padding-block: 2rem; }
+@media (max-width: 781px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 2.25rem; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Ferrow</strong><nav><a href="#services">Services</a><a href="#visit">Visit</a></nav></div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1>Your bicycle, back on the road this week.</h1>
+    <p>Repairs and servicing for city bikes, cargo bikes and old steel frames.</p>
+    <a class="button" href="#visit">Book a repair</a>
+  </div></section>
+  <section class="services" id="services"><div class="wrap">
+    <h2>What we fix</h2>
+    <div class="cards">
+      <div class="card"><h3>Brakes and gears</h3><p>Adjusted, bled or replaced, usually the same day.</p></div>
+      <div class="card"><h3>Wheels</h3><p>Truing, new spokes and complete wheel builds.</p></div>
+      <div class="card"><h3>Full service</h3><p>Strip, clean, grease and test ride once a year.</p></div>
+    </div>
+  </div></section>
+  <section class="visit" id="visit"><div class="wrap">
+    <h2>Visit the workshop</h2>
+    <p>Open Tuesday to Saturday. Walk in, or write to hello@example.com.</p>
+  </div></section>
+</main>
+<footer><div class="wrap">Ferrow Bicycle Repair</div></footer>
+</body>
+</html>

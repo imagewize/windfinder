@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.20.1"
+  version: "1.21.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -14,112 +14,20 @@ Convert HTML/CSS/JavaScript projects into production-ready WordPress Block Theme
 
 ---
 
-## Behavioral Principles
+## Principles
 
-**These four principles govern every decision made during theme generation. They are non-negotiable and override any temptation to "just get it done."**
+These apply to every file you generate. For a one-line fix, use judgment.
 
-**Tradeoff:** These principles bias toward caution over speed. For trivial requests (a single-block edit, a one-line CSS fix), use judgment — not every task needs the full rigor.
-
-### 1. Think Before Coding
-
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
-
-Before generating ANY file:
-
-- **State assumptions explicitly.** If the user didn't specify a color palette, font stack, or layout strategy — say so. Don't silently invent design decisions.
-- **If multiple interpretations exist, present them.** "Your hero section could be a `core/cover` block (parallax-capable) or a `core/group` with background image (simpler). Which do you prefer?"
-- **Push back when warranted.** If the user asks for something that will create a poor theme (e.g., inline JS in patterns, Alpine.js for a simple toggle), say so and suggest the WordPress-native alternative.
-- **If something is unclear, stop.** Name what's confusing. Ask. Don't generate 50 files based on a guess.
-
-### 2. Simplicity First
-
-**Minimum code that solves the problem. Nothing speculative.**
-
-- **No features beyond what was asked.** If the user wants a landing page theme, don't scaffold WooCommerce support, dark mode, or a newsletter pattern "just in case."
-- **No abstractions for single-use code.** Don't create a `ThemeHelper` class for one function. Don't create a `config.php` that's only read once.
-- **No "flexibility" that wasn't requested.** Don't add theme options panels, customizer settings, or extra block variations the user didn't ask for.
-- **No companion block plugin by default.** Compose with core blocks, patterns, and block styles/variations registered in theme.json. A custom block goes into a plugin only when nothing else fits — and is never registered by the theme itself (WordPress.org theme review forbids theme-registered blocks; on the Imagewize stack new blocks live in the shared Aludra plugin, `~/code/aludra`).
-- **If 200 lines could be 50, rewrite it.** Every line must earn its place.
-- **Prefer core blocks over custom patterns** — in **Mode A** (standalone conversion, see Step 1). A `core/media-text` block is better than a custom media+text pattern that reimplements the same thing. In **Mode B** (Aviendha + Aludra) the order flips: an `aludra/*` block comes first. Core blocks fill the gaps, and replace a block whose frame, heading style and grid would all be overridden.
-- **Prefer theme.json over CSS.** If a style can be expressed in theme.json, it MUST be. Don't write CSS for what theme.json handles natively.
-
-**The test:** Would a senior WordPress theme reviewer say this is overcomplicated? If yes, simplify.
-
-### 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
-
-When the user has an EXISTING theme and wants modifications:
-
-- **Don't "improve" adjacent code.** If asked to add a footer pattern, don't refactor the header pattern.
-- **Don't refactor things that aren't broken.** If the existing theme uses `wp_enqueue_script()` for something, don't migrate it to Interactivity API unless asked.
-- **Match existing style.** If the theme uses tabs for indentation, use tabs. If it uses `snake_case` for function names, follow suit.
-- **If you notice unrelated issues, mention them — don't fix them.** "I noticed your header pattern has an inline `style` attribute. Want me to fix that too?"
-
-When YOUR changes create orphans:
-
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-**The test:** Every changed line should trace directly to the user's request.
-
-### 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-For every task, define verifiable success criteria BEFORE writing code:
-
-| Task | Success Criteria |
-|------|-----------------|
-| Convert landing page to WP theme | Theme activates without errors. Front page renders visually identical to source. All patterns editable in Site Editor. |
-| Generate theme.json | JSON validates against v3 schema. Color palette matches source. Typography scale matches source. |
-| Create a block pattern | Pattern appears in inserter under correct category. Content is editable. No inline styles. All strings translatable. |
-| Add WooCommerce support | Product archive/single/cart/checkout templates render. HPOS compatibility declared. WC blocks load correctly. |
-| Fix editor parity | `html-page-review/editor-parity.mjs` reports only placeholders and form shortcodes at 390, 820 and 1280px. |
-
-Transform imperative task descriptions into verifiable goals before starting:
-
-| Instead of... | Transform to... |
-|---------------|----------------|
-| "Make it look right" | "Front page renders visually matching source HTML. No inline styles." |
-| "Fix the PHP error" | "WP_DEBUG on, error reproduced, fix applied — debug.log is clean." |
-| "Add WooCommerce support" | "Cart, checkout, and product archive render without warnings. HPOS declared." |
-| "Make patterns editable" | "All patterns in Site Editor inserter. Every text/image element editable without touching the pattern file." |
-
-For multi-step tasks, state a brief plan with verification at each step:
-
-```
-1. Audit source HTML → verify: component map produced, no ambiguity remaining
-2. Generate theme.json → verify: JSON validates, all design tokens mapped
-3. Create templates → verify: all pages have corresponding FSE templates
-4. Register patterns → verify: patterns appear in inserter, content is editable
-5. Enqueue assets → verify: no console errors, styles load correctly
-6. Accessibility pass → verify: skip-link works, contrast ratios pass, ARIA attributes present
-```
-
-**Strong success criteria let you work independently. Weak criteria ("make it look good") require constant clarification.**
-
----
-
-## When to Use This Skill
-
-Trigger this skill when the user wants to:
-
-- Convert static HTML/CSS/JS into a WordPress theme
-- Build a Full Site Editing (FSE) theme from scratch
-- Scaffold theme.json, block patterns, or block templates
-- Port an existing landing page, portfolio, or eCommerce site to WordPress
-- Create a WooCommerce-compatible block theme
-- Generate individual block patterns or templates from HTML snippets
-
-## Workflow references
-
-The upstream slash-command workflows (`commands/`) are not imported — Vibe skills do not
-register slash commands. The same workflows are documented in `references/`:
-`references/methodology.md` (10-phase conversion), `references/validation-checklist.md`
-(post-generation checks), `references/troubleshooting.md` (symptom → cause → fix),
-`references/content-migration.md` and `references/page-builder-migration.md` (migrations),
-`references/custom-blocks.md` (custom blocks), `references/ci-cd.md` (CI/CD and Theme Check).
+1. **Think before coding.** State your assumptions. When the source allows two readings (`core/cover` or a
+   `core/group` with a background image?), ask; don't generate 50 files on a guess. Push back on what makes a
+   poor theme, and name the WordPress way.
+2. **Simplicity first.** Build only what was asked: no "just in case" patterns, dark mode, WooCommerce or theme
+   options, no abstraction used once. Prefer theme.json over CSS. Prefer core blocks in **Mode A**; in **Mode B**
+   an `aludra/*` block comes first (step 1). A theme never registers blocks (WordPress.org forbids it): a custom
+   block goes in a plugin, on the Imagewize stack in Aludra (`~/code/aludra`), and only when nothing else fits.
+3. **Surgical changes.** In an existing theme, change only what the request needs, match its style, and mention
+   other problems without fixing them. Remove only what your own change made unused.
+4. **Goal-driven.** Set success criteria you can check before you write code, and loop until they pass.
 
 ---
 
@@ -127,7 +35,7 @@ register slash commands. The same workflows are documented in `references/`:
 
 For ANY conversion request (whether triggered by slash command or natural language):
 
-### Step 1: Think — Capture & Clarify (Principle 1)
+### Step 1: Think — Capture & Clarify
 
 Gather these inputs (ask only if not provided):
 
@@ -171,7 +79,7 @@ site before reporting (step 5).
 
 For default values when user is silent, use the table in `references/defaults.md`.
 
-### Step 2: Plan — Define Success Criteria (Principles 1 + 4)
+### Step 2: Plan — Define Success Criteria
 
 Before writing any code, produce a **Conversion Plan** that maps:
 
@@ -182,25 +90,14 @@ Before writing any code, produce a **Conversion Plan** that maps:
 - Design tokens → theme.json structure
 - Dynamic data needs → Block Bindings API candidates
 
-**Also state the success criteria for this specific conversion:**
+**Also state the success criteria for this conversion:** the checks in step 5, plus the project's own (which pages
+must match the source, which interactions must work).
 
-```
-SUCCESS CRITERIA:
-1. Theme activates on WordPress [version] without PHP errors or notices
-2. [List of pages] render visually matching source HTML
-3. All patterns appear in Site Editor inserter under [categories]
-4. All interactive components work (list them)
-5. No inline styles in block markup
-6. All strings translation-ready
-7. PHPCS WordPress-Extra passes with zero errors
-8. [Any project-specific criteria]
-```
+Show this plan to the user. Get confirmation before generating files, unless the user said "just build it".
 
-Show this plan to the user. Get confirmation before proceeding to file generation (unless the user explicitly says "just build it").
+### Step 3: Execute — 10-Phase Methodology
 
-### Step 3: Execute — 10-Phase Methodology (Principle 2)
-
-Follow the phases documented in `references/methodology.md`. **Apply Simplicity First at every phase — generate only what the project needs:**
+Follow the phases documented in `references/methodology.md`. **Generate only what the project needs:**
 
 1. **Audit & Extract** — parse source, identify reusable components
 2. **theme.json** — generate schema v3 with full settings + styles (incl. Section Styles, dimensions, position)
@@ -226,15 +123,7 @@ the values WordPress serves with the source's `:root` (`references/composing-wit
 steps 3 and 5). End the conversion by writing your report to `conversion-report.md`
 in the project root, as well as in your reply.
 
-**Simplicity checks during execution:**
-
-- Am I generating a file that isn't needed for this specific project? → Remove it.
-- Am I adding a pattern the user didn't ask for? → Remove it.
-- Am I writing CSS for something theme.json handles? → Move it to theme.json.
-- Am I creating an abstraction used only once? → Inline it.
-- Can this 200-line file be 50 lines? → Rewrite it.
-
-### Step 4: Output Files (Principle 3)
+### Step 4: Output Files
 
 Use the file structure documented in `references/file-structure.md`. Output every file with a clear header:
 
@@ -247,7 +136,7 @@ For large projects (10+ HTML pages or WooCommerce themes), split delivery across
 
 **Surgical precision for existing themes:** If modifying an existing theme, output ONLY the changed files. Include a diff summary showing exactly what changed and why.
 
-### Step 5: Verify — Post-Generation (Principle 4)
+### Step 5: Verify — Post-Generation
 
 **If no local WordPress exists yet, set one up before verifying** — see `references/local-environment.md`. Default for client sites that will move to shared hosting on macOS: `wp valet new <site-name>` (Laravel Valet, served at `http://<site-name>.test`); on Windows, Linux or a machine without Valet use DDEV (Option C, run commands as `ddev wp …`). For pro/managed sites with a Trellis production deploy (like imagewize.com): a Trellis/Bedrock VM. Then copy the theme into the site's `wp-content/themes/` (Valet) or `site/web/app/themes/` (Trellis), run `wp theme activate <slug>`, and point the checks below at the local URL.
 
@@ -263,82 +152,56 @@ has the commands and says how to read the output.
 
 A layout value you did not measure after the last edit is "expected", not a fact.
 
-**Validate before reporting.** The upstream `scripts/doctor.mjs` is not imported; run plain single commands instead:
+**Validate before reporting.** Run plain single commands:
 
 ```bash
 npx phpcs --standard=WordPress-Extra .
 ```
 
-**If the theme has a `patterns/` directory and its `package.json` carries
-`@imwz/wp-pattern-sentinel` (every Aviendha fork does): run `npm run validate`, and on the
-Imagewize stack the `--trellis` form against the demo VM — once per batch of pattern or part
-edits, not after every single edit and not only at the end.** `wp pattern validate`'s PHP `parse_blocks()` pass never runs the JS
-`save()` serializer, so only the browser-based sentinel catches the validation failures the
-real editor will show. Exact commands: `references/forking-a-starter-theme.md`.
+**With a `patterns/` directory and `@imwz/wp-pattern-sentinel` in `package.json` (every Aviendha fork): run
+`npm run validate`, and on the Imagewize stack the `--trellis` form against the demo VM — once per batch of
+pattern or part edits.** `wp pattern validate` only runs PHP's `parse_blocks()`, never the JavaScript `save()`,
+so only a browser check catches what the editor will reject. Exact commands:
+`references/forking-a-starter-theme.md`.
 
-Validate `theme.json` against the current schema (`https://schemas.wp.org/trunk/theme.json`), activate the theme with `WP_DEBUG` on, and confirm `debug.log` stays clean. **Do not declare success until every check passes.** If a check fails, loop back to the relevant phase and fix every violation before continuing.
+Do not report success until every check below passes; if one fails, go back to the phase that caused it.
 
-Then provide:
+- `phpcs` exits 0, and `theme.json` validates against `https://schemas.wp.org/trunk/theme.json`.
+- The theme activates with `WP_DEBUG` on and `debug.log` stays clean; no console errors in the browser.
+- The front page matches the source (parity gate), and the editor has the front end's layout
+  (`editor-parity.mjs` per template: only placeholders and form shortcodes differ).
+- Every template shows in the Site Editor and every pattern in the inserter, under its category.
+- Lighthouse accessibility is 90 or higher.
+- Mode B: every `aludra/*` block name exists in `~/code/aludra/blocks/`. Report the section-to-block map with
+  the reason per section, the gaps, the exceptions and the CSS lines per section.
 
-- Installation instructions
-- Post-install checklist (activate, set front page, install required plugins)
-- Build commands (`npm install`, `npm run dev`, `npm run build`)
-- **"Decisions Made" section** — every assumption listed with rationale
-- **Verification steps** — how to confirm each success criterion was met:
-
-```
-VERIFICATION:
-PASS theme.json validates against the v3 schema; `npx phpcs --standard=WordPress-Extra .` exits 0
-PASS Activate theme → Confirm no PHP errors in debug.log
-PASS Visit front page → Confirm visual match with source
-PASS Open Site Editor → Confirm all templates listed
-PASS Run `html-page-review/editor-parity.mjs` per template → Confirm the editor has the front end's layout
-PASS Insert block → Confirm all patterns appear under correct categories
-PASS Run `npm run validate` (wp-pattern-sentinel) on themes with a `patterns/` dir → Confirm zero pattern validation errors
-PASS Mode B only: every `aludra/*` block name in the patterns exists in `~/code/aludra/blocks/` → Report the section-to-block map with the reason per section, the gaps, the exceptions and the CSS lines per section
-PASS Run `npx phpcs --standard=WordPress-Extra .` → Confirm zero errors
-PASS Check browser console → Confirm zero JS errors
-PASS Run Lighthouse → Confirm accessibility score ≥ 90
-```
-
-**If any verification step fails, loop back to the relevant phase and fix it before reporting done. Don't declare success past a failed check.**
-
-If the user reports a problem with a generated theme, diagnose it with `references/troubleshooting.md` (symptom → root cause → fix).
+Report the checks with their results, installation and post-install steps (activate, set the front page, required
+plugins), build commands, and a **Decisions Made** list of every assumption. For a problem the user reports, use
+`references/troubleshooting.md`.
 
 ---
 
-## Quality Rules — Non-Negotiable
+## Rules
 
-These rules apply to EVERY file generated. See `references/quality-rules.md` for full details.
+The full list is `references/quality-rules.md`; read it on every task. The ones most often broken:
 
-FAIL **NEVER:**
-
-- Inline `style=""` attributes in block markup
-- `<style>` or `<script>` tags inside templates/parts/patterns
-- Hardcoded colors/spacing in CSS — use `var(--wp--preset--color--{slug})`
-- Deprecated WordPress functions
-- Unescaped output (always `esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`)
-- Direct DB queries (use WP_Query / Query Loop)
-- Inline JavaScript in patterns (CSP-unsafe)
-- Alpine.js when the Interactivity API handles the same interaction
-- Physical CSS directional properties when logical alternatives exist (`margin-inline-start` not `margin-left`)
-- Speculative features the user didn't ask for (Principle 2)
-- Scaffolding a block plugin (or theme-registered `register_block_type()` blocks) when core blocks + patterns + block styles cover the need — custom blocks belong in a plugin, never in the theme
-- "Improving" code that isn't part of the current task (Principle 3)
-
-PASS **ALWAYS:**
-
-- Use semantic HTML via `tagName` attribute
-- Wrap user-facing strings in `__()`, `_e()`, `esc_html__()`, etc.
-- Version assets with `filemtime()` for cache-busting
-- Load the front-end stylesheet in the editor with `add_editor_style()`; never copy its rules into editor.css
-- Use theme.json as single source of truth for design tokens
-- Provide `prefers-reduced-motion` fallbacks for animations
-- Use Interactivity API for simple interactive patterns (modals, tabs, toggles)
-- Use `wp_enqueue_block_style()` for per-block CSS loading
-- Include ARIA attributes on all interactive Interactivity API patterns
-- State assumptions before generating code (Principle 1)
-- Define success criteria before starting multi-file tasks (Principle 4)
+- Saved block markup must match its block comment. Copy the `style=""` a block saves from its attributes; never
+  add a declaration no attribute produces, and never delete one. A stripped style does not always raise an
+  error: the editor can fall back to an old form of the block and drop a setting on the next save.
+- No `<style>`, `<script>` or inline JavaScript in templates, parts or patterns.
+- Colours, spacing and font sizes come from theme.json presets. Set `useRootPaddingAwareAlignments: true`.
+- Translate every user-facing string and escape all output (`esc_html__()`, not `esc_html( __() )`).
+- Simple interactions use the Interactivity API, not Alpine.js. Use logical CSS properties
+  (`margin-inline-start`) so RTL works.
+- The root `style.css` holds only the theme header. Pass the front-end stylesheet to `add_editor_style()`; never
+  copy its rules into `editor.css`. Per-block CSS goes through `wp_enqueue_block_style()`.
+- Register pattern categories with `register_block_pattern_category()`, or the patterns do not show.
+- Don't mix a classic theme's PHP templates with block templates.
+- Section styles (`styles.blocks.*.variations`) need WordPress 6.6: set `Requires at least` to match. Check the
+  current WordPress release before you write "Tested up to".
+- Ship a `screenshot.png`, and theme photos in several sizes: files in `assets/img/` get no `srcset` from
+  WordPress (`assets/theme-images/images.php`, `scripts/theme-image-sizes.sh`,
+  `references/asset-optimization.md`).
 
 ---
 
@@ -346,88 +209,37 @@ PASS **ALWAYS:**
 
 Read these on-demand based on the task:
 
-| File | When to Read | Priority |
-|------|-------------|----------|
-| `references/defaults.md` | Every conversion (default values) | Always |
-| `references/methodology.md` | Full conversions (10-phase process) | Always |
-| `references/modern-blocks.md` | **Any JS/interactivity work.** Interactivity API, Block Bindings, per-block CSS, Section Styles, dark mode, RTL | Before Phase 6 |
-| `references/file-structure.md` | Full conversions (directory layout) | Always |
-| `references/block-conversion-map.md` | Converting HTML → block markup | During Phase 3-4 |
-| `references/mobile-navigation.md` | Header navigation: a basic no-JS hamburger in the HTML prototype, the options (collapse, always, never; icon; 1024px breakpoint), the 375/800/1280px check, and the `overlayMenu` mapping | Any page with a header nav, before and after conversion |
-| `references/theme-json-schema.md` | Generating theme.json (v3 schema + examples) | During Phase 2 |
-| `references/quality-rules.md` | Every task (do's and don'ts) | Always |
-| `references/multi-turn-strategy.md` | Large projects (10+ pages) | When needed |
-| `references/woocommerce.md` | WooCommerce themes | When needed |
-| `references/matching-the-source.md` | Comparing the built theme with its source: screenshots, hover states, the parity and editor gates, the design pass | Step 5, and every design pass on a finished theme |
-| `references/validation-checklist.md` | Post-generation verification | After all files |
-| `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme | Before Step 5 verification |
-| `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site | When a base/starter theme is given |
-| `references/block-serialization-gotchas.md` | Markup forms the browser sentinel rejects: deprecated `fontSize` attribute, `clamp()` spacing with spaces, `aria-label` on groups, navigation labels, `sed` vs `var:preset|` — wrong form, right form, sentinel symptom | Whenever writing or editing `patterns/` or `parts/` |
-| `references/composing-with-aludra.md` | Mode B: pick `aludra/*` blocks per section, copy markup from Aludra's own patterns, map the palette to the slugs the blocks read, check block names, report gaps | Mode B, before writing any pattern |
-| `references/secondary-pages.md` | About, services, contact and other pages after the homepage, composed from its sections without a prototype per page; blog index, archive, single post, search and 404 | When the homepage theme is done, or the user asks for more pages or a blog |
-| `references/custom-blocks.md` | Custom block development (block.json schema, edit.js patterns, render.php, deprecations) — **only** when no core block, pattern, block style, or existing plugin block (e.g. Aludra's) fits; the block goes in a plugin, never in the theme | Last resort, explicit user request |
-| `references/content-migration.md` | Classic-to-block conversion, WP-CLI commands, ACF bindings, CPT templates, page builder migration | When migrating existing WordPress content |
-| `references/asset-optimization.md` | Fonts (subsetting, preload, self-hosting), images (WebP, lazy load, LCP), per-block CSS, JS deferral, Core Web Vitals | During Phase 8 (Performance) |
-| `references/plugin-compatibility.md` | Plugin detection, CSS conflict resolution, plugin-specific hooks, caching compat | When the site uses third-party plugins the theme must support |
-| `references/interactivity-api-advanced.md` | Shared store, server hydration, pagination, optimistic UI, ARIA live regions, focus traps, async actions, testing | When Interactivity API work is complex (shared state, async fetch, focus management) |
-| `references/accessibility.md` | Skip links, semantic HTML, color contrast, focus management, ARIA patterns, forms, motion, dark mode, screen reader testing | During Phase 8 (Accessibility) or when a11y question arises |
-| `references/ci-cd.md` | GitHub Actions workflows, PHPCS config, ESLint/Stylelint config, Theme Check, accessibility scan, SSH deployment | When user asks about CI/CD, automated testing, or deployment pipelines |
-| `references/backward-compatibility.md` | Feature availability by WP version, conditional feature loading, PHP compatibility, version strategy | When `Requires at least` is below 6.5 or user asks about older WP support |
-| `references/e2e-testing.md` | Playwright setup, block render tests, visual regression, a11y scans, CI integration | When user asks about automated browser tests or visual regression |
-| `references/i18n.md` | All i18n functions, plural forms, context strings, JS translations, .pot generation, RTL | During Phase 9 (i18n) or when multilingual questions arise |
-| `references/troubleshooting.md` | Symptom→cause→fix for all common FSE/block-theme failures; WP-CLI cheat sheet; environment checklist | When user reports a problem with a generated theme; always cross-link from Step 5 |
-| `references/page-builder-migration.md` | Elementor, Divi, WPBakery, Beaver Builder migration playbooks; element→block mapping tables; 9-step general workflow | When the source site uses a page builder |
+| File | When to Read |
+|------|-------------|
+| `references/defaults.md` | Every conversion (default values) |
+| `references/methodology.md` | Full conversions (10-phase process) |
+| `references/modern-blocks.md` | **Any JS/interactivity work.** Interactivity API, Block Bindings, per-block CSS, Section Styles, dark mode, RTL. Before Phase 6 |
+| `references/file-structure.md` | Full conversions (directory layout) |
+| `references/block-conversion-map.md` | Converting HTML → block markup. During Phase 3-4 |
+| `references/mobile-navigation.md` | Header navigation: a basic no-JS hamburger in the HTML prototype, the options (collapse, always, never; icon; 1024px breakpoint), the 375/800/1280px check, and the `overlayMenu` mapping. Any page with a header nav, before and after conversion |
+| `references/theme-json-schema.md` | Generating theme.json (v3 schema + examples). During Phase 2 |
+| `references/quality-rules.md` | Every task (do's and don'ts) |
+| `references/multi-turn-strategy.md` | Large projects (10+ pages) |
+| `references/woocommerce.md` | WooCommerce themes |
+| `references/matching-the-source.md` | Comparing the built theme with its source: screenshots, hover states, the parity and editor gates, the design pass. Step 5, and every design pass on a finished theme |
+| `references/validation-checklist.md` | Post-generation verification. After all files |
+| `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme. Before Step 5 verification |
+| `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site. When a base/starter theme is given |
+| `references/block-serialization-gotchas.md` | Markup forms the browser sentinel rejects: deprecated `fontSize` attribute, `clamp()` spacing with spaces, `aria-label` on groups, navigation labels, `sed` vs `var:preset|` — wrong form, right form, sentinel symptom. Whenever writing or editing `patterns/` or `parts/` |
+| `references/composing-with-aludra.md` | Mode B: pick `aludra/*` blocks per section, copy markup from Aludra's own patterns, map the palette to the slugs the blocks read, check block names, report gaps. Mode B, before writing any pattern |
+| `references/secondary-pages.md` | About, services, contact and other pages after the homepage, composed from its sections without a prototype per page; blog index, archive, single post, search and 404. When the homepage theme is done, or the user asks for more pages or a blog |
+| `references/custom-blocks.md` | Custom block development (block.json schema, edit.js patterns, render.php, deprecations) — **only** when no core block, pattern, block style, or existing plugin block (e.g. Aludra's) fits; the block goes in a plugin, never in the theme. Last resort, explicit user request |
+| `references/content-migration.md` | Classic-to-block conversion, WP-CLI commands, ACF bindings, CPT templates, page builder migration. When migrating existing WordPress content |
+| `references/asset-optimization.md` | Fonts (subsetting, preload, self-hosting), images (WebP, lazy load, LCP), per-block CSS, JS deferral, Core Web Vitals. During Phase 8 (Performance) |
+| `references/plugin-compatibility.md` | Plugin detection, CSS conflict resolution, plugin-specific hooks, caching compat. When the site uses third-party plugins the theme must support |
+| `references/interactivity-api-advanced.md` | Shared store, server hydration, pagination, optimistic UI, ARIA live regions, focus traps, async actions, testing. When Interactivity API work is complex (shared state, async fetch, focus management) |
+| `references/accessibility.md` | Skip links, semantic HTML, color contrast, focus management, ARIA patterns, forms, motion, dark mode, screen reader testing. During Phase 8 (Accessibility) or when a11y question arises |
+| `references/ci-cd.md` | GitHub Actions workflows, PHPCS config, ESLint/Stylelint config, Theme Check, accessibility scan, SSH deployment. When user asks about CI/CD, automated testing, or deployment pipelines |
+| `references/backward-compatibility.md` | Feature availability by WP version, conditional feature loading, PHP compatibility, version strategy. When `Requires at least` is below 6.5 or user asks about older WP support |
+| `references/e2e-testing.md` | Playwright setup, block render tests, visual regression, a11y scans, CI integration. When user asks about automated browser tests or visual regression |
+| `references/i18n.md` | All i18n functions, plural forms, context strings, JS translations, .pot generation, RTL. During Phase 9 (i18n) or when multilingual questions arise |
+| `references/troubleshooting.md` | Symptom→cause→fix for all common FSE/block-theme failures; WP-CLI cheat sheet; environment checklist. When user reports a problem with a generated theme; always cross-link from Step 5 |
+| `references/page-builder-migration.md` | Elementor, Divi, WPBakery, Beaver Builder migration playbooks; element→block mapping tables; 9-step general workflow. When the source site uses a page builder |
 
-## Templates
-
-The upstream boilerplate templates (`templates/`) are not imported; generate starter
-files from `references/file-structure.md` and `references/methodology.md`.
-
-## Examples
-
-Upstream example runs (`examples/`) are not imported; `references/methodology.md` walks
-through a full conversion end to end.
-
----
-
-## Output Conventions
-
-- Always lead with the **Conversion Plan** (1-page summary table)
-- State **assumptions** and **success criteria** before any code
-- Show file paths in `=== FILE: theme-slug/path ===` format
-- Use code fences with the correct language tag (`php`, `json`, `html`, `css`, `js`)
-- After all files, provide **Installation Instructions** section
-- End with **Verification Steps** + **Decisions Made** section
-
-## Common Pitfalls to Avoid
-
-1. **Don't output partial theme.json** — always produce a complete, valid schema v3 file
-2. **Don't forget `useRootPaddingAwareAlignments: true`** — breaks alignment otherwise
-3. **Don't use `add_theme_support('block-templates')` AND have classic theme files** — they conflict
-4. **Don't escape inside translation functions** — use `esc_html__()` not `esc_html(__())`
-5. **Don't put CSS in `style.css`** — that file is ONLY the theme header; real styles go in `assets/css/style.css`
-6. **Don't forget pattern category registration** — patterns won't show without `register_block_pattern_category()`
-7. **Don't use Alpine.js for simple interactions** — use the Interactivity API instead; Alpine adds unnecessary bundle weight
-8. **Don't skip the `screenshot.png` note** — required for theme directory submission
-9. **Don't enqueue ALL block CSS in one file** — use `wp_enqueue_block_style()` for per-block CSS (only loads when block is on the page)
-10. **Don't forget font preloading** — critical fonts need `<link rel="preload">` or the `wp_preload_resources` filter
-11. **Don't use physical CSS properties** — use logical properties (`margin-inline-start` not `margin-left`) for RTL compatibility
-12. **Don't put block style variations only in CSS** — define them in theme.json `styles.blocks.{block}.variations` for full editor integration (Section Styles, WP 6.6+)
-13. **Don't copy CSS into `editor.css`** — pass the front-end stylesheet to `add_editor_style()`; `editor.css` holds only what the editor alone needs. Per-block CSS files loaded via `wp_enqueue_block_style()` auto-apply to both. Then run `editor-parity.mjs`: loaded CSS can still miss, because the editor's HTML differs
-14. **Don't hardcode WP version in "Tested Up To"** — always verify the current stable WordPress release before setting this value
-15. **Don't add speculative features** — no "just in case" patterns, no dark mode unless asked, no WooCommerce support unless asked (Principle 2)
-16. **Don't ship theme photos in one size** — photos in `assets/img/` get no `srcset` from WordPress; add `assets/theme-images/images.php` and run `scripts/theme-image-sizes.sh` (`references/asset-optimization.md`)
-17. **Don't silently pick an interpretation** — if the source HTML is ambiguous, ask; don't guess and generate 50 files based on an assumption (Principle 1)
-18. **Don't use Section Styles without bumping `Requires at least` to 6.6** — `styles.blocks.*.variations` is silently ignored on WP < 6.6; Section Styles shipped in WP 6.6
-
----
-
-## How to Know These Guidelines Are Working
-
-These guidelines are working if you see:
-
-- **Fewer unnecessary files** — only files the project actually needs
-- **Smaller diffs** — only changed lines, no drive-by improvements
-- **Clarifying questions BEFORE code** — not after 500 lines of wrong output
-- **Explicit assumptions** — "I assumed X because..." not silent guessing
-- **Verifiable results** — each output comes with a way to confirm it works
+Of the upstream project only `references/` is imported: no `commands/`, `templates/` or `examples/`. Generate
+starter files from `references/file-structure.md` and `references/methodology.md`.

@@ -121,7 +121,7 @@ wp db query "SELECT COUNT(*) FROM wp_posts WHERE post_content REGEXP '\[[a-z_]+[
 
 When a Classic Editor post is opened in the Block Editor, WordPress automatically wraps content in a `<!-- wp:freeform -->` (Classic block). This preserves existing content but does not convert it to individual blocks.
 
-To convert to proper blocks: open the post → click the three-dot menu on the Classic block → "Convert to Blocks". WordPress uses the `wp_parse_blocks()` heuristic, which works well for:
+To convert to proper blocks: open the post → click the three-dot menu on the Classic block → "Convert to Blocks". The conversion runs in the editor (JavaScript), and works well for:
 
 - Paragraphs and headings
 - Lists
@@ -291,7 +291,7 @@ Common 3-column footer widget area → block template part:
 
 ```html
 <!-- wp:group {"tagName":"div","className":"footer-widgets","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group footer-widgets">
+<div class="wp-block-group footer-widgets" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
     <!-- wp:columns {"isStackedOnMobile":true} -->
     <div class="wp-block-columns">
         <!-- wp:column -->
@@ -347,7 +347,7 @@ Available since WordPress 6.5. Allows block attributes (content, url, alt, title
         }
     }
 } -->
-<h2></h2>
+<h2 class="wp-block-heading"></h2>
 <!-- /wp:heading -->
 ```
 

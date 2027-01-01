@@ -178,6 +178,8 @@ windfinder/
 
 - When you change `skills/code-review/`, run its eval ([`evals/code-review/`](evals/code-review/)) and give
   the score in the PR. It uses a model, so it does not run in CI.
+- When you change `skills/html-to-block-theme/`, run its eval ([`evals/html-to-block-theme/`](evals/html-to-block-theme/)) and
+  validate the reference examples with its `validate.mjs --markdown`.
 
 ## Commits and releases
 

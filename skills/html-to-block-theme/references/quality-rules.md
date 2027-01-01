@@ -6,9 +6,11 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 
 ### In Block Markup (Templates / Parts / Patterns)
 
-- **NEVER** use inline `style=""` attributes
-  - FAIL `<div style="background: red;">`
-  - PASS Use block attributes: `<!-- wp:group {"backgroundColor":"primary"} -->`
+- **NEVER** hand-write a `style=""` that no block attribute produces, and **never** delete one that an attribute does
+  - FAIL `<!-- wp:group --><div class="wp-block-group" style="background:red">`
+  - FAIL `<!-- wp:group {"style":{"spacing":{"padding":{"top":"2rem"}}}} --><div class="wp-block-group">` (the saved style is missing)
+  - PASS `<!-- wp:group {"style":{"spacing":{"padding":{"top":"2rem"}}}} --><div class="wp-block-group" style="padding-top:2rem">`
+  - PASS For a palette colour use the slug, which saves classes and no style: `<!-- wp:group {"backgroundColor":"primary"} -->`
 
 - **NEVER** include `<style>` tags
   - FAIL `<style>.hero { color: red; }</style>`
