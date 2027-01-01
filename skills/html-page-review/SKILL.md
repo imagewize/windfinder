@@ -1,13 +1,13 @@
 ---
 name: html-page-review
-description: "Review a rendered HTML/CSS page like a designer, compare a prototype with its live theme (parity), or measure a built site's speed (LCP, page weight). Use after a page is built or changed. Measures layout faults in headless Chrome at phone, tablet and desktop widths (overflow, overlap, unbalanced columns, section spacing, small text, tap targets, forms), judges the page against its brief and writes numbered notes to REVIEW.md; never edits the page. The speed check (perf.mjs) also covers layout shift, fonts and image sizes."
+description: "Review a rendered HTML/CSS page like a designer, compare a prototype with its live theme (parity), save pages of a live site as plain HTML files, or measure a built site's speed (LCP, page weight). Use after a page is built or changed. Measures layout faults in headless Chrome at phone, tablet and desktop widths (overflow, overlap, unbalanced columns, section spacing, small text, tap targets, forms), judges the page against its brief and writes numbered notes to REVIEW.md; never edits the page. The speed check (perf.mjs) also covers layout shift, fonts and image sizes."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
   source: "github.com/imagewize/windfinder skills/html-page-review"
 ---
 
@@ -124,6 +124,7 @@ Not part of a normal page review. Read the file before you run its script:
 
 | Question | Script | Read |
 |----------|--------|------|
+| Can I have this live site as HTML files, to rebuild it? | `save-site.mjs <url> --out DIR --page / --allowed` | [`../html-to-block-theme/references/live-site.md`](../html-to-block-theme/references/live-site.md) |
 | Does the WordPress editor look like the front end? | `editor-css.mjs`, then `editor-parity.mjs` | [`references/editor.md`](references/editor.md) |
 | Does a change in Site Editor > Styles reach the page? | `styles-reach.php`, then `styles-reach.mjs` | [`references/editor.md`](references/editor.md) |
 | Which `theme.json` settings follow from the prototype, and does the site serve the same values? | `design-tokens.mjs` | [`references/design-tokens.md`](references/design-tokens.md) |

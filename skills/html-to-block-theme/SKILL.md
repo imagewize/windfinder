@@ -1,10 +1,10 @@
 ---
 name: html-to-block-theme
-description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). Use when converting a static design, landing page or classic theme to blocks, scaffolding a block theme, or turning HTML sections into patterns and templates. Covers theme.json v3 from design tokens, patterns, Interactivity API, Block Bindings and WooCommerce."
+description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). Use when converting a static design, landing page or classic theme to blocks, rebuilding an existing live site you may rebuild, scaffolding a block theme, or turning HTML sections into patterns and templates. Covers theme.json v3 from design tokens, patterns, Interactivity API, Block Bindings and WooCommerce."
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.22.1"
+  version: "1.23.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -41,7 +41,8 @@ Gather these inputs (ask only if not provided):
 
 - Theme identity (name, slug, author, description)
 - Source project type (landing page, blog, eCommerce, portfolio, SaaS)
-- HTML files to convert
+- HTML files to convert. **Is the source a live site?** Read `references/live-site.md` first: confirm that it may be
+  rebuilt, save its pages with `html-page-review/save-site.mjs`, and convert the saved files
 - Design tokens (colors, fonts, spacing)
 - Build system preference (Vite 6 default, or wp-scripts, or none)
 - WooCommerce support (yes/no)

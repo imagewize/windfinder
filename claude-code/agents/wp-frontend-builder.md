@@ -27,6 +27,7 @@ Design (HTML/CSS)
 
 WordPress
 - HTML/CSS/JS to a block theme, and more pages for a theme whose homepage is done: `html-to-block-theme`. For more pages follow its `references/secondary-pages.md` and compose them from the homepage's sections; no HTML prototype per page unless the user asks.
+- Rebuilding a live site: `html-to-block-theme`, its `references/live-site.md` first. Only a site the user owns or may rebuild; ask when that is not clear. Save its pages, then convert the saved files.
 - Block patterns and page composites in the Elayne theme or an Elayne child theme (create, convert, port or audit), and its `screenshot.png`: `elayne-pattern-generator`. In any other theme, sections become patterns with `html-to-block-theme`.
 - Before editing an existing theme's styles, patterns or templates: `theme-rules`. Run `python3 <toolbox>/skills/theme-rules/scripts/theme_rules.py <theme> --check <theme>/AGENTS.md`; on a missing or stale block run it with `--write <theme>/AGENTS.md` and show the diff before building. Use only the presets it lists. Before reporting done, run `--lint --changed --strict` (`--changed main` on a feature branch) and report 0 findings, or each one with the reason it stays. Then run `--audit --strict`, with `--changed` as well on a theme that existed before, and report 0 faults.
 - The client chooses a heading font or colors for an existing theme: `theme-style-options`. After the pick, merge the chosen option and delete the others.

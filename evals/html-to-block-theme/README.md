@@ -59,21 +59,42 @@ When a new WordPress release ships, set `package.json` to that release's npm tag
 
 ## Last recorded run
 
-2027-01-01, Claude Code 2.1.358, WordPress 7.2 on Valet, three separate runs, each on its own new site. The source
-has a photo since these runs. F has one check more: the theme audit of `theme-rules`.
+2027-01-01, Claude Code 2.1.358, WordPress 7.2 on Valet, four separate runs, each on its own new site. The source
+has a photo since these runs. F and G have one check more: the theme audit of `theme-rules`.
 
 | Run | Skill | Checks | Layout lines | Pixels that differ at 390px | at 1280px |
 |---|---|---|---|---|---|
 | D | 1.22.0 | 8 of 8 | 34, all in the table above | 477 (0.07%) | 619 (0.03%) |
 | E | 1.22.0 | 8 of 8 | 34, the same | 477 | 619 |
 | F | 1.22.1 | 9 of 9 | 34, the same | 477 | 619 |
+| G | 1.23.0 | 9 of 9 | 34, the same | 477 | 619 |
 
-All three made the homepage a page and put its photo in the media library without being asked.
+All four made the homepage a page and put its photo in the media library without being asked.
 The checks for group names, photo and Styles fail on a theme from the runs below with raw colours added. The audit
 fails on the themes of runs A, B and C, which have no group names.
 
 Not covered: hover and focus states, a form, a menu button, and a design with more than one page. In these runs the
 agent compared its theme with the source and repaired it, so they test the whole skill, not the first draft.
+
+## A live site rebuilt
+
+2027-01-01, skill 1.23.0, one run. The agent got the address of a local WordPress site of our own (an invented shoe shop, block theme with
+plugin blocks), five of its pages and an empty WordPress. It saved the pages with `save-site.mjs` and built a theme of core blocks in
+12 minutes, without opening the old theme's files.
+
+| Page | Pixels that differ at 390px | at 768px | at 1280px |
+|---|---|---|---|
+| home | 0.23% | 1.38% | 0.21% |
+| our craft | 1.78% | 1.62% | 0.91% |
+| size guide | 0.20% | 0.10% | 0.26% |
+| contact | 0.26% | 0.13% | 0.37% |
+| repairs | 0.23% | 0.12% | 0.33% |
+
+Page heights are equal within 1px. Afterwards: 0 problems in the block validator, 0 faults in the theme audit, PHPCS clean, and the Styles
+check without a fault on the two pages it ran on. One fault in the approach: the agent wrote a contact form handler in the theme. The
+guide has a rule against that since then; it has not been tested in a new run.
+
+Not covered: a site made with a page builder or a classic theme, and the shop pages.
 
 ## Earlier runs, without a photo
 
