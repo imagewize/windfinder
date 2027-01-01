@@ -54,9 +54,10 @@ certificate where Node does not; `--site-path` uses WP-CLI.
   no name, year, audience or tone, so several lines need it.
 - Results vary between runs: the agent invents the business name, so the site URL and slug differ.
   Run it again before blaming a change to the skill.
-- Last recorded run: [48 of 48 with Mistral Large 4](runs/bakery-mistral-large-4/RESULT.md), before the
-  `(assumed)` check was added, with three
-  slips that the score does not show. Read the files too, and record a run in `runs/<name>/RESULT.md`.
+- Last recorded run: [49 of 49 with Mistral Large 4](runs/bakery-2-mistral-large-4/RESULT.md), skill 1.27.0.
+  The [run before it](runs/bakery-mistral-large-4/RESULT.md) got 48 of 48 on a key without the `(assumed)`
+  check. Both have slips that the score does not show: read the files too, and record a run in
+  `runs/<name>/RESULT.md`.
 
 ## Change it
 

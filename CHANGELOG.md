@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `wp-project-setup` (1.27.0), from the first recorded eval run: every fact the agent chose itself gets "(assumed)" in the brief, not only the invented name; the sections in prompt 1, the section-to-block list and the photo list must name the same sections (the run asked for photos for a strip that prompt 1 left out); and a line that names a block style points at a pattern that shows it.
-- `evals/wp-project-setup/`: checks that at least three lines of the project's `README.md` are marked "(assumed)".
+- `evals/wp-project-setup/`: checks that at least three lines of the project's `README.md` are marked "(assumed)". Second recorded run, with 1.27.0: 49 of 49.
 
 ## [4.1.0] - 2027-01-01
 
