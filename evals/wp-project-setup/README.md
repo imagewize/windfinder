@@ -50,10 +50,14 @@ certificate where Node does not; `--site-path` uses WP-CLI.
 - A missing file fails every check on it, so the total stays the same and scores can be compared.
 - `section-to-block lines` counts the filled-in `- <section>: aludra/<block>` lines in prompt 4. The
   `Mode A`/`Mode B` checks catch a run that kept both stage 4 variants or the wrong one.
+- `facts marked (assumed)` counts the lines in the project's `README.md` with that mark. The command gives
+  no name, year, audience or tone, so several lines need it.
 - Results vary between runs: the agent invents the business name, so the site URL and slug differ.
   Run it again before blaming a change to the skill.
-- Last recorded run: [48 of 48 with Mistral Large 4](runs/bakery-mistral-large-4/RESULT.md), with three
-  slips that the score does not show. Read the files too, and record a run in `runs/<name>/RESULT.md`.
+- Last recorded run: [49 of 49 with Mistral Large 4](runs/bakery-2-mistral-large-4/RESULT.md), skill 1.27.0.
+  The [run before it](runs/bakery-mistral-large-4/RESULT.md) got 48 of 48 on a key without the `(assumed)`
+  check. Both have slips that the score does not show: read the files too, and record a run in
+  `runs/<name>/RESULT.md`.
 
 ## Change it
 

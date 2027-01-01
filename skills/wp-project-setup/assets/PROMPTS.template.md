@@ -105,6 +105,7 @@ Build the {{PAGE}} for {{WHAT_FOR}} as one self-contained index.html with embedd
 
 Brief:
 {{BRIEF_BULLETS}}
+"(assumed)" marks a fact that the client has not confirmed. Use the fact, but never put the mark on the page.
 
 {{PAGE_RULE}} Sections: {{SECTIONS}}.
 
@@ -355,7 +356,7 @@ Then paste this prompt:
 ```
 Load html-to-block-theme and read references/secondary-pages.md. Build these pages in theme-{{THEME_SLUG}}/ and on {{SITE_URL}}: {{PAGES}}.
 
-Start with the page table (sections, source of each, missing facts), then go on without waiting. Reuse the homepage's section patterns first; split patterns/homepage.php into sections if it is still one file. No HTML prototypes. Take facts only from README.md; what is missing gets the "to confirm" label from the brief.
+Start with the page table (sections, source of each, missing facts), then go on without waiting. Reuse the homepage's section patterns first; split patterns/homepage.php into sections if it is still one file. No HTML prototypes. Take facts only from README.md (leave its "(assumed)" marks out of the copy); what is missing gets the "to confirm" label from the brief.
 Update the header and footer menus to the new pages. Do not overwrite a page that already has content.
 Build all pages first, then run the checks of the reference once for the whole batch, fix everything in one pass and run them once more. Report as the reference describes.
 ```
