@@ -58,6 +58,9 @@ Follow the normal steps with the saved files as the source. What is different:
   holds them, not the theme. Put them in the report.
 - **Behaviour is not in the copy.** Menus, sliders, accordions and forms do nothing there. Look at the live page for
   what they do, and plan each one. Never send a form on the live site.
+- **A form stays with a form plugin.** Use the plugin that the old site has, or Contact Form 7, and style its form in the
+  theme. Do not write a mail handler in the theme: the form would stop with the next theme, and it has no spam filter.
+  No plugin allowed? Show the address and phone number, and report the form as not rebuilt.
 
 ## 4. Compare and report
 
