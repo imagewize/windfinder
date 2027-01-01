@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md` opens with a picture of the design options and a first command to run on an existing block theme (`theme-rules` lint), with its output on Elayne.
+
 ## [4.0.0] - 2026-12-29
 
 Major version: the `release-manager` agent and the `release-readiness`, `git-workflow` and `create-pull-request` skills are removed, which breaks any config that names them (`vibe --agent release-manager`, `windfinder:release-manager`, spawning `release-manager-subagent`, and the `/release-readiness`, `/git-workflow`, `/create-pull-request` slash commands). Release details already live in each theme's or plugin's own `AGENTS.md`/`CLAUDE.md`, which outrank any skill or agent profile, so the toolbox no longer ships its own release flow.

@@ -19,11 +19,15 @@ Skills and agents for Claude Code and Mistral Vibe: build, review and maintain b
 [![Agents](https://img.shields.io/badge/agents-5-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/prompts-4-brightgreen)](docs/le-chat-prompts.md)
 
-[Quick start](#quick-start) · [Workflow](docs/workflow.md) · [Start a site](docs/start-a-site.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Editing after launch](docs/editing-after-launch.md) · [Install](docs/install.md)
+[Try it](#try-it-on-a-theme-you-already-have) · [Quick start](#quick-start) · [Workflow](docs/workflow.md) · [Start a site](docs/start-a-site.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Editing after launch](docs/editing-after-launch.md) · [Install](docs/install.md)
 
 </div>
 
 ---
+
+![Three homepage designs for an invented café: a warm off-white layout, an editorial layout with a large condensed headline, and a dark layout with the headline in a white box over the photo](docs/assets/europa-designs.jpg)
+
+<div align="center"><sub>Three design options from one brief, the step before the block theme is built. <a href="docs/start-a-site.md">Watch the setup run</a> · <a href="docs/workflow.md#case-study-an-html-design-to-a-block-theme">See a design built as a theme</a></sub></div>
 
 Out of the box, a coding agent doesn't know what a block theme is. It writes classic PHP templates, hardcodes colours instead of `theme.json` presets, invents blocks and calls it done when the page looks nothing like the design. This toolbox fixes that:
 
@@ -32,6 +36,22 @@ Out of the box, a coding agent doesn't know what a block theme is. It writes cla
 - **It asks before it ships.** Update rounds need your approval; content goes to an independent reviewer first.
 
 Made by a block-theme developer who uses it daily.
+
+## Try it on a theme you already have
+
+You don't need a new project or our starter theme. With the [Claude Code plugin installed](#claude-code), open Claude Code in your block theme's folder and run:
+
+```
+/windfinder:theme-rules lint this theme
+```
+
+It compares your CSS with your `theme.json` and reports hex colours that already exist as presets, `!important` and colour slugs that don't exist, with `file:line`. Linting changes nothing. On our own [Elayne](https://github.com/imagewize/elayne) theme it is not flattering:
+
+```
+347 findings: hex-matches-preset 1, important 346
+```
+
+In Mistral Vibe the command is `/theme-rules`, after [the install below](#mistral-vibe). It needs Python 3.8 or later. Next, try `code-review` on a branch.
 
 ## Quick start
 
