@@ -1,0 +1,46 @@
+{
+	"description": "Answer key for a wp-project-setup run. score.mjs checks a produced project against this file; the command in source/bakery.txt is the run under test (in Claude Code prefix it with /windfinder:).",
+	"command": "/wp-project-setup a bakery in /tmp/bakery-demo valet aviendha-mode-b pages Over ons, Bestellen, Contact no blog Dutch photos",
+	"required_files": [
+		".gitignore",
+		"AGENTS.md",
+		"README.md",
+		"PROMPTS.md",
+		"setup.yml",
+		"INITIAL-PROMPT.md",
+		"images/CREDITS.md",
+		"scripts/resize-images.sh",
+		"scripts/fetch-photos.mjs"
+	],
+	"forbidden_in_files": {
+		"AGENTS.md": ["{{", "<!--", "-->"],
+		"PROMPTS.md": ["{{", "<!--", "-->", "work in Mode A ("],
+		"README.md": ["{{", "<!--", "-->"],
+		"images/CREDITS.md": ["{{", "<!--", "-->"],
+		"setup.yml": ["{{", "<!--"]
+	},
+	"required_in_files": {
+		"PROMPTS.md": ["| 0 |", "| 1 |", "| 2 |", "| 3 |", "| 4 |", "| 5 |", "| 6 |", "| 7 |", "| 8 |", "Over ons", "work in Mode B ("],
+		"INITIAL-PROMPT.md": ["wp-project-setup", "a bakery"]
+	},
+	"required_lines": {
+		"PROMPTS.md": [
+			{ "name": "section-to-block lines", "pattern": "^  - [^:]+: .*aludra/[a-z]", "min": 3 }
+		]
+	},
+	"setup_yml": {
+		"environment": "valet",
+		"base_theme": "aviendha-mode-b",
+		"pages": ["Over ons", "Bestellen", "Contact"],
+		"blog": false
+	},
+	"git": {
+		"branch": "main",
+		"first_commit_matches": "^chore: set up ",
+		"clean_tree": true
+	},
+	"site": {
+		"url_status": 200,
+		"plugins_active": ["contact-form-7", "aludra"]
+	}
+}
