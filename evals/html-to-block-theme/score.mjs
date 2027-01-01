@@ -51,6 +51,8 @@ if (url) {
 	const source = pathToFileURL(join(here, 'source/index.html')).href;
 	const parity = spawnSync(process.execPath, [
 		join(here, '../../skills/html-page-review/parity.mjs'), source, url,
+		// Measure y from the top of the page, or a gap between two sections is not reported.
+		'--section', 'body',
 		...expected.pairs.flatMap((p) => ['--pair', p]),
 	], { encoding: 'utf8' });
 	console.log(`\nLayout against the source (judge by hand):\n${parity.stdout || parity.stderr}`);
