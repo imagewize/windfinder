@@ -152,7 +152,7 @@ has the commands and says how to read the output.
 4. **Styles check**: `html-page-review/styles-reach.php`, then `styles-reach.mjs`. A colour the client changes in
    Site Editor > Styles must reach the page.
 5. **Handover**, the default when there is a local site: the homepage becomes a page and its photos go into the media
-   library. `references/client-editing.md` has the steps; run the parity gate again after it.
+   library. A "self-contained" theme needs no plugins; it gets this handover too. `references/client-editing.md` has the steps; run the parity gate again after it.
 6. **Design pass**, after the conversion is reported: a compare round without edits, the user picks the numbers, then an apply round that
    ends with a fresh `parity.mjs` run on both pages.
 
