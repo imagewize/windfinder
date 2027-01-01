@@ -26,7 +26,8 @@ Every `core/group` has a name in `metadata.name`, in templates, parts, patterns 
 **While you build**, the sections are patterns, `front-page.html` points at them, and photos are files in
 `assets/img/`. That is easy to check and to change. A theme file cannot hold an attachment ID: it differs per site.
 
-**When the page matches its source and the patterns are final**, do this without being asked:
+**When the page matches its source and the patterns are final**, do this without being asked, also when
+the request is for a "self-contained" theme. That means no starter theme and no plugins, not that the page text stays in the theme:
 
 1. Make `patterns/page-home.php` (slug `<theme>/page-home`, `Inserter: no`) with the same `wp:pattern` references as
    `front-page.html`, in the same order. An existing pattern that holds only the references can be renamed.

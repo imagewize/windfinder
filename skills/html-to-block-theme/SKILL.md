@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.23.0"
+  version: "1.24.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -42,7 +42,8 @@ Gather these inputs (ask only if not provided):
 - Theme identity (name, slug, author, description)
 - Source project type (landing page, blog, eCommerce, portfolio, SaaS)
 - HTML files to convert. **Is the source a live site?** Read `references/live-site.md` first: confirm that it may be
-  rebuilt, save its pages with `html-page-review/save-site.mjs`, and convert the saved files
+  rebuilt, save its pages with `html-page-review/save-site.mjs`, and convert the saved files. **Is it a Figma `.fig` file?**
+  Read `references/figma.md` first
 - Design tokens (colors, fonts, spacing)
 - Build system preference (Vite 6 default, or wp-scripts, or none)
 - WooCommerce support (yes/no)
@@ -151,7 +152,7 @@ has the commands and says how to read the output.
 4. **Styles check**: `html-page-review/styles-reach.php`, then `styles-reach.mjs`. A colour the client changes in
    Site Editor > Styles must reach the page.
 5. **Handover**, the default when there is a local site: the homepage becomes a page and its photos go into the media
-   library. `references/client-editing.md` has the steps; run the parity gate again after it.
+   library. A "self-contained" theme needs no plugins; it gets this handover too. `references/client-editing.md` has the steps; run the parity gate again after it.
 6. **Design pass**, after the conversion is reported: a compare round without edits, the user picks the numbers, then an apply round that
    ends with a fresh `parity.mjs` run on both pages.
 

@@ -64,6 +64,7 @@ MIT, Apache-2.0, CC0-1.0, BSD-2/3-Clause, Unlicense or public domain may be impo
 |---|---|---|---|
 | `humanmade/block-runner` | GPL-2.0 | `a50f986093b026c8579f77c584b7e0a61ae99084` (main) | Run in client projects to convert HTML → WordPress blocks. GPL is fine for running; its code/docs are never copied into this MIT repo |
 | `GLips/Figma-Context-MCP` | MIT | `c083d65c7e002923e7cb98f4e3bdafb105e90f6d` (main) | Figma → agent MCP connector; add to the consuming project's Vibe MCP config |
+| `a8cteam51/claude-code-plugins` (`plugins/fig-to-html`) | MIT | `efc03b7` (trunk, fig-to-html 0.7.2) | Figma `.fig` file → HTML, before `html-to-block-theme`; installed by the user, nothing copied (`skills/html-to-block-theme/references/figma.md`). Fallback if it is deleted: the fork `imagewize/claude-code-plugins` |
 | `shadcn-ui/ui` | MIT | `c0d63c339d6cd2fc26135590a54cf1f362269451` (main) | Accessible component code reference for imagewize.com-style frontends |
 
 ## Import log
