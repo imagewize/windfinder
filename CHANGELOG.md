@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `html-page-review` 1.16.0: `save-site.mjs` saves pages of a live site as plain HTML files with their CSS, images and fonts, without scripts. It reads only, blocks everything but GET, and needs `--allowed`: only for a site you own or may rebuild.
+- `html-to-block-theme` 1.23.0: `references/live-site.md`, for rebuilding an existing live site: what to ask, save the pages, convert the saved files, compare every page.
+- `evals/save-site/`: a small difficult site to test the script on. It needs no model and runs in CI.
 - `theme-rules` 0.3.0: `--audit` reports faults that pass block validation: reserved preset slugs, `anchor` and `id` that do not match, groups without a name, colours and font sizes that are a preset written out, blocks registered in the theme, and JSON that does not parse. `--changed` limits it to your change. `wp-frontend-builder` runs it before reporting done.
 - `evals/theme-rules/`: a broken theme with one of every fault and a good one with the lookalikes. It needs no model and runs in CI.
 - `html-to-block-theme` 1.22.0: `references/client-editing.md`, for a site the client can edit. Every group gets a name for List View, the homepage becomes a page with its photos in the media library, and a change in Site Editor > Styles has to reach the page. The examples and the blog templates have group names.

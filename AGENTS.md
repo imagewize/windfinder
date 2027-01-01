@@ -177,6 +177,7 @@ windfinder/
   `python3 scripts/build-claude-agents.py --check` and a syntax check of every script.
 
 - When you change `skills/theme-rules/`, run `python3 evals/theme-rules/test.py`. It needs no model and also runs in CI.
+- When you change `skills/html-page-review/save-site.mjs` or `chrome.mjs`, run `node evals/save-site/test.mjs`. It needs no model and also runs in CI.
 - When you change `skills/code-review/`, run its eval ([`evals/code-review/`](evals/code-review/)) and give
   the score in the PR. It uses a model, so it does not run in CI.
 - When you change `skills/html-to-block-theme/`, run its eval ([`evals/html-to-block-theme/`](evals/html-to-block-theme/)) and
