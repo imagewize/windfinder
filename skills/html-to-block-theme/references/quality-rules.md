@@ -15,7 +15,12 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 - **NEVER** write an `id` on a block's element without the same `anchor` in its block comment, or the other way round
   - FAIL `<!-- wp:group --><div class="wp-block-group" id="services">` (the editor rewrites the block on save)
   - FAIL `<!-- wp:group {"anchor":"services"} --><div class="wp-block-group">` (invalid block)
-  - PASS `<!-- wp:group {"anchor":"services"} --><div class="wp-block-group" id="services">`
+  - PASS `<!-- wp:group {"metadata":{"name":"Services"},"anchor":"services"} --><div class="wp-block-group" id="services">`
+
+- **NEVER** leave a `core/group` without a name. The client sees a list of blocks that all read "Group"
+  - FAIL `<!-- wp:group {"layout":{"type":"constrained"}} -->`
+  - PASS `<!-- wp:group {"metadata":{"name":"Opening hours"},"layout":{"type":"constrained"}} -->`
+  - The short examples in this file leave the name out. See `client-editing.md`
 
 - **NEVER** include `<style>` tags
   - FAIL `<style>.hero { color: red; }</style>`

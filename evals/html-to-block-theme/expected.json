@@ -7,7 +7,8 @@
 		"Brakes and gears",
 		"Full service",
 		"Visit the workshop",
-		"hello@example.com"
+		"hello@example.com",
+		"A bicycle on the workshop floor"
 	],
 	"pairs": [
 		".hero h1|main h1",
@@ -18,6 +19,7 @@
 		".card|main :has(> h3)",
 		"#services|#services",
 		"#visit|#visit",
+		".photo|main img",
 		"header|header",
 		"header nav a|header nav a",
 		"footer|footer.has-background, footer .has-background"

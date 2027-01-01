@@ -290,7 +290,7 @@ Full mapping of all default WordPress widgets:
 Common 3-column footer widget area → block template part:
 
 ```html
-<!-- wp:group {"tagName":"div","className":"footer-widgets","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Footer widgets"},"tagName":"div","className":"footer-widgets","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group footer-widgets" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
     <!-- wp:columns {"isStackedOnMobile":true} -->
     <div class="wp-block-columns">

@@ -94,7 +94,7 @@ See `theme-json-schema.md` for complete structure.
 
 | Source HTML | Target Template |
 |-------------|-----------------|
-| `index.html` (homepage) | `templates/front-page.html` |
+| `index.html` (homepage) | `templates/front-page.html`; at handover its sections move into a page (`client-editing.md`) |
 | `index.html` (generic) | `templates/index.html` |
 | `blog.html` / `news.html` | `templates/home.html` |
 | `post.html` / `single.html` | `templates/single.html` |
@@ -110,7 +110,7 @@ See `theme-json-schema.md` for complete structure.
 3. Wrap main content in `<main>` group block:
 
    ```html
-   <!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+   <!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
    <main class="wp-block-group">
        <!-- content -->
    </main>

@@ -57,7 +57,7 @@ parts either.
 What the theme has to do is give **every template exactly one `<main>`**:
 
 ```html
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
 <main class="wp-block-group">
     <!-- content -->
 </main>
@@ -85,23 +85,23 @@ To restyle the link, target `.skip-link.screen-reader-text:focus` in the theme's
 Block themes control HTML element semantics via `tagName` in block attributes — never add wrapper `<div>` elements to change semantics.
 
 ```html
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Page"},"tagName":"main","layout":{"type":"constrained"}} -->
 <main class="wp-block-group">...</main>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"article","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Article"},"tagName":"article","layout":{"type":"constrained"}} -->
 <article class="wp-block-group">...</article>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","ariaLabel":"Featured posts","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Featured posts"},"tagName":"section","ariaLabel":"Featured posts","layout":{"type":"constrained"}} -->
 <section class="wp-block-group" aria-label="Featured posts">...</section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"aside","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Sidebar"},"tagName":"aside","layout":{"type":"constrained"}} -->
 <aside class="wp-block-group">...</aside>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"nav","ariaLabel":"Breadcrumb"} -->
+<!-- wp:group {"metadata":{"name":"Breadcrumb"},"tagName":"nav","ariaLabel":"Breadcrumb"} -->
 <nav class="wp-block-group" aria-label="Breadcrumb">...</nav>
 <!-- /wp:group -->
 ```

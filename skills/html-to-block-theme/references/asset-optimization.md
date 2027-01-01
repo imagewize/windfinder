@@ -202,8 +202,8 @@ add_filter( 'image_size_names_choose', '{{theme_slug_underscored}}_image_size_na
 
 **Images shipped in the theme folder get none of this.** An `<img>` or cover block pointing at
 `assets/img/photo.jpg` has no `srcset`, often no `width` and `height`, and no automatic
-`fetchpriority`, so a phone downloads the full 1600px file. On a real site, import the photos into
-the media library and use those in the content. For photos that must stay in the theme (demo
+`fetchpriority`, so a phone downloads the full 1600px file. On a real site the photos go into
+the media library: `scripts/create-pages.php` imports them when it makes the pages (`client-editing.md`). For photos that must stay in the theme (demo
 patterns, a starting set), use the toolbox's helper:
 
 1. Copy this skill's `assets/theme-images/images.php` to the theme's `inc/images.php`, require it
