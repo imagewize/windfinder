@@ -8,7 +8,7 @@ allowed-tools:
   - bash
   - ask_user_question
 metadata:
-  version: "1.26.1"
+  version: "1.27.0"
   source: "github.com/imagewize/windfinder skills/wp-project-setup"
 ---
 
@@ -162,6 +162,11 @@ only when the user says so.
 Started with no arguments: collect these fields with the guided mode above. Started from a pasted
 prompt: ask once, in one message, for what is missing. If the user asked for minimal questions, fill
 the gaps with stated assumptions and go on.
+
+Every value you chose yourself gets "(assumed)" behind it in the brief, in `README.md` and in prompt 1, also
+without the guided mode: the name and place, the founding year, the number of staff, the audience, the tone,
+what the business makes or how, and form fields. Mark each fact, not only the line:
+`family bakery, 12 people (assumed), since 1987 (assumed)`. What the user gave gets no mark.
 
 | Field | Example | Used in |
 |-------|---------|---------|
@@ -367,6 +372,9 @@ usual trap:
 | A full-bleed photo with text over it | `aludra/hero-photo` (`section-hero-photo.php`, Aludra 2.45+; with overlay None and the text below the photo on phones for a light photo, 2.48+); for several rotating photos, `aludra/carousel` with `aludra/slide` + `core/cover` (`carousel-hero-carousel.php`) | `aludra/hero-split` (the photo sits beside the text) or `aludra/hero-banner` (text only, no image) |
 | Text only, no image | `aludra/hero-banner` (`section-hero-banner.php`) | |
 
+When a line names a block style, name a pattern that shows that style: the catalog lists the style behind
+each example, as in `patterns/section-split.php (steps)`.
+
 When the brief leaves the hero open, stage 1 chooses it. Write the hero line in the section-to-block
 list with the candidates and "whichever matches the hero in index.html".
 
@@ -375,6 +383,12 @@ Check a block's own description before relying on it for an image:
 ```bash
 grep -n "description" ~/code/aludra/blocks/<block>/src/block.json
 ```
+
+**One list of sections.** The homepage sections in prompt 1 (`{{SECTIONS}}`) are the list. Read the
+section-to-block list and the photos in `images/CREDITS.md` against it: each section they name is in prompt 1,
+or belongs to one of the other pages and says which (`contact (Contact page)`). Each homepage section in
+prompt 1, except the header and footer, has a line in the section-to-block list (Mode B). Add what is missing
+to prompt 1 or drop it from the other two; never leave a photo or a block for a section that nobody builds.
 
 Then check that no placeholder or template comment is left:
 

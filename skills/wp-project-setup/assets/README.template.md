@@ -9,7 +9,8 @@
 ## Brief
 
 <!-- From the brief questions: name and place, what they do, audience, main actions, tone and
-     language, references with what to take from each. Mark an invented name as invented. -->
+     language, references with what to take from each. Put "(assumed)" behind every fact
+     the user did not give, not only the name. -->
 {{BRIEF_BULLETS}}
 
 ## Layout

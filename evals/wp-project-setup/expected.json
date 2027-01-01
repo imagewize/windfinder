@@ -24,6 +24,9 @@
 		"INITIAL-PROMPT.md": ["wp-project-setup", "a bakery"]
 	},
 	"required_lines": {
+		"README.md": [
+			{ "name": "facts marked (assumed)", "pattern": "\\(assumed\\)", "min": 3 }
+		],
 		"PROMPTS.md": [
 			{ "name": "section-to-block lines", "pattern": "^  - [^:]+: .*aludra/[a-z]", "min": 3 }
 		]
