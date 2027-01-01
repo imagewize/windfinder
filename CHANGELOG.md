@@ -17,9 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `evals/wp-project-setup/`: checks that at least three lines of the project's `README.md` are marked "(assumed)". Second recorded run, with 1.27.0: 49 of 49.
 - `docs/sources.md`, the sourcing plan and `wordpress-plugin-audit` (1.0.4): `WordPress/agent-skills` now ships a GPL-2.0-or-later license. It stays reference-only.
 - `evals/html-to-block-theme/`: first recorded runs, file checks only: 4 of 5 with 1.21.1, 5 of 5 with 1.21.2.
+- `evals/html-to-block-theme/`: first recorded layout runs. Three themes match the source to the pixel at 390px and within 35 pixels at 1280px; file checks 5 of 5 each. The README lists the differences that are only markup, and what the eval does not cover.
 
 ### Fixed
 
+- `evals/html-to-block-theme/`: the layout report missed a card without a background, a wrong footer and a gap between sections. It now compares 11 selector pairs instead of 4, and measures y from the top of the page.
+- `html-to-block-theme` 1.21.3: `"blockGap": "0"` on `main` does remove the gap between its sections (checked on WordPress 7.2, same code in 6.6). The rule said it does not always, and asked for extra CSS. The gap that stays is the one between header, `main` and footer.
 - `html-to-block-theme` 1.21.2: a block's `id` and its `anchor` setting must be written together. The first eval run left out `anchor` on two sections, which the editor then rewrites on save.
 - `html-to-block-theme` 1.21.1: the default palette and examples named colours `text` and `border`. WordPress turns those into `.has-text-color` and `.has-border-color` with `!important`, classes core also puts on other blocks, so the preset recoloured them. They are now `foreground` and `border-light`, and the rules and the checklist forbid `text`, `link` and `border`.
 - `evals/html-to-block-theme/validate.mjs`: a paragraph with a stray `style` passed, because `parse()` marks it valid. The validator now also calls `validateBlock()`.

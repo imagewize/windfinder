@@ -207,13 +207,13 @@ made every padding and gap 25–33% tighter and body text 20px instead of 17px:
   its default, and those overrode the theme's sizes with the same slugs.
   `wp eval 'print_r( wp_get_global_settings( array( "typography", "fontSizes" ) ) );'` shows both sets.
   Set `"defaultFontSizes": false` and define every size the design uses in the theme.
-- **`blockGap: "0"` on a container does not always remove the gap.** Top-level blocks in a flow
-  layout get `margin-block-start` from the block gap, which gives each homepage section a
-  32px top margin when `styles.spacing.blockGap` is set. Setting the template's `main` group to
-  `"blockGap": "0"` emits `--wp--style--block-gap: 0` on it, but the core flow rule
-  (`:root :where(.is-layout-flow) > *`) read the global preset, not that variable. Add a class to
-  the `main` group and, in the design layer, `margin-block-start: 0` on that group and on its direct
-  children. Measure the second section's top margin; it must be 0 where the source's sections touch.
+- **There are two gaps to close, and `blockGap: "0"` on `main` closes only one.** With
+  `styles.spacing.blockGap` set, blocks in a flow layout get that value as `margin-block-start`.
+  `"style":{"spacing":{"blockGap":"0"}}` on the template's `main` group removes it between the sections
+  inside `main`; no extra CSS is needed. The header, `main` and the footer get the same margin from
+  `.wp-site-blocks`, which no block setting on `main` reaches for the footer. Close that one in the
+  stylesheet: `.wp-site-blocks > * + * { margin-block-start: 0; }`. Measure the top margin of `main`,
+  of the second section and of the footer; each must be 0 where the source's parts touch.
 
 Compare what WordPress serves, not what `theme.json` says (step 5, check 6).
 

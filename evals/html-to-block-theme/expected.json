@@ -9,5 +9,17 @@
 		"Visit the workshop",
 		"hello@example.com"
 	],
-	"pairs": [".hero h1|main h1", ".services h2, .visit h2|main h2", ".card h3|main h3", ".button|main .wp-block-button__link"]
+	"pairs": [
+		".hero h1|main h1",
+		".services h2, .visit h2|main h2",
+		".card h3|main h3",
+		".button|main .wp-block-button__link",
+		"main p|main p",
+		".card|main :has(> h3)",
+		"#services|#services",
+		"#visit|#visit",
+		"header|header",
+		"header nav a|header nav a",
+		"footer|footer.has-background, footer .has-background"
+	]
 }
