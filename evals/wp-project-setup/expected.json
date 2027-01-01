@@ -13,15 +13,20 @@
 		"scripts/fetch-photos.mjs"
 	],
 	"forbidden_in_files": {
-		"AGENTS.md": ["{{", "<!--"],
-		"PROMPTS.md": ["{{", "<!--"],
-		"README.md": ["{{", "<!--"],
-		"images/CREDITS.md": ["{{", "<!--"],
+		"AGENTS.md": ["{{", "<!--", "-->"],
+		"PROMPTS.md": ["{{", "<!--", "-->", "work in Mode A ("],
+		"README.md": ["{{", "<!--", "-->"],
+		"images/CREDITS.md": ["{{", "<!--", "-->"],
 		"setup.yml": ["{{", "<!--"]
 	},
 	"required_in_files": {
-		"PROMPTS.md": ["| 0 |", "| 1 |", "| 2 |", "| 3 |", "| 4 |", "| 5 |", "| 6 |", "| 7 |", "| 8 |", "Over ons", "aludra/"],
+		"PROMPTS.md": ["| 0 |", "| 1 |", "| 2 |", "| 3 |", "| 4 |", "| 5 |", "| 6 |", "| 7 |", "| 8 |", "Over ons", "work in Mode B ("],
 		"INITIAL-PROMPT.md": ["wp-project-setup", "a bakery"]
+	},
+	"required_lines": {
+		"PROMPTS.md": [
+			{ "name": "section-to-block lines", "pattern": "^  - [^:]+: .*aludra/[a-z]", "min": 3 }
+		]
 	},
 	"setup_yml": {
 		"environment": "valet",

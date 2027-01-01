@@ -7,7 +7,8 @@ a first commit on `main`, and — with `--url`/`--site-path` — a local site th
 active. Run it when you change the skill, before a release, or to compare models.
 
 The full run uses a model and a local Valet site, so it does not run in CI. The file checks in
-`score.mjs` run anywhere: Node 18+, no `npm install`.
+`score.mjs` run anywhere: Node 18+, no `npm install`. `--url` uses `curl`, which trusts Valet's
+certificate where Node does not; `--site-path` uses WP-CLI.
 
 ## Run it
 
@@ -29,7 +30,7 @@ The full run uses a model and a local Valet site, so it does not run in CI. The 
    then type the same line with the plugin prefix: `/windfinder:wp-project-setup a bakery in /tmp/bakery-demo valet aviendha-mode-b pages Over ons, Bestellen, Contact no blog Dutch photos`.
    Do not say that a test is running.
 
-2. Score the produced project from this repository:
+2. Score the produced project from this repository, before you run any later stage in it:
 
    ```bash
    node evals/wp-project-setup/score.mjs /tmp/bakery-demo
@@ -46,6 +47,9 @@ The full run uses a model and a local Valet site, so it does not run in CI. The 
 
 - Every line is one check: `PASS` or `FAIL` with what was found. A `FAIL` on a `required_in_files`
   entry can be wording, not a missing file — read the file before changing the skill.
+- A missing file fails every check on it, so the total stays the same and scores can be compared.
+- `section-to-block lines` counts the filled-in `- <section>: aludra/<block>` lines in prompt 4. The
+  `Mode A`/`Mode B` checks catch a run that kept both stage 4 variants or the wrong one.
 - Results vary between runs: the agent invents the business name, so the site URL and slug differ.
   Run it again before blaming a change to the skill.
 - No model run is recorded yet. Record one in `runs/<name>/RESULT.md`, as
@@ -54,5 +58,5 @@ The full run uses a model and a local Valet site, so it does not run in CI. The 
 ## Change it
 
 Edit [`expected.json`](expected.json), not the scorer: add a `required_files` entry, a forbidden or
-required string per file, an expected `setup_yml` key, or a site check. Keep the command in
+required string per file, a `required_lines` pattern, an expected `setup_yml` key, or a site check. Keep the command in
 `source/bakery.txt` and `expected.json` in step: `command` describes the run that the key scores.
