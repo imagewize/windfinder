@@ -52,8 +52,8 @@ certificate where Node does not; `--site-path` uses WP-CLI.
   `Mode A`/`Mode B` checks catch a run that kept both stage 4 variants or the wrong one.
 - Results vary between runs: the agent invents the business name, so the site URL and slug differ.
   Run it again before blaming a change to the skill.
-- No model run is recorded yet. Record one in `runs/<name>/RESULT.md`, as
-  [`evals/code-review`](../../evals/code-review/README.md) does.
+- Last recorded run: [48 of 48 with Mistral Large 4](runs/bakery-mistral-large-4/RESULT.md), with three
+  slips that the score does not show. Read the files too, and record a run in `runs/<name>/RESULT.md`.
 
 ## Change it
 
