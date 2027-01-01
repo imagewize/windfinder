@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.2.0] - 2027-01-02
+
 ### Added
 
 - `html-page-review` 1.16.0: `save-site.mjs` saves pages of a live site as plain HTML files with their CSS, images and fonts, without scripts. It reads only, blocks everything but GET, and needs `--allowed`: only for a site you own or may rebuild.
