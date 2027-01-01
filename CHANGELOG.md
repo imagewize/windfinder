@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `theme-rules` 0.3.0: `--audit` reports faults that pass block validation: reserved preset slugs, `anchor` and `id` that do not match, groups without a name, colours and font sizes that are a preset written out, blocks registered in the theme, and JSON that does not parse. `--changed` limits it to your change. `wp-frontend-builder` runs it before reporting done.
+- `evals/theme-rules/`: a broken theme with one of every fault and a good one with the lookalikes. It needs no model and runs in CI.
 - `html-to-block-theme` 1.22.0: `references/client-editing.md`, for a site the client can edit. Every group gets a name for List View, the homepage becomes a page with its photos in the media library, and a change in Site Editor > Styles has to reach the page. The examples and the blog templates have group names.
 - `html-to-block-theme/scripts/create-pages.php`: imports the theme photos of image, cover and media-text blocks into the media library, and `front:home="Home"` makes a page the homepage. Tried on 59 Elayne patterns: 48 photos imported, no new validator problem in 1,436 blocks.
 - `html-page-review` 1.15.0: `styles-reach.php` and `styles-reach.mjs` list the colours, sizes and fonts that do not follow a change in Site Editor > Styles. Nothing is saved on the site. No false alarm on pages of Elayne and Aviendha patterns.
@@ -17,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `html-to-block-theme` 1.22.1: step 5 runs the theme audit, and its eval scores it. The reserved colour slugs now include `icon` (Social Icons) and `inline` (highlighted text), found in the WordPress 7.2 code.
 - `wp-project-setup` (1.27.0), from the first recorded eval run: every fact the agent chose itself gets "(assumed)" in the brief, not only the invented name; the sections in prompt 1, the section-to-block list and the photo list must name the same sections (the run asked for photos for a strip that prompt 1 left out); and a line that names a block style points at a pattern that shows it.
 - `evals/wp-project-setup/`: checks that at least three lines of the project's `README.md` are marked "(assumed)". Second recorded run, with 1.27.0: 49 of 49.
 - `docs/sources.md`, the sourcing plan and `wordpress-plugin-audit` (1.0.4): `WordPress/agent-skills` now ships a GPL-2.0-or-later license. It stays reference-only.

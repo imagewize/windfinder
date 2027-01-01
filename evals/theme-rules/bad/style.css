@@ -1,0 +1,8 @@
+/* Theme Name: Bad */
+.button {
+	color: #A23E12;
+	font-size: 18px;
+	border: 1px solid #a23e1280;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 600px) { .title { font-size: 21px !important } }

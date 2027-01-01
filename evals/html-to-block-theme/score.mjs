@@ -40,6 +40,9 @@ const groups = markup.match(/<!-- wp:group\b[\s\S]*?-->/g) ?? [];
 const unnamed = groups.filter((g) => !/"metadata":\{[^}]*"name":"[^"]+"/.test(g));
 check(groups.length > 0 && unnamed.length === 0, `every group has a name (${groups.length} groups)`, unnamed.map((g) => g.slice(0, 120)).join('\n'));
 
+const audit = spawnSync('python3', [join(here, '../../skills/theme-rules/scripts/theme_rules.py'), theme, '--audit', '--strict'], { encoding: 'utf8' });
+check(audit.status === 0, 'the theme audit finds no fault', (audit.stdout + audit.stderr).trim());
+
 let palette = [];
 try {
 	const json = JSON.parse(readFileSync(join(theme, 'theme.json'), 'utf8'));

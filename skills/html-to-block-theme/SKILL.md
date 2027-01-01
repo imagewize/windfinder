@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.22.0"
+  version: "1.22.1"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -170,6 +170,8 @@ so only a browser check catches what the editor will reject. Exact commands:
 
 Do not report success until every check below passes; if one fails, go back to the phase that caused it.
 
+- `theme-rules/scripts/theme_rules.py <theme> --audit --strict` exits 0: no reserved slugs, unnamed groups, anchor and id
+  mismatches, presets written out as values, or blocks in the theme. In a fork add `--changed <fork commit>`.
 - `phpcs` exits 0, and `theme.json` validates against `https://schemas.wp.org/trunk/theme.json`.
 - The theme activates with `WP_DEBUG` on and `debug.log` stays clean; no console errors in the browser.
 - The front page matches the source (parity gate), and the editor has the front end's layout

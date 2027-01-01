@@ -1,0 +1,18 @@
+{
+	"version": 3,
+	"settings": {
+		"color": { "palette": [
+			{ "slug": "text", "color": "#1d2327", "name": "Text" },
+			{ "slug": "accent", "color": "#a23e12", "name": "Accent" },
+			{ "slug": "icon", "color": "#336699", "name": "Icon" }
+		] },
+		"typography": { "fluid": false, "fontSizes": [
+			{ "slug": "medium", "size": "18px", "name": "Medium" },
+			{ "slug": "custom", "size": "3rem", "name": "Custom" }
+		] }
+	},
+	"styles": {
+		"elements": { "link": { "color": { "text": "#a23e12" } } },
+		"blocks": { "core/quote": { "typography": { "fontSize": "1.125rem" } } }
+	}
+}

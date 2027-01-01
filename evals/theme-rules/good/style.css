@@ -1,0 +1,5 @@
+/* Theme Name: Good. A comment may name #a23e12 and font-size: 1.125rem; */
+#facade { color: var(--wp--preset--color--accent, #a23e12); }
+.logo { background: url("data:image/svg+xml;utf8,<svg fill='#a23e12'/>"); }
+.note { font-size: var(--wp--preset--font-size--medium); }
+.small { font-size: 0.9em; }

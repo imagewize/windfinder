@@ -25,6 +25,9 @@ jobs:
       - name: Claude Code agents are up to date
         if: ${{ !cancelled() }}
         run: python3 scripts/build-claude-agents.py --check
+      - name: Theme audit finds every planted fault
+        if: ${{ !cancelled() }}
+        run: python3 evals/theme-rules/test.py
       - name: Python syntax
         if: ${{ !cancelled() }}
         run: git ls-files -z '*.py' | xargs -0 python3 -m py_compile
