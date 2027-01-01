@@ -59,8 +59,8 @@ When a new WordPress release ships, set `package.json` to that release's npm tag
 
 ## Last recorded run
 
-2027-01-01, Claude Code 2.1.358, WordPress 7.2 on Valet, five separate runs, each on its own new site. The source
-has a photo since these runs. F, G and H have one check more: the theme audit of `theme-rules`.
+2027-01-01, Claude Code 2.1.358, WordPress 7.2 on Valet, six separate runs, each on its own new site. The source
+has a photo since these runs. F to I have one check more: the theme audit of `theme-rules`.
 
 | Run | Skill | Checks | Layout lines | Pixels that differ at 390px | at 1280px |
 |---|---|---|---|---|---|
@@ -69,8 +69,9 @@ has a photo since these runs. F, G and H have one check more: the theme audit of
 | F | 1.22.1 | 9 of 9 | 34, the same | 477 | 619 |
 | G | 1.23.0 | 9 of 9 | 34, the same | 477 | 619 |
 | H | 1.24.0, before the handover fix | 8 of 9: the photo stayed in the theme | 28 | 0 | 35 |
+| I | 1.24.0 | 9 of 9 | 34 | 477 | 619 |
 
-D to G made the homepage a page and put its photo in the media library without being asked. H read "self-contained" as a reason not to; the skill now says it is not.
+D to G made the homepage a page and put its photo in the media library without being asked. H read "self-contained" as a reason not to; the skill now says it is not, and I did it again.
 The checks for group names, photo and Styles fail on a theme from the runs below with raw colours added. The audit
 fails on the themes of runs A, B and C, which have no group names.
 
