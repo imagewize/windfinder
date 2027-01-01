@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.23.0"
+  version: "1.24.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -42,7 +42,8 @@ Gather these inputs (ask only if not provided):
 - Theme identity (name, slug, author, description)
 - Source project type (landing page, blog, eCommerce, portfolio, SaaS)
 - HTML files to convert. **Is the source a live site?** Read `references/live-site.md` first: confirm that it may be
-  rebuilt, save its pages with `html-page-review/save-site.mjs`, and convert the saved files
+  rebuilt, save its pages with `html-page-review/save-site.mjs`, and convert the saved files. **Is it a Figma `.fig` file?**
+  Read `references/figma.md` first
 - Design tokens (colors, fonts, spacing)
 - Build system preference (Vite 6 default, or wp-scripts, or none)
 - WooCommerce support (yes/no)
