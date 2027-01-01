@@ -6,7 +6,7 @@ change the skill. It uses a model and a local WordPress, so it does not run in C
 
 ## Run it
 
-1. Install the validator once (Node 22+). The package versions are the ones WordPress 7.2 ships:
+1. Install the validator once (Node 22+; the theme audit needs Python 3). The package versions are the ones WordPress 7.2 ships:
 
    ```bash
    cd evals/html-to-block-theme && npm install
@@ -59,16 +59,18 @@ When a new WordPress release ships, set `package.json` to that release's npm tag
 
 ## Last recorded run
 
-2027-01-01, skill 1.22.0, Claude Code 2.1.358, WordPress 7.2 on Valet, two separate runs, each on its own new site.
-The source has a photo since this run.
+2027-01-01, Claude Code 2.1.358, WordPress 7.2 on Valet, three separate runs, each on its own new site. The source
+has a photo since these runs. F has one check more: the theme audit of `theme-rules`.
 
-| Run | Checks | Layout lines | Pixels that differ at 390px | at 1280px |
-|---|---|---|---|---|
-| D | 8 of 8 | 34, all in the table above | 477 (0.07%) | 619 (0.03%) |
-| E | 8 of 8 | 34, the same | 477 | 619 |
+| Run | Skill | Checks | Layout lines | Pixels that differ at 390px | at 1280px |
+|---|---|---|---|---|---|
+| D | 1.22.0 | 8 of 8 | 34, all in the table above | 477 (0.07%) | 619 (0.03%) |
+| E | 1.22.0 | 8 of 8 | 34, the same | 477 | 619 |
+| F | 1.22.1 | 9 of 9 | 34, the same | 477 | 619 |
 
-Both runs made the homepage a page, put its photo in the media library and ran the Styles check without being asked.
-The three new checks (group names, photo, Styles) fail on a theme from the runs below with raw colours added.
+All three made the homepage a page and put its photo in the media library without being asked.
+The checks for group names, photo and Styles fail on a theme from the runs below with raw colours added. The audit
+fails on the themes of runs A, B and C, which have no group names.
 
 Not covered: hover and focus states, a form, a menu button, and a design with more than one page. In these runs the
 agent compared its theme with the source and repaired it, so they test the whole skill, not the first draft.

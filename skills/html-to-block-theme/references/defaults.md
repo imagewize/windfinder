@@ -88,7 +88,7 @@ If no design tokens provided:
 ]
 ```
 
-Never name a colour `text`, `link` or `border`: see "In theme.json" in `quality-rules.md`.
+Never name a colour `text`, `link`, `border`, `icon` or `inline`: see "In theme.json" in `quality-rules.md`.
 
 ## Typography Defaults
 

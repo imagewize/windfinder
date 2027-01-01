@@ -1,13 +1,13 @@
 ---
 name: theme-rules
-description: "Turn a block theme's theme.json into house rules for AI agents, and lint the theme against them. Use when setting up an agent on a client's block theme, when a palette or scale changes, or when an agent keeps writing hex colors or !important. A bundled Python script writes the exact presets into AGENTS.md between markers, flags a stale block, and finds hex codes that exist as presets, new !important and unknown preset slugs."
+description: "Turn a block theme's theme.json into house rules for AI agents, and lint the theme against them. Use when setting up an agent on a client's block theme, when a palette or scale changes, or when an agent keeps writing hex colors or !important. A bundled Python script writes the exact presets into AGENTS.md between markers, flags a stale block, finds hex codes that exist as presets, new !important and unknown preset slugs, and audits a theme for reserved slugs, anchor and id mismatches, unnamed groups, raw font sizes and blocks registered in the theme."
 user-invocable: true
 allowed-tools:
   - read_file
   - write_file
   - bash
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   source: "github.com/imagewize/windfinder skills/theme-rules"
 ---
 
@@ -82,6 +82,30 @@ Reports `file:line` for a hex code that equals a palette color (and names the sl
 exits 1 on any finding. Put the `--changed` result in the approval summary, for example "0 hardcoded colors,
 0 new !important". Skips `node_modules`, `vendor`, `public`, `tests`, `styles/*.json` and
 minified CSS.
+
+## 4. Audit the theme's structure
+
+```bash
+python3 SKILL_DIR/scripts/theme_rules.py <theme-dir> --audit [--strict] [--all]            # whole theme
+python3 SKILL_DIR/scripts/theme_rules.py <theme-dir> --audit --changed [BASE] --strict     # only your change
+```
+
+For faults that pass block validation and look right on the page. A new theme must have 0 faults. On an older theme use
+`--changed`, as with `--lint`: most have hundreds of groups without a name.
+
+| Fault | Why | Fix |
+|---|---|---|
+| `reserved-slug` | A color called `text`, `link`, `border`, `icon` or `inline`, or a font size called `custom`, makes a class that WordPress puts on blocks itself, with `!important` | Name it by role: `foreground`, `border-light` |
+| `anchor-id` | The `id` is in the HTML or in the block comment, not in both. The editor changes the block on save | Write both |
+| `unnamed-group` | The client sees "Group" in List View | `"metadata":{"name":"Opening hours"}` |
+| `raw-color`, `raw-font-size` | The value is a preset, written out. It does not follow a change in Styles | Use the preset |
+| `block-in-theme` | Content that uses the block breaks with another theme | Move the block to a plugin |
+| `invalid-json` | WordPress ignores the file without a message | Fix the syntax |
+
+`review` lines are values that match no preset: judge them. A shadow or a one-off display size may stay. The list is cut to
+three per kind; `--all` prints every one. Comments, `var()` fallbacks and images in CSS are not counted.
+
+It does not see markup that PHP builds in a string, sizes in the `font` shorthand, or `em` and `clamp()` sizes.
 
 ## What it does not do
 
