@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.21.0"
+  version: "1.21.1"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 

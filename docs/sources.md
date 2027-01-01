@@ -49,7 +49,7 @@ MIT, Apache-2.0, CC0-1.0, BSD-2/3-Clause, Unlicense or public domain may be impo
 | Source | License | Why |
 |---|---|---|
 | `anubhav-vibe` (anubhavg-icpl/vibe) | CC BY-NC-SA 4.0 | NonCommercial + ShareAlike conflict with this repo's MIT; ideas only |
-| `WordPress/agent-skills` (official WP org) | none detected (GitHub: NOASSERTION; pinned `eff3785fc28c4380d172094518c66a6a997c95d4`, trunk) | No LICENSE file at trunk — all rights reserved as far as GitHub is concerned. Action: ask the WP org to add a CC0/MIT LICENSE, then re-evaluate |
+| `WordPress/agent-skills` (official WP org) | GPL-2.0-or-later (LICENSE read at `e6d9f2b`, trunk, 2027-01-01; GitHub shows NOASSERTION) | not in the allowed license list; reference-only |
 | `Automattic/wp-skill`, `Automattic/agent-skills`, `Automattic/wordpress-agent-skills` | none detected | reference-only until a permissive license appears |
 | `dknauss/agent-skills` | none detected (NOASSERTION) | reference-only |
 | `wpacademy/wordpress-dev-skills` | GPL-2.0 | not in the allowed license list; reference-only |

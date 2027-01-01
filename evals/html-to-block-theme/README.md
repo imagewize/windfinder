@@ -41,4 +41,7 @@ When a new WordPress release ships, set `package.json` to that release's npm tag
 
 ## Last recorded run
 
-None yet. The scorer has been tried only on hand-written good and broken themes.
+2027-01-01, skill 1.21.1, Claude Code 2.1.358, file checks only: 4 of 5. Block markup failed on two groups
+(`patterns/services.php`, `patterns/visit.php`) that have an `id` in the HTML and no `anchor` in the block
+comment: the editor adds the setting on save, and nothing is lost. The run was told there was no local WordPress,
+so the layout has not been compared yet.

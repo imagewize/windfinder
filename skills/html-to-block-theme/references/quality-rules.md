@@ -99,6 +99,11 @@ These rules apply to EVERY file in the generated theme. Violations result in fai
 
 - **NEVER** mix `version: 2` and `version: 3` syntax
 - **NEVER** use color names like "white", "black" as slugs — use semantic names
+- **NEVER** name a colour `text`, `link` or `border`, or a font size `custom`. WordPress turns each slug into a
+  class with `!important` (`.has-text-color { color: … !important }`), and core puts `has-text-color`,
+  `has-link-color`, `has-border-color` and `has-custom-font-size` on every block with such a setting, so the preset
+  overrides them all. Use `foreground` and `border-light`. When a source token is called `--text`, rename the slug
+  and keep its value
 - **NEVER** forget the `$schema` declaration
 - **NEVER** include trailing commas (invalid JSON)
 

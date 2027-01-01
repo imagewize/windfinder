@@ -15,6 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `wp-project-setup` (1.27.0), from the first recorded eval run: every fact the agent chose itself gets "(assumed)" in the brief, not only the invented name; the sections in prompt 1, the section-to-block list and the photo list must name the same sections (the run asked for photos for a strip that prompt 1 left out); and a line that names a block style points at a pattern that shows it.
 - `evals/wp-project-setup/`: checks that at least three lines of the project's `README.md` are marked "(assumed)". Second recorded run, with 1.27.0: 49 of 49.
+- `docs/sources.md`, the sourcing plan and `wordpress-plugin-audit` (1.0.4): `WordPress/agent-skills` now ships a GPL-2.0-or-later license. It stays reference-only.
+- `evals/html-to-block-theme/`: first recorded run, file checks only: 4 of 5.
+
+### Fixed
+
+- `html-to-block-theme` 1.21.1: the default palette and examples named colours `text` and `border`. WordPress turns those into `.has-text-color` and `.has-border-color` with `!important`, classes core also puts on other blocks, so the preset recoloured them. They are now `foreground` and `border-light`, and the rules and the checklist forbid `text`, `link` and `border`.
+- `evals/html-to-block-theme/validate.mjs`: a paragraph with a stray `style` passed, because `parse()` marks it valid. The validator now also calls `validateBlock()`.
 
 ## [4.1.0] - 2027-01-01
 
