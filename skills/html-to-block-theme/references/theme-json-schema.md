@@ -455,7 +455,7 @@ Enables sticky positioning in the editor. Use for sticky headers or sidebars:
 
 ```html
 <!-- wp:group {"style":{"position":{"type":"sticky","top":"0px"}},"tagName":"header"} -->
-<header class="wp-block-group" style="position:sticky;top:0px">
+<header class="wp-block-group">
     <!-- header content -->
 </header>
 <!-- /wp:group -->

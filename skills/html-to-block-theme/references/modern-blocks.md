@@ -249,7 +249,9 @@ The paragraph content will be replaced with the dynamic value at render time. Th
 **3. Built-in sources (no registration needed):**
 
 - `core/post-meta` — read post meta fields
-- `core/site` — read site-level options (title, description, URL)
+- `core/post-data` — read post data such as the date and modified date
+- `core/term-data` — read term data such as the name and description
+- `core/pattern-overrides` — per-instance content in synced patterns
 
 ```html
 <!-- wp:paragraph {

@@ -1,3 +1,4 @@
 create-pr.sh
 .DS_Store
 evals/html-page-review/last-report.md
+evals/html-to-block-theme/node_modules/

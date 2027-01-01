@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0] - 2027-01-01
+
+### Added
+
+- `evals/html-to-block-theme/`: a source page, an answer key and a scorer, with a block validator on the WordPress 7.2 packages that also reports markup the editor rewrites on save. No model run is recorded yet.
+
+### Fixed
+
+- `html-to-block-theme` 1.21.0: "never inline `style=""`" was wrong. Blocks save their styles that way, and removing one can make the editor drop a setting without an error. The rule now says to keep saved markup in step with the block attributes.
+- `html-to-block-theme` references: block examples that were invalid or rewritten on save (button, image, cover, bound heading, sticky group, footer group, navigation link, i18n pattern), and two APIs that do not exist (`core/site` binding source, `wp_parse_blocks()`).
+
 ### Changed
 
+- `html-to-block-theme`: `SKILL.md` cut from 434 to 245 lines; principles, rules, pitfalls and verification lists that repeated each other are merged.
 - `README.md` opens with a picture of the design options and a first command to run on an existing block theme (`theme-rules` lint), with its output on Elayne.
 
 ## [4.0.0] - 2026-12-29

@@ -43,7 +43,7 @@ After Claude generates the theme, run through these checks. Provide this checkli
 
 - [ ] No inline `<style>` tags in templates/parts/patterns
 - [ ] No inline `<script>` tags in templates/parts/patterns
-- [ ] No `style=""` attributes (use block attributes instead)
+- [ ] Every `style=""` is the saved output of a block attribute: none hand-added, none stripped
 - [ ] No `core/html` block in `patterns/`, `parts/` or `templates/` (`grep -rn "wp:html" patterns parts templates` prints nothing): since WordPress 7.1 it loses its content in the editor
 - [ ] No PHP in `parts/*.html` or `templates/*.html`; it does not run there
 - [ ] All asset URLs use `<?php echo esc_url( get_template_directory_uri() ); ?>`
