@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2027-01-02
+
 ### Added
 
 - `performance-optimization` 1.1.0: a Core Web Vitals reference (reading field and lab numbers, the
