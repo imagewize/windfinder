@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2027-01-02
+
+Major version: five skills and one agent moved to warder. Breaking: a config that names `windfinder:<moved-name>` has to use `warder:<name>`.
+
+### Changed
+
+- `security-review` 1.0.5, `security-and-hardening` 1.0.5 and `wp-update-round` 1.3.2 name warder as the source of the skills they refer to. `check-repo.py` accepts those names when the text links to warder.
+
+### Removed
+
+- **Moved to the new repository [imagewize/warder](https://github.com/imagewize/warder):** the skills `incident`, `runbook`, `observability-review`, `observability-and-instrumentation` and `pipeline-review`, and the `devops-oncall` agent. None of them is specific to WordPress. In Claude Code: `/plugin install warder --marketplace imagewize/warder`. In Mistral Vibe: add `~/code/warder/skills` to `skill_paths`, sync `~/code/warder/agents/`, and delete the old `devops-oncall*.toml` from `~/.vibe/agents/` if you do not want the agent. Git history from before the move stays here. Windfinder keeps 42 skills and 4 agents; `security-review` stays because `wp-maintainer` loads it.
+
 ## [4.2.0] - 2027-01-02
 
 ### Added

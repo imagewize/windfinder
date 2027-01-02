@@ -36,7 +36,6 @@ LEFTOVER = re.compile(r"\bVibe\b|read_file|write_file|search_replace|\btodo\b|~/
 # Exact-string swaps, applied in order. Keep them literal: a swap that does not
 # match is reported, so a reworded profile cannot silently keep Vibe wording.
 SWAPS = [
-    (", running with Mistral Vibe", ", running in Claude Code"),
     (" with Mistral Vibe", " in Claude Code"),
     (
         "Load skills on demand with the `skill` tool by name",

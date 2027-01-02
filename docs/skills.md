@@ -60,18 +60,17 @@ Not everything here is for WordPress work. For an agency or freelancer, start wi
 | [`/security-and-hardening`](../skills/security-and-hardening/SKILL.md) | Hardening against vulnerabilities with attack-scenario verification. | addyosmani |
 | [`/performance-optimization`](../skills/performance-optimization/SKILL.md) | Profile-first performance work; re-measure after every fix. | addyosmani |
 
-## DevOps & release
+## Security & project setup
 
 | Skill | What it does | Source |
 |-------|--------------|--------|
-| [`/incident`](../skills/incident/SKILL.md) | Read-only, evidence-logged incident investigation and blameless postmortem. | NotHarshhaa |
-| [`/runbook`](../skills/runbook/SKILL.md) | Operational runbooks: symptom → diagnostic → mitigation → escalation. | NotHarshhaa |
-| [`/observability-review`](../skills/observability-review/SKILL.md) | Reviews metrics, logs, traces, dashboards, alerting and SLO coverage. | NotHarshhaa |
-| [`/observability-and-instrumentation`](../skills/observability-and-instrumentation/SKILL.md) | Structured logging, metrics, tracing and alerting so production is diagnosable. | addyosmani |
 | [`/security-review`](../skills/security-review/SKILL.md) | Infra/app security posture review: IAM, secrets, network, dependencies. | NotHarshhaa |
-| [`/pipeline-review`](../skills/pipeline-review/SKILL.md) | CI/CD review: security, caching, flakiness, speed. | NotHarshhaa |
 | [`/project-preflight`](../skills/project-preflight/SKILL.md) | Checks that the machine has the tools a project needs (Node, Chrome, WP-CLI, Valet or DDEV, database, starter themes) and shows every check, the install commands and a verdict: Ready, Ready with gaps or Not ready. Installs nothing. | Imagewize |
 | [`/vibe-project-prep`](../skills/vibe-project-prep/SKILL.md) | Clean-tree branch prep, then audits user and project Vibe `config.toml`: broad allowlist entries, denylist gaps, stale `skill_paths`, project allowlist replacing the user one. | Imagewize |
+
+## DevOps & on-call
+
+`incident`, `runbook`, `observability-review`, `observability-and-instrumentation`, `pipeline-review` and the `devops-oncall` agent moved to [warder](https://github.com/imagewize/warder). Add `~/code/warder/skills` to `skill_paths` to use them; in Claude Code they load as `warder:<name>`.
 
 ## SEO & content marketing
 

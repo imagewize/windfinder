@@ -28,6 +28,11 @@ The content, marketing and sales skills and agents (`ai-seo`, `cold-email`, `com
 review), say so and point at gleeman's `skill_paths` entry; do not copy them back. Pre-split
 git history of the moved folders stays in this repository's history.
 
+The DevOps and on-call skills (`incident`, `runbook`, `observability-review`,
+`observability-and-instrumentation`, `pipeline-review`) and the `devops-oncall` agent live in
+[warder](https://github.com/imagewize/warder). The same rule applies: point at warder, do not
+copy them back. `security-review` stays here because `wp-maintainer` loads it.
+
 ## Layout
 
 ```
