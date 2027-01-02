@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `html-to-block-theme` 1.25.0 (issue [#201](https://github.com/imagewize/windfinder/issues/201)): a fork of a starter theme no longer keeps the starter's instruction files. `fork-theme.mjs` replaces `CLAUDE.md` with a short stub that imports `AGENTS.md` and now fails while `AGENTS.md` or `.agents/` still contain the starter's name; `references/forking-a-starter-theme.md` treats `AGENTS.md`, `CLAUDE.md` and `.agents/` as instruction files to rewrite, separate from the lineage docs (`CHANGELOG.md`, `README.md`, `readme.txt`, `LICENSE.md`); the validation checklist has a matching gate. `wp-frontend-builder` writes `CLAUDE.md` (the stub) at theme creation, next to `AGENTS.md`, `README.md` and `CHANGELOG.md`.
+
 ## [5.1.0] - 2027-01-02
 
 ### Added

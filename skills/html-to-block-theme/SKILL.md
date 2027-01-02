@@ -4,7 +4,7 @@ description: "Convert an HTML/CSS/JS design into a WordPress block theme (FSE). 
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.24.0"
+  version: "1.25.0"
   source: "github.com/siddik-web/wp-block-theme-converter @ 0347e8237f0d68a05abf3715d7cd8e271d23598f (MIT, LICENSE copied alongside; references/ included, upstream commands/ templates/ scripts/ not imported; scripts/ and assets/ here are our own)"
 ---
 
@@ -237,7 +237,7 @@ Read these on-demand based on the task:
 | `references/client-editing.md` | Group names, the handover (homepage as a page, photos in the media library) and the Styles check. While writing markup, and when the theme matches its source |
 | `references/validation-checklist.md` | Post-generation verification. After all files |
 | `references/local-environment.md` | Setting up a local WordPress (Valet, Trellis/Bedrock VM or DDEV) to preview and verify the theme. Before Step 5 verification |
-| `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs, validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site. When a base/starter theme is given |
+| `references/forking-a-starter-theme.md` | Forking a starter theme (Aviendha) for a client: complete copy, rename all identifiers, keep lineage docs but rewrite the instruction files (`CLAUDE.md` stubbed to import `AGENTS.md`, `AGENTS.md`/`.agents/` rewritten — the fork script fails while they still name the starter), validate patterns with the wp-pattern-sentinel harness from the fork's own `package.json`, activate on the local site. When a base/starter theme is given |
 | `references/block-serialization-gotchas.md` | Markup forms the browser sentinel rejects: deprecated `fontSize` attribute, `clamp()` spacing with spaces, `aria-label` on groups, navigation labels, `sed` vs `var:preset|` — wrong form, right form, sentinel symptom. Whenever writing or editing `patterns/` or `parts/` |
 | `references/composing-with-aludra.md` | Mode B: pick `aludra/*` blocks per section, copy markup from Aludra's own patterns, map the palette to the slugs the blocks read, check block names, report gaps. Mode B, before writing any pattern |
 | `references/secondary-pages.md` | About, services, contact and other pages after the homepage, composed from its sections without a prototype per page; blog index, archive, single post, search and 404. When the homepage theme is done, or the user asks for more pages or a blog |

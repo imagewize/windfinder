@@ -44,7 +44,8 @@ Never run anything inside `~/code/winespring` itself either.
 
   Only `.git`, `node_modules`, `vendor` and sentinel logs may be missing. A fork without
   `package.json` cannot run sentinel, one without `composer.json` / `phpcs.xml` cannot run PHPCS,
-  and one without `AGENTS.md` / `CLAUDE.md` loses the instructions for the next agent.
+  and one without `AGENTS.md` / `CLAUDE.md` loses the instructions for the next agent — the script
+  stubs `CLAUDE.md`, but `AGENTS.md` and `.agents/` must still be rewritten by hand (step 3).
 
 **Never run anything inside `~/code/aviendha` itself** (no `npm install`, no sentinel, no edits).
 It is the upstream starter. Tools write logs into the folder they run in, and those files end up in
@@ -69,9 +70,9 @@ shell loops) get blocked by repo command rules and session approval systems, so 
 exact-string replace, one expression at a time.
 
 1. **List the affected code files with one grep.** Cover php, css, html, json, xml and js; exclude
-   the lineage docs (`CHANGELOG.md`, `README.md`, `readme.txt`, `AGENTS.md`, `CLAUDE.md`),
-   `node_modules` and `vendor`. Keep the list as command output; do not redirect it into a temp
-   file inside a compound command.
+   the lineage docs (`CHANGELOG.md`, `README.md`, `readme.txt`) and the instruction files
+   (`AGENTS.md`, `CLAUDE.md` — rewritten in step 3, not renamed), `node_modules` and `vendor`.
+   Keep the list as command output; do not redirect it into a temp file inside a compound command.
 
    ```bash
    grep -rli "aviendha" --include="*.php" --include="*.css" --include="*.html" --include="*.json" --include="*.xml" --include="*.js" --exclude="CHANGELOG.md" --exclude="README.md" --exclude="readme.txt" --exclude="AGENTS.md" --exclude="CLAUDE.md" --exclude-dir=node_modules --exclude-dir=vendor <new-theme-dir>
@@ -97,14 +98,26 @@ exact-string replace, one expression at a time.
 
 Keep renames sequential, never parallel, so a `git add` cannot race a `git commit`.
 
-## 3. Keep the lineage docs
+## 3. Lineage docs keep the name; instruction files get rewritten
 
-Do NOT rename inside `CHANGELOG.md`, `README.md`, `readme.txt`, `AGENTS.md` and `CLAUDE.md` —
-they should still name Aviendha as the theme's lineage. But reset the version to `1.0.0` in
-`style.css`, `readme.txt`, `package.json` and `CHANGELOG.md`.
+Two different kinds of files ship with the starter, and they are treated differently:
+
+- **Lineage docs** — `CHANGELOG.md`, `README.md`, `readme.txt`, `LICENSE.md`. Do NOT rename inside
+  them; they should still name Aviendha as the theme's lineage. But reset the version to `1.0.0`
+  in `style.css`, `readme.txt`, `package.json` and `CHANGELOG.md`.
+- **Instruction files** — `AGENTS.md`, `CLAUDE.md`, `.agents/`. Agents load these, so the starter's
+  copy must not survive the fork: a `CLAUDE.md` that says the theme ships no patterns, or that
+  describes the starter's demo site and release steps, sends a later session down the wrong path.
+  `fork-theme.mjs` replaces `CLAUDE.md` with a short stub that imports `AGENTS.md`, and **fails
+  while `AGENTS.md` or `.agents/` still contain the starter's name** — rewrite them for the fork
+  before building: the fork's own paths, demo site, spacing budget, release steps and code-review
+  rules. `.agents/code-review.md` is rewritten the same way, not kept from the starter. A lineage
+  note ("Forked from the Aviendha starter theme") belongs in the README and `style.css`, never in
+  an instruction file.
 
 ## 4. Hand-finished bits the rename cannot do
 
+- Rewrite `AGENTS.md` and `.agents/` for the fork (step 3) — `fork-theme.mjs` fails while they still name the starter
 - `style.css` header: Theme Name, Theme URI, Description, Tags
 - Replace `screenshot.png` and redraw the logo mark in `assets/logos/`
 - Give the fork its own palette in `theme.json` (or a `styles/*.json` variation) from the source

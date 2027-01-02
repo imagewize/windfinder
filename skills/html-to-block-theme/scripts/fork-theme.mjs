@@ -7,7 +7,10 @@
  *                       [--description="One sentence for style.css"]
  *
  * The starter is only read. The target must not exist or must be empty.
- * Lineage docs (CHANGELOG, README, readme.txt, AGENTS, CLAUDE) keep the starter's name on purpose.
+ * Lineage docs (CHANGELOG, README, readme.txt, LICENSE) keep the starter's name on purpose.
+ * CLAUDE.md is replaced with a stub that imports AGENTS.md, and the script fails while
+ * AGENTS.md or .agents/ still name the starter: those are instruction files and must be
+ * rewritten for the fork (see references/forking-a-starter-theme.md, step 3).
  */
 import { cpSync, existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
@@ -115,6 +118,14 @@ edit( 'package-lock.json', ( t ) => {
 	return JSON.stringify( lock, null, t.match( /^[\t ]+/m )?.[ 0 ] ?? '\t' ) + '\n';
 } );
 
+// CLAUDE.md is an instruction file, not a lineage doc: Claude Code loads it, so the starter's
+// copy (demo site, release steps, "ships no patterns") must not survive the fork. Replace it
+// with a stub that points at AGENTS.md, which the agent rewrites for the fork by hand.
+writeFileSync(
+	join( to, 'CLAUDE.md' ),
+	`# ${ args.name }\n\nThis project is built and maintained with AI agents. The project instructions live in\n[AGENTS.md](AGENTS.md) — read it first; its rules beat anything remembered.\n`
+);
+
 const left = [];
 for ( const file of readdirSync( to, { recursive: true, withFileTypes: true } ).filter( ( e ) => e.isFile() ).map( ( e ) => join( e.parentPath ?? e.path, e.name ) ) ) {
 	const name = relative( to, file );
@@ -124,12 +135,32 @@ for ( const file of readdirSync( to, { recursive: true, withFileTypes: true } ).
 	} );
 }
 
+// Instruction files (AGENTS.md, CLAUDE.md, .agents/) are loaded by agents, so the starter's copy
+// must not survive the fork. CLAUDE.md was replaced with a stub above; AGENTS.md and .agents/
+// are rewritten by hand, and this check fails while they still name the starter.
+const staleInstructions = [];
+for ( const file of readdirSync( to, { recursive: true, withFileTypes: true } ).filter( ( e ) => e.isFile() ).map( ( e ) => join( e.parentPath ?? e.path, e.name ) ) ) {
+	const name = relative( to, file );
+	if ( name !== 'AGENTS.md' && name !== 'CLAUDE.md' && ! name.startsWith( `.agents${ sep }` ) ) continue;
+	readFileSync( file, 'utf8' ).split( '\n' ).forEach( ( line, i ) => {
+		const low = line.toLowerCase();
+		if ( low.includes( oldSlug ) || low.includes( oldName.toLowerCase() ) ) staleInstructions.push( `${ name }:${ i + 1 }: ${ line.trim().slice( 0, 120 ) }` );
+	} );
+}
+
 console.log( `Forked ${ oldName } to ${ to }` );
 console.log( `Name "${ args.name }", slug ${ slug }, functions ${ snake }_*, namespace ${ pascal }` );
 console.log( `${ files.length } files copied, ${ changed } changed, renamed: ${ moved.join( ', ' ) || 'none' }` );
+console.log( 'CLAUDE.md replaced with a stub that imports AGENTS.md.' );
+let failed = false;
 if ( left.length ) {
-	console.error( `Old name still present:\n${ left.join( '\n' ) }` );
-	process.exit( 1 );
+	console.error( `Old name still present in the code:\n${ left.join( '\n' ) }` );
+	failed = true;
 }
-console.log( `Check: no "${ oldSlug }" left in the code` );
-console.log( 'By hand: style.css Author, Description and Tags, README.md, readme.txt, CHANGELOG.md, AGENTS.md, CLAUDE.md, .agents/, .github/, screenshot.png, logo artwork, palette and fonts.' );
+if ( staleInstructions.length ) {
+	console.error( `Instruction files still name the starter — rewrite AGENTS.md and .agents/ for the fork before building (step 3 of references/forking-a-starter-theme.md):\n${ staleInstructions.join( '\n' ) }` );
+	failed = true;
+}
+if ( failed ) process.exit( 1 );
+console.log( `Check: no "${ oldSlug }" left in the code or the instruction files` );
+console.log( 'By hand: style.css Author, Description and Tags, README.md, readme.txt, CHANGELOG.md, .github/, screenshot.png, logo artwork, palette and fonts. Rewrite: AGENTS.md, .agents/.' );
