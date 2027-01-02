@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `performance-optimization` 1.1.0: a Core Web Vitals reference (reading field and lab numbers, the
+  parts of LCP and INP, causes of layout shift, and what WordPress core already does), adapted from
+  `addyosmani/web-quality-skills`.
+
 ## [5.0.0] - 2027-01-02
 
 Major version: five skills and one agent moved to warder. Breaking: a config that names `windfinder:<moved-name>` has to use `warder:<name>`.

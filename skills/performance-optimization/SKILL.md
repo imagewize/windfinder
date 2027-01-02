@@ -4,8 +4,8 @@ description: "Make slow code, pages, queries or databases faster. Use when somet
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
-  source: "github.com/addyosmani/agent-skills skills/performance-optimization @ 301b02b12bff98e4688e6984af6556802322bbde (MIT, LICENSE copied alongside)"
+  version: "1.1.0"
+  source: "github.com/addyosmani/agent-skills skills/performance-optimization @ 301b02b12bff98e4688e6984af6556802322bbde; references/core-web-vitals.md from github.com/addyosmani/web-quality-skills skills/core-web-vitals @ afa8da942115f2961fdbfa80807ea0b232ff6c00 (both MIT, LICENSE copied alongside)"
 ---
 
 # Performance Optimization
@@ -31,6 +31,8 @@ Measure before optimizing. Performance work without measurement is guessing — 
 | **LCP** (Largest Contentful Paint) | ≤ 2.5s | ≤ 4.0s | > 4.0s |
 | **INP** (Interaction to Next Paint) | ≤ 200ms | ≤ 500ms | > 500ms |
 | **CLS** (Cumulative Layout Shift) | ≤ 0.1 | ≤ 0.25 | > 0.25 |
+
+Judged at the 75th percentile of real visits. To fix one of these, read [references/core-web-vitals.md](references/core-web-vitals.md) first: how to read the numbers, how to split each metric into its parts, and what WordPress core already does.
 
 ## The Optimization Workflow
 

@@ -43,6 +43,9 @@ Rules:
   `skills/performance-optimization/` and `skills/frontend-ui-engineering/` — from `github.com/addyosmani/agent-skills`,
   MIT (© 2025 Addy Osmani, see the copied `LICENSE` in each), pinned
   `301b02b12bff98e4688e6984af6556802322bbde`
+- `skills/performance-optimization/references/core-web-vitals.md` — adapted from
+  `github.com/addyosmani/web-quality-skills`, MIT (© 2026 Addy Osmani, see the skill's `LICENSE`),
+  pinned `afa8da942115f2961fdbfa80807ea0b232ff6c00`
 - `skills/better-ui/`, `skills/better-accessibility/`, `skills/better-colors/` and
   `skills/interface-review/` — from `github.com/jakubkrehel/skills`, MIT (© 2026 Jakub
   Krehel, see the copied `LICENSE` in each), pinned

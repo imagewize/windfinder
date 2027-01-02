@@ -27,6 +27,7 @@ MIT, Apache-2.0, CC0-1.0, BSD-2/3-Clause, Unlicense or public domain may be impo
 | `rekryt/skill-tailwind` | MIT | LICENSE fetched | `a9d933c0439221ba250dafc133f8fafd57766832` (master) | Tailwind CSS v4 |
 | `obra/superpowers` | MIT | LICENSE fetched | `2ce8aa15d05bd57213e6f746f953aafb7ded7a8b` (main) | code review, debugging, TDD, plans |
 | `addyosmani/agent-skills` | MIT | LICENSE + GitHub API | `301b02b12bff98e4688e6984af6556802322bbde` (main) | 24 engineering skills incl. code-review-and-quality |
+| `addyosmani/web-quality-skills` | MIT | LICENSE fetched at pinned commit + GitHub API, 2027-01-02 | `afa8da942115f2961fdbfa80807ea0b232ff6c00` (main) | Core Web Vitals, performance, accessibility and audit skills |
 | `wshobson/agents` | MIT | LICENSE fetched | `7e2fb559cf4b824b27f1fec49fe88f7511066d26` (main) | multi-harness plugin marketplace |
 | `github/awesome-copilot` | MIT | LICENSE fetched | `858bca0310db344b05bea54d77486e9b680f804c` (main) | Copilot agents/instructions/skills |
 | `VoltAgent/awesome-agent-skills` | MIT | LICENSE fetched | `464dd87e30278a6f4ad0da21f0bd2ee1c2122f5d` (main) | index of 1000+ skills; per-skill licenses vary |
@@ -111,4 +112,5 @@ One row per imported artifact; the artifact's `metadata.source` must match the r
 | 2026-11-03 | `skills/design-system-library/` (SKILL.md + LICENSE + design-systems/catalog.md + 76 vendored library specs + references/aesthetic-systems.md) | `github.com/plugin87/ux-ui-agent-skills` design-systems/ + taste/aesthetic-systems.md | MIT | `def84a70fadc3490d80901295a4f1951fdb2cc69` | 1.0.0 |
 | 2026-11-03 | `skills/design-md/` (SKILL.md + LICENSE + references/spec.md + examples/) | `github.com/google-labs-code/design.md` docs/spec.md + examples/ | Apache-2.0 | `6e5da5382f41edbba9d73b2c62f33f32e9971f15` | 1.0.0 |
 | 2026-12-29 | `skills/interface-review/review-format.md` (condensed) | `github.com/jakubkrehel/skills` skills/better-interface (SKILL.md, review-format.md) | MIT | `60bf140e43c98b248e6594487384ec967e89d98a` | 1.1.0 |
+| 2027-01-02 | `skills/performance-optimization/references/core-web-vitals.md` (adapted, not copied; WordPress section written here) | `github.com/addyosmani/web-quality-skills` skills/core-web-vitals + references/ | MIT | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | 1.1.0 |
 | 2026-12-29 | "Shared rules" in `skills/incident/`, `skills/runbook/`, `skills/observability-review/`, `skills/security-review/`, `skills/pipeline-review/`, `skills/release-readiness/` (condensed); `release-readiness` removed 2026-12-29; all but `security-review` moved to warder 2027-01-02 | `github.com/NotHarshhaa/devops-skills` docs/ (skill-contract, finding-format, plan-template, investigation-template) | MIT | `3605f9452e331d984a2a119e5a00763ecdff23e5` | 1.0.2 |
