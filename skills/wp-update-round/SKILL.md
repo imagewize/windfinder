@@ -4,7 +4,7 @@ description: "Use when running a WordPress update round — orchestrating before
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   source: "github.com/imagewize/windfinder skills/wp-update-round (Imagewize, MIT)"
 ---
 
@@ -24,7 +24,7 @@ Complete workflow for running WordPress updates safely: before/after screenshots
 - Creating a repeatable, auditable update process
 - Generating before/after compare pages for client communication
 
-**Not for:** Incident response (use `incident`), general site audits (use `wordpress-plugin-audit`), or continuous deployment automation.
+**Not for:** Incident response (use `incident` from [warder](https://github.com/imagewize/warder)), general site audits (use `wordpress-plugin-audit`), or continuous deployment automation.
 
 ## Prerequisites
 

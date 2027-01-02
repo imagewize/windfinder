@@ -29,6 +29,8 @@ SKIP_LINKS = ("skills/design-system-library/design-systems/", "skills/wp-project
 # Skills a profile may enable although they ship in the companion repository imagewize/gleeman.
 # Vibe ignores an enabled_skills name that is not installed.
 COMPANION_SKILLS = {"landing-page"}
+# Skills in the companion repository imagewize/warder that a skill here may name.
+WARDER_SKILLS = {"incident", "observability-and-instrumentation", "pipeline-review"}
 # Backticked names that look like one of our skills or slash commands but are something else.
 NOT_SKILLS = {"wp-block-library", "wp-env", "wordpress-tests-lib"}
 NOT_COMMANDS = {"model", "reload", "tmp"}
@@ -179,11 +181,14 @@ def check_references(skills):
         names = set(re.findall(r"`((?:better|wp|wordpress)-[a-z0-9-]+|[a-z0-9-]+-(?:review|driven-development))`", text))
         names |= set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)` skill\b", text))
         # A companion skill may be named when the text says where it comes from.
+        companions = set()
         if "imagewize/gleeman" in text:
-            names -= COMPANION_SKILLS | {"real-browser-control"}
-        for name in sorted(names - known):
+            companions |= COMPANION_SKILLS | {"real-browser-control"}
+        if "imagewize/warder" in text:
+            companions |= WARDER_SKILLS
+        for name in sorted(names - known - companions):
             fail(path, f"names a missing skill: {name}")
-        for name in sorted(set(re.findall(r"`/([a-z][a-z0-9-]*)`", text)) - known - NOT_COMMANDS):
+        for name in sorted(set(re.findall(r"`/([a-z][a-z0-9-]*)`", text)) - known - companions - NOT_COMMANDS):
             fail(path, f"names a missing slash command: /{name}")
         if "upstream sibling skill" in text:
             fail(path, "points to an upstream sibling skill that is not here")

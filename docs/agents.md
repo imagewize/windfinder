@@ -7,15 +7,13 @@ Agent profiles in [`agents/`](../agents/) are TOML files you select with `vibe -
 | [`wp-reviewer`](../agents/wp-reviewer.toml) | Reviews WordPress diffs, PRs, plugins and patterns | code-review, wordpress-plugin-audit, wordpress-coding-standards, wordpress-plugin-testing, code-review-and-quality, security-and-hardening, requesting-code-review, receiving-code-review, verification-before-completion |
 | [`wp-frontend-builder`](../agents/wp-frontend-builder.toml) | Builds FSE frontends: spec → anchored HTML/CSS → block theme/patterns | project-preflight, wp-project-setup, design-first-ui-prompting, landing-page (from [gleeman](https://github.com/imagewize/gleeman)), frontend-design, ui-ux-pro-max, design-system-library, design-md, ux-writing, no-ai-design-slop, better-ui, better-colors, frontend-ui-engineering, html-to-block-theme, elayne-pattern-generator, html-page-review, illustration-isometric-mono, architectural-drawing, theme-style-options, theme-rules, wordpress-block-layout, wordpress-coding-standards, wordpress-database, wordpress-i18n-workflow, wordpress-woocommerce, performance-optimization |
 | [`ux-designer`](../agents/ux-designer.toml) | UI/UX design, microcopy, accessibility | brainstorming, ui-ux-pro-max, ux-writing, better-accessibility, better-colors, better-ui, interface-review, html-page-review, design-first-ui-prompting, no-ai-design-slop |
-| [`devops-oncall`](../agents/devops-oncall.toml) | Incidents (read-only first), observability, security posture, CI/CD | incident, runbook, observability-review, observability-and-instrumentation, security-review, pipeline-review, systematic-debugging |
 | [`wp-maintainer`](../agents/wp-maintainer.toml) | WordPress update rounds: screenshots, diffs, approval, deployment | wp-update-round, systematic-debugging, verification-before-completion, security-review, theme-rules |
 
-The content and outreach agents (`seo-content-writer`, `seo-publish-reviewer`, `outreach-marketer`) moved to [gleeman](https://github.com/imagewize/gleeman) — sync `~/code/gleeman/agents/` into `~/.vibe/agents/` as well to use them.
+The content and outreach agents (`seo-content-writer`, `seo-publish-reviewer`, `outreach-marketer`) moved to [gleeman](https://github.com/imagewize/gleeman) — sync `~/code/gleeman/agents/` into `~/.vibe/agents/` as well to use them. `devops-oncall` moved to [warder](https://github.com/imagewize/warder) in the same way (`~/code/warder/agents/`).
 
 ```bash
 vibe --agent wp-reviewer                    # interactive review session
 vibe --agent wp-reviewer -p "review the diff against main"
-vibe --agent devops-oncall -p "triage this alert"
 ```
 
 - Wire them in by syncing the files into Vibe's agents folder (see [Quick start](../README.md#quick-start)): `mkdir -p ~/.vibe/agents && rsync -a ~/code/windfinder/agents/ ~/.vibe/agents/` — re-run after `git pull` (no `--delete` if you keep private profiles there; if you changed only one profile, `cp ~/code/windfinder/agents/<name>*.toml ~/.vibe/agents/` is enough). A symlink (`ln -s … ~/.vibe/agents`) also works and stays current, but dangles silently if the repo moves, and a private profile added there lands in this public repo. `agent_paths` is the other option but needs an absolute path: Vibe expands `~` in `skill_paths` but not in `agent_paths`, so a `~/…` entry is silently skipped and `vibe --agent NAME` reports the agent as not found.
@@ -28,20 +26,19 @@ vibe --agent devops-oncall -p "triage this alert"
 
 ## Claude Code
 
-The same five agents ship as Claude Code subagents in the Windfinder plugin (`/plugin install windfinder --marketplace imagewize/windfinder`). The content and outreach agents ship in the [gleeman](https://github.com/imagewize/gleeman) plugin as `gleeman:<name>`. They are generated from the TOML profiles by `scripts/build-claude-agents.py`: Vibe-only wording is swapped for the Claude Code equivalent and a short preamble maps the rest (`read_file` → Read, path grants → `.claude/settings.json` permissions). Ask for one by name (*"use the windfinder:wp-reviewer agent on this branch"*) or let Claude Code pick it from its description. Skills load through the Skill tool as `windfinder:<name>`.
+The same four agents ship as Claude Code subagents in the Windfinder plugin (`/plugin install windfinder --marketplace imagewize/windfinder`). The content and outreach agents ship in the [gleeman](https://github.com/imagewize/gleeman) plugin as `gleeman:<name>`, and `devops-oncall` in the [warder](https://github.com/imagewize/warder) plugin as `warder:devops-oncall`. The agents are generated from the TOML profiles by `scripts/build-claude-agents.py`: Vibe-only wording is swapped for the Claude Code equivalent and a short preamble maps the rest (`read_file` → Read, path grants → `.claude/settings.json` permissions). Ask for one by name (*"use the windfinder:wp-reviewer agent on this branch"*) or let Claude Code pick it from its description. Skills load through the Skill tool as `windfinder:<name>`.
 
 ---
 
 ### Live-tested in Claude Code
 
-All five agents have been run on a real task in Claude Code (headless, `claude -p --plugin-dir claude-code --agent windfinder:<name>`, read-only tool lists, Nov 30, 2026). `validate` and a clean-config install only prove the plugin loads; these runs prove an agent loads its skills and does its job. The three content/outreach agents were live-tested the same way before they moved to gleeman; their rows are in [gleeman's docs](https://github.com/imagewize/gleeman/blob/main/docs/agents.md).
+All four agents have been run on a real task in Claude Code (headless, `claude -p --plugin-dir claude-code --agent windfinder:<name>`, read-only tool lists, Nov 30, 2026). `validate` and a clean-config install only prove the plugin loads; these runs prove an agent loads its skills and does its job. The three content/outreach agents were live-tested the same way before they moved to gleeman; their rows are in [gleeman's docs](https://github.com/imagewize/gleeman/blob/main/docs/agents.md), and the one for `devops-oncall` is in [warder's](https://github.com/imagewize/warder/blob/main/docs/agents.md).
 
 | Agent | Task | Result |
 |-------|------|--------|
 | `wp-frontend-builder` | Build step on a design: 390px screenshot and section-gap measurement | Resolved `<toolbox>` from the skill base directory, measured the gap against the 64px budget and flagged a missing hamburger |
 | `wp-reviewer` | Read-only review of a real theme diff | Severity-ranked `file:line` findings with CONFIRMED/PLAUSIBLE labels; the top finding held up and was filed upstream |
 | `wp-maintainer` | Dry-run update round on a Trellis site | Read the update manifest, listed pending Composer updates, full flow with backups, approval gate and rollback. Its first plan told the reader to check package names in `composer.json`; the names were right (see the re-run below) |
-| `devops-oncall` | Read-only 24h triage of a production WordPress server (SSH) | Followed the `incident` skill: evidence log, timeline, hypotheses, gaps and "what I would change" kept apart from what it did; rated no incident (0 server errors, healthy load, disk and memory); cross-checked a stale block list against the logs and found zero hits; noted its own visibility gaps (journals, fail2ban) instead of assuming health |
 | `ux-designer` | Review of a built landing-page mockup at 390, 768 and 1440 | Numbered notes with measured contrast, padding and tap-target faults and fixes. The GSAP scroll film cannot run headless, so it was only checked in its static fallback |
 
 #### Re-run after the 1.23.0 fixes

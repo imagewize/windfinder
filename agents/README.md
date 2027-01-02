@@ -15,7 +15,6 @@ prompts — those live in [`prompts/`](../prompts/) together with their example 
 | [wp-reviewer.toml](wp-reviewer.toml) | `wp-reviewer` | WordPress code review (diffs, PRs, plugins, patterns) | code-review, wordpress-plugin-audit, wordpress-coding-standards, wordpress-plugin-testing, code-review-and-quality, security-and-hardening, requesting-code-review, receiving-code-review, verification-before-completion |
 | [wp-frontend-builder.toml](wp-frontend-builder.toml) | `wp-frontend-builder` | WordPress FSE frontend builds: spec → anchored HTML/CSS → block theme/patterns | project-preflight, wp-project-setup, design-first-ui-prompting, landing-page (from [gleeman](https://github.com/imagewize/gleeman)), frontend-design, ui-ux-pro-max, design-system-library, design-md, ux-writing, no-ai-design-slop, better-ui, better-colors, frontend-ui-engineering, html-to-block-theme, elayne-pattern-generator, html-page-review, illustration-isometric-mono, architectural-drawing, theme-style-options, theme-rules, wordpress-block-layout, wordpress-coding-standards, wordpress-database, wordpress-i18n-workflow, wordpress-woocommerce, performance-optimization |
 | [ux-designer.toml](ux-designer.toml) | `ux-designer` | UI/UX design, microcopy, accessibility | brainstorming, ui-ux-pro-max, ux-writing, better-accessibility, better-colors, better-ui, interface-review, html-page-review, design-first-ui-prompting, no-ai-design-slop |
-| [devops-oncall.toml](devops-oncall.toml) | `devops-oncall` | Incidents, observability, security posture, CI/CD | incident, runbook, observability-review, observability-and-instrumentation, security-review, pipeline-review, systematic-debugging |
 | [wp-maintainer.toml](wp-maintainer.toml) | `wp-maintainer` | WordPress update rounds: screenshots, diffs, approval, deployment | wp-update-round, systematic-debugging, verification-before-completion, security-review, theme-rules |
 
 ## Wiring them into any repository
@@ -72,7 +71,6 @@ Then, from any repository:
 ```bash
 vibe --agent wp-reviewer                 # interactive review session
 vibe --agent wp-reviewer -p "review the diff against main"
-vibe --agent devops-oncall -p "triage alert X"
 ```
 
 Vibe discovers only `*.toml` files in its agent directories, so this README is ignored by

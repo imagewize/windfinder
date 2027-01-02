@@ -40,18 +40,15 @@ Rules:
   `github.com/obra/superpowers`, MIT (© 2025 Jesse Vincent, see the copied `LICENSE` in
   each), pinned `2ce8aa15d05bd57213e6f746o953aafb7ded7a8b`
 - `skills/code-review-and-quality/`, `skills/security-and-hardening/`,
-  `skills/performance-optimization/`, `skills/frontend-ui-engineering/` and
-  `skills/observability-and-instrumentation/` — from `github.com/addyosmani/agent-skills`,
+  `skills/performance-optimization/` and `skills/frontend-ui-engineering/` — from `github.com/addyosmani/agent-skills`,
   MIT (© 2025 Addy Osmani, see the copied `LICENSE` in each), pinned
   `301b02b12bff98e4688e6984af6556802322bbde`
 - `skills/better-ui/`, `skills/better-accessibility/`, `skills/better-colors/` and
   `skills/interface-review/` — from `github.com/jakubkrehel/skills`, MIT (© 2026 Jakub
   Krehel, see the copied `LICENSE` in each), pinned
   `60bf140e43c98b248e6594487384ec967e89d98a`
-- `skills/incident/`, `skills/runbook/`, `skills/observability-review/`,
-  `skills/security-review/` and `skills/pipeline-review/` — from
-  `github.com/NotHarshhaa/devops-skills`, MIT (© 2026 devops-skills contributors, see
-  the copied `LICENSE` in each), pinned `3605f9452e331d984a2a119e5a00763ecdff23e5`
+- `skills/security-review/` — from `github.com/NotHarshhaa/devops-skills`, MIT (© 2026 devops-skills contributors, see
+  the copied `LICENSE`), pinned `3605f9452e331d984a2a119e5a00763ecdff23e5`
 - `skills/no-ai-design-slop/`,
   `skills/design-first-ui-prompting/` and `skills/illustration-isometric-mono/` — from `github.com/MengTo/Skills`, MIT (© 2026
   Meng To, see the copied `LICENSE` in each), pinned

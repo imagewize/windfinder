@@ -12,7 +12,7 @@ The skills and agents are built to chain, from a design to a live, maintained si
 | 5. Maintain | [`wp-maintainer`](../agents/wp-maintainer.toml), [`/wp-update-round`](../skills/wp-update-round/SKILL.md) | A full update round: before/after screenshots, pixel diff, human approval, production deploy |
 | 6. Publish | `seo-content-writer` → `seo-publish-reviewer` from [gleeman](https://github.com/imagewize/gleeman) | Content planned and drafted, then handed to an independent reviewer before it goes live |
 
-Also in the box: [`devops-oncall`](../agents/devops-oncall.toml) for incident triage that starts read-only and logs its evidence. Releases follow the rules in the repository's own `AGENTS.md`/`CLAUDE.md`. All agents: [agents.md](agents.md). All skills: [skills.md](skills.md).
+When a live site is down: `devops-oncall` from [warder](https://github.com/imagewize/warder), for incident triage that starts read-only and logs its evidence. Releases follow the rules in the repository's own `AGENTS.md`/`CLAUDE.md`. All agents: [agents.md](agents.md). All skills: [skills.md](skills.md).
 
 ## Works best with Aviendha and Aludra
 

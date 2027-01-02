@@ -8,15 +8,15 @@
 # Windfinder
 
 **Steer your AI agent from HTML design to a reviewed WordPress block theme.**<br>
-Skills and agents for Claude Code and Mistral Vibe: build, review and maintain block themes and run safe update rounds. The content, marketing and sales skills live in [gleeman](https://github.com/imagewize/gleeman), the companion toolbox.
+Skills and agents for Claude Code and Mistral Vibe: build, review and maintain block themes and run safe update rounds. The content, marketing and sales skills live in [gleeman](https://github.com/imagewize/gleeman), the DevOps and on-call skills in [warder](https://github.com/imagewize/warder).
 
 [![Latest release](https://img.shields.io/github/v/release/imagewize/windfinder?label=release&color=orange)](https://github.com/imagewize/windfinder/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/imagewize/windfinder?color=blue)](LICENSE.md)
 [![GitHub stars](https://img.shields.io/github/stars/imagewize/windfinder?style=flat&color=yellow)](https://github.com/imagewize/windfinder/stargazers)
 [![Mistral Vibe](https://img.shields.io/badge/Mistral-Vibe-FA520F)](https://docs.mistral.ai/vibe/)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
-[![Skills](https://img.shields.io/badge/skills-47-brightgreen)](docs/skills.md)
-[![Agents](https://img.shields.io/badge/agents-5-brightgreen)](docs/agents.md)
+[![Skills](https://img.shields.io/badge/skills-42-brightgreen)](docs/skills.md)
+[![Agents](https://img.shields.io/badge/agents-4-brightgreen)](docs/agents.md)
 [![Prompts](https://img.shields.io/badge/prompts-4-brightgreen)](docs/le-chat-prompts.md)
 
 [Try it](#try-it-on-a-theme-you-already-have) · [Quick start](#quick-start) · [Workflow](docs/workflow.md) · [Start a site](docs/start-a-site.md) · [Skills](docs/skills.md) · [Agents](docs/agents.md) · [Editing after launch](docs/editing-after-launch.md) · [Install](docs/install.md)
@@ -116,11 +116,11 @@ Works best with the [Aviendha](https://github.com/imagewize/aviendha) starter th
 
 | Kind | Count | |
 |------|:-----:|---|
-| [Skills](docs/skills.md) | 47 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
-| [Agents](docs/agents.md) | 5 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy, plus generated Claude Code subagents |
+| [Skills](docs/skills.md) | 42 | Slash commands that read your files, run git and linters, and report (Vibe and Claude Code) |
+| [Agents](docs/agents.md) | 4 | Role profiles for `vibe --agent NAME`, each with a spawnable subagent copy, plus generated Claude Code subagents |
 | [Prompts](docs/le-chat-prompts.md) | 4 | Design a page from a brief (command line and chat), review a branch, plus two Le Chat system prompts, with recorded runs |
 
-Skills by area: WordPress development (12) · Design & frontend (17) · Development workflow & quality (10) · DevOps & release (8). Which ones to start with: [docs/skills.md](docs/skills.md). Writing, optimizing and selling the content that ships on those themes? That is [gleeman](https://github.com/imagewize/gleeman) — SEO, copywriting, CRO, cold email, LinkedIn and Upwork, as `gleeman:<name>` once installed.
+Skills by area: WordPress development (12) · Design & frontend (17) · Development workflow & quality (10) · Security & project setup (3). Which ones to start with: [docs/skills.md](docs/skills.md). Writing, optimizing and selling the content that ships on those themes? That is [gleeman](https://github.com/imagewize/gleeman) — SEO, copywriting, CRO, cold email, LinkedIn and Upwork, as `gleeman:<name>` once installed.
 
 Why they behave the way they do — and why the name: [design principles](docs/principles.md).
 

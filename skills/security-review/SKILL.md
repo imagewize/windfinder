@@ -4,7 +4,7 @@ description: "Review the security posture of infrastructure and an app: IAM, sec
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
   source: "github.com/NotHarshhaa/devops-skills security-review @ 3605f9452e331d984a2a119e5a00763ecdff23e5 (MIT, LICENSE copied alongside)"
 ---
 
@@ -129,8 +129,8 @@ narrow or widen that. A focus word narrows the run to one lens.
 ## Related skills
 
 - `/security-and-hardening` — application code.
-- `/pipeline-review` — CI/CD supply chain and secret scoping.
-- `/incident` — when a finding turns out to be an active compromise.
+- `/pipeline-review` from [warder](https://github.com/imagewize/warder) — CI/CD supply chain and secret scoping.
+- `/incident` from warder — when a finding turns out to be an active compromise.
 
 ## Before you finish
 
