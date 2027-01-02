@@ -71,6 +71,7 @@ scripts first.
 Only for a theme built on Aludra blocks (see `composing-with-aludra.md`).
 
 - [ ] The fork is in the folder the prompt names, and is a complete copy of the starter (`package.json`, `composer.json`, `phpcs.xml`, `AGENTS.md`, `CLAUDE.md` present)
+- [ ] `fork-theme.mjs` exits 0: `CLAUDE.md` is the stub importing `AGENTS.md`, and `AGENTS.md` / `.agents/` are rewritten for the fork, with no starter name left in them (see step 3 of `forking-a-starter-theme.md`)
 - [ ] No new files in `~/code/aviendha` (`git -C ~/code/aviendha status --short` shows nothing new)
 - [ ] Every section starts from an `aludra/*` block. Sections built from `core/group` are listed as gaps in the report
 - [ ] Every `aludra/*` block name in `patterns/`, `parts/` and `templates/` exists in `~/code/aludra/blocks/`
